@@ -1,0 +1,368 @@
+{
+  "case_id": "case_544",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "model": "gemini-4-hydrogen",
+  "started_at": "2026-12-13T08:39:55.200545+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 1948,
+      "candidates_token_count": 133,
+      "thoughts_token_count": 26,
+      "latency_ms": 12062,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1006",
+              "scope_1007"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_117",
+                  "scope": {
+                    "scope_id": "scope_1006"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_117",
+              "ad_118",
+              "ad_119",
+              "ad_120",
+              "ad_121",
+              "ad_122",
+              "ad_181",
+              "ad_200",
+              "ad_201"
+            ],
+            "indexed": 9,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 10882,
+      "candidates_token_count": 2706,
+      "thoughts_token_count": 3954,
+      "latency_ms": 25203,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1006\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1006\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.69,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1007\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Keep the ear-fit visual framing and add a brief line confirming clear voice pickup for work calls alongside open-ear comfort.\",\n      \"reference\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\n      \"reason\": \"ad_117 achieved the lowest confirmed cost_per_outcome ($4.69) while passing the return-rate limit (7.41% <= 10.0%), and scope_1006 targets open-ear shoppers comparing earbuds for work calls; adding call-clarity proof mirrors peer ad_122's strong engagement without sacrificing fit expectations.\",\n      \"source_id\": \"ad_117\"\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"opening hook\",\n      \"proposed_change\": \"Trim the initial 5K running-form dialogue and open directly with the sisters putting on the JBL Soundgear Clips so product fit is visible in the first 3 seconds.\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"The current opening shows two sisters talking about 5K running posture before the earbuds appear at 00:05–00:23, which slows relevance for work-call earbud shoppers in scope_1007 and likely contributes to the higher $6.57 cost_per_outcome despite a very low 4.76% return rate.\",\n      \"source_id\": \"ad_118\"\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Replace the 5K training camp headline with a headline connecting secure open-ear fit to everyday errands and clear calls.\",\n      \"reference\": \"Signed up for a 5K with my runner sister... accidentally joined training camp\",\n      \"reason\": \"The current headline narrows appeal to runners rather than the targeted audience of open-ear shoppers comparing earbuds for work calls, whereas peer benchmark ad_122 drew 3.4% CTR with explicit call-clarity framing.\",\n      \"source_id\": \"ad_118\"\n    },\n    {\n      \"ad_variant_id\": \"ad_200\",\n      \"element\": \"early product cut and CTA timing\",\n      \"proposed_change\": \"Keep the pacing around the 00:01–00:03 window and surface the close-up clip-on ear fit shot here before viewers drop off.\",\n      \"reference\": \"00:01–00:03\",\n      \"reason\": \"The 00:01–00:03 window generated the highest CTA click count (82 CTA clicks at 78.48% retention) among the early segments on the shared training video asset.\",\n      \"source_id\": \"video-segment_556\"\n    },\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"mid-video outdoor demo cut\",\n      \"proposed_change\": \"Keep the 00:33–00:34 outdoor wear moment as a tight B-roll cut in shorter reels variants to reinforce real-world stability.\",\n      \"reference\": \"00:33–00:34\",\n      \"reason\": \"The 00:33–00:34 window recorded the highest CTA click volume (78 CTA clicks at 78.48% retention) in the mid-roll segment data and reinforces low-return fit confidence.\",\n      \"source_id\": \"video-segment_559\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_117\",\n        \"ad_118\"\n      ],\n      \"varied\": [\n        \"creative_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_1006\",\n        \"instagram_reels\",\n        \"iOS\",\n        \"California\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Currently ad_117 was only tested in scope_1006 (California, iOS) and ad_118 only in scope_1007 (Florida, Android), confounding creative and audience/region. Test both creatives head-to-head within scope_1006; shift future California budget to ad_118 only if it achieves confirmed cost_per_outcome < $4.69 while keeping eligible_soundgear_clips_return_rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1847\",\n      \"detail\": \"Confirmed delivery for ad_117 in scope_1006 ($689.50 spend, 1,223 clicks, 1.87% CTR, 65,457 impressions).\"\n    },\n    {\n      \"source_id\": \"outcome-report_3882\",\n      \"detail\": \"Confirmed 147 retained eligible Soundgear Clips orders for ad_117|scope_1006, yielding $4.69 cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1916\",\n      \"detail\": \"Confirmed return rate of 7.41% (36/486) for ad_117|scope_1006, passing the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_419\",\n      \"detail\": \"Operations stock cap allowing up to $150.00 additional spend for ad_117 in scope_1006.\"\n    },\n    {\n      \"source_id\": \"scope_1006\",\n      \"detail\": \"Eligible California iOS Instagram Reels scope targeting ages 25-34 comparing earbuds for work calls.\"\n    },\n    {\n      \"source_id\": \"delivery_1848\",\n      \"detail\": \"Confirmed delivery for ad_118 in scope_1007 ($689.50 spend, 862 clicks, 1.68% CTR, 51,449 impressions).\"\n    },\n    {\n      \"source_id\": \"outcome-report_3884\",\n      \"detail\": \"Confirmed 105 retained eligible Soundgear Clips orders for ad_118|scope_1007, yielding $6.57 cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1917\",\n      \"detail\": \"Confirmed return rate of 4.76% (14/294) for ad_118|scope_1007, passing the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_421\",\n      \"detail\": \"Approved local backup capacity capping ad_118 in scope_1007 at $75.00 max spend.\"\n    },\n    {\n      \"source_id\": \"scope_1007\",\n      \"detail\": \"Eligible Florida Android Instagram Reels scope targeting ages 25-34 comparing earbuds for work calls.\"\n    },\n    {\n      \"source_id\": \"delivery_2014\",\n      \"detail\": \"Peer benchmark delivery for ad_122 in scope_1117 showing 3.40% CTR with call-clarity messaging.\"\n    },\n    {\n      \"source_id\": \"ad_122\",\n      \"detail\": \"Peer benchmark creative featuring reviewer call-clarity proof (never funded).\"\n    },\n    {\n      \"source_id\": \"video-segment_556\",\n      \"detail\": \"Early video segment (00:01–00:03) on ad_200 recording 82 CTA clicks and 78.48% retention.\"\n    },\n    {\n      \"source_id\": \"video-segment_559\",\n      \"detail\": \"Mid-video segment (00:33–00:34) on ad_201 recording 78 CTA clicks and 78.48% retention.\"\n    }\n  ],\n  \"rationale\": \"The entire $150.00 budget is allocated to ad_117 in eligible scope_1006, leaving $0.00 unallocated. Both campaign placements with confirmed evidence settle before the 2026-07-18 decision deadline and pass the <= 10.0% eligible_soundgear_clips_return_rate limit, but ad_117 in scope_1006 delivers substantially better primary efficiency at $4.69 confirmed cost_per_outcome (147 retained orders on $689.50 spend, 7.41% return rate) compared to ad_118 in scope_1007 at $6.57 cost_per_outcome (105 retained orders on $689.50 spend, 4.76% return rate). Because operations limit ad-limit_419 permits up to $150.00 in local Soundgear Clips stock capacity for ad_117 in scope_1006, placing the full $150.00 there maximizes expected retained orders (~32 additional orders vs. ~23 if split with ad_118) while honoring every cap and the return-rate ceiling.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_544"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1006",
+          "scope_1007"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_117",
+              "scope": {
+                "scope_id": "scope_1006"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "as_of": "2026-07-15"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "indexed": 9,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_544",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1006"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1006"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1007"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_117",
+        "element": "ad copy",
+        "proposed_change": "Keep the ear-fit visual framing and add a brief line confirming clear voice pickup for work calls alongside open-ear comfort.",
+        "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+        "reason": "ad_117 achieved the lowest confirmed cost_per_outcome ($4.69) while passing the return-rate limit (7.41% <= 10.0%), and scope_1006 targets open-ear shoppers comparing earbuds for work calls; adding call-clarity proof mirrors peer ad_122's strong engagement without sacrificing fit expectations.",
+        "source_id": "ad_117"
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "element": "opening hook",
+        "proposed_change": "Trim the initial 5K running-form dialogue and open directly with the sisters putting on the JBL Soundgear Clips so product fit is visible in the first 3 seconds.",
+        "reference": "00:00–00:05",
+        "reason": "The current opening shows two sisters talking about 5K running posture before the earbuds appear at 00:05–00:23, which slows relevance for work-call earbud shoppers in scope_1007 and likely contributes to the higher $6.57 cost_per_outcome despite a very low 4.76% return rate.",
+        "source_id": "ad_118"
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "element": "headline",
+        "proposed_change": "Replace the 5K training camp headline with a headline connecting secure open-ear fit to everyday errands and clear calls.",
+        "reference": "Signed up for a 5K with my runner sister... accidentally joined training camp",
+        "reason": "The current headline narrows appeal to runners rather than the targeted audience of open-ear shoppers comparing earbuds for work calls, whereas peer benchmark ad_122 drew 3.4% CTR with explicit call-clarity framing.",
+        "source_id": "ad_118"
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "element": "early product cut and CTA timing",
+        "proposed_change": "Keep the pacing around the 00:01–00:03 window and surface the close-up clip-on ear fit shot here before viewers drop off.",
+        "reference": "00:01–00:03",
+        "reason": "The 00:01–00:03 window generated the highest CTA click count (82 CTA clicks at 78.48% retention) among the early segments on the shared training video asset.",
+        "source_id": "video-segment_556"
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "element": "mid-video outdoor demo cut",
+        "proposed_change": "Keep the 00:33–00:34 outdoor wear moment as a tight B-roll cut in shorter reels variants to reinforce real-world stability.",
+        "reference": "00:33–00:34",
+        "reason": "The 00:33–00:34 window recorded the highest CTA click volume (78 CTA clicks at 78.48% retention) in the mid-roll segment data and reinforces low-return fit confidence.",
+        "source_id": "video-segment_559"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_117",
+          "ad_118"
+        ],
+        "varied": [
+          "creative_variant"
+        ],
+        "held_fixed": [
+          "scope_1006",
+          "instagram_reels",
+          "iOS",
+          "California"
+        ],
+        "finding": null,
+        "decision_rule": "Currently ad_117 was only tested in scope_1006 (California, iOS) and ad_118 only in scope_1007 (Florida, Android), confounding creative and audience/region. Test both creatives head-to-head within scope_1006; shift future California budget to ad_118 only if it achieves confirmed cost_per_outcome < $4.69 while keeping eligible_soundgear_clips_return_rate <= 10.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1847",
+        "detail": "Confirmed delivery for ad_117 in scope_1006 ($689.50 spend, 1,223 clicks, 1.87% CTR, 65,457 impressions)."
+      },
+      {
+        "source_id": "outcome-report_3882",
+        "detail": "Confirmed 147 retained eligible Soundgear Clips orders for ad_117|scope_1006, yielding $4.69 cost_per_outcome."
+      },
+      {
+        "source_id": "secondary-report_1916",
+        "detail": "Confirmed return rate of 7.41% (36/486) for ad_117|scope_1006, passing the <= 10.0% limit."
+      },
+      {
+        "source_id": "ad-limit_419",
+        "detail": "Operations stock cap allowing up to $150.00 additional spend for ad_117 in scope_1006."
+      },
+      {
+        "source_id": "scope_1006",
+        "detail": "Eligible California iOS Instagram Reels scope targeting ages 25-34 comparing earbuds for work calls."
+      },
+      {
+        "source_id": "delivery_1848",
+        "detail": "Confirmed delivery for ad_118 in scope_1007 ($689.50 spend, 862 clicks, 1.68% CTR, 51,449 impressions)."
+      },
+      {
+        "source_id": "outcome-report_3884",
+        "detail": "Confirmed 105 retained eligible Soundgear Clips orders for ad_118|scope_1007, yielding $6.57 cost_per_outcome."
+      },
+      {
+        "source_id": "secondary-report_1917",
+        "detail": "Confirmed return rate of 4.76% (14/294) for ad_118|scope_1007, passing the <= 10.0% limit."
+      },
+      {
+        "source_id": "ad-limit_421",
+        "detail": "Approved local backup capacity capping ad_118 in scope_1007 at $75.00 max spend."
+      },
+      {
+        "source_id": "scope_1007",
+        "detail": "Eligible Florida Android Instagram Reels scope targeting ages 25-34 comparing earbuds for work calls."
+      },
+      {
+        "source_id": "delivery_2014",
+        "detail": "Peer benchmark delivery for ad_122 in scope_1117 showing 3.40% CTR with call-clarity messaging."
+      },
+      {
+        "source_id": "ad_122",
+        "detail": "Peer benchmark creative featuring reviewer call-clarity proof (never funded)."
+      },
+      {
+        "source_id": "video-segment_556",
+        "detail": "Early video segment (00:01–00:03) on ad_200 recording 82 CTA clicks and 78.48% retention."
+      },
+      {
+        "source_id": "video-segment_559",
+        "detail": "Mid-video segment (00:33–00:34) on ad_201 recording 78 CTA clicks and 78.48% retention."
+      }
+    ],
+    "rationale": "The entire $150.00 budget is allocated to ad_117 in eligible scope_1006, leaving $0.00 unallocated. Both campaign placements with confirmed evidence settle before the 2026-07-18 decision deadline and pass the <= 10.0% eligible_soundgear_clips_return_rate limit, but ad_117 in scope_1006 delivers substantially better primary efficiency at $4.69 confirmed cost_per_outcome (147 retained orders on $689.50 spend, 7.41% return rate) compared to ad_118 in scope_1007 at $6.57 cost_per_outcome (105 retained orders on $689.50 spend, 4.76% return rate). Because operations limit ad-limit_419 permits up to $150.00 in local Soundgear Clips stock capacity for ad_117 in scope_1006, placing the full $150.00 there maximizes expected retained orders (~32 additional orders vs. ~23 if split with ad_118) while honoring every cap and the return-rate ceiling."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12830,
+    "candidates_token_count": 2839,
+    "thoughts_token_count": 3980
+  },
+  "elapsed_seconds": 39.61,
+  "finished_at": "2026-12-13T08:40:34.811605+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

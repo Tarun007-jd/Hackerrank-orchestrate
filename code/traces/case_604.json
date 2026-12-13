@@ -1,0 +1,279 @@
+{
+  "case_id": "case_604",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:03:21.899349+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1904,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 703,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_643",
+              "scope_644"
+            ],
+            "ineligible_scope_ids": [
+              "scope_645"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_71",
+                  "scope": {
+                    "scope_id": "scope_644"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 5872,
+      "candidates_token_count": 1302,
+      "thoughts_token_count": 0,
+      "latency_ms": 3687,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_644\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_643\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.51\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"invalid_campaign_code_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_644\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.93\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"invalid_campaign_code_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.67\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"on_screen_text\",\n      \"proposed_change\": \"Ensure address details match the precise target catchment location to prevent user confusion between tap location and final store receipt validation.\",\n      \"reference\": \"Amul Real Milk, Real Ice Cream. Amul आइसक्रीम Ice-cream Parlour The Taste of India Real Milk, Real Ice-cream PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\n      \"reason\": \"Address text discrepancies can cause parlour directions taps and final verified store results to disagree.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_71 (Nashik)\",\n        \"ad_72 (Parbhani)\"\n      ],\n      \"varied\": [\n        \"geographic scope and target location\"\n      ],\n      \"held_fixed\": [\n        \"creative asset visual style\",\n        \"budget allocation\"\n      ],\n      \"finding\": \"ad_71 in scope_644 achieved a superior confirmed cost_per_outcome of USD 3.93 with an invalid_campaign_code_rate of 6.67%, whereas ad_72 in scope_643 delivered a cost_per_outcome of USD 5.51 with an invalid_campaign_code_rate of 8.0%.\",\n      \"decision_rule\": \"Allocate the full budget to the lower cost_per_outcome eligible campaign scope meeting the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirmed outcome report for ad_71 in scope_644 showing cost_per_outcome of USD 3.93.\",\n      \"source_id\": \"outcome-report_2725\"\n    },\n    {\n      \"detail\": \"Confirmed secondary report for ad_71 showing invalid_campaign_code_rate of 6.67% (meets limit <= 10.0%).\",\n      \"source_id\": \"secondary-report_1365\"\n    },\n    {\n      \"detail\": \"Confirmed outcome report for ad_72 in scope_643 showing cost_per_outcome of USD 5.51.\",\n      \"source_id\": \"outcome-report_2726\"\n    },\n    {\n      \"detail\": \"Confirmed secondary report for ad_72 showing invalid_campaign_code_rate of 8.0%.\",\n      \"source_id\": \"secondary-report_1364\"\n    },\n    {\n      \"detail\": \"Delivery record for ad_71 in scope_644.\",\n      \"source_id\": \"delivery_1296\"\n    },\n    {\n      \"detail\": \"Delivery record for ad_72 in scope_643.\",\n      \"source_id\": \"delivery_1295\"\n    }\n  ],\n  \"rationale\": \"Ad ad_71 in scope_644 achieved the best primary performance with a confirmed cost_per_outcome of USD 3.93 and successfully satisfied the secondary limit of 6.67% invalid campaign code rate (well below the 10.0% ceiling). Ad ad_72 in scope_643 performed less efficiently at USD 5.51 per outcome. Therefore, allocating the entire USD 150 budget to ad_71 on scope_644 maximizes verified in-store purchases while respecting all spend caps and constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_604"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_643",
+          "scope_644"
+        ],
+        "ineligible_scope_ids": [
+          "scope_645"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_71",
+              "scope": {
+                "scope_id": "scope_644"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "as_of": "2026-05-21"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_604",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_644"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_643"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_644"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "on_screen_text",
+        "proposed_change": "Ensure address details match the precise target catchment location to prevent user confusion between tap location and final store receipt validation.",
+        "reference": "Amul Real Milk, Real Ice Cream. Amul आइसक्रीम Ice-cream Parlour The Taste of India Real Milk, Real Ice-cream PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136",
+        "reason": "Address text discrepancies can cause parlour directions taps and final verified store results to disagree.",
+        "source_id": "ad_71"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "detail": "Confirmed outcome report for ad_71 in scope_644 showing cost_per_outcome of USD 3.93.",
+        "source_id": "outcome-report_2725"
+      },
+      {
+        "detail": "Confirmed secondary report for ad_71 showing invalid_campaign_code_rate of 6.67% (meets limit <= 10.0%).",
+        "source_id": "secondary-report_1365"
+      },
+      {
+        "detail": "Confirmed outcome report for ad_72 in scope_643 showing cost_per_outcome of USD 5.51.",
+        "source_id": "outcome-report_2726"
+      },
+      {
+        "detail": "Confirmed secondary report for ad_72 showing invalid_campaign_code_rate of 8.0%.",
+        "source_id": "secondary-report_1364"
+      },
+      {
+        "detail": "Delivery record for ad_71 in scope_644.",
+        "source_id": "delivery_1296"
+      },
+      {
+        "detail": "Delivery record for ad_72 in scope_643.",
+        "source_id": "delivery_1295"
+      }
+    ],
+    "rationale": "Ad ad_71 in scope_644 achieved the best primary performance with a confirmed cost_per_outcome of USD 3.93 and successfully satisfied the secondary limit of 6.67% invalid campaign code rate (well below the 10.0% ceiling). Ad ad_72 in scope_643 performed less efficiently at USD 5.51 per outcome. Therefore, allocating the entire USD 150 budget to ad_71 on scope_644 maximizes verified in-store purchases while respecting all spend caps and constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7776,
+    "candidates_token_count": 1404,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.5,
+  "finished_at": "2026-12-13T09:03:47.394669+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

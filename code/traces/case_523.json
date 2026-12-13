@@ -1,0 +1,327 @@
+{
+  "case_id": "case_523",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:35:10.337829+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2069,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 1313,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1439",
+              "scope_1440"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_85",
+                  "scope": {
+                    "scope_id": "scope_1439"
+                  },
+                  "allocation_usd": 70.0
+                },
+                {
+                  "ad_variant_id": "ad_86",
+                  "scope": {
+                    "scope_id": "scope_1440"
+                  },
+                  "allocation_usd": 50.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 11121,
+      "candidates_token_count": 1139,
+      "thoughts_token_count": 0,
+      "latency_ms": 3735,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1439\"\n      },\n      \"allocation_usd\": 70.0\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1440\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 15.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1439\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.97,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1440\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.79,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Update headline to 'Check PIN-code eligibility for first-order offer' to explicitly address the user's question about reducing mismatched clicks.\",\n      \"reference\": \"Shop styles available for your PIN code\",\n      \"reason\": \"The current headline is generic; adding explicit PIN-code eligibility language may filter out users in non-serviceable areas, reducing delivery failure rates.\",\n      \"source_id\": \"ad_85\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_171\"\n      ],\n      \"varied\": [\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"media_path\",\n        \"cta\"\n      ],\n      \"finding\": \"Proposed test to determine if explicit PIN-code eligibility language in the headline reduces mismatched clicks and improves first-order delivery failure rates.\",\n      \"decision_rule\": \"If the variant with explicit PIN-code language shows a lower cost_per_outcome and maintains a first_order_delivery_failure_rate <= 10%, it will be adopted.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_602\",\n      \"detail\": \"Max spend cap for ad_85 is $70.\"\n    },\n    {\n      \"source_id\": \"ad-limit_603\",\n      \"detail\": \"Max spend cap for ad_86 is $50.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2458\",\n      \"detail\": \"Confirmed secondary metric for ad_85 (7.97%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2459\",\n      \"detail\": \"Confirmed secondary metric for ad_86 (7.79%).\"\n    }\n  ],\n  \"rationale\": \"The allocation prioritizes ad_85 due to its lower cost_per_outcome ($2.19) compared to ad_86 ($2.82). Ad_85 is funded to its full cap of $70. Ad_86 is funded with the remaining $35, respecting its $50 cap and the total shared budget constraint of $105 effective 2026-11-16. $15 remains unallocated to maintain a buffer for potential performance shifts before the 2026-11-20 deadline. The proposed comparison addresses the client's creative question by testing explicit PIN-code messaging.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_523"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1439",
+          "scope_1440"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_85",
+              "scope": {
+                "scope_id": "scope_1439"
+              },
+              "allocation_usd": 70.0
+            },
+            {
+              "ad_variant_id": "ad_86",
+              "scope": {
+                "scope_id": "scope_1440"
+              },
+              "allocation_usd": 50.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-17",
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_523",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1439"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1440"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 15.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1439"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1440"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "headline",
+        "proposed_change": "Update headline to 'Check PIN-code eligibility for first-order offer' to explicitly address the user's question about reducing mismatched clicks.",
+        "reference": "Shop styles available for your PIN code",
+        "reason": "The current headline is generic; adding explicit PIN-code eligibility language may filter out users in non-serviceable areas, reducing delivery failure rates.",
+        "source_id": "ad_85"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_171"
+        ],
+        "varied": [
+          "headline"
+        ],
+        "held_fixed": [
+          "media_path",
+          "cta"
+        ],
+        "finding": "Proposed test to determine if explicit PIN-code eligibility language in the headline reduces mismatched clicks and improves first-order delivery failure rates.",
+        "decision_rule": "If the variant with explicit PIN-code language shows a lower cost_per_outcome and maintains a first_order_delivery_failure_rate <= 10%, it will be adopted."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_602",
+        "detail": "Max spend cap for ad_85 is $70."
+      },
+      {
+        "source_id": "ad-limit_603",
+        "detail": "Max spend cap for ad_86 is $50."
+      },
+      {
+        "source_id": "secondary-report_2458",
+        "detail": "Confirmed secondary metric for ad_85 (7.97%)."
+      },
+      {
+        "source_id": "secondary-report_2459",
+        "detail": "Confirmed secondary metric for ad_86 (7.79%)."
+      }
+    ],
+    "rationale": "The allocation prioritizes ad_85 due to its lower cost_per_outcome ($2.19) compared to ad_86 ($2.82). Ad_85 is funded to its full cap of $70. Ad_86 is funded with the remaining $35, respecting its $50 cap and the total shared budget constraint of $105 effective 2026-11-16. $15 remains unallocated to maintain a buffer for potential performance shifts before the 2026-11-20 deadline. The proposed comparison addresses the client's creative question by testing explicit PIN-code messaging."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 105.0,
+    "unallocated_budget_usd": 15.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13190,
+    "candidates_token_count": 1294,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.42,
+  "finished_at": "2026-12-13T08:35:31.753186+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

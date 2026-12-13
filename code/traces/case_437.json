@@ -1,0 +1,289 @@
+{
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:23:56.758099+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1927,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 1047,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_237"
+            ],
+            "ineligible_scope_ids": [
+              "scope_238"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_183",
+                  "scope": {
+                    "scope_id": "scope_237"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7195,
+      "candidates_token_count": 1035,
+      "thoughts_token_count": 0,
+      "latency_ms": 4703,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_237\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_237\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.79,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"scope\": {\n        \"scope_id\": \"scope_237\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"The creative edit in ad_183 is currently pending secondary validation until 2026-05-13. Do not apply this edit in the next flight until the substitution rate is confirmed to be <= 10.0.\",\n      \"reference\": \"00:00–00:00\",\n      \"reason\": \"The treatment (ad_183) shows a lower cost per outcome but the secondary metric is pending and settles after the decision deadline.\",\n      \"source_id\": \"ad_183\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_437\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad copy opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_127) cost_per_outcome 5.83 (substitution 8.79%). Arm B (ad_183) cost_per_outcome 3.55 (substitution pending).\",\n      \"decision_rule\": \"Fund the control (ad_127) because the treatment (ad_183) secondary metric is pending and settles after the deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_437\",\n      \"detail\": \"A/B test report comparing control (ad_127) and treatment (ad_183).\"\n    },\n    {\n      \"source_id\": \"secondary-report_788\",\n      \"detail\": \"Secondary metric for ad_183 is pending and settles on 2026-05-13.\"\n    }\n  ],\n  \"rationale\": \"The budget is allocated to ad_127 because it is the only eligible ad with a confirmed secondary metric meeting the 10% limit before the decision deadline. Ad_183, while showing a better primary cost, cannot be funded as its secondary metric is pending and settles after the deadline, posing a risk to the substitution rate limit.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_437"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_237"
+        ],
+        "ineligible_scope_ids": [
+          "scope_238"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_183",
+              "scope": {
+                "scope_id": "scope_237"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "as_of": "2026-05-08"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_437",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_183",
+        "element": "ad copy",
+        "proposed_change": "The creative edit in ad_183 is currently pending secondary validation until 2026-05-13. Do not apply this edit in the next flight until the substitution rate is confirmed to be <= 10.0.",
+        "reference": "00:00–00:00",
+        "reason": "The treatment (ad_183) shows a lower cost per outcome but the secondary metric is pending and settles after the decision deadline.",
+        "source_id": "ad_183"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_437",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_127) cost_per_outcome 5.83 (substitution 8.79%). Arm B (ad_183) cost_per_outcome 3.55 (substitution pending).",
+        "decision_rule": "Fund the control (ad_127) because the treatment (ad_183) secondary metric is pending and settles after the deadline."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_437",
+        "detail": "A/B test report comparing control (ad_127) and treatment (ad_183)."
+      },
+      {
+        "source_id": "secondary-report_788",
+        "detail": "Secondary metric for ad_183 is pending and settles on 2026-05-13."
+      }
+    ],
+    "rationale": "The budget is allocated to ad_127 because it is the only eligible ad with a confirmed secondary metric meeting the 10% limit before the decision deadline. Ad_183, while showing a better primary cost, cannot be funded as its secondary metric is pending and settles after the deadline, posing a risk to the substitution rate limit."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9122,
+    "candidates_token_count": 1149,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.53,
+  "finished_at": "2026-12-13T08:24:22.285959+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

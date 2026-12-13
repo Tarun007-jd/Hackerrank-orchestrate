@@ -1,0 +1,300 @@
+{
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:03:35.524288+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1926,
+      "candidates_token_count": 125,
+      "thoughts_token_count": 0,
+      "latency_ms": 906,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_129"
+            ],
+            "ineligible_scope_ids": [
+              "scope_130"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_144",
+                  "scope": {
+                    "scope_id": "scope_129"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_01",
+              "ad_02",
+              "ad_03",
+              "ad_04",
+              "ad_05",
+              "ad_143",
+              "ad_144",
+              "ad_212",
+              "ad_213"
+            ],
+            "indexed": 9,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 6592,
+      "candidates_token_count": 1191,
+      "thoughts_token_count": 0,
+      "latency_ms": 3219,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_144\",\n      \"scope\": {\n        \"scope_id\": \"scope_129\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_129\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 10.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_144\",\n      \"scope\": {\n        \"scope_id\": \"scope_129\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 10.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_144\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep the CTA label as 'See Details' to maintain lower cost per outcome compared to 'Learn More'.\",\n      \"reference\": \"See Details\",\n      \"reason\": \"A/B test ab-test_393 proves changing the CTA from 'Learn More' to 'See Details' successfully reduced cost per outcome from USD 7.74 to USD 3.57 while maintaining the secondary rejection rate well below the 12% limit.\",\n      \"source_id\": \"ad_144\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_393\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The CTA changed from \\u201cLearn More\\u201d to \\u201cSee Details\\u201d.\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (CTA 'See Details') achieved a cost per outcome of USD 3.57 with a confirmed secondary rejection rate of 10.89%, outperforming Arm A (CTA 'Learn More') which had a cost per outcome of USD 7.74 and a secondary rejection rate of 10.71%.\",\n      \"decision_rule\": \"Fund the winning creative variant that meets the secondary limit and delivers the lowest cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_393\",\n      \"detail\": \"A/B test confirming the superior performance of the 'See Details' CTA (ad_144) over the 'Learn More' CTA (ad_01).\"\n    },\n    {\n      \"source_id\": \"delivery_527\",\n      \"detail\": \"Delivery record for ad_144 showing verified performance in scope_129.\"\n    },\n    {\n      \"source_id\": \"secondary-report_616\",\n      \"detail\": \"Secondary metric report confirming ad_144 meets the kit eligibility rejection rate limit.\"\n    },\n    {\n      \"source_id\": \"scope_129\",\n      \"detail\": \"Eligible scope for New York City mobile iOS audience with a USD 120 max spend cap.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full USD 120 budget to ad_144 in scope_129 because it is a confirmed eligible campaign ad with a superior cost per outcome of USD 3.57 (validated by A/B test ab-test_393) and fully satisfies the secondary limit of a kit eligibility rejection rate <= 12.0% (actual: 10.89%). All budget caps and decision rules are strictly respected with zero unallocated funds.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_393"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_129"
+        ],
+        "ineligible_scope_ids": [
+          "scope_130"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_144",
+              "scope": {
+                "scope_id": "scope_129"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_01",
+          "ad_02",
+          "ad_03",
+          "ad_04",
+          "ad_05",
+          "ad_143",
+          "ad_144",
+          "ad_212",
+          "ad_213"
+        ],
+        "as_of": "2026-01-30"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_01",
+          "ad_02",
+          "ad_03",
+          "ad_04",
+          "ad_05",
+          "ad_143",
+          "ad_144",
+          "ad_212",
+          "ad_213"
+        ],
+        "indexed": 9,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_393",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_144",
+        "scope": {
+          "scope_id": "scope_129"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_129"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_144",
+        "scope": {
+          "scope_id": "scope_129"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_144",
+        "element": "CTA label",
+        "proposed_change": "Keep the CTA label as 'See Details' to maintain lower cost per outcome compared to 'Learn More'.",
+        "reference": "See Details",
+        "reason": "A/B test ab-test_393 proves changing the CTA from 'Learn More' to 'See Details' successfully reduced cost per outcome from USD 7.74 to USD 3.57 while maintaining the secondary rejection rate well below the 12% limit.",
+        "source_id": "ad_144"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_393",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The CTA changed from “Learn More” to “See Details”."
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm B (CTA 'See Details') achieved a cost per outcome of USD 3.57 with a confirmed secondary rejection rate of 10.89%, outperforming Arm A (CTA 'Learn More') which had a cost per outcome of USD 7.74 and a secondary rejection rate of 10.71%.",
+        "decision_rule": "Fund the winning creative variant that meets the secondary limit and delivers the lowest cost per outcome."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_393",
+        "detail": "A/B test confirming the superior performance of the 'See Details' CTA (ad_144) over the 'Learn More' CTA (ad_01)."
+      },
+      {
+        "source_id": "delivery_527",
+        "detail": "Delivery record for ad_144 showing verified performance in scope_129."
+      },
+      {
+        "source_id": "secondary-report_616",
+        "detail": "Secondary metric report confirming ad_144 meets the kit eligibility rejection rate limit."
+      },
+      {
+        "source_id": "scope_129",
+        "detail": "Eligible scope for New York City mobile iOS audience with a USD 120 max spend cap."
+      }
+    ],
+    "rationale": "The plan allocates the full USD 120 budget to ad_144 in scope_129 because it is a confirmed eligible campaign ad with a superior cost per outcome of USD 3.57 (validated by A/B test ab-test_393) and fully satisfies the secondary limit of a kit eligibility rejection rate <= 12.0% (actual: 10.89%). All budget caps and decision rules are strictly respected with zero unallocated funds."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8518,
+    "candidates_token_count": 1316,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.27,
+  "finished_at": "2026-12-13T08:04:00.783557+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

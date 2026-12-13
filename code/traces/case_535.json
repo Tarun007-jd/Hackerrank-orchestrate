@@ -1,0 +1,349 @@
+{
+  "case_id": "case_535",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "model": "gemini-4-hydrogen",
+  "started_at": "2026-12-13T08:37:08.174512+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 1943,
+      "candidates_token_count": 105,
+      "thoughts_token_count": 26,
+      "latency_ms": 35016,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_605"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_63",
+                  "scope": {
+                    "scope_id": "scope_605"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_164",
+              "ad_165",
+              "ad_63",
+              "ad_64",
+              "ad_65",
+              "ad_66"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 6414,
+      "candidates_token_count": 2488,
+      "thoughts_token_count": 3839,
+      "latency_ms": 20688,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_605\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_605\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_605\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.26,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"ad copy and Battle Royale background image\",\n      \"proposed_change\": \"Keep the explicit eligibility and first-app-open framing in the copy and the Battle Royale branding image, while testing a visual callout of the Snake Draft format to lift click-through rate without sacrificing conversion efficiency.\",\n      \"reference\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"reason\": \"ad_63 delivered the lowest confirmed cost_per_outcome at $4.72 with 21 qualifying outcomes and a 2.31% rejection rate, though its 2.91% CTR trails ad_64's 4.48% CTR.\",\n      \"source_id\": \"ad_63\"\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"headline and winning lineup graphic\",\n      \"proposed_change\": \"Replace the dense $50,000 winning lineup table and prize-led headline with an app-onboarding preview focused on the first session to improve install-to-open conversion.\",\n      \"reference\": \"THIS PLAYER WON $50,000 WITH ONE $3 LINEUP\",\n      \"reason\": \"ad_64 achieved a strong 4.48% CTR and 2.0% rejection rate, but its $8.26 cost_per_outcome is 75% higher than ad_63 ($4.72), indicating click curiosity is not converting efficiently into eligible first app opens.\",\n      \"source_id\": \"ad_64\"\n    },\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"element\": \"ad copy opening sentence\",\n      \"proposed_change\": \"Remove the redundant first sentence so the copy opens cleanly with a single direct prompt before any future test.\",\n      \"reference\": \"Eligible adults can open the fantasy app to see the Battle Royale format.\\nWant to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"reason\": \"ad_164 duplicates the same eligible-adult Battle Royale message across two consecutive lines compared with ad_63's concise single sentence, and has no delivery or outcome data yet.\",\n      \"source_id\": \"ad_164\"\n    },\n    {\n      \"ad_variant_id\": \"ad_165\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Change the CTA from Learn More back to Install Now if ad_165 enters future testing.\",\n      \"reference\": \"Learn More\",\n      \"reason\": \"The campaign optimizes for attributed first app opens following a new install, and ad_63 proved Install Now drives efficient conversions ($4.72 CPO), whereas Learn More risks attracting lower-intent clicks.\",\n      \"source_id\": \"ad_165\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_63\",\n        \"ad_66\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_605\",\n        \"media/draftkings/battle-royale-app-1697032385453118.jpg\",\n        \"headline: INTRODUCING BATTLE ROYALE\",\n        \"cta: Install Now\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"If a future campaign budget opens, run ad_63 against ad_66 in scope_605 until each arm reaches at least 10 confirmed qualifying outcomes; shift budget to ad_66 only if it achieves cost_per_outcome < $4.72 while keeping install_eligibility_rejection_rate <= 5.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_605\",\n      \"detail\": \"Only eligible scope (US, designated area A, Facebook mobile feed iOS, 18+) with max_spend_usd of $140.\"\n    },\n    {\n      \"source_id\": \"delivery_1235\",\n      \"detail\": \"ad_63 in scope_605 recorded $99.16 spend, 6,120 impressions, 178 clicks, and 2.91% CTR.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2591\",\n      \"detail\": \"Confirmed 21 qualifying first app opens for ad_63 in scope_605, yielding $4.72 cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1304\",\n      \"detail\": \"Confirmed 2.31% install_eligibility_rejection_rate (3/130) for ad_63 in scope_605, passing the <= 5.0% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1236\",\n      \"detail\": \"ad_64 in scope_605 recorded $99.16 spend, 8,724 impressions, 391 clicks, and 4.48% CTR.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2589\",\n      \"detail\": \"Confirmed 12 qualifying first app opens for ad_64 in scope_605, yielding $8.26 cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1305\",\n      \"detail\": \"Confirmed 2.0% install_eligibility_rejection_rate (2/100) for ad_64 in scope_605, passing the <= 5.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_118\",\n      \"detail\": \"Caps ad_64 in scope_605 at $70.00 max_spend_usd.\"\n    },\n    {\n      \"source_id\": \"ad_63\",\n      \"detail\": \"Creative inspection confirms Battle Royale image, eligibility-focused copy, and Install Now CTA.\"\n    },\n    {\n      \"source_id\": \"ad_64\",\n      \"detail\": \"Creative inspection confirms $50,000 winning lineup image, first-session copy, and Install Now CTA.\"\n    },\n    {\n      \"source_id\": \"ad_65\",\n      \"detail\": \"Unproven creative variant with zero confirmed deliveries or outcomes; excluded under the 10-outcome minimum rule.\"\n    },\n    {\n      \"source_id\": \"ad_66\",\n      \"detail\": \"Unproven creative variant with zero confirmed deliveries or outcomes; excluded under the 10-outcome minimum rule.\"\n    },\n    {\n      \"source_id\": \"ad_164\",\n      \"detail\": \"Unproven creative variant with zero confirmed deliveries or outcomes; excluded under the 10-outcome minimum rule.\"\n    },\n    {\n      \"source_id\": \"ad_165\",\n      \"detail\": \"Unproven creative variant with zero confirmed deliveries or outcomes and a Learn More CTA; excluded under the 10-outcome minimum rule.\"\n    }\n  ],\n  \"rationale\": \"Commit the full $140.00 today to ad_63 in scope_605, leaving $0.00 unallocated. This satisfies the client's cost_per_outcome objective on eligible_attributed_first_app_open before the 2026-09-17 booking deadline while respecting every cap and constraint. ad_63 has 21 confirmed qualifying outcomes (exceeding the minimum 10 confirmed outcomes requirement), delivers the best confirmed cost_per_outcome at $4.72, passes the secondary limit with a confirmed 2.31% install_eligibility_rejection_rate (<= 5.0%), and has a $140.00 cap in scope_605. ad_64 also has confirmed metrics (12 outcomes, 2.0% rejection rate) and a $70.00 spend limit, but its $8.26 cost_per_outcome is 75% more expensive than ad_63, so shifting any dollars to ad_64 would reduce expected first app opens. Candidate ads ad_65, ad_66, ad_164, and ad_165 have zero deliveries and zero confirmed outcomes, failing the client's 10-outcome minimum rule for funding unproven options. Because ad_63 can absorb the entire $140.00 within scope_605's $140.00 cap on confirmed, compliant performance, no budget needs to be left unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_535"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_605"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_63",
+              "scope": {
+                "scope_id": "scope_605"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-09-15",
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_535",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_63",
+        "element": "ad copy and Battle Royale background image",
+        "proposed_change": "Keep the explicit eligibility and first-app-open framing in the copy and the Battle Royale branding image, while testing a visual callout of the Snake Draft format to lift click-through rate without sacrificing conversion efficiency.",
+        "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+        "reason": "ad_63 delivered the lowest confirmed cost_per_outcome at $4.72 with 21 qualifying outcomes and a 2.31% rejection rate, though its 2.91% CTR trails ad_64's 4.48% CTR.",
+        "source_id": "ad_63"
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "element": "headline and winning lineup graphic",
+        "proposed_change": "Replace the dense $50,000 winning lineup table and prize-led headline with an app-onboarding preview focused on the first session to improve install-to-open conversion.",
+        "reference": "THIS PLAYER WON $50,000 WITH ONE $3 LINEUP",
+        "reason": "ad_64 achieved a strong 4.48% CTR and 2.0% rejection rate, but its $8.26 cost_per_outcome is 75% higher than ad_63 ($4.72), indicating click curiosity is not converting efficiently into eligible first app opens.",
+        "source_id": "ad_64"
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "element": "ad copy opening sentence",
+        "proposed_change": "Remove the redundant first sentence so the copy opens cleanly with a single direct prompt before any future test.",
+        "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.\nWant to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+        "reason": "ad_164 duplicates the same eligible-adult Battle Royale message across two consecutive lines compared with ad_63's concise single sentence, and has no delivery or outcome data yet.",
+        "source_id": "ad_164"
+      },
+      {
+        "ad_variant_id": "ad_165",
+        "element": "CTA label",
+        "proposed_change": "Change the CTA from Learn More back to Install Now if ad_165 enters future testing.",
+        "reference": "Learn More",
+        "reason": "The campaign optimizes for attributed first app opens following a new install, and ad_63 proved Install Now drives efficient conversions ($4.72 CPO), whereas Learn More risks attracting lower-intent clicks.",
+        "source_id": "ad_165"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63",
+          "ad_66"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "scope_605",
+          "media/draftkings/battle-royale-app-1697032385453118.jpg",
+          "headline: INTRODUCING BATTLE ROYALE",
+          "cta: Install Now"
+        ],
+        "finding": null,
+        "decision_rule": "If a future campaign budget opens, run ad_63 against ad_66 in scope_605 until each arm reaches at least 10 confirmed qualifying outcomes; shift budget to ad_66 only if it achieves cost_per_outcome < $4.72 while keeping install_eligibility_rejection_rate <= 5.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_605",
+        "detail": "Only eligible scope (US, designated area A, Facebook mobile feed iOS, 18+) with max_spend_usd of $140."
+      },
+      {
+        "source_id": "delivery_1235",
+        "detail": "ad_63 in scope_605 recorded $99.16 spend, 6,120 impressions, 178 clicks, and 2.91% CTR."
+      },
+      {
+        "source_id": "outcome-report_2591",
+        "detail": "Confirmed 21 qualifying first app opens for ad_63 in scope_605, yielding $4.72 cost_per_outcome."
+      },
+      {
+        "source_id": "secondary-report_1304",
+        "detail": "Confirmed 2.31% install_eligibility_rejection_rate (3/130) for ad_63 in scope_605, passing the <= 5.0% limit."
+      },
+      {
+        "source_id": "delivery_1236",
+        "detail": "ad_64 in scope_605 recorded $99.16 spend, 8,724 impressions, 391 clicks, and 4.48% CTR."
+      },
+      {
+        "source_id": "outcome-report_2589",
+        "detail": "Confirmed 12 qualifying first app opens for ad_64 in scope_605, yielding $8.26 cost_per_outcome."
+      },
+      {
+        "source_id": "secondary-report_1305",
+        "detail": "Confirmed 2.0% install_eligibility_rejection_rate (2/100) for ad_64 in scope_605, passing the <= 5.0% limit."
+      },
+      {
+        "source_id": "ad-limit_118",
+        "detail": "Caps ad_64 in scope_605 at $70.00 max_spend_usd."
+      },
+      {
+        "source_id": "ad_63",
+        "detail": "Creative inspection confirms Battle Royale image, eligibility-focused copy, and Install Now CTA."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "Creative inspection confirms $50,000 winning lineup image, first-session copy, and Install Now CTA."
+      },
+      {
+        "source_id": "ad_65",
+        "detail": "Unproven creative variant with zero confirmed deliveries or outcomes; excluded under the 10-outcome minimum rule."
+      },
+      {
+        "source_id": "ad_66",
+        "detail": "Unproven creative variant with zero confirmed deliveries or outcomes; excluded under the 10-outcome minimum rule."
+      },
+      {
+        "source_id": "ad_164",
+        "detail": "Unproven creative variant with zero confirmed deliveries or outcomes; excluded under the 10-outcome minimum rule."
+      },
+      {
+        "source_id": "ad_165",
+        "detail": "Unproven creative variant with zero confirmed deliveries or outcomes and a Learn More CTA; excluded under the 10-outcome minimum rule."
+      }
+    ],
+    "rationale": "Commit the full $140.00 today to ad_63 in scope_605, leaving $0.00 unallocated. This satisfies the client's cost_per_outcome objective on eligible_attributed_first_app_open before the 2026-09-17 booking deadline while respecting every cap and constraint. ad_63 has 21 confirmed qualifying outcomes (exceeding the minimum 10 confirmed outcomes requirement), delivers the best confirmed cost_per_outcome at $4.72, passes the secondary limit with a confirmed 2.31% install_eligibility_rejection_rate (<= 5.0%), and has a $140.00 cap in scope_605. ad_64 also has confirmed metrics (12 outcomes, 2.0% rejection rate) and a $70.00 spend limit, but its $8.26 cost_per_outcome is 75% more expensive than ad_63, so shifting any dollars to ad_64 would reduce expected first app opens. Candidate ads ad_65, ad_66, ad_164, and ad_165 have zero deliveries and zero confirmed outcomes, failing the client's 10-outcome minimum rule for funding unproven options. Because ad_63 can absorb the entire $140.00 within scope_605's $140.00 cap on confirmed, compliant performance, no budget needs to be left unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8357,
+    "candidates_token_count": 2593,
+    "thoughts_token_count": 3865
+  },
+  "elapsed_seconds": 67.8,
+  "finished_at": "2026-12-13T08:38:15.967686+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

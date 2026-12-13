@@ -1,0 +1,293 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:00:17.955784+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1921,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 1453,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_879",
+              "scope_880"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_12",
+                  "scope": {
+                    "scope_id": "scope_880"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 65.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 12852,
+      "candidates_token_count": 1157,
+      "thoughts_token_count": 0,
+      "latency_ms": 3672,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_880\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.59\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_879\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.41\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 8.16\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_880\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.45\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Highlight mobile app ordering and store pickup clarity early to maintain high engagement.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"Video segment retention is strong during opening mobile order views in scheduled pickup assets.\",\n      \"source_id\": \"video-segment_01\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"scope_879\",\n        \"scope_880\"\n      ],\n      \"varied\": [\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"ad_creative\",\n        \"device\",\n        \"os\"\n      ],\n      \"finding\": \"Seattle (scope_879) achieved a lower cost per outcome ($5.59 vs $8.16) but has zero remaining capacity due to local store pickup slot limits (ad-limit_301), whereas Boston (scope_880) has $65.00 in approved backup capacity.\",\n      \"decision_rule\": \"Allocate remaining budget to eligible placements with positive approved capacity and confirmed secondary limit compliance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_301\",\n      \"detail\": \"Indicates ad_13 in scope_879 has zero remaining capacity due to local pickup slot limits.\"\n    },\n    {\n      \"source_id\": \"ad-limit_303\",\n      \"detail\": \"Approves $65.00 max spend capacity for ad_12 in scope_880 (Boston).\"\n    },\n    {\n      \"source_id\": \"outcome-report_3501\",\n      \"detail\": \"Confirms cost per outcome of $8.16 for ad_12 in scope_880.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1734\",\n      \"detail\": \"Confirms seven_day_uninstall_rate of 6.45% for ad_12 in scope_880, meeting the 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The total budget is $130.00. Ad_13 in Seattle (scope_879) achieved a strong cost per outcome ($5.59) but has zero remaining capacity due to local store pickup limitations (ad-limit_301). Ad_12 in Boston (scope_880) meets all secondary limits (uninstall rate 6.45% <= 10.0%) with a confirmed cost per outcome of $8.16 and holds an approved capacity of $65.00 (ad-limit_303). Therefore, we allocate $65.00 to ad_12 in scope_880. The remaining $65.00 is left unallocated due to zero capacity in the Seattle scope.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_367"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_879",
+          "scope_880"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_12",
+              "scope": {
+                "scope_id": "scope_880"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 65.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "as_of": "2026-06-03"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_367",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_879"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_12",
+        "element": "opening phone shot",
+        "proposed_change": "Highlight mobile app ordering and store pickup clarity early to maintain high engagement.",
+        "reference": "00:00–00:03",
+        "reason": "Video segment retention is strong during opening mobile order views in scheduled pickup assets.",
+        "source_id": "video-segment_01"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "scope_879",
+          "scope_880"
+        ],
+        "varied": [
+          "region"
+        ],
+        "held_fixed": [
+          "ad_creative",
+          "device",
+          "os"
+        ],
+        "finding": "Seattle (scope_879) achieved a lower cost per outcome ($5.59 vs $8.16) but has zero remaining capacity due to local store pickup slot limits (ad-limit_301), whereas Boston (scope_880) has $65.00 in approved backup capacity.",
+        "decision_rule": "Allocate remaining budget to eligible placements with positive approved capacity and confirmed secondary limit compliance."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_301",
+        "detail": "Indicates ad_13 in scope_879 has zero remaining capacity due to local pickup slot limits."
+      },
+      {
+        "source_id": "ad-limit_303",
+        "detail": "Approves $65.00 max spend capacity for ad_12 in scope_880 (Boston)."
+      },
+      {
+        "source_id": "outcome-report_3501",
+        "detail": "Confirms cost per outcome of $8.16 for ad_12 in scope_880."
+      },
+      {
+        "source_id": "secondary-report_1734",
+        "detail": "Confirms seven_day_uninstall_rate of 6.45% for ad_12 in scope_880, meeting the 10.0% limit."
+      }
+    ],
+    "rationale": "The total budget is $130.00. Ad_13 in Seattle (scope_879) achieved a strong cost per outcome ($5.59) but has zero remaining capacity due to local store pickup limitations (ad-limit_301). Ad_12 in Boston (scope_880) meets all secondary limits (uninstall rate 6.45% <= 10.0%) with a confirmed cost per outcome of $8.16 and holds an approved capacity of $65.00 (ad-limit_303). Therefore, we allocate $65.00 to ad_12 in scope_880. The remaining $65.00 is left unallocated due to zero capacity in the Seattle scope."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 65.0,
+    "unallocated_budget_usd": 65.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 14773,
+    "candidates_token_count": 1281,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.81,
+  "finished_at": "2026-12-13T08:00:43.758099+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

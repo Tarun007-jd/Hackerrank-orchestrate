@@ -1,0 +1,281 @@
+{
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:02:23.135929+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1902,
+      "candidates_token_count": 95,
+      "thoughts_token_count": 0,
+      "latency_ms": 953,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_890",
+              "scope_891"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_98",
+                  "scope": {
+                    "scope_id": "scope_891"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 65.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_100",
+              "ad_174",
+              "ad_97",
+              "ad_98",
+              "ad_99"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 4626,
+      "candidates_token_count": 997,
+      "thoughts_token_count": 0,
+      "latency_ms": 2609,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_891\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_890\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.7\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.12\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_891\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.98\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.45\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain headline and focus on app exclusives.\",\n      \"reference\": \"It's Better On The App\",\n      \"reason\": \"Successfully drives fulfilled first app orders within secondary limit.\",\n      \"source_id\": \"ad_98\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"varied\": [\n        \"creative\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"campaign\",\n        \"objective\"\n      ],\n      \"finding\": \"ad_97 achieved a lower cost per outcome ($5.70) than ad_98 ($7.98), but ad_97 capacity is fully capped at $0 due to local drop availability.\",\n      \"decision_rule\": \"Fund available capacity where secondary limits are met and caps allow.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_315\",\n      \"detail\": \"Indicates ad_97 in scope_890 has 0 max spend due to local inventory limits.\"\n    },\n    {\n      \"source_id\": \"ad-limit_317\",\n      \"detail\": \"Indicates ad_98 in scope_891 has an approved max spend of $65.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3530\",\n      \"detail\": \"Confirms performance metrics for ad_97.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3532\",\n      \"detail\": \"Confirms performance metrics for ad_98.\"\n    }\n  ],\n  \"rationale\": \"We allocate the full available capacity of $65.00 to ad_98 in scope_891, which meets the secondary uninstall rate limit and has an approved max spend cap of $65. ad_97 in scope_890 cannot receive additional spend because its max spend cap is $0 due to local inventory constraints. The remaining $65.00 of the total $130.00 budget is unallocated because all eligible and available capacity has been fully utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_385"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_890",
+          "scope_891"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_98",
+              "scope": {
+                "scope_id": "scope_891"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 65.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "as_of": "2026-10-15"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_385",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_890"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_98",
+        "element": "headline",
+        "proposed_change": "Maintain headline and focus on app exclusives.",
+        "reference": "It's Better On The App",
+        "reason": "Successfully drives fulfilled first app orders within secondary limit.",
+        "source_id": "ad_98"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_97",
+          "ad_98"
+        ],
+        "varied": [
+          "creative",
+          "region"
+        ],
+        "held_fixed": [
+          "campaign",
+          "objective"
+        ],
+        "finding": "ad_97 achieved a lower cost per outcome ($5.70) than ad_98 ($7.98), but ad_97 capacity is fully capped at $0 due to local drop availability.",
+        "decision_rule": "Fund available capacity where secondary limits are met and caps allow."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_315",
+        "detail": "Indicates ad_97 in scope_890 has 0 max spend due to local inventory limits."
+      },
+      {
+        "source_id": "ad-limit_317",
+        "detail": "Indicates ad_98 in scope_891 has an approved max spend of $65."
+      },
+      {
+        "source_id": "outcome-report_3530",
+        "detail": "Confirms performance metrics for ad_97."
+      },
+      {
+        "source_id": "outcome-report_3532",
+        "detail": "Confirms performance metrics for ad_98."
+      }
+    ],
+    "rationale": "We allocate the full available capacity of $65.00 to ad_98 in scope_891, which meets the secondary uninstall rate limit and has an approved max spend cap of $65. ad_97 in scope_890 cannot receive additional spend because its max spend cap is $0 due to local inventory constraints. The remaining $65.00 of the total $130.00 budget is unallocated because all eligible and available capacity has been fully utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 65.0,
+    "unallocated_budget_usd": 65.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6528,
+    "candidates_token_count": 1092,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.06,
+  "finished_at": "2026-12-13T08:02:47.207701+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

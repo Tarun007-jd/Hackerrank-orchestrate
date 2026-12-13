@@ -1,0 +1,283 @@
+{
+  "case_id": "case_73",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:33:47.199800+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1951,
+      "candidates_token_count": 121,
+      "thoughts_token_count": 0,
+      "latency_ms": 1250,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1100"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1099",
+              "scope_1101"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_135",
+                  "scope": {
+                    "scope_id": "scope_1100"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_135",
+              "ad_136",
+              "ad_137",
+              "ad_138",
+              "ad_185",
+              "ad_186",
+              "ad_206",
+              "ad_207"
+            ],
+            "indexed": 8,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 9482,
+      "candidates_token_count": 1129,
+      "thoughts_token_count": 0,
+      "latency_ms": 4469,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.91,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.22,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 9.8,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Keep the opening visual and strengthen headline alignment with test failure rate limits.\",\n      \"reference\": \"00:00–00:02\",\n      \"reason\": \"Maintains high viewer retention and strong conversion efficiency on scope_1100.\",\n      \"source_id\": \"video-segment_595\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_135\",\n        \"ad_136\"\n      ],\n      \"varied\": [\n        \"creative_copy\",\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_1100\",\n        \"channel\"\n      ],\n      \"finding\": \"ad_135 achieved a lower cost_per_outcome of $4.91 compared to ad_136 at $6.22 on scope_1100, while both met the secondary failure rate limit under 12%.\",\n      \"decision_rule\": \"Allocate budget to the ad variant with the lowest confirmed cost_per_outcome meeting secondary limits.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1988\",\n      \"detail\": \"Reference extract for scope_1099 review.\"\n    },\n    {\n      \"source_id\": \"delivery_1985\",\n      \"detail\": \"Delivery record for ad_135 on scope_1100.\"\n    },\n    {\n      \"source_id\": \"delivery_1986\",\n      \"detail\": \"Delivery record for ad_136 on scope_1100.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4172\",\n      \"detail\": \"Outcome report confirming 76 qualifying outcomes for ad_135.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2050\",\n      \"detail\": \"Secondary report confirming 10% test failure rate for ad_135.\"\n    },\n    {\n      \"source_id\": \"scope_1100\",\n      \"detail\": \"Eligible scope with $125 max spend cap.\"\n    }\n  ],\n  \"rationale\": \"The entire $125.00 budget is allocated to ad_135 on scope_1100 because it achieved the lowest confirmed cost per outcome ($4.91) while successfully meeting the secondary first_exercise_test_failure_rate limit of 10% (<= 12%). ad_136 is retained as a comparator but received higher cost per outcome ($6.22). All budget constraints and eligibility criteria are fully satisfied.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_73"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1100"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1099",
+          "scope_1101"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_135",
+              "scope": {
+                "scope_id": "scope_1100"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "as_of": "2026-10-10"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "indexed": 8,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_73",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "opening phone shot",
+        "proposed_change": "Keep the opening visual and strengthen headline alignment with test failure rate limits.",
+        "reference": "00:00–00:02",
+        "reason": "Maintains high viewer retention and strong conversion efficiency on scope_1100.",
+        "source_id": "video-segment_595"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1988",
+        "detail": "Reference extract for scope_1099 review."
+      },
+      {
+        "source_id": "delivery_1985",
+        "detail": "Delivery record for ad_135 on scope_1100."
+      },
+      {
+        "source_id": "delivery_1986",
+        "detail": "Delivery record for ad_136 on scope_1100."
+      },
+      {
+        "source_id": "outcome-report_4172",
+        "detail": "Outcome report confirming 76 qualifying outcomes for ad_135."
+      },
+      {
+        "source_id": "secondary-report_2050",
+        "detail": "Secondary report confirming 10% test failure rate for ad_135."
+      },
+      {
+        "source_id": "scope_1100",
+        "detail": "Eligible scope with $125 max spend cap."
+      }
+    ],
+    "rationale": "The entire $125.00 budget is allocated to ad_135 on scope_1100 because it achieved the lowest confirmed cost per outcome ($4.91) while successfully meeting the secondary first_exercise_test_failure_rate limit of 10% (<= 12%). ad_136 is retained as a comparator but received higher cost per outcome ($6.22). All budget constraints and eligibility criteria are fully satisfied."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11433,
+    "candidates_token_count": 1250,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.78,
+  "finished_at": "2026-12-13T06:34:13.984529+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

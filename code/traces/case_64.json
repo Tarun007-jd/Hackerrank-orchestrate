@@ -1,0 +1,295 @@
+{
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:32:38.978095+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1933,
+      "candidates_token_count": 97,
+      "thoughts_token_count": 0,
+      "latency_ms": 859,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1089"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1090"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_131",
+                  "scope": {
+                    "scope_id": "scope_1089"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5312,
+      "candidates_token_count": 1340,
+      "thoughts_token_count": 0,
+      "latency_ms": 3500,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1089\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1089\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1089\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the draft-to-publish step and use views-without-conversions creative as requested by placement review.\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Placement approval requires the shipped creative to use views-without-conversions creative and copy, keeping the draft-to-publish step before the high-level benefit.\",\n      \"source_id\": \"ad_131\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"creative_cta\"\n      ],\n      \"held_fixed\": [\n        \"headline\",\n        \"scope_1089\"\n      ],\n      \"finding\": \"Both ad_131 and ad_132 achieved a confirmed cost_per_outcome of $8.17 and passed the secondary limit (first_sandbox_publish_failure_rate <= 10.0%), but ad_131 specifically includes the required draft-to-publish messaging and views-without-conversions creative alignment under the placement review guidelines.\",\n      \"decision_rule\": \"Fund the eligible campaign ad that fully complies with the placement review guidelines requiring views-without-conversions creative and copy.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1971\",\n      \"detail\": \"Tracks delivery for ad_131 in eligible scope scope_1089.\"\n    },\n    {\n      \"source_id\": \"delivery_1972\",\n      \"detail\": \"Tracks delivery for ad_132 in eligible scope scope_1089.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4142\",\n      \"detail\": \"Confirms primary cost_per_outcome of $8.17 for ad_131.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4144\",\n      \"detail\": \"Confirms primary cost_per_outcome of $8.17 for ad_132.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2038\",\n      \"detail\": \"Confirms first_sandbox_publish_failure_rate of 7.84% (passing <=10.0%) for ad_131.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2039\",\n      \"detail\": \"Confirms first_sandbox_publish_failure_rate of 6.35% (passing <=10.0%) for ad_132.\"\n    },\n    {\n      \"source_id\": \"scope_1089\",\n      \"detail\": \"The single eligible campaign scope for campaign_28 in Texas with max spend USD 120.0.\"\n    }\n  ],\n  \"rationale\": \"We allocate the full budget of $120.0 to ad_131 in scope_1089. Both ad_131 and ad_132 are eligible campaign ads under scope_1089 with confirmed primary metrics ($8.17 cost_per_outcome) and passing secondary metrics (failure rates well below 10.0%). However, client and placement review guidelines require the shipped creative to use views-without-conversions creative/copy and feature the draft-to-publish step explicitly. Ad_131 meets all placement criteria and respects the scope max spend and total budget caps exactly, leaving no unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_64"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1089"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1090"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_131",
+              "scope": {
+                "scope_id": "scope_1089"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-27",
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_64",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "ad_copy",
+        "proposed_change": "Keep the draft-to-publish step and use views-without-conversions creative as requested by placement review.",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "reason": "Placement approval requires the shipped creative to use views-without-conversions creative and copy, keeping the draft-to-publish step before the high-level benefit.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_132"
+        ],
+        "varied": [
+          "ad_copy",
+          "creative_cta"
+        ],
+        "held_fixed": [
+          "headline",
+          "scope_1089"
+        ],
+        "finding": "Both ad_131 and ad_132 achieved a confirmed cost_per_outcome of $8.17 and passed the secondary limit (first_sandbox_publish_failure_rate <= 10.0%), but ad_131 specifically includes the required draft-to-publish messaging and views-without-conversions creative alignment under the placement review guidelines.",
+        "decision_rule": "Fund the eligible campaign ad that fully complies with the placement review guidelines requiring views-without-conversions creative and copy."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1971",
+        "detail": "Tracks delivery for ad_131 in eligible scope scope_1089."
+      },
+      {
+        "source_id": "delivery_1972",
+        "detail": "Tracks delivery for ad_132 in eligible scope scope_1089."
+      },
+      {
+        "source_id": "outcome-report_4142",
+        "detail": "Confirms primary cost_per_outcome of $8.17 for ad_131."
+      },
+      {
+        "source_id": "outcome-report_4144",
+        "detail": "Confirms primary cost_per_outcome of $8.17 for ad_132."
+      },
+      {
+        "source_id": "secondary-report_2038",
+        "detail": "Confirms first_sandbox_publish_failure_rate of 7.84% (passing <=10.0%) for ad_131."
+      },
+      {
+        "source_id": "secondary-report_2039",
+        "detail": "Confirms first_sandbox_publish_failure_rate of 6.35% (passing <=10.0%) for ad_132."
+      },
+      {
+        "source_id": "scope_1089",
+        "detail": "The single eligible campaign scope for campaign_28 in Texas with max spend USD 120.0."
+      }
+    ],
+    "rationale": "We allocate the full budget of $120.0 to ad_131 in scope_1089. Both ad_131 and ad_132 are eligible campaign ads under scope_1089 with confirmed primary metrics ($8.17 cost_per_outcome) and passing secondary metrics (failure rates well below 10.0%). However, client and placement review guidelines require the shipped creative to use views-without-conversions creative/copy and feature the draft-to-publish step explicitly. Ad_131 meets all placement criteria and respects the scope max spend and total budget caps exactly, leaving no unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7245,
+    "candidates_token_count": 1437,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.36,
+  "finished_at": "2026-12-13T06:33:04.332649+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

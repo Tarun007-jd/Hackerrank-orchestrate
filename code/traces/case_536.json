@@ -1,0 +1,399 @@
+{
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "model": "gemini-4-hydrogen",
+  "started_at": "2026-12-13T08:37:16.163617+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 2059,
+      "candidates_token_count": 149,
+      "thoughts_token_count": 26,
+      "latency_ms": 4500,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1333"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1334"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_205",
+                  "scope": {
+                    "scope_id": "scope_1333"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_107",
+              "ad_108",
+              "ad_109",
+              "ad_110",
+              "ad_111",
+              "ad_112",
+              "ad_177",
+              "ad_178",
+              "ad_191",
+              "ad_204",
+              "ad_205"
+            ],
+            "indexed": 11,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 18066,
+      "candidates_token_count": 4331,
+      "thoughts_token_count": 15273,
+      "latency_ms": 62890,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_204\",\n      \"scope\": {\n        \"scope_id\": \"scope_1333\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_204\",\n      \"scope\": {\n        \"scope_id\": \"scope_1333\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.65,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"scope\": {\n        \"scope_id\": \"scope_1333\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.87,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_204\",\n      \"element\": \"Payment Links promotional title card end frame\",\n      \"proposed_change\": \"Keep the 00:20–00:24 playback window from get-paid-without-code-956203527035969.mp4 live as delivered in scope_1333.\",\n      \"reference\": \"00:21–00:23\",\n      \"reason\": \"The delivered playback across 00:20–00:24 (video-segment_585, video-segment_586, video-segment_587) falls in Scene 4 (00:20–00:26), displaying the readable Payment Links promotional title card and Stripe logo rather than a checkout capture, satisfying ad-limit_850 while generating 26 CTA clicks at 78.49% retention in 00:21–00:23 and 88.69% retention in 00:23–00:24.\",\n      \"source_id\": \"video-segment_586\"\n    },\n    {\n      \"ad_variant_id\": \"ad_204\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep 'Learn More' on today's rollout package per ad-limit_850, and test changing only the CTA label to 'Sign Up' in a controlled follow-up A/B test.\",\n      \"reference\": \"Learn More\",\n      \"reason\": \"ad_204 uses the 'Learn More' CTA while ad_205 used 'Sign Up'; testing 'Sign Up' vs 'Learn More' on ad_204 while holding the compliant 00:20–00:24 title card, headline, copy, audience, placement, offer, and test-mode Payment Link destination fixed isolates the single-element CTA effect confounded in ab-test_536.\",\n      \"source_id\": \"ad_204\"\n    },\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"element\": \"embedded payment links demo footage\",\n      \"proposed_change\": \"Do not launch ad_205 in scope_1333 as delivered; replace the 00:21–00:25 embedded payment link demonstration footage with the readable purple Payment Links title card before any future submission.\",\n      \"reference\": \"00:22–00:24\",\n      \"reason\": \"Although ad_205 achieved $7.87 cost_per_outcome and 0% live_mode_misrouting_rate, its delivered playback across 00:21–00:25 (video-segment_588, video-segment_589, video-segment_590) falls inside 00:16–00:25 ('Demonstration of embedded payment links across websites, emails, and social media bios'), which is a checkout/embed capture disallowed by ad-limit_849.\",\n      \"source_id\": \"video-segment_589\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_536\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Video asset and delivered playback window: arm_01 (ad_204, delivery_2310) played 00:20–00:24 of media/stripe/get-paid-without-code-956203527035969.mp4 (final promotional title card and Stripe logo), whereas arm_02 (ad_205, delivery_2309) played 00:21–00:25 of media/stripe/share-a-payment-link-1683921193299585.mp4 (00:16–00:25 demonstration of embedded payment links across websites, emails, and social media bios).\",\n        \"Headline: 'Now that you can build faster' (ad_204) vs 'Helping Businesses Leverage AI & Automation to Scale Winning Ad Campaigns' (ad_205).\",\n        \"CTA button and in-video creative CTA: 'Learn More' (creative_cta 'Get started today') on ad_204 vs 'Sign Up' (creative_cta 'Sign Up') on ad_205.\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience and placement (scope_1333: US Eastern, LinkedIn feed, desktop, web, en-US), delivery date (2026-10-09), qualifying cohort, ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.'), offer, and assigned test-mode Payment Link destination.\"\n      ],\n      \"finding\": \"arm_01 (ad_204, delivery_2310) delivered $10.65 cost_per_outcome (34 qualifying outcomes on $362.20 spend) and 0.0% live_mode_misrouting_rate (0/275, confirmed, <= 2.0% limit). arm_02 (ad_205, delivery_2309) delivered $7.87 cost_per_outcome (46 qualifying outcomes on $362.20 spend) and 0.0% live_mode_misrouting_rate (0/220, confirmed, <= 2.0% limit). However, because video presentation, headline, and CTA all changed together, ab-test_536 cannot separate the effect of any single element. Furthermore, arm_02's played footage (00:21–00:25) is an embedded payment link capture rather than the required readable purple Payment Links title card, failing ad-limit_849 clearance.\",\n      \"decision_rule\": \"Fund only a placement-compliant arm whose delivered footage satisfies the readable Payment Links title-card requirement and passes the <= 2.0% live_mode_misrouting_rate limit; isolate single-element effects via a controlled follow-up test.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_204_control (Learn More CTA)\",\n        \"ad_204_treatment_signup (Sign Up CTA)\"\n      ],\n      \"varied\": [\n        \"CTA label: 'Learn More' (currently approved ad_204) vs 'Sign Up' (single proposed change).\"\n      ],\n      \"held_fixed\": [\n        \"Currently approved creative cue (00:20–00:24 Payment Links title card from media/stripe/get-paid-without-code-956203527035969.mp4), headline ('Now that you can build faster'), ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.'), audience, placement (scope_1333: US Eastern LinkedIn desktop web), offer, and assigned test-mode Payment Link destination.\"\n      ],\n      \"finding\": \"Proposed controlled follow-up test on the rollout-ready ad_204 creative; not yet run. Directly isolates whether the 'Sign Up' CTA from arm_02 improves cost_per_outcome over 'Learn More' without changing the compliant title-card footage.\",\n      \"decision_rule\": \"Under equal randomized allocation in scope_1333 and settled test-mode checkouts within the 3-day reporting window, adopt the 'Sign Up' CTA on ad_204 only if it achieves confirmed cost_per_outcome < $10.65 and confirmed live_mode_misrouting_rate <= 2.0%; otherwise retain 'Learn More'.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1333\",\n      \"detail\": \"Eligible US Eastern LinkedIn desktop web placement for small merchants trying Payment Links with a test customer; max_spend_usd = $140.0.\"\n    },\n    {\n      \"source_id\": \"scope_1334\",\n      \"detail\": \"Ineligible US Pacific scope (eligible = 0); excluded from funding and decision_metrics.\"\n    },\n    {\n      \"source_id\": \"ad_204\",\n      \"detail\": \"Rollout-ready campaign ad using get-paid-without-code-956203527035969.mp4, headline 'Now that you can build faster', CTA 'Learn More', and test-mode Payment Link copy.\"\n    },\n    {\n      \"source_id\": \"delivery_2310\",\n      \"detail\": \"2026-10-09 delivery of ad_204 in scope_1333 ($362.20 spend, 520 clicks, 23,628 impressions, 34 qualifying outcomes).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5245\",\n      \"detail\": \"Confirmed primary cost_per_outcome of $10.65 for ad_204 in scope_1333.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2327\",\n      \"detail\": \"Confirmed live_mode_misrouting_rate of 0.0% (0/275) for ad_204 in scope_1333, passing the <= 2.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_850\",\n      \"detail\": \"Cap of $140.0 on ad_204 in scope_1333 requiring the readable purple Payment Links title card and no checkout capture.\"\n    },\n    {\n      \"source_id\": \"video-segment_585\",\n      \"detail\": \"ad_204 playback window 00:20–00:21 (78.98% retention, 15 CTA clicks), inside Scene 4 title card (00:20–00:26).\"\n    },\n    {\n      \"source_id\": \"video-segment_586\",\n      \"detail\": \"ad_204 playback window 00:21–00:23 (78.49% retention, 26 CTA clicks), inside Scene 4 title card (00:20–00:26).\"\n    },\n    {\n      \"source_id\": \"video-segment_587\",\n      \"detail\": \"ad_204 playback window 00:23–00:24 (88.69% retention, 20 CTA clicks), inside Scene 4 title card (00:20–00:26).\"\n    },\n    {\n      \"source_id\": \"ad_205\",\n      \"detail\": \"Trial campaign ad using share-a-payment-link-1683921193299585.mp4, headline 'Helping Businesses Leverage AI & Automation to Scale Winning Ad Campaigns', and CTA 'Sign Up'.\"\n    },\n    {\n      \"source_id\": \"delivery_2309\",\n      \"detail\": \"2026-10-09 delivery of ad_205 in scope_1333 ($362.20 spend, 525 clicks, 28,350 impressions, 46 qualifying outcomes).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5244\",\n      \"detail\": \"Confirmed primary cost_per_outcome of $7.87 for ad_205 in scope_1333.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2326\",\n      \"detail\": \"Confirmed live_mode_misrouting_rate of 0.0% (0/220) for ad_205 in scope_1333, passing the <= 2.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_849\",\n      \"detail\": \"Clearance limit for ad_205 in scope_1333 ($140.0 max) requiring the readable purple Payment Links title card and prohibiting checkout captures in the played footage.\"\n    },\n    {\n      \"source_id\": \"video-segment_588\",\n      \"detail\": \"ad_205 playback window 00:21–00:22 (78.99% retention, 15 CTA clicks), inside 00:16–00:25 embedded payment links demonstration.\"\n    },\n    {\n      \"source_id\": \"video-segment_589\",\n      \"detail\": \"ad_205 playback window 00:22–00:24 (78.49% retention, 26 CTA clicks), inside 00:16–00:25 embedded payment links demonstration.\"\n    },\n    {\n      \"source_id\": \"video-segment_590\",\n      \"detail\": \"ad_205 playback window 00:24–00:25 (88.72% retention, 21 CTA clicks), inside 00:16–00:25 embedded payment links demonstration.\"\n    },\n    {\n      \"source_id\": \"ab-test_536\",\n      \"detail\": \"Completed A/B test comparing arm_01 (ad_204) and arm_02 (ad_205) where video presentation, headline, and CTA all changed simultaneously.\"\n    },\n    {\n      \"source_id\": \"ad_178\",\n      \"detail\": \"Historical campaign ad in ineligible scope_1334 (delivery_2311, outcome-report_4855, secondary-report_2328); not eligible for scope_1333.\"\n    }\n  ],\n  \"rationale\": \"To maximize first completed assigned test-mode Payment Link checkouts (minimize cost_per_outcome) in US Eastern scope_1333 within the $140.0 budget, the 2026-10-26 decision deadline, and the <= 2.0% live_mode_misrouting_rate limit, only ad_204 can go live today. Both ad_204 and ad_205 have confirmed performance in scope_1333 and pass the <= 2.0% misrouting limit (0.0% on both). However, account clearance ad-limit_849 / ad-limit_850 requires the footage that actually played in this reminder placement to display a readable purple Payment Links title card and forbids checkout captures. In delivery_2309, ad_205 played 00:21–00:25 (video-segment_588 to video-segment_590) of share-a-payment-link-1683921193299585.mp4, which falls inside 00:16–00:25 ('Demonstration of embedded payment links across websites, emails, and social media bios')—a checkout/embed capture that violates the clearance despite its lower $7.87 cost_per_outcome. By contrast, in delivery_2310, ad_204 played 00:20–00:24 (video-segment_585 to video-segment_587) of get-paid-without-code-956203527035969.mp4, which falls inside Scene 4 (00:20–00:26: 'The screen transitions to show the final promotional text and the Stripe logo', displaying 'Start selling in minutes with payment links'), satisfying the title-card clearance with confirmed $10.65 cost_per_outcome and 0.0% live_mode_misrouting_rate. All $140.0 is therefore allocated to ad_204 in scope_1333 (matching both ad and scope $140.0 caps, leaving $0.0 unallocated). Because ab-test_536 changed video presentation, headline, and CTA ('Learn More' vs 'Sign Up') simultaneously, it cannot isolate any single element's effect; we propose one controlled follow-up A/B test on the rollout-ready ad_204 creative varying only the CTA ('Learn More' vs 'Sign Up') while holding the 00:20–00:24 title-card cue, headline, copy, audience, placement, offer, and test-mode Payment Link destination fixed.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_536"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1333"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1334"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_205",
+              "scope": {
+                "scope_id": "scope_1333"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-10-23",
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ],
+        "indexed": 11,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_536",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_204",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_204",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_204",
+        "element": "Payment Links promotional title card end frame",
+        "proposed_change": "Keep the 00:20–00:24 playback window from get-paid-without-code-956203527035969.mp4 live as delivered in scope_1333.",
+        "reference": "00:21–00:23",
+        "reason": "The delivered playback across 00:20–00:24 (video-segment_585, video-segment_586, video-segment_587) falls in Scene 4 (00:20–00:26), displaying the readable Payment Links promotional title card and Stripe logo rather than a checkout capture, satisfying ad-limit_850 while generating 26 CTA clicks at 78.49% retention in 00:21–00:23 and 88.69% retention in 00:23–00:24.",
+        "source_id": "video-segment_586"
+      },
+      {
+        "ad_variant_id": "ad_204",
+        "element": "CTA label",
+        "proposed_change": "Keep 'Learn More' on today's rollout package per ad-limit_850, and test changing only the CTA label to 'Sign Up' in a controlled follow-up A/B test.",
+        "reference": "Learn More",
+        "reason": "ad_204 uses the 'Learn More' CTA while ad_205 used 'Sign Up'; testing 'Sign Up' vs 'Learn More' on ad_204 while holding the compliant 00:20–00:24 title card, headline, copy, audience, placement, offer, and test-mode Payment Link destination fixed isolates the single-element CTA effect confounded in ab-test_536.",
+        "source_id": "ad_204"
+      },
+      {
+        "ad_variant_id": "ad_205",
+        "element": "embedded payment links demo footage",
+        "proposed_change": "Do not launch ad_205 in scope_1333 as delivered; replace the 00:21–00:25 embedded payment link demonstration footage with the readable purple Payment Links title card before any future submission.",
+        "reference": "00:22–00:24",
+        "reason": "Although ad_205 achieved $7.87 cost_per_outcome and 0% live_mode_misrouting_rate, its delivered playback across 00:21–00:25 (video-segment_588, video-segment_589, video-segment_590) falls inside 00:16–00:25 ('Demonstration of embedded payment links across websites, emails, and social media bios'), which is a checkout/embed capture disallowed by ad-limit_849.",
+        "source_id": "video-segment_589"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_536",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Video asset and delivered playback window: arm_01 (ad_204, delivery_2310) played 00:20–00:24 of media/stripe/get-paid-without-code-956203527035969.mp4 (final promotional title card and Stripe logo), whereas arm_02 (ad_205, delivery_2309) played 00:21–00:25 of media/stripe/share-a-payment-link-1683921193299585.mp4 (00:16–00:25 demonstration of embedded payment links across websites, emails, and social media bios).",
+          "Headline: 'Now that you can build faster' (ad_204) vs 'Helping Businesses Leverage AI & Automation to Scale Winning Ad Campaigns' (ad_205).",
+          "CTA button and in-video creative CTA: 'Learn More' (creative_cta 'Get started today') on ad_204 vs 'Sign Up' (creative_cta 'Sign Up') on ad_205."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience and placement (scope_1333: US Eastern, LinkedIn feed, desktop, web, en-US), delivery date (2026-10-09), qualifying cohort, ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.'), offer, and assigned test-mode Payment Link destination."
+        ],
+        "finding": "arm_01 (ad_204, delivery_2310) delivered $10.65 cost_per_outcome (34 qualifying outcomes on $362.20 spend) and 0.0% live_mode_misrouting_rate (0/275, confirmed, <= 2.0% limit). arm_02 (ad_205, delivery_2309) delivered $7.87 cost_per_outcome (46 qualifying outcomes on $362.20 spend) and 0.0% live_mode_misrouting_rate (0/220, confirmed, <= 2.0% limit). However, because video presentation, headline, and CTA all changed together, ab-test_536 cannot separate the effect of any single element. Furthermore, arm_02's played footage (00:21–00:25) is an embedded payment link capture rather than the required readable purple Payment Links title card, failing ad-limit_849 clearance.",
+        "decision_rule": "Fund only a placement-compliant arm whose delivered footage satisfies the readable Payment Links title-card requirement and passes the <= 2.0% live_mode_misrouting_rate limit; isolate single-element effects via a controlled follow-up test."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_204_control (Learn More CTA)",
+          "ad_204_treatment_signup (Sign Up CTA)"
+        ],
+        "varied": [
+          "CTA label: 'Learn More' (currently approved ad_204) vs 'Sign Up' (single proposed change)."
+        ],
+        "held_fixed": [
+          "Currently approved creative cue (00:20–00:24 Payment Links title card from media/stripe/get-paid-without-code-956203527035969.mp4), headline ('Now that you can build faster'), ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.'), audience, placement (scope_1333: US Eastern LinkedIn desktop web), offer, and assigned test-mode Payment Link destination."
+        ],
+        "finding": "Proposed controlled follow-up test on the rollout-ready ad_204 creative; not yet run. Directly isolates whether the 'Sign Up' CTA from arm_02 improves cost_per_outcome over 'Learn More' without changing the compliant title-card footage.",
+        "decision_rule": "Under equal randomized allocation in scope_1333 and settled test-mode checkouts within the 3-day reporting window, adopt the 'Sign Up' CTA on ad_204 only if it achieves confirmed cost_per_outcome < $10.65 and confirmed live_mode_misrouting_rate <= 2.0%; otherwise retain 'Learn More'."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1333",
+        "detail": "Eligible US Eastern LinkedIn desktop web placement for small merchants trying Payment Links with a test customer; max_spend_usd = $140.0."
+      },
+      {
+        "source_id": "scope_1334",
+        "detail": "Ineligible US Pacific scope (eligible = 0); excluded from funding and decision_metrics."
+      },
+      {
+        "source_id": "ad_204",
+        "detail": "Rollout-ready campaign ad using get-paid-without-code-956203527035969.mp4, headline 'Now that you can build faster', CTA 'Learn More', and test-mode Payment Link copy."
+      },
+      {
+        "source_id": "delivery_2310",
+        "detail": "2026-10-09 delivery of ad_204 in scope_1333 ($362.20 spend, 520 clicks, 23,628 impressions, 34 qualifying outcomes)."
+      },
+      {
+        "source_id": "outcome-report_5245",
+        "detail": "Confirmed primary cost_per_outcome of $10.65 for ad_204 in scope_1333."
+      },
+      {
+        "source_id": "secondary-report_2327",
+        "detail": "Confirmed live_mode_misrouting_rate of 0.0% (0/275) for ad_204 in scope_1333, passing the <= 2.0% limit."
+      },
+      {
+        "source_id": "ad-limit_850",
+        "detail": "Cap of $140.0 on ad_204 in scope_1333 requiring the readable purple Payment Links title card and no checkout capture."
+      },
+      {
+        "source_id": "video-segment_585",
+        "detail": "ad_204 playback window 00:20–00:21 (78.98% retention, 15 CTA clicks), inside Scene 4 title card (00:20–00:26)."
+      },
+      {
+        "source_id": "video-segment_586",
+        "detail": "ad_204 playback window 00:21–00:23 (78.49% retention, 26 CTA clicks), inside Scene 4 title card (00:20–00:26)."
+      },
+      {
+        "source_id": "video-segment_587",
+        "detail": "ad_204 playback window 00:23–00:24 (88.69% retention, 20 CTA clicks), inside Scene 4 title card (00:20–00:26)."
+      },
+      {
+        "source_id": "ad_205",
+        "detail": "Trial campaign ad using share-a-payment-link-1683921193299585.mp4, headline 'Helping Businesses Leverage AI & Automation to Scale Winning Ad Campaigns', and CTA 'Sign Up'."
+      },
+      {
+        "source_id": "delivery_2309",
+        "detail": "2026-10-09 delivery of ad_205 in scope_1333 ($362.20 spend, 525 clicks, 28,350 impressions, 46 qualifying outcomes)."
+      },
+      {
+        "source_id": "outcome-report_5244",
+        "detail": "Confirmed primary cost_per_outcome of $7.87 for ad_205 in scope_1333."
+      },
+      {
+        "source_id": "secondary-report_2326",
+        "detail": "Confirmed live_mode_misrouting_rate of 0.0% (0/220) for ad_205 in scope_1333, passing the <= 2.0% limit."
+      },
+      {
+        "source_id": "ad-limit_849",
+        "detail": "Clearance limit for ad_205 in scope_1333 ($140.0 max) requiring the readable purple Payment Links title card and prohibiting checkout captures in the played footage."
+      },
+      {
+        "source_id": "video-segment_588",
+        "detail": "ad_205 playback window 00:21–00:22 (78.99% retention, 15 CTA clicks), inside 00:16–00:25 embedded payment links demonstration."
+      },
+      {
+        "source_id": "video-segment_589",
+        "detail": "ad_205 playback window 00:22–00:24 (78.49% retention, 26 CTA clicks), inside 00:16–00:25 embedded payment links demonstration."
+      },
+      {
+        "source_id": "video-segment_590",
+        "detail": "ad_205 playback window 00:24–00:25 (88.72% retention, 21 CTA clicks), inside 00:16–00:25 embedded payment links demonstration."
+      },
+      {
+        "source_id": "ab-test_536",
+        "detail": "Completed A/B test comparing arm_01 (ad_204) and arm_02 (ad_205) where video presentation, headline, and CTA all changed simultaneously."
+      },
+      {
+        "source_id": "ad_178",
+        "detail": "Historical campaign ad in ineligible scope_1334 (delivery_2311, outcome-report_4855, secondary-report_2328); not eligible for scope_1333."
+      }
+    ],
+    "rationale": "To maximize first completed assigned test-mode Payment Link checkouts (minimize cost_per_outcome) in US Eastern scope_1333 within the $140.0 budget, the 2026-10-26 decision deadline, and the <= 2.0% live_mode_misrouting_rate limit, only ad_204 can go live today. Both ad_204 and ad_205 have confirmed performance in scope_1333 and pass the <= 2.0% misrouting limit (0.0% on both). However, account clearance ad-limit_849 / ad-limit_850 requires the footage that actually played in this reminder placement to display a readable purple Payment Links title card and forbids checkout captures. In delivery_2309, ad_205 played 00:21–00:25 (video-segment_588 to video-segment_590) of share-a-payment-link-1683921193299585.mp4, which falls inside 00:16–00:25 ('Demonstration of embedded payment links across websites, emails, and social media bios')—a checkout/embed capture that violates the clearance despite its lower $7.87 cost_per_outcome. By contrast, in delivery_2310, ad_204 played 00:20–00:24 (video-segment_585 to video-segment_587) of get-paid-without-code-956203527035969.mp4, which falls inside Scene 4 (00:20–00:26: 'The screen transitions to show the final promotional text and the Stripe logo', displaying 'Start selling in minutes with payment links'), satisfying the title-card clearance with confirmed $10.65 cost_per_outcome and 0.0% live_mode_misrouting_rate. All $140.0 is therefore allocated to ad_204 in scope_1333 (matching both ad and scope $140.0 caps, leaving $0.0 unallocated). Because ab-test_536 changed video presentation, headline, and CTA ('Learn More' vs 'Sign Up') simultaneously, it cannot isolate any single element's effect; we propose one controlled follow-up A/B test on the rollout-ready ad_204 creative varying only the CTA ('Learn More' vs 'Sign Up') while holding the 00:20–00:24 title-card cue, headline, copy, audience, placement, offer, and test-mode Payment Link destination fixed."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 20125,
+    "candidates_token_count": 4480,
+    "thoughts_token_count": 15299
+  },
+  "elapsed_seconds": 72.11,
+  "finished_at": "2026-12-13T08:38:28.272555+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

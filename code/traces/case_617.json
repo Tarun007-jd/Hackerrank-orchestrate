@@ -1,0 +1,296 @@
+{
+  "case_id": "case_617",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:05:01.162202+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1925,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 860,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1066",
+              "scope_1067"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_92",
+                  "scope": {
+                    "scope_id": "scope_1066"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_173",
+              "ad_218",
+              "ad_219",
+              "ad_92",
+              "ad_93",
+              "ad_94",
+              "ad_95",
+              "ad_96"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 7425,
+      "candidates_token_count": 1150,
+      "thoughts_token_count": 0,
+      "latency_ms": 3282,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1066\"\n      },\n      \"allocation_usd\": 125.00\n    }\n  ],\n  \"unallocated_budget_usd\": 0.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1066\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.96,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_1067\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.95,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.64,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Maintain the on-and-off-field positioning and clear size checking messaging.\",\n      \"reference\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\n      \"reason\": \"Delivers strong confirmed primary performance ($3.96 cost per outcome) and stays well within the return rate secondary limit (7.41%).\",\n      \"source_id\": \"ad_92\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_92 (scope_1066)\",\n        \"ad_93 (scope_1067)\"\n      ],\n      \"varied\": [\n        \"creative variant\",\n        \"scope / geography / platform channel\"\n      ],\n      \"held_fixed\": [\n        \"campaign objective\",\n        \"secondary return rate limit\"\n      ],\n      \"finding\": \"ad_92 in scope_1066 yields a lower cost per outcome ($3.96 vs $5.95) with meeting secondary return rate thresholds (7.41% vs 7.64%).\",\n      \"decision_rule\": \"Allocate the full remaining budget to the most cost-efficient eligible placement respecting local operating limits and caps.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1940\",\n      \"detail\": \"Documents delivery and performance for ad_92 in scope_1066.\"\n    },\n    {\n      \"source_id\": \"delivery_1941\",\n      \"detail\": \"Documents delivery and performance for ad_93 in scope_1067.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4078\",\n      \"detail\": \"Confirms qualifying outcomes and cost per outcome for ad_92.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2009\",\n      \"detail\": \"Confirms secondary return rate for ad_92 satisfies the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_470\",\n      \"detail\": \"Sets local operations approval and max spend cap of USD 125 for ad_92 in scope_1066.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $125.00 is fully allocated to ad_92 in scope_1066. This placement has a confirmed primary cost per outcome of $3.96 and a confirmed secondary return rate of 7.41%, comfortably below the 10.0% limit. Ad limit ad-limit_470 caps spending for this ad/scope pair at $125.00, perfectly matching the available budget. No budget remains unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_617"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1066",
+          "scope_1067"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_92",
+              "scope": {
+                "scope_id": "scope_1066"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-09-24",
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_617",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1066"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1066"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1067"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "ad copy",
+        "proposed_change": "Maintain the on-and-off-field positioning and clear size checking messaging.",
+        "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+        "reason": "Delivers strong confirmed primary performance ($3.96 cost per outcome) and stays well within the return rate secondary limit (7.41%).",
+        "source_id": "ad_92"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_92 (scope_1066)",
+          "ad_93 (scope_1067)"
+        ],
+        "varied": [
+          "creative variant",
+          "scope / geography / platform channel"
+        ],
+        "held_fixed": [
+          "campaign objective",
+          "secondary return rate limit"
+        ],
+        "finding": "ad_92 in scope_1066 yields a lower cost per outcome ($3.96 vs $5.95) with meeting secondary return rate thresholds (7.41% vs 7.64%).",
+        "decision_rule": "Allocate the full remaining budget to the most cost-efficient eligible placement respecting local operating limits and caps."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1940",
+        "detail": "Documents delivery and performance for ad_92 in scope_1066."
+      },
+      {
+        "source_id": "delivery_1941",
+        "detail": "Documents delivery and performance for ad_93 in scope_1067."
+      },
+      {
+        "source_id": "outcome-report_4078",
+        "detail": "Confirms qualifying outcomes and cost per outcome for ad_92."
+      },
+      {
+        "source_id": "secondary-report_2009",
+        "detail": "Confirms secondary return rate for ad_92 satisfies the <=10% limit."
+      },
+      {
+        "source_id": "ad-limit_470",
+        "detail": "Sets local operations approval and max spend cap of USD 125 for ad_92 in scope_1066."
+      }
+    ],
+    "rationale": "The total budget of $125.00 is fully allocated to ad_92 in scope_1066. This placement has a confirmed primary cost per outcome of $3.96 and a confirmed secondary return rate of 7.41%, comfortably below the 10.0% limit. Ad limit ad-limit_470 caps spending for this ad/scope pair at $125.00, perfectly matching the available budget. No budget remains unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9350,
+    "candidates_token_count": 1267,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.53,
+  "finished_at": "2026-12-13T09:05:25.693962+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

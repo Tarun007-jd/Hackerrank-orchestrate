@@ -1,0 +1,279 @@
+{
+  "case_id": "case_510",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:33:24.072950+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1916,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 1343,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_590"
+            ],
+            "ineligible_scope_ids": [
+              "scope_591"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_132",
+                  "scope": {
+                    "scope_id": "scope_590"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5239,
+      "candidates_token_count": 933,
+      "thoughts_token_count": 0,
+      "latency_ms": 2796,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_590\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_590\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.54,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 11.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_590\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.05,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep 'Try the campaign exercise' as it is currently driving successful sandbox outcomes within the secondary failure rate limit.\",\n      \"reference\": \"Try the campaign exercise\",\n      \"reason\": \"This creative is the only eligible option that meets the secondary failure rate limit of <= 10%.\",\n      \"source_id\": \"ad_132\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_590\"\n      ],\n      \"finding\": \"Ad 131 failed the secondary limit (11% > 10%), while Ad 132 passed (8% <= 10%).\",\n      \"decision_rule\": \"Prioritize creatives that meet the secondary failure rate limit regardless of primary cost.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_1281\",\n      \"detail\": \"Ad 131 failed secondary limit (11%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1282\",\n      \"detail\": \"Ad 132 passed secondary limit (8%).\"\n    },\n    {\n      \"source_id\": \"scope_590\",\n      \"detail\": \"Eligible scope with $120 cap.\"\n    }\n  ],\n  \"rationale\": \"Ad 132 is the only eligible creative that meets the secondary limit (first_sandbox_publish_failure_rate <= 10%). Ad 131, while having a lower cost per outcome, failed the secondary limit. Therefore, the entire $120 budget is allocated to Ad 132 in scope_590.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_510"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_590"
+        ],
+        "ineligible_scope_ids": [
+          "scope_591"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_132",
+              "scope": {
+                "scope_id": "scope_590"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-29",
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_510",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "CTA label",
+        "proposed_change": "Keep 'Try the campaign exercise' as it is currently driving successful sandbox outcomes within the secondary failure rate limit.",
+        "reference": "Try the campaign exercise",
+        "reason": "This creative is the only eligible option that meets the secondary failure rate limit of <= 10%.",
+        "source_id": "ad_132"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_132"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_590"
+        ],
+        "finding": "Ad 131 failed the secondary limit (11% > 10%), while Ad 132 passed (8% <= 10%).",
+        "decision_rule": "Prioritize creatives that meet the secondary failure rate limit regardless of primary cost."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_1281",
+        "detail": "Ad 131 failed secondary limit (11%)."
+      },
+      {
+        "source_id": "secondary-report_1282",
+        "detail": "Ad 132 passed secondary limit (8%)."
+      },
+      {
+        "source_id": "scope_590",
+        "detail": "Eligible scope with $120 cap."
+      }
+    ],
+    "rationale": "Ad 132 is the only eligible creative that meets the secondary limit (first_sandbox_publish_failure_rate <= 10%). Ad 131, while having a lower cost per outcome, failed the secondary limit. Therefore, the entire $120 budget is allocated to Ad 132 in scope_590."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7155,
+    "candidates_token_count": 1031,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.72,
+  "finished_at": "2026-12-13T08:33:47.773694+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

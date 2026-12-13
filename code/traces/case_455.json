@@ -1,0 +1,319 @@
+{
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:26:03.577060+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2043,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 3843,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1301"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1302"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_216",
+                  "scope": {
+                    "scope_id": "scope_1301"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 11857,
+      "candidates_token_count": 1126,
+      "thoughts_token_count": 0,
+      "latency_ms": 4750,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.46,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"scope\": {\n        \"scope_id\": \"scope_1301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Update headline to include a localized call-to-action in Telugu to match the body copy language.\",\n      \"reference\": \"Shop styles available for your PIN code\",\n      \"reason\": \"The current Hyderabad inventory requires the offer explanation in Telugu body copy; aligning the headline improves consistency.\",\n      \"source_id\": \"ad_216\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_455\",\n      \"arms\": [\n        \"ad_216\",\n        \"ad_217\"\n      ],\n      \"varied\": [\n        \"caption language\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"ad_216 (English) achieved a lower cost_per_outcome of 5.47 USD compared to ad_217 (Telugu) at 7.38 USD, both meeting the secondary limit.\",\n      \"decision_rule\": \"Select the variant with the lowest cost_per_outcome while meeting the secondary failure rate limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_216\",\n        \"ad_216_variant\"\n      ],\n      \"varied\": [\n        \"headline language\"\n      ],\n      \"held_fixed\": [\n        \"Body copy, image, CTA, audience, and placement.\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test if localizing the headline to Telugu improves CTR and conversion rate compared to the English headline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_455\",\n      \"detail\": \"Comparison between ad_216 and ad_217 showing performance difference.\"\n    },\n    {\n      \"source_id\": \"ad-limit_921\",\n      \"detail\": \"Trafficking handoff and Hyderabad inventory requirements.\"\n    },\n    {\n      \"source_id\": \"ad_216\",\n      \"detail\": \"Primary creative asset for the winning variant.\"\n    }\n  ],\n  \"rationale\": \"Ad_216 is the top performer with a cost_per_outcome of 5.47 USD, significantly lower than ad_217 (7.38 USD). Both ads meet the secondary failure rate limit of 10%. The full budget of 120 USD is allocated to ad_216 to maximize outcomes within the scope_1301 cap. The proposed A/B test focuses on headline localization to further optimize engagement in the Hyderabad market.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_455"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1301"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1302"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_216",
+              "scope": {
+                "scope_id": "scope_1301"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-19",
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_455",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_217",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_216",
+        "element": "headline",
+        "proposed_change": "Update headline to include a localized call-to-action in Telugu to match the body copy language.",
+        "reference": "Shop styles available for your PIN code",
+        "reason": "The current Hyderabad inventory requires the offer explanation in Telugu body copy; aligning the headline improves consistency.",
+        "source_id": "ad_216"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_455",
+        "arms": [
+          "ad_216",
+          "ad_217"
+        ],
+        "varied": [
+          "caption language"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "ad_216 (English) achieved a lower cost_per_outcome of 5.47 USD compared to ad_217 (Telugu) at 7.38 USD, both meeting the secondary limit.",
+        "decision_rule": "Select the variant with the lowest cost_per_outcome while meeting the secondary failure rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_216",
+          "ad_216_variant"
+        ],
+        "varied": [
+          "headline language"
+        ],
+        "held_fixed": [
+          "Body copy, image, CTA, audience, and placement."
+        ],
+        "finding": null,
+        "decision_rule": "Test if localizing the headline to Telugu improves CTR and conversion rate compared to the English headline."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_455",
+        "detail": "Comparison between ad_216 and ad_217 showing performance difference."
+      },
+      {
+        "source_id": "ad-limit_921",
+        "detail": "Trafficking handoff and Hyderabad inventory requirements."
+      },
+      {
+        "source_id": "ad_216",
+        "detail": "Primary creative asset for the winning variant."
+      }
+    ],
+    "rationale": "Ad_216 is the top performer with a cost_per_outcome of 5.47 USD, significantly lower than ad_217 (7.38 USD). Both ads meet the secondary failure rate limit of 10%. The full budget of 120 USD is allocated to ad_216 to maximize outcomes within the scope_1301 cap. The proposed A/B test focuses on headline localization to further optimize engagement in the Hyderabad market."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13900,
+    "candidates_token_count": 1281,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.55,
+  "finished_at": "2026-12-13T08:26:31.103951+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,285 @@
+{
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:34:15.321493+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1929,
+      "candidates_token_count": 108,
+      "thoughts_token_count": 0,
+      "latency_ms": 8172,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1325"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1326"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_09",
+                  "scope": {
+                    "scope_id": "scope_1325"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_06",
+              "ad_07",
+              "ad_08",
+              "ad_09",
+              "ad_10",
+              "ad_11",
+              "ad_145"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8041,
+      "candidates_token_count": 978,
+      "thoughts_token_count": 0,
+      "latency_ms": 3360,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1325\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1325\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 170.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1325\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 170.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 2.94,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the AirPods Max 2 focus as it meets the placement approval requirement. Add a clear callout regarding holiday pickup availability to the headline or sub-copy to address the user's request.\",\n      \"reference\": \"AirPods Max 2\",\n      \"reason\": \"The creative already features the required AirPods Max 2 product. Adding holiday pickup availability will help drive conversions for the remaining holiday window.\",\n      \"source_id\": \"ad_11\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"varied\": [\n        \"product_focus\"\n      ],\n      \"held_fixed\": [\n        \"scope_1325\"\n      ],\n      \"finding\": \"Ad 11 (AirPods Max 2) shows a lower late_gift_fulfillment_rate (2.94%) compared to Ad 09 (4.17%), making it the safer and more effective choice for the remaining budget.\",\n      \"decision_rule\": \"Select the ad with the lowest late_gift_fulfillment_rate that meets the AirPods Max 2 creative requirement.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"Confirmed AirPods Max 2 creative asset.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2318\",\n      \"detail\": \"Confirms late_gift_fulfillment_rate of 2.94% for ad_11.\"\n    },\n    {\n      \"source_id\": \"scope_1325\",\n      \"detail\": \"Eligible scope for campaign_02.\"\n    }\n  ],\n  \"rationale\": \"Ad 11 is selected because it features the required AirPods Max 2 product and demonstrates a superior late_gift_fulfillment_rate (2.94%) compared to ad_09 (4.17%). The entire $125 budget is allocated to this ad to maximize outcomes within the eligible scope while staying well within the secondary metric limit.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_516"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1325"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1326"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_09",
+              "scope": {
+                "scope_id": "scope_1325"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-18",
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_516",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "headline",
+        "proposed_change": "Keep the AirPods Max 2 focus as it meets the placement approval requirement. Add a clear callout regarding holiday pickup availability to the headline or sub-copy to address the user's request.",
+        "reference": "AirPods Max 2",
+        "reason": "The creative already features the required AirPods Max 2 product. Adding holiday pickup availability will help drive conversions for the remaining holiday window.",
+        "source_id": "ad_11"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_09",
+          "ad_11"
+        ],
+        "varied": [
+          "product_focus"
+        ],
+        "held_fixed": [
+          "scope_1325"
+        ],
+        "finding": "Ad 11 (AirPods Max 2) shows a lower late_gift_fulfillment_rate (2.94%) compared to Ad 09 (4.17%), making it the safer and more effective choice for the remaining budget.",
+        "decision_rule": "Select the ad with the lowest late_gift_fulfillment_rate that meets the AirPods Max 2 creative requirement."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_11",
+        "detail": "Confirmed AirPods Max 2 creative asset."
+      },
+      {
+        "source_id": "secondary-report_2318",
+        "detail": "Confirms late_gift_fulfillment_rate of 2.94% for ad_11."
+      },
+      {
+        "source_id": "scope_1325",
+        "detail": "Eligible scope for campaign_02."
+      }
+    ],
+    "rationale": "Ad 11 is selected because it features the required AirPods Max 2 product and demonstrates a superior late_gift_fulfillment_rate (2.94%) compared to ad_09 (4.17%). The entire $125 budget is allocated to this ad to maximize outcomes within the eligible scope while staying well within the secondary metric limit."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9970,
+    "candidates_token_count": 1086,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.58,
+  "finished_at": "2026-12-13T08:34:39.883726+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

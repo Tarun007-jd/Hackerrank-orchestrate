@@ -1,0 +1,298 @@
+{
+  "case_id": "case_534",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "gemini-3.6-flash",
+  "started_at": "2026-12-13T08:37:03.670761+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 1927,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 123,
+      "latency_ms": 2156,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1331"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1330",
+              "scope_1332"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_131",
+                  "scope": {
+                    "scope_id": "scope_1331"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 5790,
+      "candidates_token_count": 1443,
+      "thoughts_token_count": 6817,
+      "latency_ms": 34093,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1331\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1331\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.54,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1331\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"visual scene description\",\n      \"proposed_change\": \"Maintain the visual image of a man sitting uncomfortably in an art piece chair holding a laptop to contrast form vs function.\",\n      \"reference\": \"A man is sitting uncomfortably in a large modern art piece chair holding a laptop with his feet up, while on-screen text reads 'Cut the bull$pend.'\",\n      \"reason\": \"This visual motif drives engagement and resulted in the top-performing primary cost_per_outcome of $7.54.\",\n      \"source_id\": \"ad_131\"\n    },\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Keep the copy referencing the sandbox exercise directly.\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Clear sandbox guidance directly contributes to verified campaign publications while keeping the failure rate at 8.33% (below the 10.0% cap).\",\n      \"source_id\": \"ad_131\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": null,\n      \"varied\": null,\n      \"held_fixed\": null,\n      \"finding\": null,\n      \"decision_rule\": \"If future head-to-head testing between ad_131 and ad_132 shows ad_132 achieves a lower cost per verified campaign published while maintaining a failure rate <= 10.0%, reallocate spend to ad_132.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2308\",\n      \"detail\": \"Reference extract for ad_131 under scope_1330; scope_1330 is ineligible and has unavailable primary status, so it cannot serve as a benchmark.\"\n    },\n    {\n      \"source_id\": \"delivery_2305\",\n      \"detail\": \"Delivery report for ad_131 on eligible scope_1331.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4842\",\n      \"detail\": \"Outcome report confirming 90 qualifying outcomes for ad_131 on scope_1331 at $7.54 cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2323\",\n      \"detail\": \"Secondary metric report confirming 8.33% failure rate for ad_131 on scope_1331, meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4844\",\n      \"detail\": \"Outcome report confirming 70 qualifying outcomes for ad_132 on scope_1331 at $9.70 cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2324\",\n      \"detail\": \"Secondary metric report confirming 7.69% failure rate for ad_132 on scope_1331.\"\n    },\n    {\n      \"source_id\": \"scope_1331\",\n      \"detail\": \"Sole eligible scope (Facebook desktop web in Texas) with a max spend cap of $120.00.\"\n    }\n  ],\n  \"rationale\": \"delivery_2308 is associated with scope_1330, which is ineligible and lacks confirmed outcome data, so it does not provide a usable benchmark for this client. For campaign execution, scope_1331 is the only eligible targeting scope. Between candidate ads on scope_1331, ad_131 achieves the lowest primary cost_per_outcome ($7.54 vs $9.70 for ad_132) while satisfying the secondary failure rate constraint (8.33% <= 10.0%). The full $120.00 budget is allocated to ad_131 on scope_1331, perfectly matching the scope max spend cap and leaving $0.00 unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_534"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1331"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1330",
+          "scope_1332"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_131",
+              "scope": {
+                "scope_id": "scope_1331"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-29",
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_534",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1331"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1331"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1331"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "visual scene description",
+        "proposed_change": "Maintain the visual image of a man sitting uncomfortably in an art piece chair holding a laptop to contrast form vs function.",
+        "reference": "A man is sitting uncomfortably in a large modern art piece chair holding a laptop with his feet up, while on-screen text reads 'Cut the bull$pend.'",
+        "reason": "This visual motif drives engagement and resulted in the top-performing primary cost_per_outcome of $7.54.",
+        "source_id": "ad_131"
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "element": "ad copy",
+        "proposed_change": "Keep the copy referencing the sandbox exercise directly.",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "reason": "Clear sandbox guidance directly contributes to verified campaign publications while keeping the failure rate at 8.33% (below the 10.0% cap).",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [],
+        "varied": [],
+        "held_fixed": [],
+        "finding": null,
+        "decision_rule": "If future head-to-head testing between ad_131 and ad_132 shows ad_132 achieves a lower cost per verified campaign published while maintaining a failure rate <= 10.0%, reallocate spend to ad_132."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2308",
+        "detail": "Reference extract for ad_131 under scope_1330; scope_1330 is ineligible and has unavailable primary status, so it cannot serve as a benchmark."
+      },
+      {
+        "source_id": "delivery_2305",
+        "detail": "Delivery report for ad_131 on eligible scope_1331."
+      },
+      {
+        "source_id": "outcome-report_4842",
+        "detail": "Outcome report confirming 90 qualifying outcomes for ad_131 on scope_1331 at $7.54 cost_per_outcome."
+      },
+      {
+        "source_id": "secondary-report_2323",
+        "detail": "Secondary metric report confirming 8.33% failure rate for ad_131 on scope_1331, meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "outcome-report_4844",
+        "detail": "Outcome report confirming 70 qualifying outcomes for ad_132 on scope_1331 at $9.70 cost_per_outcome."
+      },
+      {
+        "source_id": "secondary-report_2324",
+        "detail": "Secondary metric report confirming 7.69% failure rate for ad_132 on scope_1331."
+      },
+      {
+        "source_id": "scope_1331",
+        "detail": "Sole eligible scope (Facebook desktop web in Texas) with a max spend cap of $120.00."
+      }
+    ],
+    "rationale": "delivery_2308 is associated with scope_1330, which is ineligible and lacks confirmed outcome data, so it does not provide a usable benchmark for this client. For campaign execution, scope_1331 is the only eligible targeting scope. Between candidate ads on scope_1331, ad_131 achieves the lowest primary cost_per_outcome ($7.54 vs $9.70 for ad_132) while satisfying the secondary failure rate constraint (8.33% <= 10.0%). The full $120.00 budget is allocated to ad_131 on scope_1331, perfectly matching the scope max spend cap and leaving $0.00 unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7717,
+    "candidates_token_count": 1541,
+    "thoughts_token_count": 6940
+  },
+  "elapsed_seconds": 38.41,
+  "finished_at": "2026-12-13T08:37:42.071594+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

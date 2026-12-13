@@ -1,0 +1,293 @@
+{
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "gemini-3.6-flash",
+  "started_at": "2026-12-13T09:01:20.466754+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1930,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 4547,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1355",
+              "scope_1356"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1357"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_71",
+                  "scope": {
+                    "scope_id": "scope_1355"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 5965,
+      "candidates_token_count": 1300,
+      "thoughts_token_count": 0,
+      "latency_ms": 7203,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1355\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1355\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1356\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"storefront address on-screen text\",\n      \"proposed_change\": \"Update the on-screen text address to show the Panchvati, Nashik parlour location matching the ad copy instead of the Sambhajinagar address currently listed.\",\n      \"reference\": \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\n      \"reason\": \"Placement approval requires Panchvati, Nashik parlour wording and storefront creative; aligning on-screen text with the copy will prevent location confusion and invalid code redemption errors.\",\n      \"source_id\": \"ad_71\"\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Keep the explicit location reference in ad copy visible to clearly indicate the Panchvati, Nashik parlour location.\",\n      \"reference\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\",\n      \"reason\": \"Prominently stating Panchvati, Nashik ensures shoppers visit the correct target store and submit valid store receipts.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": null,\n      \"varied\": null,\n      \"held_fixed\": null,\n      \"finding\": null,\n      \"decision_rule\": \"If placing Panchvati, Nashik parlour name first in ad copy significantly reduces invalid_campaign_code_rate compared to current creative, adopt that headline/copy structure across all Nashik parlour campaigns.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1355\",\n      \"detail\": \"Eligible scope for Nashik region targeting Android users on Facebook Feed with max spend cap of $150.00.\"\n    },\n    {\n      \"source_id\": \"delivery_2339\",\n      \"detail\": \"Delivery record for ad_71 under scope_1355 showing spend of $249.36.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4912\",\n      \"detail\": \"Outcome report confirming 48 verified in-store purchases at cost_per_outcome of $5.20 USD.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2353\",\n      \"detail\": \"Secondary metric report confirming invalid_campaign_code_rate of 7.69% (12 invalid out of 156), meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad_71\",\n      \"detail\": \"Creative inspection details for ad_71 containing Panchvati, Nashik copy and storefront visual.\"\n    }\n  ],\n  \"rationale\": \"Ad ad_71 under scope_1355 is selected for funding because it aligns with the client's location requirement for Panchvati, Nashik parlour wording and storefront creative. It achieves a confirmed cost_per_outcome of $5.20 USD and an invalid_campaign_code_rate of 7.69%, which successfully satisfies the secondary limit of <= 10.0%. Allocating the full $150.00 budget to ad_71 on scope_1355 respects both the scope cap ($150.00) and the campaign budget ($150.00), leaving $0.00 unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_595"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1355",
+          "scope_1356"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1357"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_71",
+              "scope": {
+                "scope_id": "scope_1355"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-21",
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_595",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1356"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "storefront address on-screen text",
+        "proposed_change": "Update the on-screen text address to show the Panchvati, Nashik parlour location matching the ad copy instead of the Sambhajinagar address currently listed.",
+        "reference": "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136",
+        "reason": "Placement approval requires Panchvati, Nashik parlour wording and storefront creative; aligning on-screen text with the copy will prevent location confusion and invalid code redemption errors.",
+        "source_id": "ad_71"
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "element": "ad copy",
+        "proposed_change": "Keep the explicit location reference in ad copy visible to clearly indicate the Panchvati, Nashik parlour location.",
+        "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+        "reason": "Prominently stating Panchvati, Nashik ensures shoppers visit the correct target store and submit valid store receipts.",
+        "source_id": "ad_71"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [],
+        "varied": [],
+        "held_fixed": [],
+        "finding": null,
+        "decision_rule": "If placing Panchvati, Nashik parlour name first in ad copy significantly reduces invalid_campaign_code_rate compared to current creative, adopt that headline/copy structure across all Nashik parlour campaigns."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1355",
+        "detail": "Eligible scope for Nashik region targeting Android users on Facebook Feed with max spend cap of $150.00."
+      },
+      {
+        "source_id": "delivery_2339",
+        "detail": "Delivery record for ad_71 under scope_1355 showing spend of $249.36."
+      },
+      {
+        "source_id": "outcome-report_4912",
+        "detail": "Outcome report confirming 48 verified in-store purchases at cost_per_outcome of $5.20 USD."
+      },
+      {
+        "source_id": "secondary-report_2353",
+        "detail": "Secondary metric report confirming invalid_campaign_code_rate of 7.69% (12 invalid out of 156), meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "Creative inspection details for ad_71 containing Panchvati, Nashik copy and storefront visual."
+      }
+    ],
+    "rationale": "Ad ad_71 under scope_1355 is selected for funding because it aligns with the client's location requirement for Panchvati, Nashik parlour wording and storefront creative. It achieves a confirmed cost_per_outcome of $5.20 USD and an invalid_campaign_code_rate of 7.69%, which successfully satisfies the secondary limit of <= 10.0%. Allocating the full $150.00 budget to ad_71 on scope_1355 respects both the scope cap ($150.00) and the campaign budget ($150.00), leaving $0.00 unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7895,
+    "candidates_token_count": 1402,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 53.84,
+  "finished_at": "2026-12-13T09:02:14.311745+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

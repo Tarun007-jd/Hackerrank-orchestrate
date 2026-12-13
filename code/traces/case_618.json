@@ -1,0 +1,343 @@
+{
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:05:05.354496+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1970,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1157,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1447",
+              "scope_1448"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_41",
+                  "scope": {
+                    "scope_id": "scope_1447"
+                  },
+                  "allocation_usd": 95.0
+                },
+                {
+                  "ad_variant_id": "ad_42",
+                  "scope": {
+                    "scope_id": "scope_1448"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 12846,
+      "candidates_token_count": 1397,
+      "thoughts_token_count": 0,
+      "latency_ms": 4109,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1447\"\n      },\n      \"allocation_usd\": 95.0\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1448\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1447\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_45\",\n      \"scope\": {\n        \"scope_id\": \"scope_1447\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.98,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 15.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_vertical_id\": null,\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1448\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.96,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Highlight the exact file-sharing and workflow steps earlier in the video to improve early engagement before the 00:03 drop-off.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"Segment retention drops around 00:03 in ad_41 and related spots, indicating that front-loading workflow clarity can maintain audience interest.\",\n      \"source_id\": \"video-segment_109\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Standard workflow pacing\",\n        \"Early exact workflow display\"\n      ],\n      \"varied\": [\n        \"Timing of workflow demonstration\"\n      ],\n      \"held_fixed\": [\n        \"Core messaging\",\n        \"Targeting\",\n        \"Offer\"\n      ],\n      \"finding\": \"Test is awaiting approval and does not affect today's spend allocation.\",\n      \"decision_rule\": \"If early workflow demonstration increases qualified orders without raising return rates above 10%, roll out the edited creative format across eligible scopes.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2459\",\n      \"detail\": \"Delivery record for ad_41 in scope_1447.\"\n    },\n    {\n      \"source_id\": \"delivery_2460\",\n      \"detail\": \"Delivery record for ad_42 in scope_1448.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5154\",\n      \"detail\": \"Outcome report confirming primary cost_per_outcome for ad_41.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2470\",\n      \"detail\": \"Secondary report confirming eligible_fold8_return_rate for ad_41 meets limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_614\",\n      \"detail\": \"Spend clearance limit for ad_41 in scope_1447.\"\n    },\n    {\n      \"source_id\": \"video-segment_109\",\n      \"detail\": \"Video segment retention metrics for ad_41 at 00:00–00:03.\"\n    }\n  ],\n  \"rationale\": \"The $160 budget is allocated across the two approved eligible campaign placements (ad_41 in scope_1447 with $95 and ad_42 in scope_1448 with $65) that successfully meet both the primary objective (cost_per_outcome) and secondary return rate limit (<= 10.0%). Ad_45 is excluded because its secondary return rate of 15.0% violates the client limit. The proposed creative test is awaiting approval and does not affect today's rollout allocation, so spending proceeds as budgeted with zero unallocated funds.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_618"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1447",
+          "scope_1448"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_41",
+              "scope": {
+                "scope_id": "scope_1447"
+              },
+              "allocation_usd": 95.0
+            },
+            {
+              "ad_variant_id": "ad_42",
+              "scope": {
+                "scope_id": "scope_1448"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-03-24",
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_618",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "allocation_usd": 95.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1448"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_vertical_id": null,
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1448"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "opening phone shot",
+        "proposed_change": "Highlight the exact file-sharing and workflow steps earlier in the video to improve early engagement before the 00:03 drop-off.",
+        "reference": "00:00–00:03",
+        "reason": "Segment retention drops around 00:03 in ad_41 and related spots, indicating that front-loading workflow clarity can maintain audience interest.",
+        "source_id": "video-segment_109"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Standard workflow pacing",
+          "Early exact workflow display"
+        ],
+        "varied": [
+          "Timing of workflow demonstration"
+        ],
+        "held_fixed": [
+          "Core messaging",
+          "Targeting",
+          "Offer"
+        ],
+        "finding": "Test is awaiting approval and does not affect today's spend allocation.",
+        "decision_rule": "If early workflow demonstration increases qualified orders without raising return rates above 10%, roll out the edited creative format across eligible scopes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2459",
+        "detail": "Delivery record for ad_41 in scope_1447."
+      },
+      {
+        "source_id": "delivery_2460",
+        "detail": "Delivery record for ad_42 in scope_1448."
+      },
+      {
+        "source_id": "outcome-report_5154",
+        "detail": "Outcome report confirming primary cost_per_outcome for ad_41."
+      },
+      {
+        "source_id": "secondary-report_2470",
+        "detail": "Secondary report confirming eligible_fold8_return_rate for ad_41 meets limit."
+      },
+      {
+        "source_id": "ad-limit_614",
+        "detail": "Spend clearance limit for ad_41 in scope_1447."
+      },
+      {
+        "source_id": "video-segment_109",
+        "detail": "Video segment retention metrics for ad_41 at 00:00–00:03."
+      }
+    ],
+    "rationale": "The $160 budget is allocated across the two approved eligible campaign placements (ad_41 in scope_1447 with $95 and ad_42 in scope_1448 with $65) that successfully meet both the primary objective (cost_per_outcome) and secondary return rate limit (<= 10.0%). Ad_45 is excluded because its secondary return rate of 15.0% violates the client limit. The proposed creative test is awaiting approval and does not affect today's rollout allocation, so spending proceeds as budgeted with zero unallocated funds."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 14816,
+    "candidates_token_count": 1515,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.47,
+  "finished_at": "2026-12-13T09:05:30.814429+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

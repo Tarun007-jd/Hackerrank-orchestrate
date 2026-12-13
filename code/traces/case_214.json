@@ -1,0 +1,305 @@
+{
+  "case_id": "case_214",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:06:01.553442+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1956,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 2906,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_778"
+            ],
+            "ineligible_scope_ids": [
+              "scope_777",
+              "scope_779"
+            ],
+            "deliveries": 12,
+            "ad_scope_metrics": 12,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_86",
+                  "scope": {
+                    "scope_id": "scope_778"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 12198,
+      "candidates_token_count": 988,
+      "thoughts_token_count": 0,
+      "latency_ms": 2891,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_778\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_778\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.9,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_778\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.16,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline as it is driving the most efficient cost per outcome.\",\n      \"reference\": \"Start with something for your home\",\n      \"reason\": \"This creative is currently the most efficient performer in the eligible scope (scope_778) with a cost per outcome of 4.16 USD.\",\n      \"source_id\": \"ad_86\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_86\",\n        \"ad_85\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_778\"\n      ],\n      \"finding\": \"Ad 86 (4.16 USD) significantly outperforms Ad 85 (9.56 USD) in cost per outcome while maintaining a safe delivery failure rate.\",\n      \"decision_rule\": \"Allocate full budget to the most efficient ad variant within the eligible scope.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_86\",\n      \"detail\": \"Confirmed primary cost per outcome of 4.16 USD in scope_778.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1577\",\n      \"detail\": \"Confirmed secondary failure rate of 7.73% for ad_86 in scope_778, meeting the 10% limit.\"\n    },\n    {\n      \"source_id\": \"scope_778\",\n      \"detail\": \"Eligible scope for Android users in Hyderabad with a 120 USD cap.\"\n    }\n  ],\n  \"rationale\": \"The entire 120 USD budget is allocated to ad_86 in scope_778. This ad variant is the most efficient performer among the eligible campaign ads, with a cost per outcome of 4.16 USD, well below the performance of ad_85 (9.56 USD). Both ads meet the secondary limit for first-order delivery failure rate. The allocation respects the scope_778 max_spend_usd cap of 120 USD.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_214"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_778"
+        ],
+        "ineligible_scope_ids": [
+          "scope_777",
+          "scope_779"
+        ],
+        "deliveries": 12,
+        "ad_scope_metrics": 12,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_86",
+              "scope": {
+                "scope_id": "scope_778"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-20",
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_214",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_86",
+        "element": "headline",
+        "proposed_change": "Keep the current headline as it is driving the most efficient cost per outcome.",
+        "reference": "Start with something for your home",
+        "reason": "This creative is currently the most efficient performer in the eligible scope (scope_778) with a cost per outcome of 4.16 USD.",
+        "source_id": "ad_86"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_86",
+          "ad_85"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_778"
+        ],
+        "finding": "Ad 86 (4.16 USD) significantly outperforms Ad 85 (9.56 USD) in cost per outcome while maintaining a safe delivery failure rate.",
+        "decision_rule": "Allocate full budget to the most efficient ad variant within the eligible scope."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_86",
+        "detail": "Confirmed primary cost per outcome of 4.16 USD in scope_778."
+      },
+      {
+        "source_id": "secondary-report_1577",
+        "detail": "Confirmed secondary failure rate of 7.73% for ad_86 in scope_778, meeting the 10% limit."
+      },
+      {
+        "source_id": "scope_778",
+        "detail": "Eligible scope for Android users in Hyderabad with a 120 USD cap."
+      }
+    ],
+    "rationale": "The entire 120 USD budget is allocated to ad_86 in scope_778. This ad variant is the most efficient performer among the eligible campaign ads, with a cost per outcome of 4.16 USD, well below the performance of ad_85 (9.56 USD). Both ads meet the secondary limit for first-order delivery failure rate. The allocation respects the scope_778 max_spend_usd cap of 120 USD."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 14154,
+    "candidates_token_count": 1143,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.7,
+  "finished_at": "2026-12-13T08:06:25.251671+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

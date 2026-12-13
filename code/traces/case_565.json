@@ -1,0 +1,300 @@
+{
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:42:18.101941+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1931,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 922,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_239"
+            ],
+            "ineligible_scope_ids": [
+              "scope_240"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_184",
+                  "scope": {
+                    "scope_id": "scope_239"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 5809,
+      "candidates_token_count": 1389,
+      "thoughts_token_count": 0,
+      "latency_ms": 3813,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"scope\": {\n        \"scope_id\": \"scope_239\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_239\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"scope\": {\n        \"scope_id\": \"scope_239\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.77,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Retain the opening sandbox instruction addition and headline framing.\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\",\n      \"reason\": \"Successfully improved cost per verified first campaign published to $5.60 compared to the incumbent control's $11.20 while meeting the secondary failure rate limit.\",\n      \"source_id\": \"ad_184\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_565\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"Arm 02 (ad_184) achieved 110 qualifying outcomes at a cost_per_outcome of $5.60 and a first_sandbox_publish_failure_rate of 8.77% (meeting the <=10.0% limit). Arm 01 (ad_131) achieved 55 qualifying outcomes at a cost_per_outcome of $11.20 and a failure rate of 8.89% (meeting the limit).\",\n      \"decision_rule\": \"Select the variant with the lower cost per verified first sandbox campaign published while satisfying the publication failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_565\",\n      \"detail\": \"A/B test readout comparing arm_01 (ad_131) and arm_02 (ad_184).\"\n    },\n    {\n      \"source_id\": \"scope_239\",\n      \"detail\": \"Texas eligible scope with max spend cap of USD 120.0.\"\n    },\n    {\n      \"source_id\": \"delivery_694\",\n      \"detail\": \"Delivery record for ad_184 in Texas.\"\n    },\n    {\n      \"source_id\": \"delivery_695\",\n      \"detail\": \"Delivery record for ad_184 in Texas.\"\n    },\n    {\n      \"source_id\": \"secondary-report_792\",\n      \"detail\": \"Secondary metric report confirming first_sandbox_publish_failure_rate of 8.77% for ad_184.\"\n    },\n    {\n      \"source_id\": \"secondary-report_793\",\n      \"detail\": \"Secondary metric report confirming first_sandbox_publish_failure_rate of 8.77% for ad_184.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1444\",\n      \"detail\": \"Outcome report confirming qualifying outcomes for ad_184.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1446\",\n      \"detail\": \"Outcome report confirming qualifying outcomes for ad_184.\"\n    }\n  ],\n  \"rationale\": \"Texas should fully fund the newer LinkedIn sandbox ad variant (ad_184) for the next enrollment up to its scope allocation cap of $120.00. The A/B test confirms that ad_184 substantially outperforms the incumbent ad_131, achieving a superior cost per verified first sandbox campaign published ($5.60 vs $11.20) while safely maintaining the first_sandbox_publish_failure_rate at 8.77%, well below the 10.0% secondary limit. All budget is allocated without remainder, satisfying all constraints and caps.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_565"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_239"
+        ],
+        "ineligible_scope_ids": [
+          "scope_240"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_184",
+              "scope": {
+                "scope_id": "scope_239"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-28",
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_565",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_184",
+        "element": "ad copy",
+        "proposed_change": "Retain the opening sandbox instruction addition and headline framing.",
+        "reference": "Create a draft in the sandbox, then publish your first test campaign.",
+        "reason": "Successfully improved cost per verified first campaign published to $5.60 compared to the incumbent control's $11.20 while meeting the secondary failure rate limit.",
+        "source_id": "ad_184"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Arm 02 (ad_184) achieved 110 qualifying outcomes at a cost_per_outcome of $5.60 and a first_sandbox_publish_failure_rate of 8.77% (meeting the <=10.0% limit). Arm 01 (ad_131) achieved 55 qualifying outcomes at a cost_per_outcome of $11.20 and a failure rate of 8.89% (meeting the limit).",
+        "decision_rule": "Select the variant with the lower cost per verified first sandbox campaign published while satisfying the publication failure rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_565",
+        "detail": "A/B test readout comparing arm_01 (ad_131) and arm_02 (ad_184)."
+      },
+      {
+        "source_id": "scope_239",
+        "detail": "Texas eligible scope with max spend cap of USD 120.0."
+      },
+      {
+        "source_id": "delivery_694",
+        "detail": "Delivery record for ad_184 in Texas."
+      },
+      {
+        "source_id": "delivery_695",
+        "detail": "Delivery record for ad_184 in Texas."
+      },
+      {
+        "source_id": "secondary-report_792",
+        "detail": "Secondary metric report confirming first_sandbox_publish_failure_rate of 8.77% for ad_184."
+      },
+      {
+        "source_id": "secondary-report_793",
+        "detail": "Secondary metric report confirming first_sandbox_publish_failure_rate of 8.77% for ad_184."
+      },
+      {
+        "source_id": "outcome-report_1444",
+        "detail": "Outcome report confirming qualifying outcomes for ad_184."
+      },
+      {
+        "source_id": "outcome-report_1446",
+        "detail": "Outcome report confirming qualifying outcomes for ad_184."
+      }
+    ],
+    "rationale": "Texas should fully fund the newer LinkedIn sandbox ad variant (ad_184) for the next enrollment up to its scope allocation cap of $120.00. The A/B test confirms that ad_184 substantially outperforms the incumbent ad_131, achieving a superior cost per verified first sandbox campaign published ($5.60 vs $11.20) while safely maintaining the first_sandbox_publish_failure_rate at 8.77%, well below the 10.0% secondary limit. All budget is allocated without remainder, satisfying all constraints and caps."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7740,
+    "candidates_token_count": 1487,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.64,
+  "finished_at": "2026-12-13T08:42:43.726742+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

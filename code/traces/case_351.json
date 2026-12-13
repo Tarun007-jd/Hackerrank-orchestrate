@@ -1,0 +1,290 @@
+{
+  "case_id": "case_351",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:22:15.255221+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1918,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 7297,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_865"
+            ],
+            "ineligible_scope_ids": [
+              "scope_864",
+              "scope_866"
+            ],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_38",
+                  "scope": {
+                    "scope_id": "scope_865"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_154",
+              "ad_155",
+              "ad_214",
+              "ad_215",
+              "ad_37",
+              "ad_38",
+              "ad_39",
+              "ad_40"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7110,
+      "candidates_token_count": 950,
+      "thoughts_token_count": 0,
+      "latency_ms": 5235,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_865\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_865\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 12.39,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.3,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_865\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.91,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep 'Shop Now' as it is currently driving the most efficient outcomes.\",\n      \"reference\": \"Shop Now\",\n      \"reason\": \"Ad 38 is significantly more efficient than Ad 37 in the eligible scope (scope_865), with a cost per outcome of $3.91 vs $12.39.\",\n      \"source_id\": \"ad_38\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_37\",\n        \"ad_38\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_865\"\n      ],\n      \"finding\": \"Ad 38 significantly outperforms Ad 37 in cost per outcome ($3.91 vs $12.39) while remaining within the invalid estimate rate limit.\",\n      \"decision_rule\": \"Allocate full budget to the most efficient ad (ad_38) within the eligible scope.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_38\",\n      \"detail\": \"Confirmed primary and secondary metrics for ad_38 in scope_865.\"\n    },\n    {\n      \"source_id\": \"scope_865\",\n      \"detail\": \"The only eligible scope for this campaign.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3454\",\n      \"detail\": \"Supports the cost_per_outcome for ad_38.\"\n    }\n  ],\n  \"rationale\": \"The budget is allocated entirely to ad_38 within scope_865 because it demonstrates a superior cost per outcome ($3.91) compared to ad_37 ($12.39), while successfully meeting the secondary invalid_estimate_rate limit of 8.0%. Scope_865 is the only eligible scope, and the allocation respects the $155.00 cap for this scope.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_351"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_865"
+        ],
+        "ineligible_scope_ids": [
+          "scope_864",
+          "scope_866"
+        ],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_38",
+              "scope": {
+                "scope_id": "scope_865"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "as_of": "2026-11-07"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_351",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_865"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_865"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_865"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_38",
+        "element": "CTA label",
+        "proposed_change": "Keep 'Shop Now' as it is currently driving the most efficient outcomes.",
+        "reference": "Shop Now",
+        "reason": "Ad 38 is significantly more efficient than Ad 37 in the eligible scope (scope_865), with a cost per outcome of $3.91 vs $12.39.",
+        "source_id": "ad_38"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_37",
+          "ad_38"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_865"
+        ],
+        "finding": "Ad 38 significantly outperforms Ad 37 in cost per outcome ($3.91 vs $12.39) while remaining within the invalid estimate rate limit.",
+        "decision_rule": "Allocate full budget to the most efficient ad (ad_38) within the eligible scope."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_38",
+        "detail": "Confirmed primary and secondary metrics for ad_38 in scope_865."
+      },
+      {
+        "source_id": "scope_865",
+        "detail": "The only eligible scope for this campaign."
+      },
+      {
+        "source_id": "outcome-report_3454",
+        "detail": "Supports the cost_per_outcome for ad_38."
+      }
+    ],
+    "rationale": "The budget is allocated entirely to ad_38 within scope_865 because it demonstrates a superior cost per outcome ($3.91) compared to ad_37 ($12.39), while successfully meeting the secondary invalid_estimate_rate limit of 8.0%. Scope_865 is the only eligible scope, and the allocation respects the $155.00 cap for this scope."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9028,
+    "candidates_token_count": 1068,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 20.22,
+  "finished_at": "2026-12-13T08:22:35.473012+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

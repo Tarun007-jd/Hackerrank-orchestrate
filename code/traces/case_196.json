@@ -1,0 +1,293 @@
+{
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:03:51.666114+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1906,
+      "candidates_token_count": 110,
+      "thoughts_token_count": 0,
+      "latency_ms": 2766,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_198"
+            ],
+            "ineligible_scope_ids": [
+              "scope_199"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_170",
+                  "scope": {
+                    "scope_id": "scope_198"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_170",
+              "ad_220",
+              "ad_221",
+              "ad_81",
+              "ad_82",
+              "ad_83",
+              "ad_84"
+            ],
+            "indexed": 7,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 11603,
+      "candidates_token_count": 1060,
+      "thoughts_token_count": 0,
+      "latency_ms": 2765,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_170\",\n      \"scope\": {\n        \"scope_id\": \"scope_198\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_170\",\n      \"scope\": {\n        \"scope_id\": \"scope_198\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_198\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.63,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.85,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_170\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Keep the current caption which includes the ZIP code delivery check as the primary call to action.\",\n      \"reference\": \"ad_170\",\n      \"reason\": \"The A/B test (ab-test_196) confirmed that the treatment (ad_170) significantly outperformed the control (ad_81) in cost per outcome ($5.10 vs $8.63) while remaining within the substitution rate limit.\",\n      \"source_id\": \"ad_170\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_196\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_170) achieved a cost_per_outcome of $5.10 compared to Arm A (ad_81) at $8.63. Both met the substitution_rate limit.\",\n      \"decision_rule\": \"Select the arm with the lowest cost_per_outcome that meets the secondary substitution_rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_196\",\n      \"detail\": \"A/B test report comparing ad_81 (control) and ad_170 (treatment) in Atlanta.\"\n    },\n    {\n      \"source_id\": \"ad_170\",\n      \"detail\": \"Winning creative variant showing superior performance metrics.\"\n    },\n    {\n      \"source_id\": \"scope_198\",\n      \"detail\": \"Eligible scope for Atlanta campaign.\"\n    }\n  ],\n  \"rationale\": \"Based on the results of ab-test_196, ad_170 is the clear winner for the Atlanta market (scope_198), delivering a cost per outcome of $5.10, which is significantly more efficient than the control ad_81 ($8.63). Both ads met the substitution_rate limit of 10%. Given the $160 budget cap for this scope, I have allocated the full amount to ad_170 to maximize the number of fulfilled first grocery orders.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_196"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_198"
+        ],
+        "ineligible_scope_ids": [
+          "scope_199"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_170",
+              "scope": {
+                "scope_id": "scope_198"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "as_of": "2026-07-04"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "indexed": 7,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_196",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_170",
+        "element": "caption",
+        "proposed_change": "Keep the current caption which includes the ZIP code delivery check as the primary call to action.",
+        "reference": "ad_170",
+        "reason": "The A/B test (ab-test_196) confirmed that the treatment (ad_170) significantly outperformed the control (ad_81) in cost per outcome ($5.10 vs $8.63) while remaining within the substitution rate limit.",
+        "source_id": "ad_170"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_170) achieved a cost_per_outcome of $5.10 compared to Arm A (ad_81) at $8.63. Both met the substitution_rate limit.",
+        "decision_rule": "Select the arm with the lowest cost_per_outcome that meets the secondary substitution_rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_196",
+        "detail": "A/B test report comparing ad_81 (control) and ad_170 (treatment) in Atlanta."
+      },
+      {
+        "source_id": "ad_170",
+        "detail": "Winning creative variant showing superior performance metrics."
+      },
+      {
+        "source_id": "scope_198",
+        "detail": "Eligible scope for Atlanta campaign."
+      }
+    ],
+    "rationale": "Based on the results of ab-test_196, ad_170 is the clear winner for the Atlanta market (scope_198), delivering a cost per outcome of $5.10, which is significantly more efficient than the control ad_81 ($8.63). Both ads met the substitution_rate limit of 10%. Given the $160 budget cap for this scope, I have allocated the full amount to ad_170 to maximize the number of fulfilled first grocery orders."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13509,
+    "candidates_token_count": 1170,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.59,
+  "finished_at": "2026-12-13T08:04:16.268314+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

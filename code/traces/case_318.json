@@ -1,0 +1,296 @@
+{
+  "case_id": "case_318",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:18:21.180147+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1922,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 4328,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_156"
+            ],
+            "ineligible_scope_ids": [
+              "scope_157"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_154",
+                  "scope": {
+                    "scope_id": "scope_156"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_154",
+              "ad_155",
+              "ad_214",
+              "ad_215",
+              "ad_37",
+              "ad_38",
+              "ad_39",
+              "ad_40"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6320,
+      "candidates_token_count": 1035,
+      "thoughts_token_count": 0,
+      "latency_ms": 7281,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"scope\": {\n        \"scope_id\": \"scope_156\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"scope\": {\n        \"scope_id\": \"scope_156\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 6.9,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_156\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Keep the opening line 'Check whether your Android model qualifies before starting an estimate.' as it significantly improved trade-in estimate completion rates compared to the control.\",\n      \"reference\": \"Caption copy\",\n      \"reason\": \"The A/B test (ab-test_318) demonstrated that adding this specific qualification prompt reduced the cost per outcome from $8.71 to $3.83.\",\n      \"source_id\": \"ad_154\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_318\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Adding the caption 'Check whether your Android model qualifies before starting an estimate.' reduced cost_per_outcome from $8.71 (control) to $3.83 (treatment).\",\n      \"decision_rule\": \"Fund the variant with the lower cost_per_outcome that meets the secondary invalid_estimate_rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_318\",\n      \"detail\": \"A/B test confirming the effectiveness of the caption edit.\"\n    },\n    {\n      \"source_id\": \"ad_154\",\n      \"detail\": \"Winning ad variant with confirmed primary and secondary metrics.\"\n    },\n    {\n      \"source_id\": \"ad_37\",\n      \"detail\": \"Control ad variant used for performance comparison.\"\n    }\n  ],\n  \"rationale\": \"The campaign goal is to minimize cost_per_outcome for trade-in estimates. Evidence from ab-test_318 confirms that ad_154 (the treatment) significantly outperforms the control (ad_37) by adding a qualification prompt in the caption. Ad_154 meets the secondary limit of <= 8.0% invalid_estimate_rate. The entire $155 budget is allocated to ad_154 in scope_156 to maximize the number of completed trade-in estimates.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_318"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_156"
+        ],
+        "ineligible_scope_ids": [
+          "scope_157"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_154",
+              "scope": {
+                "scope_id": "scope_156"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-07",
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_318",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_154",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_154",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_154",
+        "element": "caption",
+        "proposed_change": "Keep the opening line 'Check whether your Android model qualifies before starting an estimate.' as it significantly improved trade-in estimate completion rates compared to the control.",
+        "reference": "Caption copy",
+        "reason": "The A/B test (ab-test_318) demonstrated that adding this specific qualification prompt reduced the cost per outcome from $8.71 to $3.83.",
+        "source_id": "ad_154"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_318",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Adding the caption 'Check whether your Android model qualifies before starting an estimate.' reduced cost_per_outcome from $8.71 (control) to $3.83 (treatment).",
+        "decision_rule": "Fund the variant with the lower cost_per_outcome that meets the secondary invalid_estimate_rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_318",
+        "detail": "A/B test confirming the effectiveness of the caption edit."
+      },
+      {
+        "source_id": "ad_154",
+        "detail": "Winning ad variant with confirmed primary and secondary metrics."
+      },
+      {
+        "source_id": "ad_37",
+        "detail": "Control ad variant used for performance comparison."
+      }
+    ],
+    "rationale": "The campaign goal is to minimize cost_per_outcome for trade-in estimates. Evidence from ab-test_318 confirms that ad_154 (the treatment) significantly outperforms the control (ad_37) by adding a qualification prompt in the caption. Ad_154 meets the secondary limit of <= 8.0% invalid_estimate_rate. The entire $155 budget is allocated to ad_154 in scope_156 to maximize the number of completed trade-in estimates."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8242,
+    "candidates_token_count": 1153,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.48,
+  "finished_at": "2026-12-13T08:18:45.654731+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,274 @@
+{
+  "case_id": "case_81",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:34:45.540751+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1920,
+      "candidates_token_count": 97,
+      "thoughts_token_count": 0,
+      "latency_ms": 1437,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_355"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_123",
+                  "scope": {
+                    "scope_id": "scope_355"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5147,
+      "candidates_token_count": 1065,
+      "thoughts_token_count": 0,
+      "latency_ms": 6906,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_355\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_355\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 785.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_355\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 407.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.83,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain headline 'Flex a cool hue' to highlight the Coastal Collection color appeal.\",\n      \"reference\": \"Flex a cool hue\",\n      \"reason\": \"Ad ad_123 successfully drives strong net value ($785.86) and qualifies with 21 outcomes while staying well below the return rate limit.\",\n      \"source_id\": \"ad_123\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"creative asset\"\n      ],\n      \"held_fixed\": [\n        \"scope_355\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_123 outperformed ad_124 in net value ($785.86 vs $407.86) while exceeding the 10-confirmed-outcomes threshold.\",\n      \"decision_rule\": \"Fund the ad variant that maximizes net value while meeting the secondary return rate limit and outcome threshold.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1720\",\n      \"detail\": \"Confirms 21 qualifying outcomes and $785.86 net value for ad_123.\"\n    },\n    {\n      \"source_id\": \"secondary-report_922\",\n      \"detail\": \"Confirms return rate of 5.56% for ad_123, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_75\",\n      \"detail\": \"Documents spend caps and allocation rules for scope_355.\"\n    }\n  ],\n  \"rationale\": \"The client requested to commit the remaining $155 budget to maximize net contribution from retained Coastal Collection orders before the booking deadline. Ad ad_123 has proven itself with 21 confirmed outcomes (satisfying the requirement of at least 10 confirmed outcomes), a net value of $785.86, and a return rate of 5.56% (comfortably below the 8.0% limit). Ad ad_124 has only 12 qualifying outcomes and lower net value ($407.86). Therefore, allocating the full $155 budget to ad_123 within scope_355 maximizes return while fully respecting all caps and eligibility rules, leaving $0 unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_81"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_355"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_123",
+              "scope": {
+                "scope_id": "scope_355"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "as_of": "2026-06-17"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_81",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 785.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 407.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.83,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "headline",
+        "proposed_change": "Maintain headline 'Flex a cool hue' to highlight the Coastal Collection color appeal.",
+        "reference": "Flex a cool hue",
+        "reason": "Ad ad_123 successfully drives strong net value ($785.86) and qualifies with 21 outcomes while staying well below the return rate limit.",
+        "source_id": "ad_123"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_123",
+          "ad_124"
+        ],
+        "varied": [
+          "creative asset"
+        ],
+        "held_fixed": [
+          "scope_355",
+          "budget"
+        ],
+        "finding": "ad_123 outperformed ad_124 in net value ($785.86 vs $407.86) while exceeding the 10-confirmed-outcomes threshold.",
+        "decision_rule": "Fund the ad variant that maximizes net value while meeting the secondary return rate limit and outcome threshold."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1720",
+        "detail": "Confirms 21 qualifying outcomes and $785.86 net value for ad_123."
+      },
+      {
+        "source_id": "secondary-report_922",
+        "detail": "Confirms return rate of 5.56% for ad_123, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "ad-limit_75",
+        "detail": "Documents spend caps and allocation rules for scope_355."
+      }
+    ],
+    "rationale": "The client requested to commit the remaining $155 budget to maximize net contribution from retained Coastal Collection orders before the booking deadline. Ad ad_123 has proven itself with 21 confirmed outcomes (satisfying the requirement of at least 10 confirmed outcomes), a net value of $785.86, and a return rate of 5.56% (comfortably below the 8.0% limit). Ad ad_124 has only 12 qualifying outcomes and lower net value ($407.86). Therefore, allocating the full $155 budget to ad_123 within scope_355 maximizes return while fully respecting all caps and eligibility rules, leaving $0 unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7067,
+    "candidates_token_count": 1162,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 30.95,
+  "finished_at": "2026-12-13T06:35:16.484272+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

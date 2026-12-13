@@ -1,0 +1,293 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:00:39.188424+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1962,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 766,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1261"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1262"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 5,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_75",
+                  "scope": {
+                    "scope_id": "scope_1261"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_168",
+              "ad_169",
+              "ad_75",
+              "ad_76",
+              "ad_77",
+              "ad_78",
+              "ad_79",
+              "ad_80"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8780,
+      "candidates_token_count": 1102,
+      "thoughts_token_count": 0,
+      "latency_ms": 3265,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_1261\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.01\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1261\"\n      },\n      \"secondary\": {\n        \"limit\": 18,\n        \"meets_limit\": true,\n        \"name\": \"dealer_no_show_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 14.29\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 6.83\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1261\"\n      },\n      \"secondary\": {\n        \"limit\": 18,\n        \"meets_limit\": true,\n        \"name\": \"dealer_no_show_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 14.06\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Adopt a clearer work-oriented framing like Ford Pro UK's 'CLOCK IN, FULLY CHARGED' to better capture small fleet buyer interest.\",\n      \"reference\": \"CLOCK IN, FULLY CHARGED\",\n      \"reason\": \"Peer ad ad_78 uses strong professional messaging ('CLOCK IN, FULLY CHARGED') which provides a helpful engagement benchmark, though direct engagement targets should remain tied to Renault's specific test drive funnel rather than directly copying competitor KPIs.\",\n      \"source_id\": \"ad_78\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_75\",\n        \"ad_76\"\n      ],\n      \"varied\": [\n        \"creative_headline\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_75 achieved a lower cost_per_outcome ($5.01) compared to ad_76 ($6.83) within scope_1261 while both comfortably met the secondary dealer_no_show_rate limit of <= 18.0%.\",\n      \"decision_rule\": \"Allocate the full budget to the lower cost_per_outcome variant ad_75.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1261\",\n      \"detail\": \"Eligible scope for Greater London mobile iOS users looking up participating Renault dealers.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4640\",\n      \"detail\": \"Confirms qualifying attended test drive outcomes and primary cost_per_outcome ($5.01) for ad_75.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2239\",\n      \"detail\": \"Confirms dealer_no_show_rate (14.29%) meets the limit for ad_75.\"\n    },\n    {\n      \"source_id\": \"delivery_2211\",\n      \"detail\": \"Reference peer extract from Ford Pro UK (ad_78) used for creative benchmark review.\"\n    }\n  ],\n  \"rationale\": \"The allocation of the full $155.00 budget to ad_75 in scope_1261 maximizes attended eligible Kangoo E-Tech test drives at the lowest confirmed cost_per_outcome ($5.01), well under the client's $155 cap and safely meeting the secondary dealer no-show rate limit of 14.29% versus the 18% maximum limit. All funds are fully allocated with no remainder.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_371"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1261"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1262"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 5,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_75",
+              "scope": {
+                "scope_id": "scope_1261"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ],
+        "as_of": "2026-04-26"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_371",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "headline",
+        "proposed_change": "Adopt a clearer work-oriented framing like Ford Pro UK's 'CLOCK IN, FULLY CHARGED' to better capture small fleet buyer interest.",
+        "reference": "CLOCK IN, FULLY CHARGED",
+        "reason": "Peer ad ad_78 uses strong professional messaging ('CLOCK IN, FULLY CHARGED') which provides a helpful engagement benchmark, though direct engagement targets should remain tied to Renault's specific test drive funnel rather than directly copying competitor KPIs.",
+        "source_id": "ad_78"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_75",
+          "ad_76"
+        ],
+        "varied": [
+          "creative_headline",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "region",
+          "budget"
+        ],
+        "finding": "ad_75 achieved a lower cost_per_outcome ($5.01) compared to ad_76 ($6.83) within scope_1261 while both comfortably met the secondary dealer_no_show_rate limit of <= 18.0%.",
+        "decision_rule": "Allocate the full budget to the lower cost_per_outcome variant ad_75."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1261",
+        "detail": "Eligible scope for Greater London mobile iOS users looking up participating Renault dealers."
+      },
+      {
+        "source_id": "outcome-report_4640",
+        "detail": "Confirms qualifying attended test drive outcomes and primary cost_per_outcome ($5.01) for ad_75."
+      },
+      {
+        "source_id": "secondary-report_2239",
+        "detail": "Confirms dealer_no_show_rate (14.29%) meets the limit for ad_75."
+      },
+      {
+        "source_id": "delivery_2211",
+        "detail": "Reference peer extract from Ford Pro UK (ad_78) used for creative benchmark review."
+      }
+    ],
+    "rationale": "The allocation of the full $155.00 budget to ad_75 in scope_1261 maximizes attended eligible Kangoo E-Tech test drives at the lowest confirmed cost_per_outcome ($5.01), well under the client's $155 cap and safely meeting the secondary dealer no-show rate limit of 14.29% versus the 18% maximum limit. All funds are fully allocated with no remainder."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10742,
+    "candidates_token_count": 1218,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.62,
+  "finished_at": "2026-12-13T08:01:04.812671+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

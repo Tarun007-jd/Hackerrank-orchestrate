@@ -1,0 +1,286 @@
+{
+  "case_id": "case_311",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:17:11.541598+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1924,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 1437,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_486"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_132",
+                  "scope": {
+                    "scope_id": "scope_486"
+                  },
+                  "allocation_usd": 60.0
+                }
+              ],
+              "unallocated_budget_usd": 60.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 4892,
+      "candidates_token_count": 1097,
+      "thoughts_token_count": 0,
+      "latency_ms": 3578,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_486\"\n      },\n      \"allocation_usd\": 15.3\n    },\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_486\"\n      },\n      \"allocation_usd\": 104.7\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_486\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.28,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_486\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the headline 'Cut the bull$pend.' as it is performing well in the confirmed ad.\",\n      \"reference\": \"Cut the bull$pend.\",\n      \"reason\": \"The ad has achieved 10 qualifying outcomes, meeting the requirement for proven performance.\",\n      \"source_id\": \"ad_132\"\n    },\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Update to 'Try the campaign exercise' to align with the successful CTA in ad_132.\",\n      \"reference\": \"Learn More\",\n      \"reason\": \"Ad 131 is currently pending primary results but meets secondary limits; aligning the CTA may improve conversion.\",\n      \"source_id\": \"ad_131\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"headline\",\n        \"visual\"\n      ],\n      \"finding\": \"Ad 132 is confirmed with 10 outcomes; Ad 131 is pending. Testing CTA alignment is proposed.\",\n      \"decision_rule\": \"Fund proven ad_132 to ensure outcomes while testing ad_131 with optimized CTA.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2182\",\n      \"detail\": \"Confirmed 10 outcomes for ad_132.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1123\",\n      \"detail\": \"Ad 131 secondary failure rate 7.28% (meets limit).\"\n    },\n    {\n      \"source_id\": \"ad-limit_102\",\n      \"detail\": \"Scope 486 max spend 120 USD.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the remaining $120 budget by prioritizing the proven ad_132 (10 outcomes) and providing additional funding to ad_131, which meets secondary limits and is pending primary results. This respects the $120 scope cap and the requirement to fund proven options while allowing for continued performance measurement.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_311"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_486"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_132",
+              "scope": {
+                "scope_id": "scope_486"
+              },
+              "allocation_usd": 60.0
+            }
+          ],
+          "unallocated_budget_usd": 60.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "as_of": "2026-08-25"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_311",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "allocation_usd": 15.3
+      }
+    ],
+    "unallocated_budget_usd": 104.7,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "headline",
+        "proposed_change": "Keep the headline 'Cut the bull$pend.' as it is performing well in the confirmed ad.",
+        "reference": "Cut the bull$pend.",
+        "reason": "The ad has achieved 10 qualifying outcomes, meeting the requirement for proven performance.",
+        "source_id": "ad_132"
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "element": "CTA label",
+        "proposed_change": "Update to 'Try the campaign exercise' to align with the successful CTA in ad_132.",
+        "reference": "Learn More",
+        "reason": "Ad 131 is currently pending primary results but meets secondary limits; aligning the CTA may improve conversion.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_132"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "headline",
+          "visual"
+        ],
+        "finding": "Ad 132 is confirmed with 10 outcomes; Ad 131 is pending. Testing CTA alignment is proposed.",
+        "decision_rule": "Fund proven ad_132 to ensure outcomes while testing ad_131 with optimized CTA."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2182",
+        "detail": "Confirmed 10 outcomes for ad_132."
+      },
+      {
+        "source_id": "secondary-report_1123",
+        "detail": "Ad 131 secondary failure rate 7.28% (meets limit)."
+      },
+      {
+        "source_id": "ad-limit_102",
+        "detail": "Scope 486 max spend 120 USD."
+      }
+    ],
+    "rationale": "The plan allocates the remaining $120 budget by prioritizing the proven ad_132 (10 outcomes) and providing additional funding to ad_131, which meets secondary limits and is pending primary results. This respects the $120 scope cap and the requirement to fund proven options while allowing for continued performance measurement."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [
+      "dropped ad_131/scope_486: primary result is not confirmed"
+    ],
+    "allocated_usd": 15.3,
+    "unallocated_budget_usd": 104.7,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6816,
+    "candidates_token_count": 1195,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.7,
+  "finished_at": "2026-12-13T08:17:33.238466+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

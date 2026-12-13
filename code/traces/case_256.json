@@ -1,0 +1,344 @@
+{
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:11:11.409598+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1977,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 1265,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_800",
+              "scope_801"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_86",
+                  "scope": {
+                    "scope_id": "scope_800"
+                  },
+                  "allocation_usd": 60.0
+                },
+                {
+                  "ad_variant_id": "ad_86",
+                  "scope": {
+                    "scope_id": "scope_801"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 25.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 11432,
+      "candidates_token_count": 1209,
+      "thoughts_token_count": 0,
+      "latency_ms": 5094,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_800\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_801\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 25.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_800\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.65,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_800\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_801\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep as is; the 'Start with something for your home' headline is currently driving the most efficient cost per outcome (4.08 USD) compared to the apparel-focused creative (ad_85).\",\n      \"reference\": \"Start with something for your home\",\n      \"reason\": \"This creative variant is the top performer for the primary objective while remaining well within the secondary failure rate limit.\",\n      \"source_id\": \"ad_86\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"varied\": [\n        \"creative_visual\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"offer\"\n      ],\n      \"finding\": \"ad_86 (4.08 USD) outperformed ad_85 (5.71 USD) in scope_800.\",\n      \"decision_rule\": \"Fund the highest performing creative (ad_86) in all eligible scopes where it meets the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_86\",\n      \"detail\": \"Confirmed as the top-performing campaign creative for cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"ad-limit_230\",\n      \"detail\": \"Scope 800 capacity cap of 60 USD.\"\n    },\n    {\n      \"source_id\": \"ad-limit_231\",\n      \"detail\": \"Scope 801 capacity cap of 35 USD.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full available capacity (95 USD) to ad_86 across scope_800 and scope_801, as it is the most efficient creative (4.08 USD and 7.58 USD respectively) and meets the secondary delivery failure rate limit. The remaining 25 USD of the 120 USD budget is left unallocated because no other eligible campaign ads currently meet the performance criteria or have remaining capacity in the approved scopes.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_256"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_800",
+          "scope_801"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_86",
+              "scope": {
+                "scope_id": "scope_800"
+              },
+              "allocation_usd": 60.0
+            },
+            {
+              "ad_variant_id": "ad_86",
+              "scope": {
+                "scope_id": "scope_801"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 25.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "as_of": "2026-11-18"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_256",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_86",
+        "element": "headline",
+        "proposed_change": "Keep as is; the 'Start with something for your home' headline is currently driving the most efficient cost per outcome (4.08 USD) compared to the apparel-focused creative (ad_85).",
+        "reference": "Start with something for your home",
+        "reason": "This creative variant is the top performer for the primary objective while remaining well within the secondary failure rate limit.",
+        "source_id": "ad_86"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_86"
+        ],
+        "varied": [
+          "creative_visual"
+        ],
+        "held_fixed": [
+          "audience",
+          "offer"
+        ],
+        "finding": "ad_86 (4.08 USD) outperformed ad_85 (5.71 USD) in scope_800.",
+        "decision_rule": "Fund the highest performing creative (ad_86) in all eligible scopes where it meets the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_86",
+        "detail": "Confirmed as the top-performing campaign creative for cost_per_outcome."
+      },
+      {
+        "source_id": "ad-limit_230",
+        "detail": "Scope 800 capacity cap of 60 USD."
+      },
+      {
+        "source_id": "ad-limit_231",
+        "detail": "Scope 801 capacity cap of 35 USD."
+      }
+    ],
+    "rationale": "The plan allocates the full available capacity (95 USD) to ad_86 across scope_800 and scope_801, as it is the most efficient creative (4.08 USD and 7.58 USD respectively) and meets the secondary delivery failure rate limit. The remaining 25 USD of the 120 USD budget is left unallocated because no other eligible campaign ads currently meet the performance criteria or have remaining capacity in the approved scopes."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 95.0,
+    "unallocated_budget_usd": 25.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13409,
+    "candidates_token_count": 1364,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.72,
+  "finished_at": "2026-12-13T08:11:34.132818+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

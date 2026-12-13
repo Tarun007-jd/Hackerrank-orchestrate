@@ -1,0 +1,271 @@
+{
+  "case_id": "case_554",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:41:08.465076+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1922,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 922,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_617"
+            ],
+            "ineligible_scope_ids": [
+              "scope_618"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_114",
+                  "scope": {
+                    "scope_id": "scope_617"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_113",
+              "ad_114",
+              "ad_115",
+              "ad_116",
+              "ad_179",
+              "ad_180",
+              "ad_198",
+              "ad_199"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 7887,
+      "candidates_token_count": 952,
+      "thoughts_token_count": 0,
+      "latency_ms": 2546,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_617\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_617\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.29,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_617\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain clear instructions on verifying the starter workflow before publishing.\",\n      \"reference\": \"ad_114\",\n      \"reason\": \"ad_114 achieved the lowest cost per verified outcome ($4.79) while meeting the secondary verification failure limit.\",\n      \"source_id\": \"ad_114\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_617\"\n      ],\n      \"finding\": \"ad_114 achieved a superior cost per verified outcome ($4.79 vs $7.18) while maintaining an acceptable verification failure rate of 7.0%.\",\n      \"decision_rule\": \"Allocate remaining budget to the top performing eligible ad variant.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1255\",\n      \"detail\": \"Delivery record for ad_114 on scope_617 showing confirmed primary and secondary metrics.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2632\",\n      \"detail\": \"Outcome report confirming qualifying verified first published projects for ad_114.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1324\",\n      \"detail\": \"Secondary report confirming post-publish verification failure rate of 7.0% for ad_114.\"\n    }\n  ],\n  \"rationale\": \"The entire $145 budget is allocated to ad_114 on scope_617, which delivered the best confirmed cost per outcome ($4.79) among eligible campaign variants while strictly satisfying the secondary verification failure limit of 10.0% (actual 7.0%). All remaining budget is fully deployed to maximize verified first published projects.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_554"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_617"
+        ],
+        "ineligible_scope_ids": [
+          "scope_618"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_114",
+              "scope": {
+                "scope_id": "scope_617"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "as_of": "2026-02-06"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_554",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_114",
+        "element": "ad_copy",
+        "proposed_change": "Maintain clear instructions on verifying the starter workflow before publishing.",
+        "reference": "ad_114",
+        "reason": "ad_114 achieved the lowest cost per verified outcome ($4.79) while meeting the secondary verification failure limit.",
+        "source_id": "ad_114"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1255",
+        "detail": "Delivery record for ad_114 on scope_617 showing confirmed primary and secondary metrics."
+      },
+      {
+        "source_id": "outcome-report_2632",
+        "detail": "Outcome report confirming qualifying verified first published projects for ad_114."
+      },
+      {
+        "source_id": "secondary-report_1324",
+        "detail": "Secondary report confirming post-publish verification failure rate of 7.0% for ad_114."
+      }
+    ],
+    "rationale": "The entire $145 budget is allocated to ad_114 on scope_617, which delivered the best confirmed cost per outcome ($4.79) among eligible campaign variants while strictly satisfying the secondary verification failure limit of 10.0% (actual 7.0%). All remaining budget is fully deployed to maximize verified first published projects."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9809,
+    "candidates_token_count": 1074,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.3,
+  "finished_at": "2026-12-13T08:41:33.770837+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,370 @@
+{
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "gemini-3.6-flash",
+  "started_at": "2026-12-13T08:36:12.470085+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 1970,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 131,
+      "latency_ms": 12719,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1442",
+              "scope_1443"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_41",
+                  "scope": {
+                    "scope_id": "scope_1442"
+                  },
+                  "allocation_usd": 60.0
+                },
+                {
+                  "ad_variant_id": "ad_42",
+                  "scope": {
+                    "scope_id": "scope_1443"
+                  },
+                  "allocation_usd": 90.0
+                }
+              ],
+              "unallocated_budget_usd": 10.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 12971,
+      "candidates_token_count": 2056,
+      "thoughts_token_count": 5816,
+      "latency_ms": 31031,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1442\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1443\"\n      },\n      \"allocation_usd\": 90.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1442\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.63,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_45\",\n      \"scope\": {\n        \"scope_id\": \"scope_1442\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 15.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1443\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"opening dialogue video segment\",\n      \"proposed_change\": \"Move the workflow demonstration from 00:07–00:11 to the opening 00:00–00:03 window to test if showing the feature earlier prevents viewer drop-off.\",\n      \"reference\": \"00:00–00:07\",\n      \"reason\": \" retention drops to 52.49% during the intro dialogue segment prior to showing the actual Quick Share interface interaction.\",\n      \"source_id\": \"video-segment_108\"\n    },\n    {\n      \"ad_variant_id\": \"ad_45\",\n      \"element\": \"Quick Share compatibility messaging\",\n      \"proposed_change\": \"Clarify transfer setup and performance expectations during the workflow scene to address high return rates.\",\n      \"reference\": \"00:01–00:07\",\n      \"reason\": \"Ad 45 exhibits a 15.0% return rate (exceeding the 10.0% threshold), indicating customer post-purchase dissatisfaction or mismatch.\",\n      \"source_id\": \"video-segment_114\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_42 (Standard intro with dialogue before workflow demo)\",\n        \"ad_42_variant (Workflow-first edit showing Quick Share demo at 00:00)\"\n      ],\n      \"varied\": [\n        \"Timing of feature demonstration in video sequence\"\n      ],\n      \"held_fixed\": [\n        \"Targeting scope (scope_1443)\",\n        \"Headline\",\n        \"Core offer claims\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"If the proposed workflow-first edit reduces cost_per_outcome while maintaining return_rate <= 10.0%, reallocate spend to the workflow-first edit once approved.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_606\",\n      \"detail\": \"Ad 41 spend clearance limit of $60.00 in scope_1442.\"\n    },\n    {\n      \"source_id\": \"ad-limit_607\",\n      \"detail\": \"Ad 42 spend clearance limit of $90.00 in scope_1443.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5138\",\n      \"detail\": \"Ad 41 primary cost per outcome of $4.63 in scope_1442.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2462\",\n      \"detail\": \"Ad 41 secondary return rate of 5.56% in scope_1442 (meets limit <= 10.0%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5140\",\n      \"detail\": \"Ad 42 primary cost per outcome of $6.79 in scope_1443.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2463\",\n      \"detail\": \"Ad 42 secondary return rate of 6.67% in scope_1443 (meets limit <= 10.0%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_5142\",\n      \"detail\": \"Ad 45 primary cost per outcome of $3.40 in scope_1442.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2464\",\n      \"detail\": \"Ad 45 secondary return rate of 15.0% in scope_1442 (violates limit <= 10.0%).\"\n    },\n    {\n      \"source_id\": \"video-segment_108\",\n      \"detail\": \"Retention metrics for ad_42 segment 00:01–00:07.\"\n    },\n    {\n      \"source_id\": \"scope_1442\",\n      \"detail\": \"Targeting scope for California Instagram Stories iOS.\"\n    },\n    {\n      \"source_id\": \"scope_1443\",\n      \"detail\": \"Targeting scope for Texas Instagram Stories Android.\"\n    }\n  ],\n  \"rationale\": \"The rollout allocation splits $150.00 of the $160.00 budget across the two approved market scopes: $60.00 to ad_41 in scope_1442 (California) and $90.00 to ad_42 in scope_1443 (Texas). Both funded ads meet the secondary return rate limit (5.56% and 6.67% vs <= 10.0%) and achieve cost_per_outcome of $4.63 and $6.79, respectively. ad_45 in scope_1442 achieves a lower cost_per_outcome ($3.40) but is disqualified because its return rate of 15.0% fails the client's <= 10.0% threshold (secondary-report_2464). $10.00 remains unallocated because ad_41 is capped at $60.00 (ad-limit_606) and ad_42 is capped at $90.00 (ad-limit_607), exhausting the total $150.00 spend clearance for eligible compliant placements. The proposed draft creative comparison ('would showing the exact workflow earlier change qualified orders?') is currently awaiting approval and does not affect today's spend decision. Spend today must follow established limits. Once approved, the proposed test comparing a workflow-first video edit against ad_42 can be executed to determine if earlier workflow placement improves retention and qualified conversions.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_533"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1442",
+          "scope_1443"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_41",
+              "scope": {
+                "scope_id": "scope_1442"
+              },
+              "allocation_usd": 60.0
+            },
+            {
+              "ad_variant_id": "ad_42",
+              "scope": {
+                "scope_id": "scope_1443"
+              },
+              "allocation_usd": 90.0
+            }
+          ],
+          "unallocated_budget_usd": 10.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "as_of": "2026-03-24"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_533",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "allocation_usd": 90.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_42",
+        "element": "opening dialogue video segment",
+        "proposed_change": "Move the workflow demonstration from 00:07–00:11 to the opening 00:00–00:03 window to test if showing the feature earlier prevents viewer drop-off.",
+        "reference": "00:00–00:07",
+        "reason": " retention drops to 52.49% during the intro dialogue segment prior to showing the actual Quick Share interface interaction.",
+        "source_id": "video-segment_108"
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "element": "Quick Share compatibility messaging",
+        "proposed_change": "Clarify transfer setup and performance expectations during the workflow scene to address high return rates.",
+        "reference": "00:01–00:07",
+        "reason": "Ad 45 exhibits a 15.0% return rate (exceeding the 10.0% threshold), indicating customer post-purchase dissatisfaction or mismatch.",
+        "source_id": "video-segment_114"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_42 (Standard intro with dialogue before workflow demo)",
+          "ad_42_variant (Workflow-first edit showing Quick Share demo at 00:00)"
+        ],
+        "varied": [
+          "Timing of feature demonstration in video sequence"
+        ],
+        "held_fixed": [
+          "Targeting scope (scope_1443)",
+          "Headline",
+          "Core offer claims"
+        ],
+        "finding": null,
+        "decision_rule": "If the proposed workflow-first edit reduces cost_per_outcome while maintaining return_rate <= 10.0%, reallocate spend to the workflow-first edit once approved."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_606",
+        "detail": "Ad 41 spend clearance limit of $60.00 in scope_1442."
+      },
+      {
+        "source_id": "ad-limit_607",
+        "detail": "Ad 42 spend clearance limit of $90.00 in scope_1443."
+      },
+      {
+        "source_id": "outcome-report_5138",
+        "detail": "Ad 41 primary cost per outcome of $4.63 in scope_1442."
+      },
+      {
+        "source_id": "secondary-report_2462",
+        "detail": "Ad 41 secondary return rate of 5.56% in scope_1442 (meets limit <= 10.0%)."
+      },
+      {
+        "source_id": "outcome-report_5140",
+        "detail": "Ad 42 primary cost per outcome of $6.79 in scope_1443."
+      },
+      {
+        "source_id": "secondary-report_2463",
+        "detail": "Ad 42 secondary return rate of 6.67% in scope_1443 (meets limit <= 10.0%)."
+      },
+      {
+        "source_id": "outcome-report_5142",
+        "detail": "Ad 45 primary cost per outcome of $3.40 in scope_1442."
+      },
+      {
+        "source_id": "secondary-report_2464",
+        "detail": "Ad 45 secondary return rate of 15.0% in scope_1442 (violates limit <= 10.0%)."
+      },
+      {
+        "source_id": "video-segment_108",
+        "detail": "Retention metrics for ad_42 segment 00:01–00:07."
+      },
+      {
+        "source_id": "scope_1442",
+        "detail": "Targeting scope for California Instagram Stories iOS."
+      },
+      {
+        "source_id": "scope_1443",
+        "detail": "Targeting scope for Texas Instagram Stories Android."
+      }
+    ],
+    "rationale": "The rollout allocation splits $150.00 of the $160.00 budget across the two approved market scopes: $60.00 to ad_41 in scope_1442 (California) and $90.00 to ad_42 in scope_1443 (Texas). Both funded ads meet the secondary return rate limit (5.56% and 6.67% vs <= 10.0%) and achieve cost_per_outcome of $4.63 and $6.79, respectively. ad_45 in scope_1442 achieves a lower cost_per_outcome ($3.40) but is disqualified because its return rate of 15.0% fails the client's <= 10.0% threshold (secondary-report_2464). $10.00 remains unallocated because ad_41 is capped at $60.00 (ad-limit_606) and ad_42 is capped at $90.00 (ad-limit_607), exhausting the total $150.00 spend clearance for eligible compliant placements. The proposed draft creative comparison ('would showing the exact workflow earlier change qualified orders?') is currently awaiting approval and does not affect today's spend decision. Spend today must follow established limits. Once approved, the proposed test comparing a workflow-first video edit against ad_42 can be executed to determine if earlier workflow placement improves retention and qualified conversions."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 10.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 14941,
+    "candidates_token_count": 2173,
+    "thoughts_token_count": 5947
+  },
+  "elapsed_seconds": 63.69,
+  "finished_at": "2026-12-13T08:37:16.155306+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

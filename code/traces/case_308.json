@@ -1,0 +1,279 @@
+{
+  "case_id": "case_308",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:17:03.104858+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1974,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 3578,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_482"
+            ],
+            "ineligible_scope_ids": [
+              "scope_483"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_132",
+                  "scope": {
+                    "scope_id": "scope_482"
+                  },
+                  "allocation_usd": 55.0
+                }
+              ],
+              "unallocated_budget_usd": 65.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5655,
+      "candidates_token_count": 1034,
+      "thoughts_token_count": 0,
+      "latency_ms": 4203,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"allocation_usd\": 55.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 70.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_482\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 98.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.04,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the 'Cut the bull$pend.' headline as it aligns with the high-performing creative strategy for this campaign.\",\n      \"reference\": \"Cut the bull$pend.\",\n      \"reason\": \"This creative is associated with the highest performing ad (ad_132) in terms of confirmed outcomes (98) and meets the secondary failure rate limit.\",\n      \"source_id\": \"ad_132\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"ad_id\"\n      ],\n      \"held_fixed\": [\n        \"scope_482\"\n      ],\n      \"finding\": \"ad_132 outperformed ad_131 in both primary outcomes (98 vs 70) and secondary failure rate (7.04% vs 7.92%).\",\n      \"decision_rule\": \"Select the ad with the highest confirmed outcomes that meets the secondary failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_736\",\n      \"detail\": \"Confirmed max_spend_usd for ad_132 in scope_482.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2170\",\n      \"detail\": \"Confirmed primary outcomes for ad_132.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1118\",\n      \"detail\": \"Confirmed secondary failure rate for ad_132.\"\n    }\n  ],\n  \"rationale\": \"The campaign goal is to maximize verified first sandbox publications in Texas (scope_482). Comparing the eligible ads, ad_132 yielded 98 outcomes compared to ad_131's 70. Both ads meet the secondary failure rate limit of <= 10%. Ad_132 is selected for its superior performance. The allocation of $55.0 matches the signed indivisible block price for ad_132. The remaining $65.0 of the $120.0 budget is left unallocated as no other eligible, cost-effective blocks were identified that would not violate the 'no partial blocks' rule or the budget cap.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_308"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_482"
+        ],
+        "ineligible_scope_ids": [
+          "scope_483"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_132",
+              "scope": {
+                "scope_id": "scope_482"
+              },
+              "allocation_usd": 55.0
+            }
+          ],
+          "unallocated_budget_usd": 65.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-27",
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_308",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 70.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 98.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.04,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "headline",
+        "proposed_change": "Keep the 'Cut the bull$pend.' headline as it aligns with the high-performing creative strategy for this campaign.",
+        "reference": "Cut the bull$pend.",
+        "reason": "This creative is associated with the highest performing ad (ad_132) in terms of confirmed outcomes (98) and meets the secondary failure rate limit.",
+        "source_id": "ad_132"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_132"
+        ],
+        "varied": [
+          "ad_id"
+        ],
+        "held_fixed": [
+          "scope_482"
+        ],
+        "finding": "ad_132 outperformed ad_131 in both primary outcomes (98 vs 70) and secondary failure rate (7.04% vs 7.92%).",
+        "decision_rule": "Select the ad with the highest confirmed outcomes that meets the secondary failure rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_736",
+        "detail": "Confirmed max_spend_usd for ad_132 in scope_482."
+      },
+      {
+        "source_id": "outcome-report_2170",
+        "detail": "Confirmed primary outcomes for ad_132."
+      },
+      {
+        "source_id": "secondary-report_1118",
+        "detail": "Confirmed secondary failure rate for ad_132."
+      }
+    ],
+    "rationale": "The campaign goal is to maximize verified first sandbox publications in Texas (scope_482). Comparing the eligible ads, ad_132 yielded 98 outcomes compared to ad_131's 70. Both ads meet the secondary failure rate limit of <= 10%. Ad_132 is selected for its superior performance. The allocation of $55.0 matches the signed indivisible block price for ad_132. The remaining $65.0 of the $120.0 budget is left unallocated as no other eligible, cost-effective blocks were identified that would not violate the 'no partial blocks' rule or the budget cap."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 55.0,
+    "unallocated_budget_usd": 65.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7629,
+    "candidates_token_count": 1132,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.47,
+  "finished_at": "2026-12-13T08:17:29.560494+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

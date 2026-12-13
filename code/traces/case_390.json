@@ -1,0 +1,290 @@
+{
+  "case_id": "case_390",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:03:13.406163+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1949,
+      "candidates_token_count": 130,
+      "thoughts_token_count": 0,
+      "latency_ms": 1125,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_529"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_118",
+                  "scope": {
+                    "scope_id": "scope_529"
+                  },
+                  "allocation_usd": 75.0
+                }
+              ],
+              "unallocated_budget_usd": 75.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_117",
+              "ad_118",
+              "ad_119",
+              "ad_120",
+              "ad_121",
+              "ad_122",
+              "ad_181",
+              "ad_200",
+              "ad_201"
+            ],
+            "indexed": 9,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 9398,
+      "candidates_token_count": 1206,
+      "thoughts_token_count": 0,
+      "latency_ms": 3718,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_529\"\n      },\n      \"allocation_usd\": 75.00\n    }\n  ],\n  \"unallocated_budget_usd\": 75.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"pending\",\n        \"unit\": \"USD\"\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_529\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.14\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.46\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_529\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the proven training camp storyline and runner sister angle that achieved 11 qualifying outcomes at a 7.46 USD cost per outcome.\",\n      \"reference\": \"Signed up for a 5K with my runner sister... accidentally joined training camp\",\n      \"reason\": \"Ad 118 successfully met the client requirement of at least 9 confirmed outcomes while maintaining a return rate of 8.0%, which is well below the 10.0% secondary limit.\",\n      \"source_id\": \"ad_118\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_118\",\n        \"ad_117\"\n      ],\n      \"varied\": [\n        \"creative variant and outcome maturity\"\n      ],\n      \"held_fixed\": [\n        \"scope_529\",\n        \"budget\"\n      ],\n      \"finding\": \"Ad 118 has confirmed 11 qualifying outcomes with an 8.0% return rate, whereas ad_117 is pending settlement past the decision deadline.\",\n      \"decision_rule\": \"Fund ad_118 up to its $75 cap because it satisfies the client's rule requiring at least 9 confirmed outcomes before funding unproven options.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2332\",\n      \"detail\": \"Confirms 11 qualifying outcomes for ad_118 under scope_529 with a primary cost per outcome of 7.46 USD.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1189\",\n      \"detail\": \"Confirms an eligible_soundgear_clips_return_rate of 8.0% for ad_118, meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_107\",\n      \"detail\": \"Sets the approved spending ceiling for ad_118 at 75.00 USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2333\",\n      \"detail\": \"Shows ad_117 has 0 qualifying outcomes and a pending primary status settling after the decision deadline.\"\n    }\n  ],\n  \"rationale\": \"The client requested a plan to commit the remaining $150 budget under case_390 before the 2026-07-17 deadline, requiring at least 9 confirmed outcomes before funding an unproven option. Ad_118 on scope_529 has 11 confirmed qualifying outcomes at a cost of $7.46 per outcome and a confirmed return rate of 8.0% (satisfying the <= 10.0% secondary limit). Its spending cap is $75.00. Ad_117 has only 0 qualifying outcomes with status pending and settles after the deadline, failing the proven-option requirement. Therefore, exactly $75.00 is allocated to ad_118 and the remaining $75.00 stays unallocated to adhere strictly to caps and client requirements.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_390"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_529"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_118",
+              "scope": {
+                "scope_id": "scope_529"
+              },
+              "allocation_usd": 75.0
+            }
+          ],
+          "unallocated_budget_usd": 75.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "as_of": "2026-07-14"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "indexed": 9,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_390",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_118",
+        "element": "headline",
+        "proposed_change": "Keep the proven training camp storyline and runner sister angle that achieved 11 qualifying outcomes at a 7.46 USD cost per outcome.",
+        "reference": "Signed up for a 5K with my runner sister... accidentally joined training camp",
+        "reason": "Ad 118 successfully met the client requirement of at least 9 confirmed outcomes while maintaining a return rate of 8.0%, which is well below the 10.0% secondary limit.",
+        "source_id": "ad_118"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_118",
+          "ad_117"
+        ],
+        "varied": [
+          "creative variant and outcome maturity"
+        ],
+        "held_fixed": [
+          "scope_529",
+          "budget"
+        ],
+        "finding": "Ad 118 has confirmed 11 qualifying outcomes with an 8.0% return rate, whereas ad_117 is pending settlement past the decision deadline.",
+        "decision_rule": "Fund ad_118 up to its $75 cap because it satisfies the client's rule requiring at least 9 confirmed outcomes before funding unproven options."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2332",
+        "detail": "Confirms 11 qualifying outcomes for ad_118 under scope_529 with a primary cost per outcome of 7.46 USD."
+      },
+      {
+        "source_id": "secondary-report_1189",
+        "detail": "Confirms an eligible_soundgear_clips_return_rate of 8.0% for ad_118, meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "ad-limit_107",
+        "detail": "Sets the approved spending ceiling for ad_118 at 75.00 USD."
+      },
+      {
+        "source_id": "outcome-report_2333",
+        "detail": "Shows ad_117 has 0 qualifying outcomes and a pending primary status settling after the decision deadline."
+      }
+    ],
+    "rationale": "The client requested a plan to commit the remaining $150 budget under case_390 before the 2026-07-17 deadline, requiring at least 9 confirmed outcomes before funding an unproven option. Ad_118 on scope_529 has 11 confirmed qualifying outcomes at a cost of $7.46 per outcome and a confirmed return rate of 8.0% (satisfying the <= 10.0% secondary limit). Its spending cap is $75.00. Ad_117 has only 0 qualifying outcomes with status pending and settles after the deadline, failing the proven-option requirement. Therefore, exactly $75.00 is allocated to ad_118 and the remaining $75.00 stays unallocated to adhere strictly to caps and client requirements."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 75.0,
+    "unallocated_budget_usd": 75.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11347,
+    "candidates_token_count": 1336,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.11,
+  "finished_at": "2026-12-13T08:03:35.518995+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

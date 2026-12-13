@@ -1,0 +1,335 @@
+{
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:01:08.889151+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2038,
+      "candidates_token_count": 146,
+      "thoughts_token_count": 0,
+      "latency_ms": 1218,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1263"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1264"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_205",
+                  "scope": {
+                    "scope_id": "scope_1263"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_107",
+              "ad_108",
+              "ad_109",
+              "ad_110",
+              "ad_111",
+              "ad_112",
+              "ad_177",
+              "ad_178",
+              "ad_191",
+              "ad_204",
+              "ad_205"
+            ],
+            "indexed": 11,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 18094,
+      "candidates_token_count": 1597,
+      "thoughts_token_count": 0,
+      "latency_ms": 5047,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"scope\": {\n        \"scope_id\": \"scope_1263\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_204\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.65,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1263\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.87,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1263\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"element\": \"creative_cta\",\n      \"proposed_change\": \"Test an alternative CTA label to determine incremental engagement lift on the winning rollout-ready creative.\",\n      \"reference\": \"00:24–00:25\",\n      \"reason\": \"Ad_205 demonstrated superior primary performance ($7.87 cost per test checkout versus $10.65 for ad_204) while meeting the secondary misrouting limit cleanly. A controlled A/B test varying only the CTA label will isolate further optimization potential without altering approved account clearance, audience, placement, offer, or destination.\",\n      \"source_id\": \"video-segment_584\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_376\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm 02 (ad_205) achieved 46 qualifying outcomes at a cost per outcome of $7.87 with 0% live mode misrouting (delivery_2212). Arm 01 (ad_204) achieved 34 qualifying outcomes at a cost per outcome of $10.65 with 0% live mode misrouting (delivery_2213). Both arms satisfied the secondary limit of <= 2.0%.\",\n      \"decision_rule\": \"Select the arm delivering the lower cost per outcome while meeting the secondary misrouting limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control CTA\",\n        \"Proposed Variant CTA\"\n      ],\n      \"varied\": [\n        \"creative_cta\"\n      ],\n      \"held_fixed\": [\n        \"Currently approved cue, audience, placement, offer, destination, and primary headline/video footage.\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Deploy the rollout-ready ad_205 creative and test a single CTA variation to confirm if engagement and checkout completion rates improve further.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_376\",\n      \"detail\": \"Compares ad_204 and ad_205 in scope_1263, establishing arm results, spend, and qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"delivery_2212\",\n      \"detail\": \"Records delivery performance for winning creative ad_205 in scope_1263.\"\n    },\n    {\n      \"source_id\": \"delivery_2213\",\n      \"detail\": \"Records delivery performance for baseline creative ad_204 in scope_1263.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5242\",\n      \"detail\": \"Confirms 46 qualifying test checkouts for ad_205.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5243\",\n      \"detail\": \"Confirms 34 qualifying test checkouts for ad_204.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2242\",\n      \"detail\": \"Confirms 0% live mode misrouting rate for ad_205.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2243\",\n      \"detail\": \"Confirms 0% live mode misrouting rate for ad_204.\"\n    },\n    {\n      \"source_id\": \"ad-limit_843\",\n      \"detail\": \"Specifies $140 max spend and trafficking handoff constraints for ad_205 in scope_1263.\"\n    },\n    {\n      \"source_id\": \"video-segment_584\",\n      \"detail\": \"Captures viewer retention and CTA interaction metrics during the final playback window for ad_205.\"\n    }\n  ],\n  \"rationale\": \"Ad_205 demonstrated superior efficiency with a confirmed cost per outcome of $7.87 and zero live-mode misrouting, outperforming ad_204 ($10.65). The entire $140 budget is allocated to ad_205 in scope_1263 to maximize qualifying test checkouts before the decision deadline. A controlled follow-up A/B test targeting the CTA element is proposed for the rollout-ready creative while keeping all other brand, audience, and destination parameters fixed.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_376"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1263"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1264"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_205",
+              "scope": {
+                "scope_id": "scope_1263"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-10-23",
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ],
+        "indexed": 11,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_376",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1263"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_204",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        },
+        "scope": {
+          "scope_id": "scope_1263"
+        }
+      },
+      {
+        "ad_variant_id": "ad_205",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        },
+        "scope": {
+          "scope_id": "scope_1263"
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_205",
+        "element": "creative_cta",
+        "proposed_change": "Test an alternative CTA label to determine incremental engagement lift on the winning rollout-ready creative.",
+        "reference": "00:24–00:25",
+        "reason": "Ad_205 demonstrated superior primary performance ($7.87 cost per test checkout versus $10.65 for ad_204) while meeting the secondary misrouting limit cleanly. A controlled A/B test varying only the CTA label will isolate further optimization potential without altering approved account clearance, audience, placement, offer, or destination.",
+        "source_id": "video-segment_584"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_376",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm 02 (ad_205) achieved 46 qualifying outcomes at a cost per outcome of $7.87 with 0% live mode misrouting (delivery_2212). Arm 01 (ad_204) achieved 34 qualifying outcomes at a cost per outcome of $10.65 with 0% live mode misrouting (delivery_2213). Both arms satisfied the secondary limit of <= 2.0%.",
+        "decision_rule": "Select the arm delivering the lower cost per outcome while meeting the secondary misrouting limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control CTA",
+          "Proposed Variant CTA"
+        ],
+        "varied": [
+          "creative_cta"
+        ],
+        "held_fixed": [
+          "Currently approved cue, audience, placement, offer, destination, and primary headline/video footage."
+        ],
+        "finding": null,
+        "decision_rule": "Deploy the rollout-ready ad_205 creative and test a single CTA variation to confirm if engagement and checkout completion rates improve further."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_376",
+        "detail": "Compares ad_204 and ad_205 in scope_1263, establishing arm results, spend, and qualifying outcomes."
+      },
+      {
+        "source_id": "delivery_2212",
+        "detail": "Records delivery performance for winning creative ad_205 in scope_1263."
+      },
+      {
+        "source_id": "delivery_2213",
+        "detail": "Records delivery performance for baseline creative ad_204 in scope_1263."
+      },
+      {
+        "source_id": "outcome-report_5242",
+        "detail": "Confirms 46 qualifying test checkouts for ad_205."
+      },
+      {
+        "source_id": "outcome-report_5243",
+        "detail": "Confirms 34 qualifying test checkouts for ad_204."
+      },
+      {
+        "source_id": "secondary-report_2242",
+        "detail": "Confirms 0% live mode misrouting rate for ad_205."
+      },
+      {
+        "source_id": "secondary-report_2243",
+        "detail": "Confirms 0% live mode misrouting rate for ad_204."
+      },
+      {
+        "source_id": "ad-limit_843",
+        "detail": "Specifies $140 max spend and trafficking handoff constraints for ad_205 in scope_1263."
+      },
+      {
+        "source_id": "video-segment_584",
+        "detail": "Captures viewer retention and CTA interaction metrics during the final playback window for ad_205."
+      }
+    ],
+    "rationale": "Ad_205 demonstrated superior efficiency with a confirmed cost per outcome of $7.87 and zero live-mode misrouting, outperforming ad_204 ($10.65). The entire $140 budget is allocated to ad_205 in scope_1263 to maximize qualifying test checkouts before the decision deadline. A controlled follow-up A/B test targeting the CTA element is proposed for the rollout-ready creative while keeping all other brand, audience, and destination parameters fixed."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 20132,
+    "candidates_token_count": 1743,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.74,
+  "finished_at": "2026-12-13T08:01:36.622359+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

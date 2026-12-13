@@ -1,0 +1,290 @@
+{
+  "case_id": "case_469",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:28:09.699477+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1938,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1453,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1309"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1308",
+              "scope_1310"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_37",
+                  "scope": {
+                    "scope_id": "scope_1309"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_154",
+              "ad_155",
+              "ad_214",
+              "ad_215",
+              "ad_37",
+              "ad_38",
+              "ad_39",
+              "ad_40"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6323,
+      "candidates_token_count": 973,
+      "thoughts_token_count": 0,
+      "latency_ms": 3219,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_1309\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_1309\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.31,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_1309\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.24,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep as 'Check trade-in value' to maintain alignment with the primary objective of driving trade-in estimates.\",\n      \"reference\": \"Check trade-in value\",\n      \"reason\": \"This creative is currently the best performer in the eligible scope (scope_1309) with a cost per outcome of $5.31.\",\n      \"source_id\": \"ad_37\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_37\",\n        \"ad_38\"\n      ],\n      \"varied\": [\n        \"creative_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_1309\"\n      ],\n      \"finding\": \"Ad 37 (cost_per_outcome: $5.31) outperformed Ad 38 (cost_per_outcome: $7.24) in the same scope.\",\n      \"decision_rule\": \"Allocate full budget to the lower cost-per-outcome variant.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2278\",\n      \"detail\": \"Reference delivery for campaign performance review.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4779\",\n      \"detail\": \"Outcome report for ad_37 in scope_1309.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2299\",\n      \"detail\": \"Secondary metric report for ad_37 in scope_1309.\"\n    }\n  ],\n  \"rationale\": \"Ad 37 is the most efficient performer in the eligible scope (scope_1309) with a confirmed cost per outcome of $5.31, which is significantly lower than Ad 38's $7.24. Both ads meet the secondary limit of <= 8.0% for invalid_estimate_rate. Given the budget cap of $155 for this scope, the entire budget is allocated to Ad 37 to maximize the number of completed trade-in estimates.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_469"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1309"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1308",
+          "scope_1310"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_37",
+              "scope": {
+                "scope_id": "scope_1309"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "as_of": "2026-11-08"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_469",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1309"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1309"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1309"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_37",
+        "element": "CTA label",
+        "proposed_change": "Keep as 'Check trade-in value' to maintain alignment with the primary objective of driving trade-in estimates.",
+        "reference": "Check trade-in value",
+        "reason": "This creative is currently the best performer in the eligible scope (scope_1309) with a cost per outcome of $5.31.",
+        "source_id": "ad_37"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_37",
+          "ad_38"
+        ],
+        "varied": [
+          "creative_copy"
+        ],
+        "held_fixed": [
+          "scope_1309"
+        ],
+        "finding": "Ad 37 (cost_per_outcome: $5.31) outperformed Ad 38 (cost_per_outcome: $7.24) in the same scope.",
+        "decision_rule": "Allocate full budget to the lower cost-per-outcome variant."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2278",
+        "detail": "Reference delivery for campaign performance review."
+      },
+      {
+        "source_id": "outcome-report_4779",
+        "detail": "Outcome report for ad_37 in scope_1309."
+      },
+      {
+        "source_id": "secondary-report_2299",
+        "detail": "Secondary metric report for ad_37 in scope_1309."
+      }
+    ],
+    "rationale": "Ad 37 is the most efficient performer in the eligible scope (scope_1309) with a confirmed cost per outcome of $5.31, which is significantly lower than Ad 38's $7.24. Both ads meet the secondary limit of <= 8.0% for invalid_estimate_rate. Given the budget cap of $155 for this scope, the entire budget is allocated to Ad 37 to maximize the number of completed trade-in estimates."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8261,
+    "candidates_token_count": 1091,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 20.14,
+  "finished_at": "2026-12-13T08:28:29.824656+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

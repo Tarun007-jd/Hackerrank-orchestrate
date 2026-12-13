@@ -1,0 +1,284 @@
+{
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:55:15.827935+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1937,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1218,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_377"
+            ],
+            "ineligible_scope_ids": [
+              "scope_378"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_55",
+                  "scope": {
+                    "scope_id": "scope_377"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 65.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5107,
+      "candidates_token_count": 1009,
+      "thoughts_token_count": 0,
+      "latency_ms": 2953,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 17.65,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_377\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.63,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 18.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Incorporate specific metrics or 'AI spend changed' hook similar to ad_55 to improve engagement.\",\n      \"reference\": \"Need to know which teams own your AI spend?\",\n      \"reason\": \"Ad_54 has zero qualifying outcomes in scope_377, suggesting the current copy is not driving demo requests effectively compared to ad_55.\",\n      \"source_id\": \"ad_54\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"varied\": [\n        \"headline\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"channel\"\n      ],\n      \"finding\": \"Ad_55 is currently outperforming ad_54 in primary outcomes (30 vs 0) within scope_377.\",\n      \"decision_rule\": \"Test ad_54 against ad_55 with revised copy to determine if ad_54 can achieve a positive cost_per_outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_82\",\n      \"detail\": \"Caps ad_55 spend at $65.00.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1799\",\n      \"detail\": \"Confirms zero qualifying outcomes for ad_54 in scope_377.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1797\",\n      \"detail\": \"Confirms 30 qualifying outcomes for ad_55 in scope_377.\"\n    }\n  ],\n  \"rationale\": \"Ad_55 is the only high-performing creative currently meeting the primary objective with a confirmed cost_per_outcome of $10.63. Ad_54 has zero qualifying outcomes in the target scope, triggering the account note to recommend a creative revision. I have allocated the maximum allowed $65.00 to ad_55 to maintain momentum. The remaining $65.00 is unallocated as ad_54 requires a creative refresh before further spend, and no other candidates are currently eligible for the target scope.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_119"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_377"
+        ],
+        "ineligible_scope_ids": [
+          "scope_378"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_55",
+              "scope": {
+                "scope_id": "scope_377"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 65.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-01-13",
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_119",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "headline",
+        "proposed_change": "Incorporate specific metrics or 'AI spend changed' hook similar to ad_55 to improve engagement.",
+        "reference": "Need to know which teams own your AI spend?",
+        "reason": "Ad_54 has zero qualifying outcomes in scope_377, suggesting the current copy is not driving demo requests effectively compared to ad_55.",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_54",
+          "ad_55"
+        ],
+        "varied": [
+          "headline",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "channel"
+        ],
+        "finding": "Ad_55 is currently outperforming ad_54 in primary outcomes (30 vs 0) within scope_377.",
+        "decision_rule": "Test ad_54 against ad_55 with revised copy to determine if ad_54 can achieve a positive cost_per_outcome."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_82",
+        "detail": "Caps ad_55 spend at $65.00."
+      },
+      {
+        "source_id": "outcome-report_1799",
+        "detail": "Confirms zero qualifying outcomes for ad_54 in scope_377."
+      },
+      {
+        "source_id": "outcome-report_1797",
+        "detail": "Confirms 30 qualifying outcomes for ad_55 in scope_377."
+      }
+    ],
+    "rationale": "Ad_55 is the only high-performing creative currently meeting the primary objective with a confirmed cost_per_outcome of $10.63. Ad_54 has zero qualifying outcomes in the target scope, triggering the account note to recommend a creative revision. I have allocated the maximum allowed $65.00 to ad_55 to maintain momentum. The remaining $65.00 is unallocated as ad_54 requires a creative refresh before further spend, and no other candidates are currently eligible for the target scope."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 65.0,
+    "unallocated_budget_usd": 65.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7044,
+    "candidates_token_count": 1111,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.44,
+  "finished_at": "2026-12-13T07:55:41.262868+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

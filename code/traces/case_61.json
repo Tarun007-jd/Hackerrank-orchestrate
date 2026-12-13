@@ -1,0 +1,307 @@
+{
+  "case_id": "case_61",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:32:13.178586+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1928,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 1203,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1087"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1088"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_63",
+                  "scope": {
+                    "scope_id": "scope_1087"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_164",
+              "ad_165",
+              "ad_63",
+              "ad_64",
+              "ad_65",
+              "ad_66"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 6760,
+      "candidates_token_count": 1403,
+      "thoughts_token_count": 0,
+      "latency_ms": 3891,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1087\"\n      },\n      \"allocation_usd\": 140.00\n    }\n  ],\n  \"unallocated_budget_usd\": 0.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1087\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 1.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1087\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.27,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the football season explainer copy visible (\\\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\\\") as it guides new users through the football-season first app session explainer and meets placement requirements.\",\n      \"reference\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\n      \"reason\": \"Explaining the first session plainly helps clarify app expectations and contributes to confirmed qualifying first app opens while maintaining low rejection rates.\",\n      \"source_id\": \"ad_64\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"brand\",\n        \"channel\",\n        \"scope\"\n      ],\n      \"finding\": \"Both ad_63 and ad_64 meet the secondary limit of install_eligibility_rejection_rate <= 5.0% and share the same primary cost per outcome of $8.14 in scope_1087.\",\n      \"decision_rule\": \"Fund the eligible ad variant respecting the scope allocation cap of $140.00.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1087\",\n      \"detail\": \"Eligible scope for campaign_14 in US iOS mobile Facebook feed, designated area A, with a max spend of $140.00.\"\n    },\n    {\n      \"source_id\": \"scope_1088\",\n      \"detail\": \"Ineligible scope for campaign_14 in Android OS, designated area B.\"\n    },\n    {\n      \"source_id\": \"delivery_1968\",\n      \"detail\": \"Delivery record for ad_63 in scope_1087.\"\n    },\n    {\n      \"source_id\": \"delivery_1969\",\n      \"detail\": \"Delivery record for ad_64 in scope_1087.\"\n    },\n    {\n      \"source_id\": \"delivery_1970\",\n      \"detail\": \"Delivery record for ad_164 in scope_1088.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4136\",\n      \"detail\": \"Outcome report confirming 78 qualifying outcomes for ad_63 in scope_1087 with a primary value of $8.14.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4138\",\n      \"detail\": \"Outcome report confirming 78 qualifying outcomes for ad_64 in scope_1087 with a primary value of $8.14.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2035\",\n      \"detail\": \"Secondary metric report showing install_eligibility_rejection_rate of 1.67% for ad_63, passing the <= 5.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2036\",\n      \"detail\": \"Secondary metric report showing install_eligibility_rejection_rate of 2.27% for ad_64, passing the <= 5.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $140.00 budget to ad_63 in eligible scope_1087, fully exhausting the scope max spend and matching the total client budget. Ad_63 achieves a confirmed primary cost per outcome of $8.14 and a confirmed secondary install eligibility rejection rate of 1.67%, safely below the 5.0% limit. All budget constraints, eligibility requirements, and decision rules are strictly met, leaving zero unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_61"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1087"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1088"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_63",
+              "scope": {
+                "scope_id": "scope_1087"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "as_of": "2026-09-17"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_61",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_64",
+        "element": "ad_copy",
+        "proposed_change": "Keep the football season explainer copy visible (\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\") as it guides new users through the football-season first app session explainer and meets placement requirements.",
+        "reference": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+        "reason": "Explaining the first session plainly helps clarify app expectations and contributes to confirmed qualifying first app opens while maintaining low rejection rates.",
+        "source_id": "ad_64"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63",
+          "ad_64"
+        ],
+        "varied": [
+          "ad_copy",
+          "headline"
+        ],
+        "held_fixed": [
+          "brand",
+          "channel",
+          "scope"
+        ],
+        "finding": "Both ad_63 and ad_64 meet the secondary limit of install_eligibility_rejection_rate <= 5.0% and share the same primary cost per outcome of $8.14 in scope_1087.",
+        "decision_rule": "Fund the eligible ad variant respecting the scope allocation cap of $140.00."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1087",
+        "detail": "Eligible scope for campaign_14 in US iOS mobile Facebook feed, designated area A, with a max spend of $140.00."
+      },
+      {
+        "source_id": "scope_1088",
+        "detail": "Ineligible scope for campaign_14 in Android OS, designated area B."
+      },
+      {
+        "source_id": "delivery_1968",
+        "detail": "Delivery record for ad_63 in scope_1087."
+      },
+      {
+        "source_id": "delivery_1969",
+        "detail": "Delivery record for ad_64 in scope_1087."
+      },
+      {
+        "source_id": "delivery_1970",
+        "detail": "Delivery record for ad_164 in scope_1088."
+      },
+      {
+        "source_id": "outcome-report_4136",
+        "detail": "Outcome report confirming 78 qualifying outcomes for ad_63 in scope_1087 with a primary value of $8.14."
+      },
+      {
+        "source_id": "outcome-report_4138",
+        "detail": "Outcome report confirming 78 qualifying outcomes for ad_64 in scope_1087 with a primary value of $8.14."
+      },
+      {
+        "source_id": "secondary-report_2035",
+        "detail": "Secondary metric report showing install_eligibility_rejection_rate of 1.67% for ad_63, passing the <= 5.0% limit."
+      },
+      {
+        "source_id": "secondary-report_2036",
+        "detail": "Secondary metric report showing install_eligibility_rejection_rate of 2.27% for ad_64, passing the <= 5.0% limit."
+      }
+    ],
+    "rationale": "The plan allocates the full $140.00 budget to ad_63 in eligible scope_1087, fully exhausting the scope max spend and matching the total client budget. Ad_63 achieves a confirmed primary cost per outcome of $8.14 and a confirmed secondary install eligibility rejection rate of 1.67%, safely below the 5.0% limit. All budget constraints, eligibility requirements, and decision rules are strictly met, leaving zero unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8688,
+    "candidates_token_count": 1504,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.8,
+  "finished_at": "2026-12-13T06:32:38.973610+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

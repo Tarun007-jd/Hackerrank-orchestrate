@@ -1,0 +1,288 @@
+{
+  "case_id": "case_74",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:33:52.525017+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1940,
+      "candidates_token_count": 113,
+      "thoughts_token_count": 0,
+      "latency_ms": 5344,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_352"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_127",
+                  "scope": {
+                    "scope_id": "scope_352"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5120,
+      "candidates_token_count": 1153,
+      "thoughts_token_count": 0,
+      "latency_ms": 3516,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.53\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"featured_bar_substitution_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.27\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.97\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"featured_bar_substitution_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.11\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain the clear callout for the Affogato and Salted Caramel Creme Bars with grocery availability.\",\n      \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\",\n      \"reason\": \"Ad ad_127 has proven performance with 22 confirmed outcomes and a low cost per outcome of $3.53 while meeting the substitution rate limit.\",\n      \"source_id\": \"ad_127\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"varied\": [\n        \"creative format / copy length\"\n      ],\n      \"held_fixed\": [\n        \"scope_352\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_127 achieved a lower cost per outcome ($3.53 vs $5.97) and exceeded the 11 confirmed outcome threshold.\",\n      \"decision_rule\": \"Allocate the full budget to ad_127 since it satisfies all performance and client criteria.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirmed outcome report for ad_127 showing 22 qualifying outcomes and $3.53 cost per outcome.\",\n      \"source_id\": \"outcome-report_1708\"\n    },\n    {\n      \"detail\": \"Secondary report for ad_127 showing a 7.27% substitution rate, meeting the <= 10% limit.\",\n      \"source_id\": \"secondary-report_917\"\n    },\n    {\n      \"detail\": \"Confirmed outcome report for ad_128 showing 13 qualifying outcomes and $5.97 cost per outcome.\",\n      \"source_id\": \"outcome-report_1706\"\n    },\n    {\n      \"detail\": \"Secondary report for ad_128 showing an 8.11% substitution rate, meeting the <= 10% limit.\",\n      \"source_id\": \"secondary-report_918\"\n    },\n    {\n      \"detail\": \"Ad limit for ad_128 capping spend at $80.\",\n      \"source_id\": \"ad-limit_74\"\n    }\n  ],\n  \"rationale\": \"The entire $160 budget is allocated to ad_127 in scope_352 because it is a proven option with 22 confirmed outcomes (exceeding the client requirement of at least 11 confirmed outcomes), an efficient cost per outcome of $3.53, and a compliant secondary substitution rate of 7.27%. Although ad_128 also meets criteria, its spend is capped at $80 and its cost per outcome is higher ($5.97), making ad_127 the optimal choice to maximize retained orders before the booking deadline.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_74"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_352"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_127",
+              "scope": {
+                "scope_id": "scope_352"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-05",
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_74",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_127",
+        "element": "ad_copy",
+        "proposed_change": "Maintain the clear callout for the Affogato and Salted Caramel Creme Bars with grocery availability.",
+        "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.",
+        "reason": "Ad ad_127 has proven performance with 22 confirmed outcomes and a low cost per outcome of $3.53 while meeting the substitution rate limit.",
+        "source_id": "ad_127"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_127",
+          "ad_128"
+        ],
+        "varied": [
+          "creative format / copy length"
+        ],
+        "held_fixed": [
+          "scope_352",
+          "budget"
+        ],
+        "finding": "ad_127 achieved a lower cost per outcome ($3.53 vs $5.97) and exceeded the 11 confirmed outcome threshold.",
+        "decision_rule": "Allocate the full budget to ad_127 since it satisfies all performance and client criteria."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Confirmed outcome report for ad_127 showing 22 qualifying outcomes and $3.53 cost per outcome.",
+        "source_id": "outcome-report_1708"
+      },
+      {
+        "detail": "Secondary report for ad_127 showing a 7.27% substitution rate, meeting the <= 10% limit.",
+        "source_id": "secondary-report_917"
+      },
+      {
+        "detail": "Confirmed outcome report for ad_128 showing 13 qualifying outcomes and $5.97 cost per outcome.",
+        "source_id": "outcome-report_1706"
+      },
+      {
+        "detail": "Secondary report for ad_128 showing an 8.11% substitution rate, meeting the <= 10% limit.",
+        "source_id": "secondary-report_918"
+      },
+      {
+        "detail": "Ad limit for ad_128 capping spend at $80.",
+        "source_id": "ad-limit_74"
+      }
+    ],
+    "rationale": "The entire $160 budget is allocated to ad_127 in scope_352 because it is a proven option with 22 confirmed outcomes (exceeding the client requirement of at least 11 confirmed outcomes), an efficient cost per outcome of $3.53, and a compliant secondary substitution rate of 7.27%. Although ad_128 also meets criteria, its spend is capped at $80 and its cost per outcome is higher ($5.97), making ad_127 the optimal choice to maximize retained orders before the booking deadline."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7060,
+    "candidates_token_count": 1266,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.83,
+  "finished_at": "2026-12-13T06:34:17.351570+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,284 @@
+{
+  "case_id": "case_282",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:13:45.632008+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2003,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 5031,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_471"
+            ],
+            "ineligible_scope_ids": [
+              "scope_472"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_33",
+                  "scope": {
+                    "scope_id": "scope_471"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_153",
+              "ad_32",
+              "ad_33",
+              "ad_34",
+              "ad_35",
+              "ad_36"
+            ],
+            "indexed": 6,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8535,
+      "candidates_token_count": 973,
+      "thoughts_token_count": 0,
+      "latency_ms": 4515,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_471\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_471\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -904.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_471\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -904.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the specific product headline 'Stack Leatherette case' as it provides clear context for the product.\",\n      \"reference\": \"Stack Leatherette case\",\n      \"reason\": \"The headline clearly identifies the product, which is essential for conversion in this category.\",\n      \"source_id\": \"ad_34\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"varied\": [\n        \"creative_copy\",\n        \"visual_asset\"\n      ],\n      \"held_fixed\": [\n        \"scope_471\",\n        \"budget\"\n      ],\n      \"finding\": \"Both ads show similar historical net value performance, but ad_34 has a lower return rate (7.25% vs 7.63%).\",\n      \"decision_rule\": \"Select the ad with the lower return rate to maximize retained net value.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_748\",\n      \"detail\": \"Provides the $9.40 contribution per order for ad_34.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1101\",\n      \"detail\": \"Confirms ad_34 return rate of 7.25%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2132\",\n      \"detail\": \"Provides historical outcomes for ad_34.\"\n    }\n  ],\n  \"rationale\": \"Ad_34 is selected because it demonstrates a lower return rate (7.25%) compared to ad_33 (7.63%), both of which are well within the 10% limit. Using the provided contribution of $9.40 per order, subtracting the $0.65 incentive, and applying the historical performance, ad_34 offers the strongest potential net contribution among the eligible options. The full budget of $150 is allocated to ad_34 to maximize the impact of this higher-performing creative.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_282"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_471"
+        ],
+        "ineligible_scope_ids": [
+          "scope_472"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_33",
+              "scope": {
+                "scope_id": "scope_471"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "as_of": "2026-05-15"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "indexed": 6,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_282",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_471"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_471"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -904.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_471"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -904.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_34",
+        "element": "headline",
+        "proposed_change": "Keep the specific product headline 'Stack Leatherette case' as it provides clear context for the product.",
+        "reference": "Stack Leatherette case",
+        "reason": "The headline clearly identifies the product, which is essential for conversion in this category.",
+        "source_id": "ad_34"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_33",
+          "ad_34"
+        ],
+        "varied": [
+          "creative_copy",
+          "visual_asset"
+        ],
+        "held_fixed": [
+          "scope_471",
+          "budget"
+        ],
+        "finding": "Both ads show similar historical net value performance, but ad_34 has a lower return rate (7.25% vs 7.63%).",
+        "decision_rule": "Select the ad with the lower return rate to maximize retained net value."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_748",
+        "detail": "Provides the $9.40 contribution per order for ad_34."
+      },
+      {
+        "source_id": "secondary-report_1101",
+        "detail": "Confirms ad_34 return rate of 7.25%."
+      },
+      {
+        "source_id": "outcome-report_2132",
+        "detail": "Provides historical outcomes for ad_34."
+      }
+    ],
+    "rationale": "Ad_34 is selected because it demonstrates a lower return rate (7.25%) compared to ad_33 (7.63%), both of which are well within the 10% limit. Using the provided contribution of $9.40 per order, subtracting the $0.65 incentive, and applying the historical performance, ad_34 offers the strongest potential net contribution among the eligible options. The full budget of $150 is allocated to ad_34 to maximize the impact of this higher-performing creative."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10538,
+    "candidates_token_count": 1074,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.73,
+  "finished_at": "2026-12-13T08:14:12.360158+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

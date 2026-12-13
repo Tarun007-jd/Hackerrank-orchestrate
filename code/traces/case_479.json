@@ -1,0 +1,299 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:29:03.626737+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1935,
+      "candidates_token_count": 130,
+      "thoughts_token_count": 0,
+      "latency_ms": 1406,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_227"
+            ],
+            "ineligible_scope_ids": [
+              "scope_228"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_181",
+                  "scope": {
+                    "scope_id": "scope_227"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_117",
+              "ad_118",
+              "ad_119",
+              "ad_120",
+              "ad_121",
+              "ad_122",
+              "ad_181",
+              "ad_200",
+              "ad_201"
+            ],
+            "indexed": 9,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 12471,
+      "candidates_token_count": 1098,
+      "thoughts_token_count": 0,
+      "latency_ms": 10078,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_181\",\n      \"scope\": {\n        \"scope_id\": \"scope_227\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_227\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 9.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_181\",\n      \"scope\": {\n        \"scope_id\": \"scope_227\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.87,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 8.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_181\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Keep the current caption opening: “See how the clip sits around your ear before choosing a pair.”\",\n      \"reference\": \"N/A\",\n      \"reason\": \"The A/B test (ab-test_479) confirmed that this specific creative edit (Arm B) significantly outperformed the control (Arm A) in cost_per_outcome ($5.87 vs $10.28) while maintaining a return rate below the 10% limit.\",\n      \"source_id\": \"ad_181\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_479\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_181) achieved a lower cost_per_outcome ($5.87) compared to Arm A (ad_117, $10.28) while both met the secondary return rate limit.\",\n      \"decision_rule\": \"Select the arm with the lowest cost_per_outcome that meets the secondary return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_479\",\n      \"detail\": \"A/B test comparing caption copy variations in California.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1408\",\n      \"detail\": \"Confirmed primary outcome data for ad_181.\"\n    },\n    {\n      \"source_id\": \"secondary-report_771\",\n      \"detail\": \"Confirmed secondary return rate data for ad_181.\"\n    }\n  ],\n  \"rationale\": \"The A/B test (ab-test_479) provides clear evidence that the creative edit in ad_181 is superior to the control (ad_117) for the California scope (scope_227). Ad_181 achieved a cost_per_outcome of $5.87, well below the control's $10.28, and maintained a return rate of 8.74%, which is within the 10% limit. Therefore, the full $150 budget is allocated to ad_181 to maximize performance.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_479"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_227"
+        ],
+        "ineligible_scope_ids": [
+          "scope_228"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_181",
+              "scope": {
+                "scope_id": "scope_227"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "as_of": "2026-07-17"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "indexed": 9,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_479",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_181",
+        "element": "caption",
+        "proposed_change": "Keep the current caption opening: “See how the clip sits around your ear before choosing a pair.”",
+        "reference": "N/A",
+        "reason": "The A/B test (ab-test_479) confirmed that this specific creative edit (Arm B) significantly outperformed the control (Arm A) in cost_per_outcome ($5.87 vs $10.28) while maintaining a return rate below the 10% limit.",
+        "source_id": "ad_181"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_479",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_181) achieved a lower cost_per_outcome ($5.87) compared to Arm A (ad_117, $10.28) while both met the secondary return rate limit.",
+        "decision_rule": "Select the arm with the lowest cost_per_outcome that meets the secondary return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_479",
+        "detail": "A/B test comparing caption copy variations in California."
+      },
+      {
+        "source_id": "outcome-report_1408",
+        "detail": "Confirmed primary outcome data for ad_181."
+      },
+      {
+        "source_id": "secondary-report_771",
+        "detail": "Confirmed secondary return rate data for ad_181."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_479) provides clear evidence that the creative edit in ad_181 is superior to the control (ad_117) for the California scope (scope_227). Ad_181 achieved a cost_per_outcome of $5.87, well below the control's $10.28, and maintained a return rate of 8.74%, which is within the 10% limit. Therefore, the full $150 budget is allocated to ad_181 to maximize performance."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 14406,
+    "candidates_token_count": 1228,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 33.22,
+  "finished_at": "2026-12-13T08:29:36.839814+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

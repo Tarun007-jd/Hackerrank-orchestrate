@@ -1,0 +1,290 @@
+{
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:40:43.532292+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1942,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 890,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_613"
+            ],
+            "ineligible_scope_ids": [
+              "scope_614"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_136",
+                  "scope": {
+                    "scope_id": "scope_613"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_135",
+              "ad_136",
+              "ad_137",
+              "ad_138",
+              "ad_185",
+              "ad_186",
+              "ad_206",
+              "ad_207"
+            ],
+            "indexed": 8,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 9070,
+      "candidates_token_count": 1046,
+      "thoughts_token_count": 0,
+      "latency_ms": 3000,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_613\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_613\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 13.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_613\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.03,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"spoken audio and headline\",\n      \"proposed_change\": \"Maintain the focus on starter repository tests and working demos to keep failure rates below the 12% cap.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"ad_136 meets the secondary limit (10% test failure rate) and successfully converts developers within scope_613.\",\n      \"source_id\": \"ad_136\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_135\",\n        \"ad_136\"\n      ],\n      \"varied\": [\n        \"ad copy\",\n        \"creative structure\"\n      ],\n      \"held_fixed\": [\n        \"scope_613\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_135 achieved a lower cost per outcome ($4.66 vs $6.03) but failed the secondary test failure rate limit (13% > 12%). ad_136 successfully met the secondary limit (10%) while remaining compliant with the campaign rules.\",\n      \"decision_rule\": \"Fund only ads that satisfy both the primary objective and the strict secondary failure rate limit of <= 12%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1249\",\n      \"detail\": \"Represents the delivery record for ad_136 under scope_613.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1318\",\n      \"detail\": \"Confirms ad_136 first exercise test failure rate is 10%, meeting the <=12% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1317\",\n      \"detail\": \"Confirms ad_135 test failure rate is 13%, violating the secondary limit.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $125.0 is allocated entirely to ad_136 in scope_613. While ad_135 has a slightly lower cost per outcome, it fails the secondary limit for first exercise test failure rate (13% vs the 12% cap). ad_136 fully complies with the secondary limit (10%) and represents the only eligible, compliant creative available for funding within the active scope.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_551"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_613"
+        ],
+        "ineligible_scope_ids": [
+          "scope_614"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_136",
+              "scope": {
+                "scope_id": "scope_613"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-10-10",
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "indexed": 8,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_551",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 13.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_136",
+        "element": "spoken audio and headline",
+        "proposed_change": "Maintain the focus on starter repository tests and working demos to keep failure rates below the 12% cap.",
+        "reference": "00:00–00:03",
+        "reason": "ad_136 meets the secondary limit (10% test failure rate) and successfully converts developers within scope_613.",
+        "source_id": "ad_136"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_135",
+          "ad_136"
+        ],
+        "varied": [
+          "ad copy",
+          "creative structure"
+        ],
+        "held_fixed": [
+          "scope_613",
+          "budget"
+        ],
+        "finding": "ad_135 achieved a lower cost per outcome ($4.66 vs $6.03) but failed the secondary test failure rate limit (13% > 12%). ad_136 successfully met the secondary limit (10%) while remaining compliant with the campaign rules.",
+        "decision_rule": "Fund only ads that satisfy both the primary objective and the strict secondary failure rate limit of <= 12%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1249",
+        "detail": "Represents the delivery record for ad_136 under scope_613."
+      },
+      {
+        "source_id": "secondary-report_1318",
+        "detail": "Confirms ad_136 first exercise test failure rate is 10%, meeting the <=12% limit."
+      },
+      {
+        "source_id": "secondary-report_1317",
+        "detail": "Confirms ad_135 test failure rate is 13%, violating the secondary limit."
+      }
+    ],
+    "rationale": "The total budget of $125.0 is allocated entirely to ad_136 in scope_613. While ad_135 has a slightly lower cost per outcome, it fails the secondary limit for first exercise test failure rate (13% vs the 12% cap). ad_136 fully complies with the secondary limit (10%) and represents the only eligible, compliant creative available for funding within the active scope."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11012,
+    "candidates_token_count": 1168,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.92,
+  "finished_at": "2026-12-13T08:41:08.456796+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

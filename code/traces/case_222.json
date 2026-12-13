@@ -1,0 +1,287 @@
+{
+  "case_id": "case_222",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:06:55.419862+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1902,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 953,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_171"
+            ],
+            "ineligible_scope_ids": [
+              "scope_172"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_159",
+                  "scope": {
+                    "scope_id": "scope_171"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_159",
+              "ad_50",
+              "ad_51",
+              "ad_52",
+              "ad_53"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8975,
+      "candidates_token_count": 1076,
+      "thoughts_token_count": 0,
+      "latency_ms": 3406,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_171\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_171\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 2845.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": null\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_171\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1441.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Keep the added opening line about checking delivery dates; it is the key differentiator in the treatment arm.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"The treatment arm (ad_159) showed higher net value performance in the A/B test compared to the control (ad_50).\",\n      \"source_id\": \"ad_159\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_222\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption\",\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_159) achieved higher net value (2845.38 USD) than Arm A (ad_50, 1441.38 USD) with a lower cost per outcome (5.38 vs 8.84).\",\n      \"decision_rule\": \"Prioritize the treatment creative (ad_159) for future flights if secondary metrics confirm compliance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_222\",\n      \"detail\": \"A/B test comparing control (ad_50) and treatment (ad_159) in Northeast.\"\n    },\n    {\n      \"source_id\": \"secondary-report_681\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_50 (7.14%) meets the 8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_682\",\n      \"detail\": \"Pending late gift delivery rate for ad_159; requires caution.\"\n    }\n  ],\n  \"rationale\": \"The treatment ad (ad_159) demonstrated superior primary performance (net value) in the A/B test. However, its secondary metric (late_gift_delivery_rate) is still pending. To ensure compliance with the 8% limit, I am allocating the budget to the confirmed-safe ad_50 for the current flight while recommending the team proceed with the treatment creative (ad_159) for the next flight, provided the pending secondary metric settles within the limit.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_222"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_171"
+        ],
+        "ineligible_scope_ids": [
+          "scope_172"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_159",
+              "scope": {
+                "scope_id": "scope_171"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "as_of": "2026-12-19"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_222",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 2845.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 1441.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_159",
+        "element": "caption",
+        "proposed_change": "Keep the added opening line about checking delivery dates; it is the key differentiator in the treatment arm.",
+        "reference": "00:00–00:01",
+        "reason": "The treatment arm (ad_159) showed higher net value performance in the A/B test compared to the control (ad_50).",
+        "source_id": "ad_159"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_159) achieved higher net value (2845.38 USD) than Arm A (ad_50, 1441.38 USD) with a lower cost per outcome (5.38 vs 8.84).",
+        "decision_rule": "Prioritize the treatment creative (ad_159) for future flights if secondary metrics confirm compliance."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_222",
+        "detail": "A/B test comparing control (ad_50) and treatment (ad_159) in Northeast."
+      },
+      {
+        "source_id": "secondary-report_681",
+        "detail": "Confirmed late gift delivery rate for ad_50 (7.14%) meets the 8% limit."
+      },
+      {
+        "source_id": "secondary-report_682",
+        "detail": "Pending late gift delivery rate for ad_159; requires caution."
+      }
+    ],
+    "rationale": "The treatment ad (ad_159) demonstrated superior primary performance (net value) in the A/B test. However, its secondary metric (late_gift_delivery_rate) is still pending. To ensure compliance with the 8% limit, I am allocating the budget to the confirmed-safe ad_50 for the current flight while recommending the team proceed with the treatment creative (ad_159) for the next flight, provided the pending secondary metric settles within the limit."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10877,
+    "candidates_token_count": 1170,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.19,
+  "finished_at": "2026-12-13T08:07:21.607670+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

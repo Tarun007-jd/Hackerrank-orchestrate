@@ -1,0 +1,288 @@
+{
+  "case_id": "case_307",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:16:47.683112+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1993,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 2360,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_480"
+            ],
+            "ineligible_scope_ids": [
+              "scope_481"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_41",
+                  "scope": {
+                    "scope_id": "scope_480"
+                  },
+                  "allocation_usd": 75.0
+                }
+              ],
+              "unallocated_budget_usd": 85.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 14031,
+      "candidates_token_count": 1002,
+      "thoughts_token_count": 0,
+      "latency_ms": 3375,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_480\"\n      },\n      \"allocation_usd\": 75.0\n    }\n  ],\n  \"unallocated_budget_usd\": 85.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_480\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 190.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_480\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 130.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"opening therapist scene\",\n      \"proposed_change\": \"Keep the opening therapist scene as it establishes the core messaging concern effectively.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"The opening segment effectively addresses the 'green bubble' anxiety, which is central to the campaign's messaging strategy.\",\n      \"source_id\": \"video-segment_109\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_41\",\n        \"ad_42\"\n      ],\n      \"varied\": [\n        \"creative_focus\"\n      ],\n      \"held_fixed\": [\n        \"scope_480\"\n      ],\n      \"finding\": \"Ad 41 (RCS Messaging) delivered 190 outcomes vs Ad 42 (Quick Share) at 130 outcomes. Both meet the secondary return rate limit.\",\n      \"decision_rule\": \"Select the ad with the highest confirmed outcomes within the budget constraint.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_716\",\n      \"detail\": \"Confirmed $75 signed booking for ad_41 in scope_480.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2161\",\n      \"detail\": \"Confirmed 190 outcomes for ad_41 in scope_480.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1114\",\n      \"detail\": \"Confirmed 7.63% return rate for ad_41, meeting the 10% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 41 was selected because it delivered a higher number of confirmed outcomes (190) compared to Ad 42 (130) while remaining well within the secondary return rate limit of 10%. The $75 block for ad_41 was fully funded as it is an indivisible signed booking. The remaining $85 of the $160 budget is unallocated because no other eligible, high-performing blocks were available to be fully funded without exceeding the total budget or violating the 'no partial blocks' rule.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_307"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_480"
+        ],
+        "ineligible_scope_ids": [
+          "scope_481"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_41",
+              "scope": {
+                "scope_id": "scope_480"
+              },
+              "allocation_usd": 75.0
+            }
+          ],
+          "unallocated_budget_usd": 85.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "as_of": "2026-03-26"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_307",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 85.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 190.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 130.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "opening therapist scene",
+        "proposed_change": "Keep the opening therapist scene as it establishes the core messaging concern effectively.",
+        "reference": "00:00–00:03",
+        "reason": "The opening segment effectively addresses the 'green bubble' anxiety, which is central to the campaign's messaging strategy.",
+        "source_id": "video-segment_109"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41",
+          "ad_42"
+        ],
+        "varied": [
+          "creative_focus"
+        ],
+        "held_fixed": [
+          "scope_480"
+        ],
+        "finding": "Ad 41 (RCS Messaging) delivered 190 outcomes vs Ad 42 (Quick Share) at 130 outcomes. Both meet the secondary return rate limit.",
+        "decision_rule": "Select the ad with the highest confirmed outcomes within the budget constraint."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_716",
+        "detail": "Confirmed $75 signed booking for ad_41 in scope_480."
+      },
+      {
+        "source_id": "outcome-report_2161",
+        "detail": "Confirmed 190 outcomes for ad_41 in scope_480."
+      },
+      {
+        "source_id": "secondary-report_1114",
+        "detail": "Confirmed 7.63% return rate for ad_41, meeting the 10% limit."
+      }
+    ],
+    "rationale": "Ad 41 was selected because it delivered a higher number of confirmed outcomes (190) compared to Ad 42 (130) while remaining well within the secondary return rate limit of 10%. The $75 block for ad_41 was fully funded as it is an indivisible signed booking. The remaining $85 of the $160 budget is unallocated because no other eligible, high-performing blocks were available to be fully funded without exceeding the total budget or violating the 'no partial blocks' rule."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 75.0,
+    "unallocated_budget_usd": 85.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16024,
+    "candidates_token_count": 1119,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.84,
+  "finished_at": "2026-12-13T08:17:11.533930+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

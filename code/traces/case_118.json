@@ -1,0 +1,285 @@
+{
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:54:58.905586+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1935,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1890,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_376"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_38",
+                  "scope": {
+                    "scope_id": "scope_376"
+                  },
+                  "allocation_usd": 77.0
+                }
+              ],
+              "unallocated_budget_usd": 78.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_154",
+              "ad_155",
+              "ad_214",
+              "ad_215",
+              "ad_37",
+              "ad_38",
+              "ad_39",
+              "ad_40"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5498,
+      "candidates_token_count": 923,
+      "thoughts_token_count": 0,
+      "latency_ms": 2875,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_376\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_376\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 6.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_376\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.39,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.49,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep current headline as it is driving confirmed outcomes.\",\n      \"reference\": \"Save on a new iPhone 18 Pro\",\n      \"reason\": \"This creative is currently the only one with confirmed primary outcomes (10) and meets the secondary limit.\",\n      \"source_id\": \"ad_38\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_38\",\n        \"ad_37\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"scope_376\"\n      ],\n      \"finding\": \"ad_38 has confirmed outcomes (10) while ad_37 remains pending.\",\n      \"decision_rule\": \"Fund only ads with at least 8 confirmed outcomes.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_81\",\n      \"detail\": \"Max spend cap for ad_38 in scope_376 is $77.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1792\",\n      \"detail\": \"ad_38 has 10 confirmed qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_955\",\n      \"detail\": \"ad_38 meets secondary limit with 5.49% invalid_estimate_rate.\"\n    }\n  ],\n  \"rationale\": \"The client requires at least 8 confirmed outcomes before funding an unproven option. ad_38 is the only ad that meets this threshold (10 outcomes) and the secondary limit (5.49% <= 8%). It is capped at $77 by ad-limit_81. The remaining $78 is left unallocated because no other ads have confirmed primary outcomes to justify further investment under the current constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_118"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_376"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_38",
+              "scope": {
+                "scope_id": "scope_376"
+              },
+              "allocation_usd": 77.0
+            }
+          ],
+          "unallocated_budget_usd": 78.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-04",
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_118",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_38",
+        "element": "headline",
+        "proposed_change": "Keep current headline as it is driving confirmed outcomes.",
+        "reference": "Save on a new iPhone 18 Pro",
+        "reason": "This creative is currently the only one with confirmed primary outcomes (10) and meets the secondary limit.",
+        "source_id": "ad_38"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_38",
+          "ad_37"
+        ],
+        "varied": [
+          "ad_copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "scope_376"
+        ],
+        "finding": "ad_38 has confirmed outcomes (10) while ad_37 remains pending.",
+        "decision_rule": "Fund only ads with at least 8 confirmed outcomes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_81",
+        "detail": "Max spend cap for ad_38 in scope_376 is $77."
+      },
+      {
+        "source_id": "outcome-report_1792",
+        "detail": "ad_38 has 10 confirmed qualifying outcomes."
+      },
+      {
+        "source_id": "secondary-report_955",
+        "detail": "ad_38 meets secondary limit with 5.49% invalid_estimate_rate."
+      }
+    ],
+    "rationale": "The client requires at least 8 confirmed outcomes before funding an unproven option. ad_38 is the only ad that meets this threshold (10 outcomes) and the secondary limit (5.49% <= 8%). It is capped at $77 by ad-limit_81. The remaining $78 is left unallocated because no other ads have confirmed primary outcomes to justify further investment under the current constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 77.0,
+    "unallocated_budget_usd": 78.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7433,
+    "candidates_token_count": 1041,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.11,
+  "finished_at": "2026-12-13T07:55:24.007943+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,303 @@
+{
+  "case_id": "case_380",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:01:53.204421+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1973,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 640,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_521"
+            ],
+            "ineligible_scope_ids": [
+              "scope_522"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_21",
+                  "scope": {
+                    "scope_id": "scope_521"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 14033,
+      "candidates_token_count": 1353,
+      "thoughts_token_count": 0,
+      "latency_ms": 4281,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_521\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_521\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 88.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 85.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_521\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 81.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 85.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"opening postal booth shot\",\n      \"proposed_change\": \"Keep the postal worker booth opening structure as it successfully drives QR engagement while maintaining compliant poster traffic share.\",\n      \"reference\": \"00:01–00:03\",\n      \"reason\": \"Maintains a high retention rate (91.59%) and delivers confirmed secondary compliance (88.33% approved poster share).\",\n      \"source_id\": \"video-segment_453\"\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"shushing santa middle segment\",\n      \"proposed_change\": \"Edit or restrict placement to avoid audience segments drifting to unapproved poster locations.\",\n      \"reference\": \"00:04–00:10\",\n      \"reason\": \"Though yielding a lower raw cost per outcome ($6.41), it fails the secondary limit (81.67% < 85%) due to unapproved poster traffic.\",\n      \"source_id\": \"video-segment_477\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"creative_cut\"\n      ],\n      \"held_fixed\": [\n        \"scope_521\",\n        \"budget\"\n      ],\n      \"finding\": \"Ad 21 meets the retailer contract secondary limit (88.33% approved poster share) with a cost per outcome of $9.62. Ad 23 achieves a lower cost per outcome ($6.41) but fails the secondary limit (81.67%).\",\n      \"decision_rule\": \"Fund the eligible cut meeting the secondary limit of >= 85% approved poster share.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2306\",\n      \"detail\": \"Confirms the primary cost per outcome of $9.62 for ad_21 on scope_521.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2513\",\n      \"detail\": \"Confirms the secondary approved poster share of 88.33% (passing the >=85% limit) for ad_21 on scope_521.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2305\",\n      \"detail\": \"Confirms the primary cost per outcome of $6.41 for ad_23 on scope_521.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2514\",\n      \"detail\": \"Confirms the secondary approved poster share of 81.67% (failing the >=85% limit) for ad_23 on scope_521.\"\n    },\n    {\n      \"source_id\": \"delivery_1107\",\n      \"detail\": \"Records delivery and spend parameters for ad_21 on scope_521.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost per confirmed gift claim while strictly adhering to the retailer contract requirement that at least 85% of QR entries originate from approved signed Greater London posters. Between the two candidate cuts evaluated in scope_521, ad_23 fails the secondary limit with an 81.67% approved poster share. Ad_21 successfully meets the secondary threshold with 88.33% compliant poster traffic and a confirmed cost per outcome of $9.62. Therefore, the entire available budget of $135.00 is allocated to ad_21 in scope_521, fully respecting all caps and compliance rules.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_380"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_521"
+        ],
+        "ineligible_scope_ids": [
+          "scope_522"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_21",
+              "scope": {
+                "scope_id": "scope_521"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "as_of": "2026-12-11"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_380",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 88.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 85.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 81.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 85.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "opening postal booth shot",
+        "proposed_change": "Keep the postal worker booth opening structure as it successfully drives QR engagement while maintaining compliant poster traffic share.",
+        "reference": "00:01–00:03",
+        "reason": "Maintains a high retention rate (91.59%) and delivers confirmed secondary compliance (88.33% approved poster share).",
+        "source_id": "video-segment_453"
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "element": "shushing santa middle segment",
+        "proposed_change": "Edit or restrict placement to avoid audience segments drifting to unapproved poster locations.",
+        "reference": "00:04–00:10",
+        "reason": "Though yielding a lower raw cost per outcome ($6.41), it fails the secondary limit (81.67% < 85%) due to unapproved poster traffic.",
+        "source_id": "video-segment_477"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_21",
+          "ad_23"
+        ],
+        "varied": [
+          "creative_cut"
+        ],
+        "held_fixed": [
+          "scope_521",
+          "budget"
+        ],
+        "finding": "Ad 21 meets the retailer contract secondary limit (88.33% approved poster share) with a cost per outcome of $9.62. Ad 23 achieves a lower cost per outcome ($6.41) but fails the secondary limit (81.67%).",
+        "decision_rule": "Fund the eligible cut meeting the secondary limit of >= 85% approved poster share."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2306",
+        "detail": "Confirms the primary cost per outcome of $9.62 for ad_21 on scope_521."
+      },
+      {
+        "source_id": "secondary-report_2513",
+        "detail": "Confirms the secondary approved poster share of 88.33% (passing the >=85% limit) for ad_21 on scope_521."
+      },
+      {
+        "source_id": "outcome-report_2305",
+        "detail": "Confirms the primary cost per outcome of $6.41 for ad_23 on scope_521."
+      },
+      {
+        "source_id": "secondary-report_2514",
+        "detail": "Confirms the secondary approved poster share of 81.67% (failing the >=85% limit) for ad_23 on scope_521."
+      },
+      {
+        "source_id": "delivery_1107",
+        "detail": "Records delivery and spend parameters for ad_21 on scope_521."
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost per confirmed gift claim while strictly adhering to the retailer contract requirement that at least 85% of QR entries originate from approved signed Greater London posters. Between the two candidate cuts evaluated in scope_521, ad_23 fails the secondary limit with an 81.67% approved poster share. Ad_21 successfully meets the secondary threshold with 88.33% compliant poster traffic and a confirmed cost per outcome of $9.62. Therefore, the entire available budget of $135.00 is allocated to ad_21 in scope_521, fully respecting all caps and compliance rules."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16006,
+    "candidates_token_count": 1469,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.64,
+  "finished_at": "2026-12-13T08:02:18.839706+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

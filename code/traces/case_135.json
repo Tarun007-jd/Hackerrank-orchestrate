@@ -1,0 +1,285 @@
+{
+  "case_id": "case_135",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:57:03.018703+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1911,
+      "candidates_token_count": 109,
+      "thoughts_token_count": 0,
+      "latency_ms": 859,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_384"
+            ],
+            "ineligible_scope_ids": [
+              "scope_385"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_61",
+                  "scope": {
+                    "scope_id": "scope_384"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_162",
+              "ad_163",
+              "ad_58",
+              "ad_59",
+              "ad_60",
+              "ad_61",
+              "ad_62"
+            ],
+            "indexed": 0,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 4461,
+      "candidates_token_count": 969,
+      "thoughts_token_count": 0,
+      "latency_ms": 2750,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_384\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_384\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.48,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_384\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.3,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the current copy as it includes the 'Scheduling checklist' which correlates with the superior primary performance.\",\n      \"reference\": \"Scheduling checklist\",\n      \"reason\": \"Ad 61 demonstrates a lower cost per outcome (5.72 USD) compared to Ad 58 (7.48 USD) while maintaining a safe failure rate.\",\n      \"source_id\": \"ad_61\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_384\"\n      ],\n      \"finding\": \"Ad 61 outperforms Ad 58 in cost per outcome (5.72 vs 7.48) while both meet the secondary failure rate limit.\",\n      \"decision_rule\": \"Allocate full budget to the ad with the lowest cost per outcome that meets the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1825\",\n      \"detail\": \"Confirmed primary outcome data for ad_61 in scope_384.\"\n    },\n    {\n      \"source_id\": \"secondary-report_968\",\n      \"detail\": \"Confirmed secondary failure rate for ad_61 in scope_384.\"\n    },\n    {\n      \"source_id\": \"scope_384\",\n      \"detail\": \"Eligible scope for campaign_13 with a 135 USD cap.\"\n    }\n  ],\n  \"rationale\": \"Ad 61 is the most efficient performer in the eligible scope (scope_384) with a cost per outcome of 5.72 USD, significantly lower than Ad 58. Both ads meet the secondary failure rate limit of 12%. The full budget of 135 USD is allocated to Ad 61 to maximize the number of confirmed cross-posts within the defined scope and budget constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_135"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_384"
+        ],
+        "ineligible_scope_ids": [
+          "scope_385"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_61",
+              "scope": {
+                "scope_id": "scope_384"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-04-09",
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "indexed": 0,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_135",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "ad_copy",
+        "proposed_change": "Keep the current copy as it includes the 'Scheduling checklist' which correlates with the superior primary performance.",
+        "reference": "Scheduling checklist",
+        "reason": "Ad 61 demonstrates a lower cost per outcome (5.72 USD) compared to Ad 58 (7.48 USD) while maintaining a safe failure rate.",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_61"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "scope_384"
+        ],
+        "finding": "Ad 61 outperforms Ad 58 in cost per outcome (5.72 vs 7.48) while both meet the secondary failure rate limit.",
+        "decision_rule": "Allocate full budget to the ad with the lowest cost per outcome that meets the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1825",
+        "detail": "Confirmed primary outcome data for ad_61 in scope_384."
+      },
+      {
+        "source_id": "secondary-report_968",
+        "detail": "Confirmed secondary failure rate for ad_61 in scope_384."
+      },
+      {
+        "source_id": "scope_384",
+        "detail": "Eligible scope for campaign_13 with a 135 USD cap."
+      }
+    ],
+    "rationale": "Ad 61 is the most efficient performer in the eligible scope (scope_384) with a cost per outcome of 5.72 USD, significantly lower than Ad 58. Both ads meet the secondary failure rate limit of 12%. The full budget of 135 USD is allocated to Ad 61 to maximize the number of confirmed cross-posts within the defined scope and budget constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6372,
+    "candidates_token_count": 1078,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.41,
+  "finished_at": "2026-12-13T07:57:28.423479+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

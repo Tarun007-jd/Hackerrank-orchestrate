@@ -1,0 +1,298 @@
+{
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:03:04.091436+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1962,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 859,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1361"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1362"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_13",
+                  "scope": {
+                    "scope_id": "scope_1361"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 14328,
+      "candidates_token_count": 1217,
+      "thoughts_token_count": 0,
+      "latency_ms": 3969,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_1361\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_1361\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_1361\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Incorporate a clear value breakfast bundle and specific pricing hook inspired by the peer ad's meal deal angle.\",\n      \"reference\": \"trying Dunkin's $6 Meal Deal\",\n      \"reason\": \"Peer ad ad_17 reference extract delivery_2348 demonstrates strong bundle positioning ('a bacon, egg & cheese, medium coffee, and six hash browns for $6') that can guide engagement targets for future app-linked tests.\",\n      \"source_id\": \"ad_17\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Starbucks Scheduled Pickup Ad\",\n        \"Dunkin Bundle-Inspired Engagement Ad\"\n      ],\n      \"varied\": [\n        \"Bundle messaging and bundle pricing hook\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Channel\",\n        \"Platform\",\n        \"Region\"\n      ],\n      \"finding\": \"Dunkin' reference delivery_2348 shows a confirmed cost per outcome of $6.95 for a bundled value proposition, while Starbucks ad_13 achieves a superior $4.58 cost per first fulfilled order in scope_1361.\",\n      \"decision_rule\": \"Use the Dunkin' bundle engagement target to test whether explicit combo pricing improves initial app order conversion rates without violating the 10% seven-day uninstall limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2348\",\n      \"detail\": \"Reference extract for the Dunkin' peer ad in scope_1360 showing $486.43 spend, 70 qualifying outcomes, and $6.95 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4924\",\n      \"detail\": \"Confirmed outcome report for campaign ad ad_13 in scope_1361 showing 160 qualifying first fulfilled app orders at $4.58 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2359\",\n      \"detail\": \"Confirmed secondary report for ad_13 in scope_1361 showing a 6.52% seven-day uninstall rate, satisfying the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad_17\",\n      \"detail\": \"Peer ad creative providing the '$6 Meal Deal' bundle inspiration and specific offer phrasing.\"\n    }\n  ],\n  \"rationale\": \"The entire $130.00 budget is allocated to ad_13 in eligible scope_1361 because it delivers the best confirmed cost per outcome ($4.58) while safely meeting the secondary uninstall rate limit of 6.52% (well below the 10% maximum). Ad_12 is ineligible for further funding in scope_1361 due to the campaign allocation caps, and scope_1362 is ineligible. Unallocated budget remains at $0.00. Using Dunkin' reference extract delivery_2348 ($6.95 CPA), we establish an engagement benchmark and recommend incorporating a bundled value proposition into future creative testing.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_601"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1361"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1362"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_13",
+              "scope": {
+                "scope_id": "scope_1361"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-06",
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_601",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "headline",
+        "proposed_change": "Incorporate a clear value breakfast bundle and specific pricing hook inspired by the peer ad's meal deal angle.",
+        "reference": "trying Dunkin's $6 Meal Deal",
+        "reason": "Peer ad ad_17 reference extract delivery_2348 demonstrates strong bundle positioning ('a bacon, egg & cheese, medium coffee, and six hash browns for $6') that can guide engagement targets for future app-linked tests.",
+        "source_id": "ad_17"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Starbucks Scheduled Pickup Ad",
+          "Dunkin Bundle-Inspired Engagement Ad"
+        ],
+        "varied": [
+          "Bundle messaging and bundle pricing hook"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Channel",
+          "Platform",
+          "Region"
+        ],
+        "finding": "Dunkin' reference delivery_2348 shows a confirmed cost per outcome of $6.95 for a bundled value proposition, while Starbucks ad_13 achieves a superior $4.58 cost per first fulfilled order in scope_1361.",
+        "decision_rule": "Use the Dunkin' bundle engagement target to test whether explicit combo pricing improves initial app order conversion rates without violating the 10% seven-day uninstall limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2348",
+        "detail": "Reference extract for the Dunkin' peer ad in scope_1360 showing $486.43 spend, 70 qualifying outcomes, and $6.95 cost per outcome."
+      },
+      {
+        "source_id": "outcome-report_4924",
+        "detail": "Confirmed outcome report for campaign ad ad_13 in scope_1361 showing 160 qualifying first fulfilled app orders at $4.58 cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_2359",
+        "detail": "Confirmed secondary report for ad_13 in scope_1361 showing a 6.52% seven-day uninstall rate, satisfying the <= 10.0% limit."
+      },
+      {
+        "source_id": "ad_17",
+        "detail": "Peer ad creative providing the '$6 Meal Deal' bundle inspiration and specific offer phrasing."
+      }
+    ],
+    "rationale": "The entire $130.00 budget is allocated to ad_13 in eligible scope_1361 because it delivers the best confirmed cost per outcome ($4.58) while safely meeting the secondary uninstall rate limit of 6.52% (well below the 10% maximum). Ad_12 is ineligible for further funding in scope_1361 due to the campaign allocation caps, and scope_1362 is ineligible. Unallocated budget remains at $0.00. Using Dunkin' reference extract delivery_2348 ($6.95 CPA), we establish an engagement benchmark and recommend incorporating a bundled value proposition into future creative testing."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16290,
+    "candidates_token_count": 1341,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 17.81,
+  "finished_at": "2026-12-13T09:03:21.895202+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

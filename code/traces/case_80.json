@@ -1,0 +1,306 @@
+{
+  "case_id": "case_80",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:34:39.320884+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1949,
+      "candidates_token_count": 145,
+      "thoughts_token_count": 0,
+      "latency_ms": 703,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_221"
+            ],
+            "ineligible_scope_ids": [
+              "scope_222"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_178",
+                  "scope": {
+                    "scope_id": "scope_221"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_107",
+              "ad_108",
+              "ad_109",
+              "ad_110",
+              "ad_111",
+              "ad_112",
+              "ad_177",
+              "ad_178",
+              "ad_191",
+              "ad_204",
+              "ad_205"
+            ],
+            "indexed": 11,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 16594,
+      "candidates_token_count": 1214,
+      "thoughts_token_count": 0,
+      "latency_ms": 4562,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"scope\": {\n        \"scope_id\": \"scope_221\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 8.81\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_221\"\n      },\n      \"secondary\": {\n        \"limit\": 2,\n        \"meets_limit\": true,\n        \"name\": \"live_mode_misrouting_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 0.99\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.4\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_221\"\n      },\n      \"secondary\": {\n        \"limit\": 2,\n        \"meets_limit\": true,\n        \"name\": \"live_mode_misrouting_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 0.95\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep the CTA label as 'Learn More' since A/B test ab-test_80 demonstrated it achieved a significantly lower cost per outcome ($4.40 vs $8.81 for 'Sign Up') while remaining safely within the live-mode misrouting limit (0.95% <= 2.0%).\",\n      \"reference\": \"00:00–00:45\",\n      \"reason\": \"Arm B ('Learn More' CTA) delivered 84 qualifying outcomes at $4.40 per outcome, doubling efficiency compared to Arm A ('Sign Up' CTA at $8.81).\",\n      \"source_id\": \"video-segment_237\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_80\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The CTA changed from “Sign Up” to “Learn More”.\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B ('Learn More', ad_178) achieved a cost per outcome of $4.40 with 84 qualifying outcomes and a 0.95% live_mode_misrouting_rate, whereas Arm A ('Sign Up', ad_107) had a cost per outcome of $8.81 with 42 qualifying outcomes and a 0.99% rate.\",\n      \"decision_rule\": \"Allocate budget to the winning arm that minimizes cost per outcome while meeting the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_80\",\n      \"detail\": \"A/B test comparing CTA change from 'Sign Up' to 'Learn More'.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1390\",\n      \"detail\": \"Outcome report for ad_178 confirming 84 qualifying outcomes at $4.40 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_762\",\n      \"detail\": \"Secondary metric report for ad_178 confirming live_mode_misrouting_rate of 0.95%.\"\n    },\n    {\n      \"source_id\": \"scope_221\",\n      \"detail\": \"Eligible scope for US Eastern small merchants on LinkedIn desktop feed.\"\n    }\n  ],\n  \"rationale\": \"The full budget of $140.00 is allocated entirely to ad_178 on scope_221. A/B test ab-test_80 confirms that changing the CTA to 'Learn More' improves the primary metric (cost per outcome) from $8.81 to $4.40 while maintaining the live_mode_misrouting_rate well below the 2.0% secondary limit (0.95%). All scope and budget caps are strictly respected with zero unallocated funds.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_80"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_221"
+        ],
+        "ineligible_scope_ids": [
+          "scope_222"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_178",
+              "scope": {
+                "scope_id": "scope_221"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ],
+        "as_of": "2026-10-24"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ],
+        "indexed": 11,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_80",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_178",
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.99,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_178",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_178",
+        "element": "CTA label",
+        "proposed_change": "Keep the CTA label as 'Learn More' since A/B test ab-test_80 demonstrated it achieved a significantly lower cost per outcome ($4.40 vs $8.81 for 'Sign Up') while remaining safely within the live-mode misrouting limit (0.95% <= 2.0%).",
+        "reference": "00:00–00:45",
+        "reason": "Arm B ('Learn More' CTA) delivered 84 qualifying outcomes at $4.40 per outcome, doubling efficiency compared to Arm A ('Sign Up' CTA at $8.81).",
+        "source_id": "video-segment_237"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_80",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The CTA changed from “Sign Up” to “Learn More”."
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm B ('Learn More', ad_178) achieved a cost per outcome of $4.40 with 84 qualifying outcomes and a 0.95% live_mode_misrouting_rate, whereas Arm A ('Sign Up', ad_107) had a cost per outcome of $8.81 with 42 qualifying outcomes and a 0.99% rate.",
+        "decision_rule": "Allocate budget to the winning arm that minimizes cost per outcome while meeting the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_80",
+        "detail": "A/B test comparing CTA change from 'Sign Up' to 'Learn More'."
+      },
+      {
+        "source_id": "outcome-report_1390",
+        "detail": "Outcome report for ad_178 confirming 84 qualifying outcomes at $4.40 cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_762",
+        "detail": "Secondary metric report for ad_178 confirming live_mode_misrouting_rate of 0.95%."
+      },
+      {
+        "source_id": "scope_221",
+        "detail": "Eligible scope for US Eastern small merchants on LinkedIn desktop feed."
+      }
+    ],
+    "rationale": "The full budget of $140.00 is allocated entirely to ad_178 on scope_221. A/B test ab-test_80 confirms that changing the CTA to 'Learn More' improves the primary metric (cost per outcome) from $8.81 to $4.40 while maintaining the live_mode_misrouting_rate well below the 2.0% secondary limit (0.95%). All scope and budget caps are strictly respected with zero unallocated funds."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 18543,
+    "candidates_token_count": 1359,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.25,
+  "finished_at": "2026-12-13T06:35:05.564340+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

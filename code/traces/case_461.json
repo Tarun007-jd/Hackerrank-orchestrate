@@ -1,0 +1,284 @@
+{
+  "case_id": "case_461",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:26:55.832248+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1917,
+      "candidates_token_count": 95,
+      "thoughts_token_count": 0,
+      "latency_ms": 750,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_560"
+            ],
+            "ineligible_scope_ids": [
+              "scope_561"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_97",
+                  "scope": {
+                    "scope_id": "scope_560"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_100",
+              "ad_174",
+              "ad_97",
+              "ad_98",
+              "ad_99"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 4721,
+      "candidates_token_count": 1017,
+      "thoughts_token_count": 0,
+      "latency_ms": 3235,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_560\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_560\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.69,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_560\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.85,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep current copy as it is driving the lowest cost per outcome among eligible ads.\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"This creative is currently the most efficient performer for the primary objective while remaining within the secondary uninstall rate limit.\",\n      \"source_id\": \"ad_97\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"media_path\"\n      ],\n      \"held_fixed\": [\n        \"scope_560\"\n      ],\n      \"finding\": \"ad_97 shows a lower cost per outcome ($3.69) compared to ad_98 ($4.85) while both meet the secondary limit.\",\n      \"decision_rule\": \"Allocate budget to the ad with the lowest cost per outcome that meets the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2437\",\n      \"detail\": \"Primary outcome data for ad_97 in scope_560.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1235\",\n      \"detail\": \"Secondary metric data for ad_97 in scope_560.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2439\",\n      \"detail\": \"Primary outcome data for ad_98 in scope_560.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1236\",\n      \"detail\": \"Secondary metric data for ad_98 in scope_560.\"\n    }\n  ],\n  \"rationale\": \"The allocation of $130.00 is directed entirely to ad_97 within scope_560. ad_97 demonstrates a superior cost per outcome ($3.69) compared to ad_98 ($4.85), while both ads successfully meet the seven-day uninstall rate limit of 10%. This allocation maximizes the number of fulfilled first app orders within the provided budget and constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_461"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_560"
+        ],
+        "ineligible_scope_ids": [
+          "scope_561"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_97",
+              "scope": {
+                "scope_id": "scope_560"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "as_of": "2026-10-18"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_461",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_560"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_560"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_560"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "ad_copy",
+        "proposed_change": "Keep current copy as it is driving the lowest cost per outcome among eligible ads.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "This creative is currently the most efficient performer for the primary objective while remaining within the secondary uninstall rate limit.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_97",
+          "ad_98"
+        ],
+        "varied": [
+          "ad_copy",
+          "media_path"
+        ],
+        "held_fixed": [
+          "scope_560"
+        ],
+        "finding": "ad_97 shows a lower cost per outcome ($3.69) compared to ad_98 ($4.85) while both meet the secondary limit.",
+        "decision_rule": "Allocate budget to the ad with the lowest cost per outcome that meets the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2437",
+        "detail": "Primary outcome data for ad_97 in scope_560."
+      },
+      {
+        "source_id": "secondary-report_1235",
+        "detail": "Secondary metric data for ad_97 in scope_560."
+      },
+      {
+        "source_id": "outcome-report_2439",
+        "detail": "Primary outcome data for ad_98 in scope_560."
+      },
+      {
+        "source_id": "secondary-report_1236",
+        "detail": "Secondary metric data for ad_98 in scope_560."
+      }
+    ],
+    "rationale": "The allocation of $130.00 is directed entirely to ad_97 within scope_560. ad_97 demonstrates a superior cost per outcome ($3.69) compared to ad_98 ($4.85), while both ads successfully meet the seven-day uninstall rate limit of 10%. This allocation maximizes the number of fulfilled first app orders within the provided budget and constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6638,
+    "candidates_token_count": 1112,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.3,
+  "finished_at": "2026-12-13T08:27:21.127562+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

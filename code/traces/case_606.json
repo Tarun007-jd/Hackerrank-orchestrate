@@ -1,0 +1,291 @@
+{
+  "case_id": "case_606",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:03:42.898022+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1919,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 907,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1364"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1363",
+              "scope_1365"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_50",
+                  "scope": {
+                    "scope_id": "scope_1364"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_159",
+              "ad_50",
+              "ad_51",
+              "ad_52",
+              "ad_53"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 9002,
+      "candidates_token_count": 1129,
+      "thoughts_token_count": 0,
+      "latency_ms": 3234,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1364\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1364\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3359.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.44,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1364\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 2319.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Maintain strong initial hook and emphasize clear delivery check instructions before ordering.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"Strong retention and conversion performance in early window.\",\n      \"source_id\": \"video-segment_145\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"varied\": [\n        \"creative_variant\",\n        \"playset_focus\"\n      ],\n      \"held_fixed\": [\n        \"scope_1364\",\n        \"budget_usd\"\n      ],\n      \"finding\": \"ad_50 outperformed ad_51 in net value ($3,359.50 vs $2,319.50) while maintaining a safer late delivery rate (4.44% vs 6.52%).\",\n      \"decision_rule\": \"Fund the ad variant that maximizes net value while satisfying the late delivery rate limit of <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2352\",\n      \"detail\": \"Reference extract for reviewing past campaign delivery performance on scope_1363.\"\n    },\n    {\n      \"source_id\": \"delivery_2349\",\n      \"detail\": \"Delivery and outcome report reference for ad_50 on scope_1364.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2362\",\n      \"detail\": \"Confirmed late_gift_delivery_rate of 4.44% for ad_50 on scope_1364, meeting the secondary limit of <= 8.0%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4933\",\n      \"detail\": \"Confirmed net_value outcome of $3,359.50 for ad_50 on scope_1364.\"\n    },\n    {\n      \"source_id\": \"scope_1364\",\n      \"detail\": \"Eligible scope in Northeast with a max spend cap of USD 125.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full USD 125 budget to ad_50 in scope_1364, as it generated a confirmed net value of $3,359.50 with a late gift delivery rate of 4.44%, well within the 8.0% client limit. Alternative ad_51 delivered lower net value ($2,319.50) and a higher late delivery rate (6.52%). Zero budget remains unallocated, satisfying all budget caps and decision deadlines.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_606"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1364"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1363",
+          "scope_1365"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_50",
+              "scope": {
+                "scope_id": "scope_1364"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-20",
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_606",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 3359.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 2319.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_50",
+        "element": "opening phone shot",
+        "proposed_change": "Maintain strong initial hook and emphasize clear delivery check instructions before ordering.",
+        "reference": "00:00–00:01",
+        "reason": "Strong retention and conversion performance in early window.",
+        "source_id": "video-segment_145"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_50",
+          "ad_51"
+        ],
+        "varied": [
+          "creative_variant",
+          "playset_focus"
+        ],
+        "held_fixed": [
+          "scope_1364",
+          "budget_usd"
+        ],
+        "finding": "ad_50 outperformed ad_51 in net value ($3,359.50 vs $2,319.50) while maintaining a safer late delivery rate (4.44% vs 6.52%).",
+        "decision_rule": "Fund the ad variant that maximizes net value while satisfying the late delivery rate limit of <= 8.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2352",
+        "detail": "Reference extract for reviewing past campaign delivery performance on scope_1363."
+      },
+      {
+        "source_id": "delivery_2349",
+        "detail": "Delivery and outcome report reference for ad_50 on scope_1364."
+      },
+      {
+        "source_id": "secondary-report_2362",
+        "detail": "Confirmed late_gift_delivery_rate of 4.44% for ad_50 on scope_1364, meeting the secondary limit of <= 8.0%."
+      },
+      {
+        "source_id": "outcome-report_4933",
+        "detail": "Confirmed net_value outcome of $3,359.50 for ad_50 on scope_1364."
+      },
+      {
+        "source_id": "scope_1364",
+        "detail": "Eligible scope in Northeast with a max spend cap of USD 125."
+      }
+    ],
+    "rationale": "The plan allocates the full USD 125 budget to ad_50 in scope_1364, as it generated a confirmed net value of $3,359.50 with a late gift delivery rate of 4.44%, well within the 8.0% client limit. Alternative ad_51 delivered lower net value ($2,319.50) and a higher late delivery rate (6.52%). Zero budget remains unallocated, satisfying all budget caps and decision deadlines."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10921,
+    "candidates_token_count": 1223,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.52,
+  "finished_at": "2026-12-13T09:04:08.414533+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

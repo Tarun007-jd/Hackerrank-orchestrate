@@ -1,0 +1,271 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:04:56.535051+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1922,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 828,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1373"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1374"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 7,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_21",
+                  "scope": {
+                    "scope_id": "scope_1373"
+                  },
+                  "allocation_usd": 116.0
+                }
+              ],
+              "unallocated_budget_usd": 19.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 15346,
+      "candidates_token_count": 1071,
+      "thoughts_token_count": 0,
+      "latency_ms": 3781,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_1373\"\n      },\n      \"allocation_usd\": 116.00\n    }\n  ],\n  \"unallocated_budget_usd\": 19.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_1373\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.35,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_1373\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.35,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_RPS\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"postal booth window and postal service sign\",\n      \"proposed_change\": \"Keep the opening postal booth window and physical sign sequence intact while trimming trailing frames.\",\n      \"reference\": \"00:01–00:03\",\n      \"reason\": \"Maintains adherence to live production sign-offs while securing high viewer retention and CTA engagement.\",\n      \"source_id\": \"video-segment_464\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"video duration and footage cut\"\n      ],\n      \"held_fixed\": [\n        \"Greater London Greater London poster placement\",\n        \"campaign_04\"\n      ],\n      \"finding\": \"Both ad_21 and ad_23 achieved identical primary cost_per_outcome ($5.35) and safely passed the rejected_eligible_area_claim_rate secondary limit (<8.0%), but ad_21 is restricted to its ad cap of $116.00 by ad-limit_680.\",\n      \"decision_rule\": \"Allocate up to the ad max spend cap for ad_21 ($116.00) in scope_1373, leaving $19.00 unallocated due to the cap constraint.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_680\",\n      \"detail\": \"Sets ad_21 max spend to $116.00 based on the live production sign-off.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2374\",\n      \"detail\": \"Confirms ad_21 meets the secondary rejection rate limit at 5.0%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4962\",\n      \"detail\": \"Confirms ad_21 primary cost_per_outcome at $5.35.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates $116.00 to ad_21 in scope_1373 to match its strict ad max spend cap (ad-limit_680), satisfying the client's campaign goal and secondary limit. The remaining $19.00 of the $135.00 total budget is kept unallocated because ad_21 cannot exceed its $116.00 cap and all other candidate placements are either peer benchmarks or limited by caps.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_614"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1373"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1374"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 7,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_21",
+              "scope": {
+                "scope_id": "scope_1373"
+              },
+              "allocation_usd": 116.0
+            }
+          ],
+          "unallocated_budget_usd": 19.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-11",
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_614",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "allocation_usd": 116.0
+      }
+    ],
+    "unallocated_budget_usd": 19.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "postal booth window and postal service sign",
+        "proposed_change": "Keep the opening postal booth window and physical sign sequence intact while trimming trailing frames.",
+        "reference": "00:01–00:03",
+        "reason": "Maintains adherence to live production sign-offs while securing high viewer retention and CTA engagement.",
+        "source_id": "video-segment_464"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_680",
+        "detail": "Sets ad_21 max spend to $116.00 based on the live production sign-off."
+      },
+      {
+        "source_id": "secondary-report_2374",
+        "detail": "Confirms ad_21 meets the secondary rejection rate limit at 5.0%."
+      },
+      {
+        "source_id": "outcome-report_4962",
+        "detail": "Confirms ad_21 primary cost_per_outcome at $5.35."
+      }
+    ],
+    "rationale": "The plan allocates $116.00 to ad_21 in scope_1373 to match its strict ad max spend cap (ad-limit_680), satisfying the client's campaign goal and secondary limit. The remaining $19.00 of the $135.00 total budget is kept unallocated because ad_21 cannot exceed its $116.00 cap and all other candidate placements are either peer benchmarks or limited by caps."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 116.0,
+    "unallocated_budget_usd": 19.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 17268,
+    "candidates_token_count": 1187,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.36,
+  "finished_at": "2026-12-13T09:05:21.904658+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,288 @@
+{
+  "case_id": "case_421",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:07:00.735145+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1934,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 844,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_546"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_24",
+                  "scope": {
+                    "scope_id": "scope_546"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5895,
+      "candidates_token_count": 1080,
+      "thoughts_token_count": 0,
+      "latency_ms": 3046,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_546\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_546\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.83,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_546\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.83,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain headline copy 'A faster way to tame API sprawl.'\",\n      \"reference\": \"A faster way to tame API sprawl.\",\n      \"reason\": \"ad_24 achieved a strong confirmed primary cost per outcome of $5.38 and met the secondary delivery failure limit.\",\n      \"source_id\": \"ad_24\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"varied\": [\n        \"ad copy and guide edition\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"channel\",\n        \"headline\"\n      ],\n      \"finding\": \"ad_24 demonstrated a superior cost per outcome ($5.38) compared to ad_25 ($9.79) while both successfully met the failed guide delivery rate limit.\",\n      \"decision_rule\": \"Fund the proven ad variant with confirmed qualifying outcomes exceeding the required minimum and lower cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1144\",\n      \"detail\": \"Confirms delivery tracking for ad_24.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2388\",\n      \"detail\": \"Confirms 20 qualifying outcomes for ad_24 at a cost per outcome of $5.38.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1213\",\n      \"detail\": \"Confirms secondary failed guide delivery rate of 5.83% for ad_24, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"scope_546\",\n      \"detail\": \"Eligible scope with a max spend USD cap of 140.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost_per_outcome on unique confirmed guide downloads while keeping the failed_guide_delivery_rate at or below 8.0%. The client specified that at least 9 confirmed outcomes are required before funding an unproven option. Ad ad_24 has 20 confirmed outcomes, a proven cost per outcome of $5.38, and a confirmed secondary failure rate of 5.83% (meeting the limit). Ad ad_25 has 11 outcomes and a higher cost per outcome of $9.79. Allocating the full remaining $140 budget to ad_24 maximizes guaranteed efficiency within the scope limit and satisfies all client criteria.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_421"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_546"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_24",
+              "scope": {
+                "scope_id": "scope_546"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "as_of": "2026-02-18"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_421",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_546"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_546"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.83,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_546"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.83,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "headline",
+        "proposed_change": "Maintain headline copy 'A faster way to tame API sprawl.'",
+        "reference": "A faster way to tame API sprawl.",
+        "reason": "ad_24 achieved a strong confirmed primary cost per outcome of $5.38 and met the secondary delivery failure limit.",
+        "source_id": "ad_24"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_24",
+          "ad_25"
+        ],
+        "varied": [
+          "ad copy and guide edition"
+        ],
+        "held_fixed": [
+          "audience",
+          "channel",
+          "headline"
+        ],
+        "finding": "ad_24 demonstrated a superior cost per outcome ($5.38) compared to ad_25 ($9.79) while both successfully met the failed guide delivery rate limit.",
+        "decision_rule": "Fund the proven ad variant with confirmed qualifying outcomes exceeding the required minimum and lower cost per outcome."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1144",
+        "detail": "Confirms delivery tracking for ad_24."
+      },
+      {
+        "source_id": "outcome-report_2388",
+        "detail": "Confirms 20 qualifying outcomes for ad_24 at a cost per outcome of $5.38."
+      },
+      {
+        "source_id": "secondary-report_1213",
+        "detail": "Confirms secondary failed guide delivery rate of 5.83% for ad_24, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "scope_546",
+        "detail": "Eligible scope with a max spend USD cap of 140."
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost_per_outcome on unique confirmed guide downloads while keeping the failed_guide_delivery_rate at or below 8.0%. The client specified that at least 9 confirmed outcomes are required before funding an unproven option. Ad ad_24 has 20 confirmed outcomes, a proven cost per outcome of $5.38, and a confirmed secondary failure rate of 5.83% (meeting the limit). Ad ad_25 has 11 outcomes and a higher cost per outcome of $9.79. Allocating the full remaining $140 budget to ad_24 maximizes guaranteed efficiency within the scope limit and satisfies all client criteria."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7829,
+    "candidates_token_count": 1198,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.03,
+  "finished_at": "2026-12-13T08:07:26.768657+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

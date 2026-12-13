@@ -1,0 +1,341 @@
+{
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:44:57.377531+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1946,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1531,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1033",
+              "scope_1034"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_42",
+                  "scope": {
+                    "scope_id": "scope_1033"
+                  },
+                  "allocation_usd": 80.0
+                },
+                {
+                  "ad_variant_id": "ad_42",
+                  "scope": {
+                    "scope_id": "scope_1034"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 45.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 14080,
+      "candidates_token_count": 1448,
+      "thoughts_token_count": 0,
+      "latency_ms": 4344,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1033\"\n      },\n      \"allocation_usd\": 80.00\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1034\"\n      },\n      \"allocation_usd\": 35.00\n    }\n  ],\n  \"unallocated_budget_usd\": 45.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1033\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.77,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1033\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.16,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1034\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 18.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"Quick Share demonstration shot\",\n      \"proposed_change\": \"Maintain the close-up showcasing Quick Share cross-compatibility and file sharing.\",\n      \"reference\": \"00:07–00:11\",\n      \"reason\": \"Delivers superior cost-per-outcome ($6.16 in scope_1033) compared to group-chat focused creatives while securely meeting the return rate secondary limit.\",\n      \"source_id\": \"video-segment_107\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_42\",\n        \"ad_41\"\n      ],\n      \"varied\": [\n        \"creative_angle\"\n      ],\n      \"held_fixed\": [\n        \"targeting\",\n        \"channel\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Fund the variant demonstrating lower cost_per_outcome on retained Fold8 switcher orders while staying below the 10.0% return rate ceiling.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3959\",\n      \"detail\": \"Confirms ad_42 achieved 154 qualifying outcomes with a cost per outcome of $6.16 in scope_1033.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1952\",\n      \"detail\": \"Confirms ad_42 meets the secondary return rate limit of 6.25% <= 10.0% in scope_1033.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3961\",\n      \"detail\": \"Confirms ad_42 achieved 55 qualifying outcomes with a cost per outcome of $18.32 in scope_1034.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1953\",\n      \"detail\": \"Confirms ad_42 meets the secondary return rate limit of 7.25% <= 10.0% in scope_1034.\"\n    },\n    {\n      \"source_id\": \"ad-limit_457\",\n      \"detail\": \"Provides approved placement and max spend cap ($80) for ad_42 in scope_1033.\"\n    },\n    {\n      \"source_id\": \"ad-limit_456\",\n      \"detail\": \"Provides approved placement and max spend cap ($35) for scope_1034.\"\n    }\n  ],\n  \"rationale\": \"The allocation fully funds the available approved capacity for ad_42 across eligible markets (scope_1033 at $80.00 and scope_1034 at $35.00), where delivery-level results confirm strong primary performance (cost per outcome of $6.16 and $18.32 respectively) and successful secondary return rate compliance (well under the 10.0% threshold). The remaining $45.00 of the total $160.00 budget is left unallocated due to strict scope spending caps and lack of additional approved eligible placement room.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_584"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1033",
+          "scope_1034"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_42",
+              "scope": {
+                "scope_id": "scope_1033"
+              },
+              "allocation_usd": 80.0
+            },
+            {
+              "ad_variant_id": "ad_42",
+              "scope": {
+                "scope_id": "scope_1034"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 45.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-03-25",
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_584",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 45.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_42",
+        "element": "Quick Share demonstration shot",
+        "proposed_change": "Maintain the close-up showcasing Quick Share cross-compatibility and file sharing.",
+        "reference": "00:07–00:11",
+        "reason": "Delivers superior cost-per-outcome ($6.16 in scope_1033) compared to group-chat focused creatives while securely meeting the return rate secondary limit.",
+        "source_id": "video-segment_107"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_42",
+          "ad_41"
+        ],
+        "varied": [
+          "creative_angle"
+        ],
+        "held_fixed": [
+          "targeting",
+          "channel"
+        ],
+        "finding": null,
+        "decision_rule": "Fund the variant demonstrating lower cost_per_outcome on retained Fold8 switcher orders while staying below the 10.0% return rate ceiling."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3959",
+        "detail": "Confirms ad_42 achieved 154 qualifying outcomes with a cost per outcome of $6.16 in scope_1033."
+      },
+      {
+        "source_id": "secondary-report_1952",
+        "detail": "Confirms ad_42 meets the secondary return rate limit of 6.25% <= 10.0% in scope_1033."
+      },
+      {
+        "source_id": "outcome-report_3961",
+        "detail": "Confirms ad_42 achieved 55 qualifying outcomes with a cost per outcome of $18.32 in scope_1034."
+      },
+      {
+        "source_id": "secondary-report_1953",
+        "detail": "Confirms ad_42 meets the secondary return rate limit of 7.25% <= 10.0% in scope_1034."
+      },
+      {
+        "source_id": "ad-limit_457",
+        "detail": "Provides approved placement and max spend cap ($80) for ad_42 in scope_1033."
+      },
+      {
+        "source_id": "ad-limit_456",
+        "detail": "Provides approved placement and max spend cap ($35) for scope_1034."
+      }
+    ],
+    "rationale": "The allocation fully funds the available approved capacity for ad_42 across eligible markets (scope_1033 at $80.00 and scope_1034 at $35.00), where delivery-level results confirm strong primary performance (cost per outcome of $6.16 and $18.32 respectively) and successful secondary return rate compliance (well under the 10.0% threshold). The remaining $45.00 of the total $160.00 budget is left unallocated due to strict scope spending caps and lack of additional approved eligible placement room."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 115.0,
+    "unallocated_budget_usd": 45.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16026,
+    "candidates_token_count": 1566,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.7,
+  "finished_at": "2026-12-13T08:45:23.081100+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,304 @@
+{
+  "case_id": "case_207",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:04:51.326913+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2028,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 1281,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1394",
+              "scope_1395"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_131",
+                  "scope": {
+                    "scope_id": "scope_1394"
+                  },
+                  "allocation_usd": 70.0
+                },
+                {
+                  "ad_variant_id": "ad_132",
+                  "scope": {
+                    "scope_id": "scope_1395"
+                  },
+                  "allocation_usd": 50.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5413,
+      "candidates_token_count": 1109,
+      "thoughts_token_count": 0,
+      "latency_ms": 3969,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1394\"\n      },\n      \"allocation_usd\": 70.0\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1395\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1394\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1395\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 6.94,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Move the 'draft-to-publish' instruction to the very beginning of the copy to prioritize the functional benefit of the sandbox exercise.\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Testing if front-loading the functional step improves conversion rates compared to the current benefit-first approach.\",\n      \"source_id\": \"ad_131\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131 (current)\",\n        \"ad_131_variant (proposed)\"\n      ],\n      \"varied\": [\n        \"ad_copy order\"\n      ],\n      \"held_fixed\": [\n        \"headline\",\n        \"visual\",\n        \"CTA\"\n      ],\n      \"finding\": \"No prior test results for this specific copy order variation.\",\n      \"decision_rule\": \"Compare cost_per_outcome between the original copy and the front-loaded draft-to-publish copy to determine if functional clarity drives higher sandbox publication rates.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_514\",\n      \"detail\": \"Confirmed max spend cap of $70 for ad_131 in scope_1394.\"\n    },\n    {\n      \"source_id\": \"ad-limit_515\",\n      \"detail\": \"Confirmed max spend cap of $50 for ad_132 in scope_1395.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5022\",\n      \"detail\": \"Primary outcome data for ad_131.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5024\",\n      \"detail\": \"Primary outcome data for ad_132.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $120 is fully allocated to the two highest-performing eligible placements (ad_131 and ad_132) within their respective scope caps ($70 and $50). Both placements meet the secondary failure rate limit of 10%. The proposed comparison addresses the client's question about the draft-to-publish step by suggesting an A/B test of the ad copy structure, which can be implemented in a future cycle once the test is approved.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_207"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1394",
+          "scope_1395"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_131",
+              "scope": {
+                "scope_id": "scope_1394"
+              },
+              "allocation_usd": 70.0
+            },
+            {
+              "ad_variant_id": "ad_132",
+              "scope": {
+                "scope_id": "scope_1395"
+              },
+              "allocation_usd": 50.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-25",
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_207",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1394"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1395"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1394"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1395"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "ad_copy",
+        "proposed_change": "Move the 'draft-to-publish' instruction to the very beginning of the copy to prioritize the functional benefit of the sandbox exercise.",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "reason": "Testing if front-loading the functional step improves conversion rates compared to the current benefit-first approach.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131 (current)",
+          "ad_131_variant (proposed)"
+        ],
+        "varied": [
+          "ad_copy order"
+        ],
+        "held_fixed": [
+          "headline",
+          "visual",
+          "CTA"
+        ],
+        "finding": "No prior test results for this specific copy order variation.",
+        "decision_rule": "Compare cost_per_outcome between the original copy and the front-loaded draft-to-publish copy to determine if functional clarity drives higher sandbox publication rates."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_514",
+        "detail": "Confirmed max spend cap of $70 for ad_131 in scope_1394."
+      },
+      {
+        "source_id": "ad-limit_515",
+        "detail": "Confirmed max spend cap of $50 for ad_132 in scope_1395."
+      },
+      {
+        "source_id": "outcome-report_5022",
+        "detail": "Primary outcome data for ad_131."
+      },
+      {
+        "source_id": "outcome-report_5024",
+        "detail": "Primary outcome data for ad_132."
+      }
+    ],
+    "rationale": "The total budget of $120 is fully allocated to the two highest-performing eligible placements (ad_131 and ad_132) within their respective scope caps ($70 and $50). Both placements meet the secondary failure rate limit of 10%. The proposed comparison addresses the client's question about the draft-to-publish step by suggesting an A/B test of the ad copy structure, which can be implemented in a future cycle once the test is approved."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7441,
+    "candidates_token_count": 1207,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.27,
+  "finished_at": "2026-12-13T08:05:17.594990+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,295 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:02:38.199428+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1931,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 8234,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_196"
+            ],
+            "ineligible_scope_ids": [
+              "scope_197"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 5,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_169",
+                  "scope": {
+                    "scope_id": "scope_196"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_168",
+              "ad_169",
+              "ad_75",
+              "ad_76",
+              "ad_77",
+              "ad_78",
+              "ad_79",
+              "ad_80"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 9041,
+      "candidates_token_count": 1081,
+      "thoughts_token_count": 0,
+      "latency_ms": 3735,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"scope\": {\n        \"scope_id\": \"scope_196\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"scope\": {\n        \"scope_id\": \"scope_196\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 17.36,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_196\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 16.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep the 'See Details' CTA as it significantly outperformed 'Learn More' in the A/B test.\",\n      \"reference\": \"CTA: See Details\",\n      \"reason\": \"The A/B test (ab-test_184) demonstrated that changing the CTA from 'Learn More' to 'See Details' reduced the cost per outcome from 10.20 USD to 4.71 USD.\",\n      \"source_id\": \"ab-test_184\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_184\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Changing the CTA from 'Learn More' to 'See Details' improved cost_per_outcome from 10.20 USD to 4.71 USD while maintaining a dealer_no_show_rate below the 18% limit.\",\n      \"decision_rule\": \"Select the variant with the lower cost_per_outcome that meets the secondary dealer_no_show_rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_184\",\n      \"detail\": \"A/B test confirming the performance lift of the 'See Details' CTA.\"\n    },\n    {\n      \"source_id\": \"ad_169\",\n      \"detail\": \"The winning ad variant utilizing the 'See Details' CTA.\"\n    },\n    {\n      \"source_id\": \"scope_196\",\n      \"detail\": \"The eligible scope for Greater London small fleet buyers.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost per attended test drive while keeping the dealer no-show rate under 18%. Evidence from ab-test_184 confirms that ad_169 (using 'See Details') achieves a significantly lower cost per outcome (4.71 USD) compared to ad_75 (10.20 USD) while remaining within the secondary limit (17.36% <= 18%). Therefore, the full budget of 155.00 USD is allocated to ad_169 within the eligible scope_196.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_184"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_196"
+        ],
+        "ineligible_scope_ids": [
+          "scope_197"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 5,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_169",
+              "scope": {
+                "scope_id": "scope_196"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ],
+        "as_of": "2026-04-25"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_184",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_169",
+        "element": "CTA label",
+        "proposed_change": "Keep the 'See Details' CTA as it significantly outperformed 'Learn More' in the A/B test.",
+        "reference": "CTA: See Details",
+        "reason": "The A/B test (ab-test_184) demonstrated that changing the CTA from 'Learn More' to 'See Details' reduced the cost per outcome from 10.20 USD to 4.71 USD.",
+        "source_id": "ab-test_184"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Changing the CTA from 'Learn More' to 'See Details' improved cost_per_outcome from 10.20 USD to 4.71 USD while maintaining a dealer_no_show_rate below the 18% limit.",
+        "decision_rule": "Select the variant with the lower cost_per_outcome that meets the secondary dealer_no_show_rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_184",
+        "detail": "A/B test confirming the performance lift of the 'See Details' CTA."
+      },
+      {
+        "source_id": "ad_169",
+        "detail": "The winning ad variant utilizing the 'See Details' CTA."
+      },
+      {
+        "source_id": "scope_196",
+        "detail": "The eligible scope for Greater London small fleet buyers."
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost per attended test drive while keeping the dealer no-show rate under 18%. Evidence from ab-test_184 confirms that ad_169 (using 'See Details') achieves a significantly lower cost per outcome (4.71 USD) compared to ad_75 (10.20 USD) while remaining within the secondary limit (17.36% <= 18%). Therefore, the full budget of 155.00 USD is allocated to ad_169 within the eligible scope_196."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10972,
+    "candidates_token_count": 1197,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 30.38,
+  "finished_at": "2026-12-13T08:03:08.555813+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

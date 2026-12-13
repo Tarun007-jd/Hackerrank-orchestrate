@@ -1,0 +1,351 @@
+{
+  "case_id": "case_531",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "model": "gemini-3.6-flash",
+  "started_at": "2026-12-13T08:35:53.327115+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1951,
+      "candidates_token_count": 146,
+      "thoughts_token_count": 0,
+      "latency_ms": 1375,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_219"
+            ],
+            "ineligible_scope_ids": [
+              "scope_220"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_177",
+                  "scope": {
+                    "scope_id": "scope_219"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_107",
+              "ad_108",
+              "ad_109",
+              "ad_110",
+              "ad_111",
+              "ad_112",
+              "ad_177",
+              "ad_178",
+              "ad_191",
+              "ad_204",
+              "ad_205"
+            ],
+            "indexed": 11,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 16693,
+      "candidates_token_count": 1897,
+      "thoughts_token_count": 3027,
+      "latency_ms": 35547,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"scope\": {\n        \"scope_id\": \"scope_219\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_219\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0.99,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"scope\": {\n        \"scope_id\": \"scope_219\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.11,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 1.18,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_177\",\n      \"element\": \"opening body copy line\",\n      \"proposed_change\": \"Retain the explicit instructional line at the beginning of the ad copy.\",\n      \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\",\n      \"reason\": \"Adding this clear instruction to the body copy doubled qualifying completed test checkouts (168 vs 84) and reduced cost per outcome from $8.21 to $4.11 in A/B test ab-test_531, while maintaining a safe live_mode_misrouting_rate of 1.18%.\",\n      \"source_id\": \"ad_177\"\n    },\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"element\": \"opening body copy line\",\n      \"proposed_change\": \"Add the explicit test-mode instruction line to the beginning of ad_108 body copy.\",\n      \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\",\n      \"reason\": \"Replicating the winning instructional edit from ad_177 can help improve user guidance and completion rates across other creative variants.\",\n      \"source_id\": \"ad_108\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_531\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"This is the Stripe control in US Eastern. The caption opens with “Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your…” The button reads “Sign Up”. A…\",\n        \"This is the Stripe treatment in US Eastern. The caption opens with “Open the assigned Payment Link in test mode before starting checkout.” The button reads “Sign Up”. Added an opening line to the exi…\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_177) achieved a primary cost_per_outcome of $4.11 (168 qualifying outcomes) and a secondary live_mode_misrouting_rate of 1.18%, significantly outperforming Arm A (ad_107) which had a primary cost_per_outcome of $8.21 (84 qualifying outcomes) and a secondary misrouting rate of 0.99%.\",\n      \"decision_rule\": \"Allocate available budget to ad_177 because the instructional copy addition dramatically improves completed test-mode checkouts while satisfying the secondary safety threshold.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": null,\n      \"varied\": null,\n      \"held_fixed\": null,\n      \"finding\": null,\n      \"decision_rule\": \"If additional budget becomes available, test adding explicit test-mode instructions to ad_108 in US Pacific (scope_220) to evaluate whether the conversion uplift translates across regions.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_531\",\n      \"detail\": \"A/B test comparing control ad_107 against treatment ad_177 with added instructional opening copy.\"\n    },\n    {\n      \"source_id\": \"delivery_664\",\n      \"detail\": \"Delivery record for ad_177 in scope_219 demonstrating 168 outcomes for $689.70 total spend.\"\n    },\n    {\n      \"source_id\": \"delivery_663\",\n      \"detail\": \"Delivery record for ad_107 in scope_219 demonstrating 84 outcomes for $689.70 total spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1384\",\n      \"detail\": \"Outcome report confirming ad_177 cost_per_outcome of $4.11.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1382\",\n      \"detail\": \"Outcome report confirming ad_107 cost_per_outcome of $8.21.\"\n    },\n    {\n      \"source_id\": \"secondary-report_759\",\n      \"detail\": \"Secondary report confirming ad_177 live_mode_misrouting_rate of 1.18%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_758\",\n      \"detail\": \"Secondary report confirming ad_107 live_mode_misrouting_rate of 0.99%.\"\n    },\n    {\n      \"source_id\": \"scope_219\",\n      \"detail\": \"Eligible scope for small merchants in US Eastern on LinkedIn feed with max spend cap of $140.\"\n    },\n    {\n      \"source_id\": \"ad_177\",\n      \"detail\": \"Winning ad variant featuring opening copy 'Open the assigned Payment Link in test mode before starting checkout.'\"\n    },\n    {\n      \"source_id\": \"ad_107\",\n      \"detail\": \"Control ad variant lacking the explicit opening instructional line.\"\n    }\n  ],\n  \"rationale\": \"The full budget of $140.00 is allocated to ad_177 in scope_219. In A/B test ab-test_531, ad_177 achieved a cost per completed test checkout of $4.11, cut down by half compared to ad_107 ($8.21 CPO), while maintaining a confirmed live_mode_misrouting_rate of 1.18% (well below the 2.0% cap). This performance improvement was directly driven by adding the opening copy line 'Open the assigned Payment Link in test mode before starting checkout.' directly directing merchants. Scope scope_219 has a spend cap of $140.00, which absorbs the entire available budget, leaving $0.00 unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_531"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_219"
+        ],
+        "ineligible_scope_ids": [
+          "scope_220"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_177",
+              "scope": {
+                "scope_id": "scope_219"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ],
+        "as_of": "2026-10-24"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ],
+        "indexed": 11,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_531",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_177",
+        "scope": {
+          "scope_id": "scope_219"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_219"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.99,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_177",
+        "scope": {
+          "scope_id": "scope_219"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 1.18,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_177",
+        "element": "opening body copy line",
+        "proposed_change": "Retain the explicit instructional line at the beginning of the ad copy.",
+        "reference": "Open the assigned Payment Link in test mode before starting checkout.",
+        "reason": "Adding this clear instruction to the body copy doubled qualifying completed test checkouts (168 vs 84) and reduced cost per outcome from $8.21 to $4.11 in A/B test ab-test_531, while maintaining a safe live_mode_misrouting_rate of 1.18%.",
+        "source_id": "ad_177"
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "element": "opening body copy line",
+        "proposed_change": "Add the explicit test-mode instruction line to the beginning of ad_108 body copy.",
+        "reference": "Open the assigned Payment Link in test mode before starting checkout.",
+        "reason": "Replicating the winning instructional edit from ad_177 can help improve user guidance and completion rates across other creative variants.",
+        "source_id": "ad_108"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_531",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Stripe control in US Eastern. The caption opens with “Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your…” The button reads “Sign Up”. A…",
+          "This is the Stripe treatment in US Eastern. The caption opens with “Open the assigned Payment Link in test mode before starting checkout.” The button reads “Sign Up”. Added an opening line to the exi…"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_177) achieved a primary cost_per_outcome of $4.11 (168 qualifying outcomes) and a secondary live_mode_misrouting_rate of 1.18%, significantly outperforming Arm A (ad_107) which had a primary cost_per_outcome of $8.21 (84 qualifying outcomes) and a secondary misrouting rate of 0.99%.",
+        "decision_rule": "Allocate available budget to ad_177 because the instructional copy addition dramatically improves completed test-mode checkouts while satisfying the secondary safety threshold."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [],
+        "varied": [],
+        "held_fixed": [],
+        "finding": null,
+        "decision_rule": "If additional budget becomes available, test adding explicit test-mode instructions to ad_108 in US Pacific (scope_220) to evaluate whether the conversion uplift translates across regions."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_531",
+        "detail": "A/B test comparing control ad_107 against treatment ad_177 with added instructional opening copy."
+      },
+      {
+        "source_id": "delivery_664",
+        "detail": "Delivery record for ad_177 in scope_219 demonstrating 168 outcomes for $689.70 total spend."
+      },
+      {
+        "source_id": "delivery_663",
+        "detail": "Delivery record for ad_107 in scope_219 demonstrating 84 outcomes for $689.70 total spend."
+      },
+      {
+        "source_id": "outcome-report_1384",
+        "detail": "Outcome report confirming ad_177 cost_per_outcome of $4.11."
+      },
+      {
+        "source_id": "outcome-report_1382",
+        "detail": "Outcome report confirming ad_107 cost_per_outcome of $8.21."
+      },
+      {
+        "source_id": "secondary-report_759",
+        "detail": "Secondary report confirming ad_177 live_mode_misrouting_rate of 1.18%."
+      },
+      {
+        "source_id": "secondary-report_758",
+        "detail": "Secondary report confirming ad_107 live_mode_misrouting_rate of 0.99%."
+      },
+      {
+        "source_id": "scope_219",
+        "detail": "Eligible scope for small merchants in US Eastern on LinkedIn feed with max spend cap of $140."
+      },
+      {
+        "source_id": "ad_177",
+        "detail": "Winning ad variant featuring opening copy 'Open the assigned Payment Link in test mode before starting checkout.'"
+      },
+      {
+        "source_id": "ad_107",
+        "detail": "Control ad variant lacking the explicit opening instructional line."
+      }
+    ],
+    "rationale": "The full budget of $140.00 is allocated to ad_177 in scope_219. In A/B test ab-test_531, ad_177 achieved a cost per completed test checkout of $4.11, cut down by half compared to ad_107 ($8.21 CPO), while maintaining a confirmed live_mode_misrouting_rate of 1.18% (well below the 2.0% cap). This performance improvement was directly driven by adding the opening copy line 'Open the assigned Payment Link in test mode before starting checkout.' directly directing merchants. Scope scope_219 has a spend cap of $140.00, which absorbs the entire available budget, leaving $0.00 unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 18644,
+    "candidates_token_count": 2043,
+    "thoughts_token_count": 3027
+  },
+  "elapsed_seconds": 70.34,
+  "finished_at": "2026-12-13T08:37:03.664818+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

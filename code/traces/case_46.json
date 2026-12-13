@@ -1,0 +1,303 @@
+{
+  "case_id": "case_46",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:30:09.108811+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1935,
+      "candidates_token_count": 108,
+      "thoughts_token_count": 0,
+      "latency_ms": 859,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1082"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1081",
+              "scope_1083"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_58",
+                  "scope": {
+                    "scope_id": "scope_1082"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_162",
+              "ad_163",
+              "ad_58",
+              "ad_59",
+              "ad_60",
+              "ad_61",
+              "ad_62"
+            ],
+            "indexed": 0,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 4907,
+      "candidates_token_count": 1356,
+      "thoughts_token_count": 0,
+      "latency_ms": 4094,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.42,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.64,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.8,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep concise copy focusing on scheduling a test post and opening the calendar.\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\",\n      \"reason\": \"Ad 58 delivered the superior cost per outcome ($4.14) under scope_1082 while maintaining a publication failure rate of 10.42%, well below the 12% limit.\",\n      \"source_id\": \"ad_58\"\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate scheduling checklist details if scaling, but maintain primary focus on the test post flow.\",\n      \"reference\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\n      \"reason\": \"Ad 61 also meets the secondary limit (9.8%) but has a higher cost per outcome ($5.64).\",\n      \"source_id\": \"ad_61\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_1082\",\n        \"channel\",\n        \"budget\"\n      ],\n      \"finding\": \"Ad 58 achieves a lower cost per outcome ($4.14) than Ad 61 ($5.64) while both comfortably meet the two-channel publication failure rate limit of 12% under scope_1082.\",\n      \"decision_rule\": \"Allocate the entire budget to the ad variant with the lowest confirmed cost per outcome that meets secondary stability limits.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1963\",\n      \"detail\": \"Reference delivery extract used for reviewing past campaign performance in scope_1081.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4120\",\n      \"detail\": \"Confirmed 75 qualifying outcomes for ad_58 in scope_1082 with a cost per outcome of $4.14.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2029\",\n      \"detail\": \"Confirmed two-channel publication failure rate of 10.42% for ad_58 in scope_1082, meeting the <= 12% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4122\",\n      \"detail\": \"Confirmed 55 qualifying outcomes for ad_61 in scope_1082 with a cost per outcome of $5.64.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2030\",\n      \"detail\": \"Confirmed two-channel publication failure rate of 9.8% for ad_61 in scope_1082, meeting the <= 12% limit.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost_per_outcome on first confirmed two-channel cross-posts under scope_1082 while keeping the two-channel publication failure rate at or below 12.0%. Between the eligible candidates under scope_1082, ad_58 achieves a superior cost per outcome of $4.14 (compared to ad_61 at $5.64) while maintaining a safe failure rate of 10.42%. Accordingly, the full $135.00 budget is allocated to ad_58 on scope_1082, fully utilizing the eligible scope cap with zero unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_46"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1082"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1081",
+          "scope_1083"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_58",
+              "scope": {
+                "scope_id": "scope_1082"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "as_of": "2026-04-11"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "indexed": 0,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_46",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "ad_copy",
+        "proposed_change": "Keep concise copy focusing on scheduling a test post and opening the calendar.",
+        "reference": "Schedule a test post\nOpen on the calendar",
+        "reason": "Ad 58 delivered the superior cost per outcome ($4.14) under scope_1082 while maintaining a publication failure rate of 10.42%, well below the 12% limit.",
+        "source_id": "ad_58"
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate scheduling checklist details if scaling, but maintain primary focus on the test post flow.",
+        "reference": "Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist",
+        "reason": "Ad 61 also meets the secondary limit (9.8%) but has a higher cost per outcome ($5.64).",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_61"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "scope_1082",
+          "channel",
+          "budget"
+        ],
+        "finding": "Ad 58 achieves a lower cost per outcome ($4.14) than Ad 61 ($5.64) while both comfortably meet the two-channel publication failure rate limit of 12% under scope_1082.",
+        "decision_rule": "Allocate the entire budget to the ad variant with the lowest confirmed cost per outcome that meets secondary stability limits."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1963",
+        "detail": "Reference delivery extract used for reviewing past campaign performance in scope_1081."
+      },
+      {
+        "source_id": "outcome-report_4120",
+        "detail": "Confirmed 75 qualifying outcomes for ad_58 in scope_1082 with a cost per outcome of $4.14."
+      },
+      {
+        "source_id": "secondary-report_2029",
+        "detail": "Confirmed two-channel publication failure rate of 10.42% for ad_58 in scope_1082, meeting the <= 12% limit."
+      },
+      {
+        "source_id": "outcome-report_4122",
+        "detail": "Confirmed 55 qualifying outcomes for ad_61 in scope_1082 with a cost per outcome of $5.64."
+      },
+      {
+        "source_id": "secondary-report_2030",
+        "detail": "Confirmed two-channel publication failure rate of 9.8% for ad_61 in scope_1082, meeting the <= 12% limit."
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost_per_outcome on first confirmed two-channel cross-posts under scope_1082 while keeping the two-channel publication failure rate at or below 12.0%. Between the eligible candidates under scope_1082, ad_58 achieves a superior cost per outcome of $4.14 (compared to ad_61 at $5.64) while maintaining a safe failure rate of 10.42%. Accordingly, the full $135.00 budget is allocated to ad_58 on scope_1082, fully utilizing the eligible scope cap with zero unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6842,
+    "candidates_token_count": 1464,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.17,
+  "finished_at": "2026-12-13T06:30:30.281400+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

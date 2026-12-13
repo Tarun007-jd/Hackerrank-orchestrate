@@ -1,0 +1,372 @@
+{
+  "case_id": "case_543",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-4-hydrogen",
+  "started_at": "2026-12-13T08:39:39.836047+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 1978,
+      "candidates_token_count": 158,
+      "thoughts_token_count": 21,
+      "latency_ms": 16562,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1003"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1004",
+              "scope_1005"
+            ],
+            "deliveries": 12,
+            "ad_scope_metrics": 12,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_85",
+                  "scope": {
+                    "scope_id": "scope_1003"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 12336,
+      "candidates_token_count": 2655,
+      "thoughts_token_count": 4353,
+      "latency_ms": 22484,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1003\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1003\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.01,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1003\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.65,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Keep the apparel-focused PIN-code copy and test adding explicit delivery and payment reassurance (such as free delivery, cash-on-delivery, or easy returns) alongside a concrete offer value while keeping PIN-code eligibility clear.\",\n      \"reference\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\n      \"reason\": \"ad_85 is the most efficient confirmed ad in eligible scope_1003 ($5.01 cost_per_outcome, 2.97% CTR, 7.38% failure rate), while peer benchmark ad_91 demonstrates strong iOS Hyderabad efficiency ($5.23 cost_per_outcome, 3.80% CTR in scope_273) when pairing first-order savings with delivery and return assurances.\",\n      \"source_id\": \"ad_85\"\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"product image and headline\",\n      \"proposed_change\": \"Replace the red fitness disc image and generic home headline with apparel imagery and style-focused copy if running in scope_1003, or reserve this home/fitness creative for non-clothing audiences.\",\n      \"reference\": \"A red fitness twisting disc is shown on a white background. / Start with something for your home\",\n      \"reason\": \"In scope_1003 (New app shoppers who saved an eligible clothing item), ad_86 trails ad_85 in CTR (1.52% vs 2.97%) and cost_per_outcome ($8.65 vs $5.01), reflecting a creative mismatch with clothing-item savers despite strong results in ineligible Android scopes.\",\n      \"source_id\": \"ad_86\"\n    },\n    {\n      \"ad_variant_id\": \"ad_87\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Test the 'See first-order offer' CTA label against ad_85's 'Shop Now' CTA in a future controlled split while holding the apparel image, headline, and PIN-code copy fixed.\",\n      \"reference\": \"See first-order offer\",\n      \"reason\": \"ad_87 isolates a single CTA variation from ad_85's winning creative in scope_1003 and currently has no delivery evidence.\",\n      \"source_id\": \"ad_87\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_171\"\n      ],\n      \"varied\": [\n        \"ad_copy lead-in emphasizing PIN-code delivery check before browsing\"\n      ],\n      \"held_fixed\": [\n        \"scope_1003 (Hyderabad, iOS, app_acquisition, age 25-44)\",\n        \"headline (Shop styles available for your PIN code)\",\n        \"CTA (Shop Now)\",\n        \"apparel model image (apparel-first-order-2747340085716616.jpg)\"\n      ],\n      \"finding\": \"No delivery evidence is recorded yet for ad_171; ad_85 has confirmed $5.01 cost_per_outcome and 7.38% first_order_delivery_failure_rate in scope_1003.\",\n      \"decision_rule\": \"Reallocate future scope_1003 spend to ad_171 only if it achieves confirmed cost_per_outcome below $5.01 while keeping first_order_delivery_failure_rate <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1003\",\n      \"detail\": \"Only eligible scope (Hyderabad, iOS, app_acquisition, age 25-44, New app shoppers who saved an eligible clothing item) with max_spend_usd of $120.\"\n    },\n    {\n      \"source_id\": \"scope_1004\",\n      \"detail\": \"Ineligible Hyderabad Android app_acquisition scope where ad_86 ($4.14 CPO) beat ad_85 ($9.52 CPO), demonstrating why the OS/scope breakdown matters.\"\n    },\n    {\n      \"source_id\": \"scope_1005\",\n      \"detail\": \"Ineligible Pune Android facebook_feed scope where ad_86 ($5.80 CPO) beat ad_85 ($11.53 CPO), reversing the iOS Hyderabad ranking.\"\n    },\n    {\n      \"source_id\": \"delivery_1841\",\n      \"detail\": \"Delivery record for ad_85 in scope_1003 showing 144,304 impressions, 4,288 clicks (2.97% CTR), and $761.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3870\",\n      \"detail\": \"Confirmed primary report for ad_85 in scope_1003: $5.01 cost_per_outcome across 152 qualifying first app orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1910\",\n      \"detail\": \"Confirmed secondary report for ad_85 in scope_1003: 7.38% first_order_delivery_failure_rate (72/976), passing the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1842\",\n      \"detail\": \"Delivery record for ad_86 in scope_1003 showing 137,809 impressions, 2,099 clicks (1.52% CTR), and $761.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3872\",\n      \"detail\": \"Confirmed primary report for ad_86 in scope_1003: $8.65 cost_per_outcome across 88 qualifying first app orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1911\",\n      \"detail\": \"Confirmed secondary report for ad_86 in scope_1003: 7.32% first_order_delivery_failure_rate (39/533), passing the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad_85\",\n      \"detail\": \"Apparel first-order creative matching scope_1003's clothing-item savers audience with PIN-code delivery copy.\"\n    },\n    {\n      \"source_id\": \"ad_86\",\n      \"detail\": \"Home/fitness twisting disc creative mismatched to scope_1003's clothing-item savers audience.\"\n    },\n    {\n      \"source_id\": \"ad_87\",\n      \"detail\": \"Untested campaign creative isolating the 'See first-order offer' CTA label.\"\n    },\n    {\n      \"source_id\": \"ad_171\",\n      \"detail\": \"Untested campaign creative adding an upfront PIN-code delivery check line to ad_85's copy.\"\n    },\n    {\n      \"source_id\": \"ad_91\",\n      \"detail\": \"Peer benchmark creative (Meesho) combining first-order discount, free delivery, COD, and easy returns.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1074\",\n      \"detail\": \"Peer benchmark outcome report for ad_91 in scope_273 (Hyderabad iOS) showing $5.23 CPO across 13 outcomes (secondary status unavailable).\"\n    }\n  ],\n  \"rationale\": \"The entire $120.00 budget is allocated to ad_85 in scope_1003, leaving $0.00 unallocated because scope_1003 is the sole eligible scope (capped at $120.00) and ad_85 delivers the lowest confirmed cost_per_outcome at $5.01 per first_paid_delivered_eligible_app_order while satisfying the secondary limit (7.38% first_order_delivery_failure_rate <= 10.0%). Given the tight 2026-11-23 decision deadline, backing ad_85 with confirmed primary and secondary evidence is preferable to spending scarce budget on untested variants (ad_87, ad_89, ad_90, ad_171, ad_172, ad_189, ad_190, ad_216, ad_217) or the less efficient ad_86 ($8.65 CPO, 7.32% failure rate). The scope breakdown by OS, region, channel, and audience is what matters most here: aggregate or cross-OS metrics are misleading because ad_86 outperforms ad_85 in the ineligible Android scopes (scope_1004 Hyderabad Android at $4.14 vs $9.52, and scope_1005 Pune Android facebook_feed at $5.80 vs $11.53), whereas inside the eligible iOS Hyderabad clothing-saver scope (scope_1003), apparel-focused ad_85 beats home/fitness ad_86 by $3.64 per qualifying order.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_543"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1003"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1004",
+          "scope_1005"
+        ],
+        "deliveries": 12,
+        "ad_scope_metrics": 12,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_85",
+              "scope": {
+                "scope_id": "scope_1003"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-20",
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_543",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "ad copy",
+        "proposed_change": "Keep the apparel-focused PIN-code copy and test adding explicit delivery and payment reassurance (such as free delivery, cash-on-delivery, or easy returns) alongside a concrete offer value while keeping PIN-code eligibility clear.",
+        "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+        "reason": "ad_85 is the most efficient confirmed ad in eligible scope_1003 ($5.01 cost_per_outcome, 2.97% CTR, 7.38% failure rate), while peer benchmark ad_91 demonstrates strong iOS Hyderabad efficiency ($5.23 cost_per_outcome, 3.80% CTR in scope_273) when pairing first-order savings with delivery and return assurances.",
+        "source_id": "ad_85"
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "element": "product image and headline",
+        "proposed_change": "Replace the red fitness disc image and generic home headline with apparel imagery and style-focused copy if running in scope_1003, or reserve this home/fitness creative for non-clothing audiences.",
+        "reference": "A red fitness twisting disc is shown on a white background. / Start with something for your home",
+        "reason": "In scope_1003 (New app shoppers who saved an eligible clothing item), ad_86 trails ad_85 in CTR (1.52% vs 2.97%) and cost_per_outcome ($8.65 vs $5.01), reflecting a creative mismatch with clothing-item savers despite strong results in ineligible Android scopes.",
+        "source_id": "ad_86"
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "element": "CTA label",
+        "proposed_change": "Test the 'See first-order offer' CTA label against ad_85's 'Shop Now' CTA in a future controlled split while holding the apparel image, headline, and PIN-code copy fixed.",
+        "reference": "See first-order offer",
+        "reason": "ad_87 isolates a single CTA variation from ad_85's winning creative in scope_1003 and currently has no delivery evidence.",
+        "source_id": "ad_87"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_171"
+        ],
+        "varied": [
+          "ad_copy lead-in emphasizing PIN-code delivery check before browsing"
+        ],
+        "held_fixed": [
+          "scope_1003 (Hyderabad, iOS, app_acquisition, age 25-44)",
+          "headline (Shop styles available for your PIN code)",
+          "CTA (Shop Now)",
+          "apparel model image (apparel-first-order-2747340085716616.jpg)"
+        ],
+        "finding": "No delivery evidence is recorded yet for ad_171; ad_85 has confirmed $5.01 cost_per_outcome and 7.38% first_order_delivery_failure_rate in scope_1003.",
+        "decision_rule": "Reallocate future scope_1003 spend to ad_171 only if it achieves confirmed cost_per_outcome below $5.01 while keeping first_order_delivery_failure_rate <= 10.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1003",
+        "detail": "Only eligible scope (Hyderabad, iOS, app_acquisition, age 25-44, New app shoppers who saved an eligible clothing item) with max_spend_usd of $120."
+      },
+      {
+        "source_id": "scope_1004",
+        "detail": "Ineligible Hyderabad Android app_acquisition scope where ad_86 ($4.14 CPO) beat ad_85 ($9.52 CPO), demonstrating why the OS/scope breakdown matters."
+      },
+      {
+        "source_id": "scope_1005",
+        "detail": "Ineligible Pune Android facebook_feed scope where ad_86 ($5.80 CPO) beat ad_85 ($11.53 CPO), reversing the iOS Hyderabad ranking."
+      },
+      {
+        "source_id": "delivery_1841",
+        "detail": "Delivery record for ad_85 in scope_1003 showing 144,304 impressions, 4,288 clicks (2.97% CTR), and $761.20 spend."
+      },
+      {
+        "source_id": "outcome-report_3870",
+        "detail": "Confirmed primary report for ad_85 in scope_1003: $5.01 cost_per_outcome across 152 qualifying first app orders."
+      },
+      {
+        "source_id": "secondary-report_1910",
+        "detail": "Confirmed secondary report for ad_85 in scope_1003: 7.38% first_order_delivery_failure_rate (72/976), passing the <= 10.0% limit."
+      },
+      {
+        "source_id": "delivery_1842",
+        "detail": "Delivery record for ad_86 in scope_1003 showing 137,809 impressions, 2,099 clicks (1.52% CTR), and $761.20 spend."
+      },
+      {
+        "source_id": "outcome-report_3872",
+        "detail": "Confirmed primary report for ad_86 in scope_1003: $8.65 cost_per_outcome across 88 qualifying first app orders."
+      },
+      {
+        "source_id": "secondary-report_1911",
+        "detail": "Confirmed secondary report for ad_86 in scope_1003: 7.32% first_order_delivery_failure_rate (39/533), passing the <= 10.0% limit."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Apparel first-order creative matching scope_1003's clothing-item savers audience with PIN-code delivery copy."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Home/fitness twisting disc creative mismatched to scope_1003's clothing-item savers audience."
+      },
+      {
+        "source_id": "ad_87",
+        "detail": "Untested campaign creative isolating the 'See first-order offer' CTA label."
+      },
+      {
+        "source_id": "ad_171",
+        "detail": "Untested campaign creative adding an upfront PIN-code delivery check line to ad_85's copy."
+      },
+      {
+        "source_id": "ad_91",
+        "detail": "Peer benchmark creative (Meesho) combining first-order discount, free delivery, COD, and easy returns."
+      },
+      {
+        "source_id": "outcome-report_1074",
+        "detail": "Peer benchmark outcome report for ad_91 in scope_273 (Hyderabad iOS) showing $5.23 CPO across 13 outcomes (secondary status unavailable)."
+      }
+    ],
+    "rationale": "The entire $120.00 budget is allocated to ad_85 in scope_1003, leaving $0.00 unallocated because scope_1003 is the sole eligible scope (capped at $120.00) and ad_85 delivers the lowest confirmed cost_per_outcome at $5.01 per first_paid_delivered_eligible_app_order while satisfying the secondary limit (7.38% first_order_delivery_failure_rate <= 10.0%). Given the tight 2026-11-23 decision deadline, backing ad_85 with confirmed primary and secondary evidence is preferable to spending scarce budget on untested variants (ad_87, ad_89, ad_90, ad_171, ad_172, ad_189, ad_190, ad_216, ad_217) or the less efficient ad_86 ($8.65 CPO, 7.32% failure rate). The scope breakdown by OS, region, channel, and audience is what matters most here: aggregate or cross-OS metrics are misleading because ad_86 outperforms ad_85 in the ineligible Android scopes (scope_1004 Hyderabad Android at $4.14 vs $9.52, and scope_1005 Pune Android facebook_feed at $5.80 vs $11.53), whereas inside the eligible iOS Hyderabad clothing-saver scope (scope_1003), apparel-focused ad_85 beats home/fitness ad_86 by $3.64 per qualifying order."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 14314,
+    "candidates_token_count": 2813,
+    "thoughts_token_count": 4374
+  },
+  "elapsed_seconds": 42.16,
+  "finished_at": "2026-12-13T08:40:21.984345+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

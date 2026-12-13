@@ -1,0 +1,338 @@
+{
+  "case_id": "case_374",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:01:00.427424+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1992,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 641,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_305",
+              "scope_306"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_33",
+                  "scope": {
+                    "scope_id": "scope_305"
+                  },
+                  "allocation_usd": 88.0
+                },
+                {
+                  "ad_variant_id": "ad_34",
+                  "scope": {
+                    "scope_id": "scope_306"
+                  },
+                  "allocation_usd": 82.0
+                }
+              ],
+              "unallocated_budget_usd": 37.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_153",
+              "ad_32",
+              "ad_33",
+              "ad_34",
+              "ad_35",
+              "ad_36"
+            ],
+            "indexed": 6,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8483,
+      "candidates_token_count": 1539,
+      "thoughts_token_count": 0,
+      "latency_ms": 4391,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_305\"\n      },\n      \"allocation_usd\": 88.0\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_306\"\n      },\n      \"allocation_usd\": 82.0\n    }\n  ],\n  \"unallocated_budget_usd\": 37.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.0\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_305\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_case_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.38\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.7\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_305\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": false,\n        \"name\": \"eligible_case_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 12.73\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.14\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_306\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_case_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.82\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate explicit phone model check messaging into the primary copy to align with user intent and reduce returns.\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"reason\": \"Ad 34 in scope_305 failed the secondary limit with a return rate of 12.73%, while ad_33 succeeded at 6.38%.\",\n      \"source_id\": \"ad_34\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Arm A: Compatibility-led messaging first (ad_33 style)\",\n        \"Arm B: Color/feature-led messaging first (ad_32 style)\"\n      ],\n      \"varied\": [\n        \"Opening hook and headline messaging order (compatibility check vs feature focus)\"\n      ],\n      \"held_fixed\": [\n        \"Targeting geography (Mumbai, scope_305)\",\n        \"Media channel and device\",\n        \"Product category\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Requires at least $20 media per arm plus a one-time $16 setup fee ($56 total minimum). The remaining unallocated budget of $37.00 is insufficient to fund this test slot before the decision deadline of 2026-05-15.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_37\",\n      \"detail\": \"Signed placement clearance for ad_33 in scope_305 up to max spend USD 88.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1553\",\n      \"detail\": \"Confirmed outcomes and cost per outcome for ad_33 in scope_305.\"\n    },\n    {\n      \"source_id\": \"secondary-report_846\",\n      \"detail\": \"Confirmed secondary return rate (6.38%) for ad_33 in scope_305 meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1557\",\n      \"detail\": \"Confirmed outcomes for ad_34 in scope_305.\"\n    },\n    {\n      \"source_id\": \"secondary-report_848\",\n      \"detail\": \"Confirmed secondary return rate (12.73%) for ad_34 in scope_305 failing the secondary limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1555\",\n      \"detail\": \"Confirmed outcomes for ad_34 in scope_306.\"\n    },\n    {\n      \"source_id\": \"secondary-report_847\",\n      \"detail\": \"Confirmed secondary return rate (6.82%) for ad_34 in scope_306 meeting the <=10% limit.\"\n    }\n  ],\n  \"rationale\": \"The allocation funds approved rollout placements in Mumbai (scope_305) with ad_33 up to its cap of $88.00 and Delhi NCR (scope_306) with ad_34 up to its allocation cap of $82.00, fully respecting secondary limit constraints (ad_34 in Mumbai failed the return rate threshold and is excluded). Total allocated spend is $170.00, leaving $37.00 unallocated. A proposed test slot in Mumbai cannot be funded because a valid comparison requires at least $20 per arm plus a $16 setup fee ($56 total), which exceeds the remaining budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_374"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_305",
+          "scope_306"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_33",
+              "scope": {
+                "scope_id": "scope_305"
+              },
+              "allocation_usd": 88.0
+            },
+            {
+              "ad_variant_id": "ad_34",
+              "scope": {
+                "scope_id": "scope_306"
+              },
+              "allocation_usd": 82.0
+            }
+          ],
+          "unallocated_budget_usd": 37.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-13",
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "indexed": 6,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_374",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "allocation_usd": 88.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_306"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 37.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 12.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_306"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_34",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate explicit phone model check messaging into the primary copy to align with user intent and reduce returns.",
+        "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+        "reason": "Ad 34 in scope_305 failed the secondary limit with a return rate of 12.73%, while ad_33 succeeded at 6.38%.",
+        "source_id": "ad_34"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Compatibility-led messaging first (ad_33 style)",
+          "Arm B: Color/feature-led messaging first (ad_32 style)"
+        ],
+        "varied": [
+          "Opening hook and headline messaging order (compatibility check vs feature focus)"
+        ],
+        "held_fixed": [
+          "Targeting geography (Mumbai, scope_305)",
+          "Media channel and device",
+          "Product category"
+        ],
+        "finding": null,
+        "decision_rule": "Requires at least $20 media per arm plus a one-time $16 setup fee ($56 total minimum). The remaining unallocated budget of $37.00 is insufficient to fund this test slot before the decision deadline of 2026-05-15."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_37",
+        "detail": "Signed placement clearance for ad_33 in scope_305 up to max spend USD 88."
+      },
+      {
+        "source_id": "outcome-report_1553",
+        "detail": "Confirmed outcomes and cost per outcome for ad_33 in scope_305."
+      },
+      {
+        "source_id": "secondary-report_846",
+        "detail": "Confirmed secondary return rate (6.38%) for ad_33 in scope_305 meeting the <=10% limit."
+      },
+      {
+        "source_id": "outcome-report_1557",
+        "detail": "Confirmed outcomes for ad_34 in scope_305."
+      },
+      {
+        "source_id": "secondary-report_848",
+        "detail": "Confirmed secondary return rate (12.73%) for ad_34 in scope_305 failing the secondary limit."
+      },
+      {
+        "source_id": "outcome-report_1555",
+        "detail": "Confirmed outcomes for ad_34 in scope_306."
+      },
+      {
+        "source_id": "secondary-report_847",
+        "detail": "Confirmed secondary return rate (6.82%) for ad_34 in scope_306 meeting the <=10% limit."
+      }
+    ],
+    "rationale": "The allocation funds approved rollout placements in Mumbai (scope_305) with ad_33 up to its cap of $88.00 and Delhi NCR (scope_306) with ad_34 up to its allocation cap of $82.00, fully respecting secondary limit constraints (ad_34 in Mumbai failed the return rate threshold and is excluded). Total allocated spend is $170.00, leaving $37.00 unallocated. A proposed test slot in Mumbai cannot be funded because a valid comparison requires at least $20 per arm plus a $16 setup fee ($56 total), which exceeds the remaining budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 170.0,
+    "unallocated_budget_usd": 37.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10475,
+    "candidates_token_count": 1640,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.0,
+  "finished_at": "2026-12-13T08:01:27.415136+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

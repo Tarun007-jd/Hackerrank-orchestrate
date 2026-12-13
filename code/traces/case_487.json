@@ -1,0 +1,287 @@
+{
+  "case_id": "case_487",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:30:13.308065+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1939,
+      "candidates_token_count": 125,
+      "thoughts_token_count": 0,
+      "latency_ms": 1562,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_576"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_05",
+                  "scope": {
+                    "scope_id": "scope_576"
+                  },
+                  "allocation_usd": 60.0
+                }
+              ],
+              "unallocated_budget_usd": 60.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_01",
+              "ad_02",
+              "ad_03",
+              "ad_04",
+              "ad_05",
+              "ad_143",
+              "ad_144",
+              "ad_212",
+              "ad_213"
+            ],
+            "indexed": 9,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5845,
+      "candidates_token_count": 933,
+      "thoughts_token_count": 0,
+      "latency_ms": 3938,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_576\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"visual scene\",\n      \"proposed_change\": \"Keep the current visual of the tipping dresser as it is the highest performing creative.\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"This creative has confirmed primary results and meets the secondary limit.\",\n      \"source_id\": \"ad_05\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_05\",\n        \"ad_01\"\n      ],\n      \"varied\": [\n        \"creative_visual\"\n      ],\n      \"held_fixed\": [\n        \"scope_576\"\n      ],\n      \"finding\": \"ad_05 has confirmed primary results (8.12 USD) while ad_01 is pending.\",\n      \"decision_rule\": \"Fund only ads with confirmed primary results and at least 9 outcomes.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_114\",\n      \"detail\": \"Confirmed max spend cap for ad_05 in scope_576.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2490\",\n      \"detail\": \"Confirmed 11 qualifying outcomes for ad_05.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1260\",\n      \"detail\": \"Confirmed secondary metric for ad_05.\"\n    }\n  ],\n  \"rationale\": \"The client requires at least 9 confirmed outcomes before funding an unproven option. Ad_05 has 11 confirmed outcomes and a confirmed primary cost of 8.12 USD, meeting all criteria. Ad_01 has pending primary results and cannot be funded yet. The remaining 60 USD is unallocated to ensure we do not exceed the current ad-level cap of 60 USD for ad_05 and to maintain budget discipline until further outcomes are confirmed.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_487"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_576"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_05",
+              "scope": {
+                "scope_id": "scope_576"
+              },
+              "allocation_usd": 60.0
+            }
+          ],
+          "unallocated_budget_usd": 60.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_01",
+          "ad_02",
+          "ad_03",
+          "ad_04",
+          "ad_05",
+          "ad_143",
+          "ad_144",
+          "ad_212",
+          "ad_213"
+        ],
+        "as_of": "2026-01-27"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_01",
+          "ad_02",
+          "ad_03",
+          "ad_04",
+          "ad_05",
+          "ad_143",
+          "ad_144",
+          "ad_212",
+          "ad_213"
+        ],
+        "indexed": 9,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_487",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_576"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_576"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_576"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_05",
+        "element": "visual scene",
+        "proposed_change": "Keep the current visual of the tipping dresser as it is the highest performing creative.",
+        "reference": "00:00–00:05",
+        "reason": "This creative has confirmed primary results and meets the secondary limit.",
+        "source_id": "ad_05"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_05",
+          "ad_01"
+        ],
+        "varied": [
+          "creative_visual"
+        ],
+        "held_fixed": [
+          "scope_576"
+        ],
+        "finding": "ad_05 has confirmed primary results (8.12 USD) while ad_01 is pending.",
+        "decision_rule": "Fund only ads with confirmed primary results and at least 9 outcomes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_114",
+        "detail": "Confirmed max spend cap for ad_05 in scope_576."
+      },
+      {
+        "source_id": "outcome-report_2490",
+        "detail": "Confirmed 11 qualifying outcomes for ad_05."
+      },
+      {
+        "source_id": "secondary-report_1260",
+        "detail": "Confirmed secondary metric for ad_05."
+      }
+    ],
+    "rationale": "The client requires at least 9 confirmed outcomes before funding an unproven option. Ad_05 has 11 confirmed outcomes and a confirmed primary cost of 8.12 USD, meeting all criteria. Ad_01 has pending primary results and cannot be funded yet. The remaining 60 USD is unallocated to ensure we do not exceed the current ad-level cap of 60 USD for ad_05 and to maintain budget discipline until further outcomes are confirmed."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 60.0,
+    "unallocated_budget_usd": 60.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7784,
+    "candidates_token_count": 1058,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.16,
+  "finished_at": "2026-12-13T08:30:39.460421+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

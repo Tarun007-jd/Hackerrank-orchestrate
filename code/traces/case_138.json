@@ -1,0 +1,328 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:57:11.655790+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1943,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 1156,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_295",
+              "scope_296"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_21",
+                  "scope": {
+                    "scope_id": "scope_295"
+                  },
+                  "allocation_usd": 58.0
+                },
+                {
+                  "ad_variant_id": "ad_23",
+                  "scope": {
+                    "scope_id": "scope_296"
+                  },
+                  "allocation_usd": 77.0
+                }
+              ],
+              "unallocated_budget_usd": 46.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 14369,
+      "candidates_token_count": 1229,
+      "thoughts_token_count": 0,
+      "latency_ms": 6594,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_295\"\n      },\n      \"allocation_usd\": 58.0\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_296\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 46.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_295\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.67,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_295\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.61,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 10.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_296\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.22,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Keep the current booth opening sequence; it maintains high retention.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"High retention (83.87%) at the start of the video.\",\n      \"source_id\": \"video-segment_452\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_295\"\n      ],\n      \"finding\": \"ad_23 in scope_295 failed the secondary limit (10.17% > 8.0%), while ad_21 passed (5.88%).\",\n      \"decision_rule\": \"Only fund placements meeting the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_22\",\n      \"detail\": \"Confirmed budget cap of 58 USD for ad_21 in scope_295.\"\n    },\n    {\n      \"source_id\": \"secondary-report_831\",\n      \"detail\": \"Confirmed secondary metric for ad_21 in scope_295.\"\n    },\n    {\n      \"source_id\": \"secondary-report_832\",\n      \"detail\": \"Confirmed secondary metric for ad_23 in scope_296.\"\n    }\n  ],\n  \"rationale\": \"The plan prioritizes the London (scope_295) and West Midlands (scope_296) rollouts using ads that meet the secondary limit of 8.0%. ad_23 in scope_295 is excluded due to failing the secondary limit (10.17%). The London video experiment (ad_21 vs ad_23) cannot settle by December 13 because the review process requires two days after delivery, and the talent clearance for the new overlay only begins on December 10, pushing the final review completion beyond the requested date. Unallocated budget remains to ensure we do not exceed the total campaign budget of 181 USD.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_138"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_295",
+          "scope_296"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_21",
+              "scope": {
+                "scope_id": "scope_295"
+              },
+              "allocation_usd": 58.0
+            },
+            {
+              "ad_variant_id": "ad_23",
+              "scope": {
+                "scope_id": "scope_296"
+              },
+              "allocation_usd": 77.0
+            }
+          ],
+          "unallocated_budget_usd": 46.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-09",
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_138",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "allocation_usd": 58.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 46.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 10.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "opening phone shot",
+        "proposed_change": "Keep the current booth opening sequence; it maintains high retention.",
+        "reference": "00:00–00:01",
+        "reason": "High retention (83.87%) at the start of the video.",
+        "source_id": "video-segment_452"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_21",
+          "ad_23"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_295"
+        ],
+        "finding": "ad_23 in scope_295 failed the secondary limit (10.17% > 8.0%), while ad_21 passed (5.88%).",
+        "decision_rule": "Only fund placements meeting the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_22",
+        "detail": "Confirmed budget cap of 58 USD for ad_21 in scope_295."
+      },
+      {
+        "source_id": "secondary-report_831",
+        "detail": "Confirmed secondary metric for ad_21 in scope_295."
+      },
+      {
+        "source_id": "secondary-report_832",
+        "detail": "Confirmed secondary metric for ad_23 in scope_296."
+      }
+    ],
+    "rationale": "The plan prioritizes the London (scope_295) and West Midlands (scope_296) rollouts using ads that meet the secondary limit of 8.0%. ad_23 in scope_295 is excluded due to failing the secondary limit (10.17%). The London video experiment (ad_21 vs ad_23) cannot settle by December 13 because the review process requires two days after delivery, and the talent clearance for the new overlay only begins on December 10, pushing the final review completion beyond the requested date. Unallocated budget remains to ensure we do not exceed the total campaign budget of 181 USD."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 46.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16312,
+    "candidates_token_count": 1345,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 29.19,
+  "finished_at": "2026-12-13T07:57:40.847422+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

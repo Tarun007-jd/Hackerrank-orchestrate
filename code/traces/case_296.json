@@ -1,0 +1,271 @@
+{
+  "case_id": "case_296",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:15:27.506016+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1977,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 1282,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1402"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_123",
+                  "scope": {
+                    "scope_id": "scope_1402"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5195,
+      "candidates_token_count": 964,
+      "thoughts_token_count": 0,
+      "latency_ms": 4375,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1402\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1402\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -1090.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.13,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1402\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -1090.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Change 'Check availability' to 'Shop Now' to match the higher conversion intent observed in successful campaigns.\",\n      \"reference\": \"00:00–00:12\",\n      \"reason\": \"The current CTA is passive; aligning with the direct 'Shop Now' CTA used in other high-performing assets may improve conversion.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"product_offering\"\n      ],\n      \"held_fixed\": [\n        \"scope_1402\"\n      ],\n      \"finding\": \"ad_124 demonstrates a superior return rate (4.17%) compared to ad_123 (5.13%) and offers a higher signed contribution per unit ($25 vs $18).\",\n      \"decision_rule\": \"Prioritize ad_124 to maximize net contribution while maintaining the secondary return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_124\",\n      \"detail\": \"Selected for higher signed contribution per unit ($25) and lower return rate (4.17%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2414\",\n      \"detail\": \"Confirmed return rate of 4.17% for ad_124, well within the 8% limit.\"\n    }\n  ],\n  \"rationale\": \"The budget of $155 is allocated entirely to ad_124. While both ad_123 and ad_124 meet the secondary return rate limit, ad_124 provides a higher signed contribution per qualifying unit ($25 vs $18) and a lower return rate (4.17% vs 5.13%), making it the optimal choice to maximize net value for the Coastal Collection.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_296"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1402"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_123",
+              "scope": {
+                "scope_id": "scope_1402"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-17",
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_296",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -1090.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -1090.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "CTA label",
+        "proposed_change": "Change 'Check availability' to 'Shop Now' to match the higher conversion intent observed in successful campaigns.",
+        "reference": "00:00–00:12",
+        "reason": "The current CTA is passive; aligning with the direct 'Shop Now' CTA used in other high-performing assets may improve conversion.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_123",
+          "ad_124"
+        ],
+        "varied": [
+          "product_offering"
+        ],
+        "held_fixed": [
+          "scope_1402"
+        ],
+        "finding": "ad_124 demonstrates a superior return rate (4.17%) compared to ad_123 (5.13%) and offers a higher signed contribution per unit ($25 vs $18).",
+        "decision_rule": "Prioritize ad_124 to maximize net contribution while maintaining the secondary return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_124",
+        "detail": "Selected for higher signed contribution per unit ($25) and lower return rate (4.17%)."
+      },
+      {
+        "source_id": "secondary-report_2414",
+        "detail": "Confirmed return rate of 4.17% for ad_124, well within the 8% limit."
+      }
+    ],
+    "rationale": "The budget of $155 is allocated entirely to ad_124. While both ad_123 and ad_124 meet the secondary return rate limit, ad_124 provides a higher signed contribution per qualifying unit ($25 vs $18) and a lower return rate (4.17% vs 5.13%), making it the optimal choice to maximize net value for the Coastal Collection."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7172,
+    "candidates_token_count": 1062,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.44,
+  "finished_at": "2026-12-13T08:15:50.942404+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

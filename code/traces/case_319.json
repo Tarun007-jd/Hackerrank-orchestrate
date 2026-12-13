@@ -1,0 +1,329 @@
+{
+  "case_id": "case_319",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:18:24.195956+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1965,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1516,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1405",
+              "scope_1406"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_37",
+                  "scope": {
+                    "scope_id": "scope_1405"
+                  },
+                  "allocation_usd": 92.0
+                },
+                {
+                  "ad_variant_id": "ad_38",
+                  "scope": {
+                    "scope_id": "scope_1406"
+                  },
+                  "allocation_usd": 63.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_154",
+              "ad_155",
+              "ad_214",
+              "ad_215",
+              "ad_37",
+              "ad_38",
+              "ad_39",
+              "ad_40"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6423,
+      "candidates_token_count": 1219,
+      "thoughts_token_count": 0,
+      "latency_ms": 4297,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_1405\"\n      },\n      \"allocation_usd\": 92.0\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_1406\"\n      },\n      \"allocation_usd\": 63.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_154\",\n      \"scope\": {\n        \"scope_id\": \"scope_1405\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 13.4,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_1405\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_1406\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 12.91,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.59,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_214\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Update copy to include a more explicit model check instruction to reduce invalid starts.\",\n      \"reference\": \"Check your current phone model and condition for an eligible trade-in estimate.\",\n      \"reason\": \"The current invalid_estimate_rate for ad_154 (13.4%) exceeds the limit. Adding explicit model check language may improve lead quality.\",\n      \"source_id\": \"ad_214\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_37\",\n        \"ad_214\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"media_path\",\n        \"headline\"\n      ],\n      \"finding\": \"Proposed test to determine if explicit model check copy reduces invalid_estimate_rate.\",\n      \"decision_rule\": \"If invalid_estimate_rate drops below 8.0% with explicit copy, transition spend to the new variant.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_534\",\n      \"detail\": \"Max spend cap for ad_37 in scope_1405.\"\n    },\n    {\n      \"source_id\": \"ad-limit_535\",\n      \"detail\": \"Max spend cap for ad_38 in scope_1406.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2420\",\n      \"detail\": \"Confirmed invalid_estimate_rate for ad_154 (13.4%) failing the 8% limit.\"\n    }\n  ],\n  \"rationale\": \"The budget of $155 is allocated to the two ads (ad_37 and ad_38) that currently meet the secondary invalid_estimate_rate limit of 8.0%. Ad_154 is excluded due to failing the secondary limit. The allocation respects the individual ad spend caps ($92 for ad_37 and $88 for ad_38). A proposed comparison is recommended to test if adding explicit model check copy (as seen in ad_214) can improve lead quality for future cycles.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_319"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1405",
+          "scope_1406"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_37",
+              "scope": {
+                "scope_id": "scope_1405"
+              },
+              "allocation_usd": 92.0
+            },
+            {
+              "ad_variant_id": "ad_38",
+              "scope": {
+                "scope_id": "scope_1406"
+              },
+              "allocation_usd": 63.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "as_of": "2026-11-04"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_319",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1405"
+        },
+        "allocation_usd": 92.0
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1406"
+        },
+        "allocation_usd": 63.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_154",
+        "scope": {
+          "scope_id": "scope_1405"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 13.4,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1405"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1406"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_214",
+        "element": "ad_copy",
+        "proposed_change": "Update copy to include a more explicit model check instruction to reduce invalid starts.",
+        "reference": "Check your current phone model and condition for an eligible trade-in estimate.",
+        "reason": "The current invalid_estimate_rate for ad_154 (13.4%) exceeds the limit. Adding explicit model check language may improve lead quality.",
+        "source_id": "ad_214"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_37",
+          "ad_214"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media_path",
+          "headline"
+        ],
+        "finding": "Proposed test to determine if explicit model check copy reduces invalid_estimate_rate.",
+        "decision_rule": "If invalid_estimate_rate drops below 8.0% with explicit copy, transition spend to the new variant."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_534",
+        "detail": "Max spend cap for ad_37 in scope_1405."
+      },
+      {
+        "source_id": "ad-limit_535",
+        "detail": "Max spend cap for ad_38 in scope_1406."
+      },
+      {
+        "source_id": "secondary-report_2420",
+        "detail": "Confirmed invalid_estimate_rate for ad_154 (13.4%) failing the 8% limit."
+      }
+    ],
+    "rationale": "The budget of $155 is allocated to the two ads (ad_37 and ad_38) that currently meet the secondary invalid_estimate_rate limit of 8.0%. Ad_154 is excluded due to failing the secondary limit. The allocation respects the individual ad spend caps ($92 for ad_37 and $88 for ad_38). A proposed comparison is recommended to test if adding explicit model check copy (as seen in ad_214) can improve lead quality for future cycles."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8388,
+    "candidates_token_count": 1337,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.77,
+  "finished_at": "2026-12-13T08:18:46.954783+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

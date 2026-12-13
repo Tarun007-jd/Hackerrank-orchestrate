@@ -1,0 +1,304 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:07:46.390016+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2023,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 2735,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1174"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1175"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_199",
+                  "scope": {
+                    "scope_id": "scope_1174"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_113",
+              "ad_114",
+              "ad_115",
+              "ad_116",
+              "ad_179",
+              "ad_180",
+              "ad_198",
+              "ad_199"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 9801,
+      "candidates_token_count": 1186,
+      "thoughts_token_count": 0,
+      "latency_ms": 3891,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"scope\": {\n        \"scope_id\": \"scope_1174\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_198\",\n      \"scope\": {\n        \"scope_id\": \"scope_1174\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 20.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"scope\": {\n        \"scope_id\": \"scope_1174\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 15.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 6.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Update CTA to 'Verify and Publish' to align with the success criteria of verified project publication.\",\n      \"reference\": \"00:03–00:05\",\n      \"reason\": \"The current CTA is effective, but aligning the label with the specific success event (verified publication) may further improve conversion efficiency.\",\n      \"source_id\": \"video-segment_554\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_228\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"presentation\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm 02 (ad_199) outperformed Arm 01 (ad_198) with a cost_per_outcome of 15.13 USD vs 20.56 USD, both meeting the secondary limit.\",\n      \"decision_rule\": \"Select the variant with the lowest cost_per_outcome that meets the secondary verification failure rate limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_199_original\",\n        \"ad_199_new_cta\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"Audience, placement, offer, destination, and core video content.\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test if changing the CTA label to 'Verify and Publish' improves the conversion rate for verified project publication.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_228\",\n      \"detail\": \"Comparison of ad_198 and ad_199 performance.\"\n    },\n    {\n      \"source_id\": \"ad-limit_813\",\n      \"detail\": \"Confirmed spend capacity for ad_199 in scope_1174.\"\n    },\n    {\n      \"source_id\": \"video-segment_554\",\n      \"detail\": \"High retention and click performance for ad_199 in the final segment.\"\n    }\n  ],\n  \"rationale\": \"Ad_199 is the clear winner based on the ab-test_228 readout, achieving a lower cost_per_outcome (15.13 USD) compared to ad_198 (20.56 USD) while maintaining a safe post_publish_verification_failure_rate (6.45%). The full budget of 145 USD is allocated to ad_199 to maximize outcomes within the Northeast scope. The proposed A/B test focuses on refining the CTA to better align with the specific success criteria of verified project publication.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_228"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1174"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1175"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_199",
+              "scope": {
+                "scope_id": "scope_1174"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "as_of": "2026-02-06"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_228",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "CTA label",
+        "proposed_change": "Update CTA to 'Verify and Publish' to align with the success criteria of verified project publication.",
+        "reference": "00:03–00:05",
+        "reason": "The current CTA is effective, but aligning the label with the specific success event (verified publication) may further improve conversion efficiency.",
+        "source_id": "video-segment_554"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_228",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm 02 (ad_199) outperformed Arm 01 (ad_198) with a cost_per_outcome of 15.13 USD vs 20.56 USD, both meeting the secondary limit.",
+        "decision_rule": "Select the variant with the lowest cost_per_outcome that meets the secondary verification failure rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_199_original",
+          "ad_199_new_cta"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "Audience, placement, offer, destination, and core video content."
+        ],
+        "finding": null,
+        "decision_rule": "Test if changing the CTA label to 'Verify and Publish' improves the conversion rate for verified project publication."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_228",
+        "detail": "Comparison of ad_198 and ad_199 performance."
+      },
+      {
+        "source_id": "ad-limit_813",
+        "detail": "Confirmed spend capacity for ad_199 in scope_1174."
+      },
+      {
+        "source_id": "video-segment_554",
+        "detail": "High retention and click performance for ad_199 in the final segment."
+      }
+    ],
+    "rationale": "Ad_199 is the clear winner based on the ab-test_228 readout, achieving a lower cost_per_outcome (15.13 USD) compared to ad_198 (20.56 USD) while maintaining a safe post_publish_verification_failure_rate (6.45%). The full budget of 145 USD is allocated to ad_199 to maximize outcomes within the Northeast scope. The proposed A/B test focuses on refining the CTA to better align with the specific success criteria of verified project publication."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11824,
+    "candidates_token_count": 1308,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.94,
+  "finished_at": "2026-12-13T08:08:09.335238+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

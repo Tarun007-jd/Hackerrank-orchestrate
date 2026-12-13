@@ -1,0 +1,381 @@
+{
+  "case_id": "case_537",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "model": "gemini-4-hydrogen",
+  "started_at": "2026-12-13T08:37:42.076863+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 1944,
+      "candidates_token_count": 105,
+      "thoughts_token_count": 26,
+      "latency_ms": 8891,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_996",
+              "scope_997"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_55",
+                  "scope": {
+                    "scope_id": "scope_996"
+                  },
+                  "allocation_usd": 65.0
+                },
+                {
+                  "ad_variant_id": "ad_55",
+                  "scope": {
+                    "scope_id": "scope_997"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 30.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 5586,
+      "candidates_token_count": 2841,
+      "thoughts_token_count": 3929,
+      "latency_ms": 22515,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_996\"\n      },\n      \"allocation_usd\": 65.0\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_997\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_996\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 13.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 17.97,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_996\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.39,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 15.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_997\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 25.51,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 17.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"CTA label and product-metrics image\",\n      \"proposed_change\": \"Keep the Ramp token spend dashboard visual, headline, demo-oriented copy, and 'Request a demo' CTA in Northeast (scope_996), and test a sharper provider/cost-driver hook in West Coast (scope_997) while retaining the 'Request a demo' CTA to lower cost per attended demo from $25.51.\",\n      \"reference\": \"AI spend changed. Know why. Trace changes by provider and model. Insights AI token spend Overview Briefing API keys People Total spend $106K Price per million tokens $9.51 Cursor $1,090 2.46B Output tokens\",\n      \"reason\": \"ad_55 outperformed ad_54 in scope_996 on both cost per attended qualified demo ($7.39 vs $13.72) and qualified demo no-show rate (15.56% vs 17.97%), and also cleared the <=20% no-show limit in scope_997 (17.71%), though scope_997 CPO is higher at $25.51.\",\n      \"source_id\": \"ad_55\"\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"body copy and CTA label\",\n      \"proposed_change\": \"Replace the generic team-ownership copy and 'Learn More' CTA with ad_55's explicit demo framing ('Explore it in a demo.') and 'Request a demo' CTA, paired with the Ramp AI token spend UI image instead of the ownership image.\",\n      \"reference\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n      \"reason\": \"ad_54 delivered a higher cost per attended qualified demo ($13.72 vs $7.39) and higher no-show rate (17.97% vs 15.56%) than ad_55 on identical $480.15 spend in scope_996.\",\n      \"source_id\": \"ad_54\"\n    },\n    {\n      \"ad_variant_id\": \"ad_57\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Do not fund ahead of ad_55 without a controlled test; if tested next cycle, pit its 'Learn More' CTA directly against ad_55's 'Request a demo' CTA.\",\n      \"reference\": \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\",\n      \"reason\": \"ad_57 shares ad_55's exact image, headline, and body copy but swaps the CTA to 'Learn More' and has zero delivery-level evidence so far.\",\n      \"source_id\": \"ad_57\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_55\",\n        \"ad_57\"\n      ],\n      \"varied\": [\n        \"cta ('Request a demo' vs 'Learn More')\"\n      ],\n      \"held_fixed\": [\n        \"image (ai-spend-visibility-29895819873336825.jpg)\",\n        \"headline ('AI spend changed. Know why.')\",\n        \"ad_copy\",\n        \"scope_997 audience and placement\"\n      ],\n      \"finding\": \"No completed A/B test exists in the dossier; ad_55 has confirmed results in scope_996 ($7.39 CPO, 15.56% no-show) and scope_997 ($25.51 CPO, 17.71% no-show), while ad_57 has no delivery history.\",\n      \"decision_rule\": \"If next-cycle budget or added scope capacity opens, split spend evenly between ad_55 and ad_57 in scope_997 and shift 100% of scope_997 budget to whichever arm achieves lower confirmed cost_per_outcome while maintaining qualified_demo_no_show_rate <= 20.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1830\",\n      \"detail\": \"Confirmed ad_55 delivery in scope_996 with $480.15 spend, 22,079 impressions, and 581 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3846\",\n      \"detail\": \"Confirmed 65 attended qualified demos for ad_55 in scope_996 ($7.39 cost_per_outcome).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1899\",\n      \"detail\": \"Confirmed 15.56% qualified_demo_no_show_rate (21/135) for ad_55 in scope_996, passing <=20.0%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_415\",\n      \"detail\": \"Placement approval cap of $65.00 max_spend_usd for ad_55 in scope_996.\"\n    },\n    {\n      \"source_id\": \"delivery_1829\",\n      \"detail\": \"Confirmed ad_54 delivery in scope_996 with $480.15 spend, 28,595 impressions, and 1,189 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3844\",\n      \"detail\": \"Confirmed 35 attended qualified demos for ad_54 in scope_996 ($13.72 cost_per_outcome), worse than ad_55.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1898\",\n      \"detail\": \"Confirmed 17.97% qualified_demo_no_show_rate (46/256) for ad_54 in scope_996, passing <=20.0% but higher than ad_55.\"\n    },\n    {\n      \"source_id\": \"ad-limit_414\",\n      \"detail\": \"Placement approval cap of $65.00 max_spend_usd for ad_54 in scope_996.\"\n    },\n    {\n      \"source_id\": \"delivery_1831\",\n      \"detail\": \"Confirmed ad_55 delivery in scope_997 with $510.15 spend, 34,856 impressions, and 1,044 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3848\",\n      \"detail\": \"Confirmed 20 attended qualified demos for ad_55 in scope_997 ($25.51 cost_per_outcome).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1900\",\n      \"detail\": \"Confirmed 17.71% qualified_demo_no_show_rate (51/288) for ad_55 in scope_997, passing <=20.0%.\"\n    },\n    {\n      \"source_id\": \"scope_996\",\n      \"detail\": \"Eligible US Northeast LinkedIn desktop scope with $65.00 max_spend_usd cap.\"\n    },\n    {\n      \"source_id\": \"scope_997\",\n      \"detail\": \"Eligible US West Coast LinkedIn desktop scope with $35.00 max_spend_usd cap.\"\n    }\n  ],\n  \"rationale\": \"All metrics are settled prior to the 2026-01-18 decision deadline and confirm ad_55 as the strongest creative for attended qualified Token Spend Management demos. In US Northeast (scope_996, $65.00 cap), ad_55 achieved nearly half the cost per attended qualified demo of ad_54 ($7.39 vs $13.72) and a lower qualified demo no-show rate (15.56% vs 17.97%, both passing <=20.0%), so we allocate the full $65.00 room to ad_55. In US West Coast (scope_997, $35.00 cap), ad_55 is the only variant with delivery-level evidence and has confirmed primary ($25.51) and secondary (17.71% <= 20.0%) results, so per the account note to use available room in each approved market supported by delivery results, we allocate the full $35.00 room to ad_55. Candidates ad_56, ad_57, ad_160, and ad_161 have no delivery-level performance data as of 2026-01-14 and are excluded from funding. Because combined scope caps total $100.00 ($65.00 + $35.00) against a $130.00 budget, the remaining $30.00 stays unallocated rather than breaching market spend limits.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_537"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_996",
+          "scope_997"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_55",
+              "scope": {
+                "scope_id": "scope_996"
+              },
+              "allocation_usd": 65.0
+            },
+            {
+              "ad_variant_id": "ad_55",
+              "scope": {
+                "scope_id": "scope_997"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 30.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "as_of": "2026-01-14"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_537",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_997"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_996"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_997"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 25.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_55",
+        "element": "CTA label and product-metrics image",
+        "proposed_change": "Keep the Ramp token spend dashboard visual, headline, demo-oriented copy, and 'Request a demo' CTA in Northeast (scope_996), and test a sharper provider/cost-driver hook in West Coast (scope_997) while retaining the 'Request a demo' CTA to lower cost per attended demo from $25.51.",
+        "reference": "AI spend changed. Know why. Trace changes by provider and model. Insights AI token spend Overview Briefing API keys People Total spend $106K Price per million tokens $9.51 Cursor $1,090 2.46B Output tokens",
+        "reason": "ad_55 outperformed ad_54 in scope_996 on both cost per attended qualified demo ($7.39 vs $13.72) and qualified demo no-show rate (15.56% vs 17.97%), and also cleared the <=20% no-show limit in scope_997 (17.71%), though scope_997 CPO is higher at $25.51.",
+        "source_id": "ad_55"
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "element": "body copy and CTA label",
+        "proposed_change": "Replace the generic team-ownership copy and 'Learn More' CTA with ad_55's explicit demo framing ('Explore it in a demo.') and 'Request a demo' CTA, paired with the Ramp AI token spend UI image instead of the ownership image.",
+        "reference": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+        "reason": "ad_54 delivered a higher cost per attended qualified demo ($13.72 vs $7.39) and higher no-show rate (17.97% vs 15.56%) than ad_55 on identical $480.15 spend in scope_996.",
+        "source_id": "ad_54"
+      },
+      {
+        "ad_variant_id": "ad_57",
+        "element": "CTA label",
+        "proposed_change": "Do not fund ahead of ad_55 without a controlled test; if tested next cycle, pit its 'Learn More' CTA directly against ad_55's 'Request a demo' CTA.",
+        "reference": "Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.",
+        "reason": "ad_57 shares ad_55's exact image, headline, and body copy but swaps the CTA to 'Learn More' and has zero delivery-level evidence so far.",
+        "source_id": "ad_57"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_55",
+          "ad_57"
+        ],
+        "varied": [
+          "cta ('Request a demo' vs 'Learn More')"
+        ],
+        "held_fixed": [
+          "image (ai-spend-visibility-29895819873336825.jpg)",
+          "headline ('AI spend changed. Know why.')",
+          "ad_copy",
+          "scope_997 audience and placement"
+        ],
+        "finding": "No completed A/B test exists in the dossier; ad_55 has confirmed results in scope_996 ($7.39 CPO, 15.56% no-show) and scope_997 ($25.51 CPO, 17.71% no-show), while ad_57 has no delivery history.",
+        "decision_rule": "If next-cycle budget or added scope capacity opens, split spend evenly between ad_55 and ad_57 in scope_997 and shift 100% of scope_997 budget to whichever arm achieves lower confirmed cost_per_outcome while maintaining qualified_demo_no_show_rate <= 20.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1830",
+        "detail": "Confirmed ad_55 delivery in scope_996 with $480.15 spend, 22,079 impressions, and 581 clicks."
+      },
+      {
+        "source_id": "outcome-report_3846",
+        "detail": "Confirmed 65 attended qualified demos for ad_55 in scope_996 ($7.39 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_1899",
+        "detail": "Confirmed 15.56% qualified_demo_no_show_rate (21/135) for ad_55 in scope_996, passing <=20.0%."
+      },
+      {
+        "source_id": "ad-limit_415",
+        "detail": "Placement approval cap of $65.00 max_spend_usd for ad_55 in scope_996."
+      },
+      {
+        "source_id": "delivery_1829",
+        "detail": "Confirmed ad_54 delivery in scope_996 with $480.15 spend, 28,595 impressions, and 1,189 clicks."
+      },
+      {
+        "source_id": "outcome-report_3844",
+        "detail": "Confirmed 35 attended qualified demos for ad_54 in scope_996 ($13.72 cost_per_outcome), worse than ad_55."
+      },
+      {
+        "source_id": "secondary-report_1898",
+        "detail": "Confirmed 17.97% qualified_demo_no_show_rate (46/256) for ad_54 in scope_996, passing <=20.0% but higher than ad_55."
+      },
+      {
+        "source_id": "ad-limit_414",
+        "detail": "Placement approval cap of $65.00 max_spend_usd for ad_54 in scope_996."
+      },
+      {
+        "source_id": "delivery_1831",
+        "detail": "Confirmed ad_55 delivery in scope_997 with $510.15 spend, 34,856 impressions, and 1,044 clicks."
+      },
+      {
+        "source_id": "outcome-report_3848",
+        "detail": "Confirmed 20 attended qualified demos for ad_55 in scope_997 ($25.51 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_1900",
+        "detail": "Confirmed 17.71% qualified_demo_no_show_rate (51/288) for ad_55 in scope_997, passing <=20.0%."
+      },
+      {
+        "source_id": "scope_996",
+        "detail": "Eligible US Northeast LinkedIn desktop scope with $65.00 max_spend_usd cap."
+      },
+      {
+        "source_id": "scope_997",
+        "detail": "Eligible US West Coast LinkedIn desktop scope with $35.00 max_spend_usd cap."
+      }
+    ],
+    "rationale": "All metrics are settled prior to the 2026-01-18 decision deadline and confirm ad_55 as the strongest creative for attended qualified Token Spend Management demos. In US Northeast (scope_996, $65.00 cap), ad_55 achieved nearly half the cost per attended qualified demo of ad_54 ($7.39 vs $13.72) and a lower qualified demo no-show rate (15.56% vs 17.97%, both passing <=20.0%), so we allocate the full $65.00 room to ad_55. In US West Coast (scope_997, $35.00 cap), ad_55 is the only variant with delivery-level evidence and has confirmed primary ($25.51) and secondary (17.71% <= 20.0%) results, so per the account note to use available room in each approved market supported by delivery results, we allocate the full $35.00 room to ad_55. Candidates ad_56, ad_57, ad_160, and ad_161 have no delivery-level performance data as of 2026-01-14 and are excluded from funding. Because combined scope caps total $100.00 ($65.00 + $35.00) against a $130.00 budget, the remaining $30.00 stays unallocated rather than breaching market spend limits."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 100.0,
+    "unallocated_budget_usd": 30.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7530,
+    "candidates_token_count": 2946,
+    "thoughts_token_count": 3955
+  },
+  "elapsed_seconds": 31.41,
+  "finished_at": "2026-12-13T08:38:13.491795+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

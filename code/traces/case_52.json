@@ -1,0 +1,303 @@
+{
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:30:55.474786+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1950,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 2047,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_191"
+            ],
+            "ineligible_scope_ids": [
+              "scope_192",
+              "scope_193"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_71",
+                  "scope": {
+                    "scope_id": "scope_191"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 7050,
+      "candidates_token_count": 1354,
+      "thoughts_token_count": 0,
+      "latency_ms": 3813,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"allocation_usd\": 150.0,\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      }\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"comparison_id\": \"ab-test_52\",\n      \"decision_rule\": \"Select the arm with lower cost per outcome while maintaining secondary limit <= 10.0%.\",\n      \"finding\": \"Arm 01 (control, ad_71) achieved cost_per_outcome of USD 7.34 with an invalid campaign code rate of 9.17% (48 qualifying outcomes). Arm 02 (treatment, ad_167) achieved cost_per_outcome of USD 4.35 across deliveries with an invalid campaign code rate of 8.41% (81 qualifying outcomes).\",\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"status\": \"analyzed\",\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence.\"\n      ]\n    },\n    {\n      \"arms\": [\n        \"Incumbent Ad 71\",\n        \"Treatment Ad 167\"\n      ],\n      \"comparison_id\": null,\n      \"decision_rule\": \"Compare historical control ad_71 against treatment ad_167 under scope_191 constraints and artwork clearance limits.\",\n      \"finding\": \"Ad 71 yielded a lower cost per outcome (USD 7.34) within the scope_191 cap compared to ad_167's scope_191 performance (USD 8.80).\",\n      \"held_fixed\": [\n        \"Same geographic market (Nashik), channel, and budget cap.\"\n      ],\n      \"status\": \"proposed\",\n      \"varied\": [\n        \"Ad copy opening sentence modification in treatment.\"\n      ]\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"element\": \"storefront image\",\n      \"proposed_change\": \"Display only the top 76% of the height of the common storefront photo with the supplied Nashik caption and CTA unchanged, excluding any artwork showing another store address.\",\n      \"reason\": \"Signed storefront artwork clearance (ad-limit_703) requires cropping to the top 76% for the next Nashik placement.\",\n      \"reference\": \"Top 76% of image height\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 8.8\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"invalid_campaign_code_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.33\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.34\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"invalid_campaign_code_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 9.17\n      }\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirmed historical performance and cost per outcome for ad_71 under scope_191.\",\n      \"source_id\": \"outcome-report_1298\"\n    },\n    {\n      \"detail\": \"Secondary metric invalid campaign code rate report for ad_71.\",\n      \"source_id\": \"secondary-report_714\"\n    },\n    {\n      \"detail\": \"Nashik storefront artwork clearance and top 76% height display limit.\",\n      \"source_id\": \"ad-limit_703\"\n    },\n    {\n      \"detail\": \"A/B test comparison between control and treatment delivery arms.\",\n      \"source_id\": \"ab-test_52\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $150.00 budget to ad_71 under eligible scope_191, perfectly matching the cap and meeting the primary objective of minimizing cost_per_outcome (USD 7.34) while strictly respecting the secondary invalid campaign code rate limit of <= 10.0% (actual 9.17%). Ad_167 under scope_191 recorded a higher cost per outcome of USD 8.80. In accordance with the signed storefront artwork clearance (ad-limit_703), the placement utilizes the approved top 76% crop of the storefront photo. Zero budget remains unallocated.\",\n  \"unallocated_budget_usd\": 0.0\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_52"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_191"
+        ],
+        "ineligible_scope_ids": [
+          "scope_192",
+          "scope_193"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_71",
+              "scope": {
+                "scope_id": "scope_191"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "as_of": "2026-05-22"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_52",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "comparison_id": "ab-test_52",
+        "decision_rule": "Select the arm with lower cost per outcome while maintaining secondary limit <= 10.0%.",
+        "finding": "Arm 01 (control, ad_71) achieved cost_per_outcome of USD 7.34 with an invalid campaign code rate of 9.17% (48 qualifying outcomes). Arm 02 (treatment, ad_167) achieved cost_per_outcome of USD 4.35 across deliveries with an invalid campaign code rate of 8.41% (81 qualifying outcomes).",
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "status": "analyzed",
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence."
+        ]
+      },
+      {
+        "arms": [
+          "Incumbent Ad 71",
+          "Treatment Ad 167"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Compare historical control ad_71 against treatment ad_167 under scope_191 constraints and artwork clearance limits.",
+        "finding": "Ad 71 yielded a lower cost per outcome (USD 7.34) within the scope_191 cap compared to ad_167's scope_191 performance (USD 8.80).",
+        "held_fixed": [
+          "Same geographic market (Nashik), channel, and budget cap."
+        ],
+        "status": "proposed",
+        "varied": [
+          "Ad copy opening sentence modification in treatment."
+        ]
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "storefront image",
+        "proposed_change": "Display only the top 76% of the height of the common storefront photo with the supplied Nashik caption and CTA unchanged, excluding any artwork showing another store address.",
+        "reason": "Signed storefront artwork clearance (ad-limit_703) requires cropping to the top 76% for the next Nashik placement.",
+        "reference": "Top 76% of image height",
+        "source_id": "ad_71",
+        "ad_variant_id": null
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_167",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Confirmed historical performance and cost per outcome for ad_71 under scope_191.",
+        "source_id": "outcome-report_1298"
+      },
+      {
+        "detail": "Secondary metric invalid campaign code rate report for ad_71.",
+        "source_id": "secondary-report_714"
+      },
+      {
+        "detail": "Nashik storefront artwork clearance and top 76% height display limit.",
+        "source_id": "ad-limit_703"
+      },
+      {
+        "detail": "A/B test comparison between control and treatment delivery arms.",
+        "source_id": "ab-test_52"
+      }
+    ],
+    "rationale": "The plan allocates the full $150.00 budget to ad_71 under eligible scope_191, perfectly matching the cap and meeting the primary objective of minimizing cost_per_outcome (USD 7.34) while strictly respecting the secondary invalid campaign code rate limit of <= 10.0% (actual 9.17%). Ad_167 under scope_191 recorded a higher cost per outcome of USD 8.80. In accordance with the signed storefront artwork clearance (ad-limit_703), the placement utilizes the approved top 76% crop of the storefront photo. Zero budget remains unallocated.",
+    "unallocated_budget_usd": 0.0
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9000,
+    "candidates_token_count": 1455,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 32.03,
+  "finished_at": "2026-12-13T06:31:27.498708+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

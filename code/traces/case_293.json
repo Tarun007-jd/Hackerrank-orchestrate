@@ -1,0 +1,333 @@
+{
+  "case_id": "case_293",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:14:59.854230+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2140,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 2188,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_291",
+              "scope_292"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 2,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_13",
+                  "scope": {
+                    "scope_id": "scope_291"
+                  },
+                  "allocation_usd": 62.0
+                },
+                {
+                  "ad_variant_id": "ad_12",
+                  "scope": {
+                    "scope_id": "scope_292"
+                  },
+                  "allocation_usd": 58.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 13878,
+      "candidates_token_count": 1253,
+      "thoughts_token_count": 0,
+      "latency_ms": 4422,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_291\"\n      },\n      \"allocation_usd\": 42.0\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_292\"\n      },\n      \"allocation_usd\": 58.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_291\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 30.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 12.07,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_291\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 23.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_292\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 18.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening video segment\",\n      \"proposed_change\": \"Keep the current 00:00–00:03 segment as it is the primary driver of CTA clicks for the Seattle rollout.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"This segment shows strong engagement and is critical for the conversion flow in the Seattle market.\",\n      \"source_id\": \"video-segment_01\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Seattle standalone\",\n        \"Boston standalone\",\n        \"Two-market bundle\"\n      ],\n      \"varied\": [\n        \"market_allocation\"\n      ],\n      \"held_fixed\": [\n        \"ad_creative\",\n        \"total_budget\"\n      ],\n      \"finding\": \"The two-market bundle provides the highest projected qualifying outcomes (17) while maintaining a combined uninstall rate of 6.67% (2 uninstalls / 30 installs), which is well within the 10% limit.\",\n      \"decision_rule\": \"Select the option that maximizes qualifying outcomes while meeting the secondary uninstall rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_16\",\n      \"detail\": \"Confirms ad_13 spend capacity for the current rollout.\"\n    },\n    {\n      \"source_id\": \"secondary-report_825\",\n      \"detail\": \"Confirms ad_13 secondary metric performance in scope_291.\"\n    },\n    {\n      \"source_id\": \"secondary-report_826\",\n      \"detail\": \"Confirms ad_12 secondary metric performance in scope_292.\"\n    }\n  ],\n  \"rationale\": \"The two-market bundle is the optimal choice as it yields 17 qualifying orders (10 in Seattle, 7 in Boston) with a combined uninstall rate of 6.67%, successfully meeting the 10% secondary limit. The standalone Seattle option (ad_13) is also viable but yields fewer total orders (12). The Boston standalone (ad_12) is also viable (8 orders). The bundle maximizes outcomes within the $120 budget. $20 remains unallocated as the fixed bundle cost is $100 and no other eligible, compliant options remain to be booked.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_293"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_291",
+          "scope_292"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 2,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_13",
+              "scope": {
+                "scope_id": "scope_291"
+              },
+              "allocation_usd": 62.0
+            },
+            {
+              "ad_variant_id": "ad_12",
+              "scope": {
+                "scope_id": "scope_292"
+              },
+              "allocation_usd": 58.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-02",
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_293",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_291"
+        },
+        "allocation_usd": 42.0
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_292"
+        },
+        "allocation_usd": 58.0
+      }
+    ],
+    "unallocated_budget_usd": 20.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_291"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 30.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 12.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_291"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 23.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_292"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 18.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "opening video segment",
+        "proposed_change": "Keep the current 00:00–00:03 segment as it is the primary driver of CTA clicks for the Seattle rollout.",
+        "reference": "00:00–00:03",
+        "reason": "This segment shows strong engagement and is critical for the conversion flow in the Seattle market.",
+        "source_id": "video-segment_01"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Seattle standalone",
+          "Boston standalone",
+          "Two-market bundle"
+        ],
+        "varied": [
+          "market_allocation"
+        ],
+        "held_fixed": [
+          "ad_creative",
+          "total_budget"
+        ],
+        "finding": "The two-market bundle provides the highest projected qualifying outcomes (17) while maintaining a combined uninstall rate of 6.67% (2 uninstalls / 30 installs), which is well within the 10% limit.",
+        "decision_rule": "Select the option that maximizes qualifying outcomes while meeting the secondary uninstall rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_16",
+        "detail": "Confirms ad_13 spend capacity for the current rollout."
+      },
+      {
+        "source_id": "secondary-report_825",
+        "detail": "Confirms ad_13 secondary metric performance in scope_291."
+      },
+      {
+        "source_id": "secondary-report_826",
+        "detail": "Confirms ad_12 secondary metric performance in scope_292."
+      }
+    ],
+    "rationale": "The two-market bundle is the optimal choice as it yields 17 qualifying orders (10 in Seattle, 7 in Boston) with a combined uninstall rate of 6.67%, successfully meeting the 10% secondary limit. The standalone Seattle option (ad_13) is also viable but yields fewer total orders (12). The Boston standalone (ad_12) is also viable (8 orders). The bundle maximizes outcomes within the $120 budget. $20 remains unallocated as the fixed bundle cost is $100 and no other eligible, compliant options remain to be booked."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 100.0,
+    "unallocated_budget_usd": 20.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16018,
+    "candidates_token_count": 1377,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.38,
+  "finished_at": "2026-12-13T08:15:25.211325+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

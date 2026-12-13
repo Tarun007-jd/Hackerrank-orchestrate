@@ -1,0 +1,333 @@
+{
+  "case_id": "case_383",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:02:01.530581+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2069,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 1656,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1417",
+              "scope_1418"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_85",
+                  "scope": {
+                    "scope_id": "scope_1417"
+                  },
+                  "allocation_usd": 70.0
+                },
+                {
+                  "ad_variant_id": "ad_86",
+                  "scope": {
+                    "scope_id": "scope_1418"
+                  },
+                  "allocation_usd": 50.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 11121,
+      "candidates_token_count": 1311,
+      "thoughts_token_count": 0,
+      "latency_ms": 3469,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1417\"\n      },\n      \"allocation_usd\": 70.0\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1418\"\n      },\n      \"allocation_usd\": 50.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 2.12\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1417\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.97\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 2.72\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1418\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.79\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"State PIN-code eligibility explicitly in the headline to reduce mismatched clicks.\",\n      \"reference\": \"Shop styles available for your PIN code\",\n      \"reason\": \"Addresses the draft creative question about whether stating PIN-code eligibility reduces mismatched clicks for future testing.\",\n      \"source_id\": \"ad_85\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_171\"\n      ],\n      \"varied\": [\n        \"headline and ad_copy mentioning PIN-code eligibility explicitly\"\n      ],\n      \"held_fixed\": [\n        \"media_path\",\n        \"cta\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test ad_171 against ad_85 to evaluate whether explicitly stating PIN-code eligibility in the headline reduces mismatched clicks and improves cost_per_outcome while keeping delivery failure rate below 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Ad limit for ad_85 establishing max spend of USD 70 under scope_1417.\",\n      \"source_id\": \"ad-limit_558\"\n    },\n    {\n      \"detail\": \"Ad limit for ad_86 establishing max spend of USD 50 under scope_1418.\",\n      \"source_id\": \"ad-limit_559\"\n    },\n    {\n      \"detail\": \"Outcome report for ad_85 showing 216 qualifying outcomes at USD 2.12 cost per outcome.\",\n      \"source_id\": \"outcome-report_5080\"\n    },\n    {\n      \"detail\": \"Outcome report for ad_86 showing 168 qualifying outcomes at USD 2.72 cost per outcome.\",\n      \"source_id\": \"outcome-report_5082\"\n    },\n    {\n      \"detail\": \"Secondary delivery failure report for ad_85 showing 7.97% failure rate (meeting the <= 10.0% limit).\",\n      \"source_id\": \"secondary-report_2433\"\n    },\n    {\n      \"detail\": \"Secondary delivery failure report for ad_86 showing 7.79% failure rate (meeting the <= 10.0% limit).\",\n      \"source_id\": \"secondary-report_2434\"\n    }\n  ],\n  \"rationale\": \"The client has a remaining budget of $120.00 to support first paid delivered eligible app orders under campaign_19. Based on confirmed performance, ad_85 (scope_1417) achieved a cost per outcome of USD 2.12 with a 7.97% delivery failure rate and is allocated USD 70.00 (respecting its max cap). Ad_86 (scope_1418) achieved a cost per outcome of USD 2.72 with a 7.79% delivery failure rate and is allocated USD 50.00 (respecting its max cap). Both placements meet the secondary limit of <= 10.0%. Total allocations equal exactly the $120.00 budget with zero unallocated funds. A proposed comparison is included to test variant ad_171 regarding PIN-code eligibility.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_383"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1417",
+          "scope_1418"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_85",
+              "scope": {
+                "scope_id": "scope_1417"
+              },
+              "allocation_usd": 70.0
+            },
+            {
+              "ad_variant_id": "ad_86",
+              "scope": {
+                "scope_id": "scope_1418"
+              },
+              "allocation_usd": 50.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "as_of": "2026-11-17"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_383",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1417"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1418"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1417"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1418"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "headline",
+        "proposed_change": "State PIN-code eligibility explicitly in the headline to reduce mismatched clicks.",
+        "reference": "Shop styles available for your PIN code",
+        "reason": "Addresses the draft creative question about whether stating PIN-code eligibility reduces mismatched clicks for future testing.",
+        "source_id": "ad_85"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_171"
+        ],
+        "varied": [
+          "headline and ad_copy mentioning PIN-code eligibility explicitly"
+        ],
+        "held_fixed": [
+          "media_path",
+          "cta"
+        ],
+        "finding": null,
+        "decision_rule": "Test ad_171 against ad_85 to evaluate whether explicitly stating PIN-code eligibility in the headline reduces mismatched clicks and improves cost_per_outcome while keeping delivery failure rate below 10%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Ad limit for ad_85 establishing max spend of USD 70 under scope_1417.",
+        "source_id": "ad-limit_558"
+      },
+      {
+        "detail": "Ad limit for ad_86 establishing max spend of USD 50 under scope_1418.",
+        "source_id": "ad-limit_559"
+      },
+      {
+        "detail": "Outcome report for ad_85 showing 216 qualifying outcomes at USD 2.12 cost per outcome.",
+        "source_id": "outcome-report_5080"
+      },
+      {
+        "detail": "Outcome report for ad_86 showing 168 qualifying outcomes at USD 2.72 cost per outcome.",
+        "source_id": "outcome-report_5082"
+      },
+      {
+        "detail": "Secondary delivery failure report for ad_85 showing 7.97% failure rate (meeting the <= 10.0% limit).",
+        "source_id": "secondary-report_2433"
+      },
+      {
+        "detail": "Secondary delivery failure report for ad_86 showing 7.79% failure rate (meeting the <= 10.0% limit).",
+        "source_id": "secondary-report_2434"
+      }
+    ],
+    "rationale": "The client has a remaining budget of $120.00 to support first paid delivered eligible app orders under campaign_19. Based on confirmed performance, ad_85 (scope_1417) achieved a cost per outcome of USD 2.12 with a 7.97% delivery failure rate and is allocated USD 70.00 (respecting its max cap). Ad_86 (scope_1418) achieved a cost per outcome of USD 2.72 with a 7.79% delivery failure rate and is allocated USD 50.00 (respecting its max cap). Both placements meet the secondary limit of <= 10.0%. Total allocations equal exactly the $120.00 budget with zero unallocated funds. A proposed comparison is included to test variant ad_171 regarding PIN-code eligibility."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13190,
+    "candidates_token_count": 1466,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.06,
+  "finished_at": "2026-12-13T08:02:26.600136+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

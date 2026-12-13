@@ -1,0 +1,10 @@
+# Runtime dependencies for the submission.
+# Install with: pip install -r requirements.txt
+
+# Official Google Gemini SDK (function calling, multimodal input, usage metadata)
+google-genai>=3.9.0,<4
+
+# Load GEMINI_API_KEY and model settings from the repository-root .env
+python-dotenv>=1.0.0
+
+# Everything else uses the Python standard library (asyncio, sqlite3, csv, json).

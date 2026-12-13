@@ -1,0 +1,307 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:03:24.792866+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2032,
+      "candidates_token_count": 130,
+      "thoughts_token_count": 0,
+      "latency_ms": 2516,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1161"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1162"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_201",
+                  "scope": {
+                    "scope_id": "scope_1161"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_117",
+              "ad_118",
+              "ad_119",
+              "ad_120",
+              "ad_121",
+              "ad_122",
+              "ad_181",
+              "ad_200",
+              "ad_201"
+            ],
+            "indexed": 9,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 12869,
+      "candidates_token_count": 1190,
+      "thoughts_token_count": 0,
+      "latency_ms": 3906,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_200\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 13.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1161\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"opening shot\",\n      \"proposed_change\": \"Tighten the framing to focus exclusively on the ear-clip fit during the initial 00:31–00:33 segment.\",\n      \"reference\": \"00:31–00:33\",\n      \"reason\": \"The current edit shows the sisters running, but the primary objective is to demonstrate the fit. Focusing the camera on the ear-clip itself will improve clarity for potential buyers.\",\n      \"source_id\": \"video-segment_561\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_192\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"presentation of the clip-on fit\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm 01 (ad_201) achieved a lower cost_per_outcome of 9.94 USD compared to Arm 02 (ad_200) at 13.45 USD, while both met the secondary return rate limit.\",\n      \"decision_rule\": \"Select the variant with the lower cost_per_outcome.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_201_original\",\n        \"ad_201_tight_crop\"\n      ],\n      \"varied\": [\n        \"framing of the ear-clip fit\"\n      ],\n      \"held_fixed\": [\n        \"Audience, placement, offer, destination, CTA, and audio track.\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test if a tighter crop on the ear-clip improves conversion rate by reducing visual distraction.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_192\",\n      \"detail\": \"Completed trial comparing ad_200 and ad_201.\"\n    },\n    {\n      \"source_id\": \"ad-limit_826\",\n      \"detail\": \"Confirmed budget cap for ad_201 in scope_1161.\"\n    },\n    {\n      \"source_id\": \"video-segment_561\",\n      \"detail\": \"Performance data for the winning ad_201 segment.\"\n    }\n  ],\n  \"rationale\": \"The trial established that ad_201 significantly outperforms ad_200 in cost_per_outcome (9.94 USD vs 13.45 USD) while maintaining a healthy return rate (6.35%). I have allocated the full 150 USD budget to ad_201 to maximize outcomes within the scope_1161 cap. The proposed A/B test focuses on refining the visual framing of the ear-clip to further improve performance.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_192"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1161"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1162"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_201",
+              "scope": {
+                "scope_id": "scope_1161"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "as_of": "2026-07-16"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "indexed": 9,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_192",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "opening shot",
+        "proposed_change": "Tighten the framing to focus exclusively on the ear-clip fit during the initial 00:31–00:33 segment.",
+        "reference": "00:31–00:33",
+        "reason": "The current edit shows the sisters running, but the primary objective is to demonstrate the fit. Focusing the camera on the ear-clip itself will improve clarity for potential buyers.",
+        "source_id": "video-segment_561"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_192",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation of the clip-on fit"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm 01 (ad_201) achieved a lower cost_per_outcome of 9.94 USD compared to Arm 02 (ad_200) at 13.45 USD, while both met the secondary return rate limit.",
+        "decision_rule": "Select the variant with the lower cost_per_outcome."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_201_original",
+          "ad_201_tight_crop"
+        ],
+        "varied": [
+          "framing of the ear-clip fit"
+        ],
+        "held_fixed": [
+          "Audience, placement, offer, destination, CTA, and audio track."
+        ],
+        "finding": null,
+        "decision_rule": "Test if a tighter crop on the ear-clip improves conversion rate by reducing visual distraction."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_192",
+        "detail": "Completed trial comparing ad_200 and ad_201."
+      },
+      {
+        "source_id": "ad-limit_826",
+        "detail": "Confirmed budget cap for ad_201 in scope_1161."
+      },
+      {
+        "source_id": "video-segment_561",
+        "detail": "Performance data for the winning ad_201 segment."
+      }
+    ],
+    "rationale": "The trial established that ad_201 significantly outperforms ad_200 in cost_per_outcome (9.94 USD vs 13.45 USD) while maintaining a healthy return rate (6.35%). I have allocated the full 150 USD budget to ad_201 to maximize outcomes within the scope_1161 cap. The proposed A/B test focuses on refining the visual framing of the ear-clip to further improve performance."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 14901,
+    "candidates_token_count": 1320,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.86,
+  "finished_at": "2026-12-13T08:03:51.661216+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

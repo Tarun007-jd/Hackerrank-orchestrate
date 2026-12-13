@@ -1,0 +1,291 @@
+{
+  "case_id": "case_580",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:44:26.647050+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1909,
+      "candidates_token_count": 110,
+      "thoughts_token_count": 0,
+      "latency_ms": 1187,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_634"
+            ],
+            "ineligible_scope_ids": [
+              "scope_635"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_82",
+                  "scope": {
+                    "scope_id": "scope_634"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_170",
+              "ad_220",
+              "ad_221",
+              "ad_81",
+              "ad_82",
+              "ad_83",
+              "ad_84"
+            ],
+            "indexed": 7,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 11202,
+      "candidates_token_count": 1115,
+      "thoughts_token_count": 0,
+      "latency_ms": 3562,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_634\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_634\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 11.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_634\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Keep the pantry-focused product framing and visual scenes highlighting fresh produce and grocery staples.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"ad_82 successfully meets the substitution rate limit (8% <= 10%) while maintaining a confirmed cost per outcome, whereas ad_81 breaches the substitution threshold at 11%.\",\n      \"source_id\": \"video-segment_205\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_81\",\n        \"ad_82\"\n      ],\n      \"varied\": [\n        \"creative_copy\",\n        \"video_asset\"\n      ],\n      \"held_fixed\": [\n        \"scope_634\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_81 delivered a lower cost per outcome ($5.88 vs $8.32) but failed the substitution rate secondary limit (11% > 10%). ad_82 complied with the 10% substitution ceiling (8%) and is the only eligible creative meeting all constraints.\",\n      \"decision_rule\": \"Fund the eligible creative that meets the secondary limit and optimizes cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_634\",\n      \"detail\": \"Eligible scope for Atlanta mobile iOS users aged 35-54 with a max spend cap of USD 160.0.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2695\",\n      \"detail\": \"Confirmed outcome report for ad_82 showing 144 qualifying outcomes at a cost per outcome of USD 8.32.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1351\",\n      \"detail\": \"Confirmed secondary report for ad_82 showing an 8% substitution rate, successfully meeting the <= 10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1350\",\n      \"detail\": \"Confirmed secondary report for ad_81 showing an 11% substitution rate, breaching the <= 10% limit.\"\n    }\n  ],\n  \"rationale\": \"Allocating the full $160 budget to ad_82 on scope_634 maximizes fulfilled first grocery orders under the primary objective while strictly respecting the client's substitution rate limit of <= 10%. Although ad_81 achieves a lower cost per outcome ($5.88), its substitution rate of 11% violates the secondary limit and disqualifies it from funding. ad_82 satisfies all constraints with an 8% substitution rate, and no budget remains unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_580"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_634"
+        ],
+        "ineligible_scope_ids": [
+          "scope_635"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_82",
+              "scope": {
+                "scope_id": "scope_634"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "as_of": "2026-07-05"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "indexed": 7,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_580",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_82",
+        "element": "opening phone shot",
+        "proposed_change": "Keep the pantry-focused product framing and visual scenes highlighting fresh produce and grocery staples.",
+        "reference": "00:00–00:03",
+        "reason": "ad_82 successfully meets the substitution rate limit (8% <= 10%) while maintaining a confirmed cost per outcome, whereas ad_81 breaches the substitution threshold at 11%.",
+        "source_id": "video-segment_205"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_81",
+          "ad_82"
+        ],
+        "varied": [
+          "creative_copy",
+          "video_asset"
+        ],
+        "held_fixed": [
+          "scope_634",
+          "budget"
+        ],
+        "finding": "ad_81 delivered a lower cost per outcome ($5.88 vs $8.32) but failed the substitution rate secondary limit (11% > 10%). ad_82 complied with the 10% substitution ceiling (8%) and is the only eligible creative meeting all constraints.",
+        "decision_rule": "Fund the eligible creative that meets the secondary limit and optimizes cost per outcome."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_634",
+        "detail": "Eligible scope for Atlanta mobile iOS users aged 35-54 with a max spend cap of USD 160.0."
+      },
+      {
+        "source_id": "outcome-report_2695",
+        "detail": "Confirmed outcome report for ad_82 showing 144 qualifying outcomes at a cost per outcome of USD 8.32."
+      },
+      {
+        "source_id": "secondary-report_1351",
+        "detail": "Confirmed secondary report for ad_82 showing an 8% substitution rate, successfully meeting the <= 10% limit."
+      },
+      {
+        "source_id": "secondary-report_1350",
+        "detail": "Confirmed secondary report for ad_81 showing an 11% substitution rate, breaching the <= 10% limit."
+      }
+    ],
+    "rationale": "Allocating the full $160 budget to ad_82 on scope_634 maximizes fulfilled first grocery orders under the primary objective while strictly respecting the client's substitution rate limit of <= 10%. Although ad_81 achieves a lower cost per outcome ($5.88), its substitution rate of 11% violates the secondary limit and disqualifies it from funding. ad_82 satisfies all constraints with an 8% substitution rate, and no budget remains unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13111,
+    "candidates_token_count": 1225,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.59,
+  "finished_at": "2026-12-13T08:44:52.237069+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

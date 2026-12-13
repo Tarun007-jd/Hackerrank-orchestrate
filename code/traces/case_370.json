@@ -1,0 +1,288 @@
+{
+  "case_id": "case_370",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:00:35.412249+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1919,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 547,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_883",
+              "scope_884"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_42",
+                  "scope": {
+                    "scope_id": "scope_884"
+                  },
+                  "allocation_usd": 80.0
+                }
+              ],
+              "unallocated_budget_usd": 80.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 13410,
+      "candidates_token_count": 1071,
+      "thoughts_token_count": 0,
+      "latency_ms": 3172,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_884\"\n      },\n      \"allocation_usd\": 80.0\n    }\n  ],\n  \"unallocated_budget_usd\": 80.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.05\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_883\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"eligible_fold8_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.94\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.67\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_884\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"eligible_fold8_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 4.88\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"Quick Share features\",\n      \"proposed_change\": \"Maintain Quick Share messaging demonstration for Texas Android switchers.\",\n      \"reference\": \"00:07–00:11\",\n      \"reason\": \"Strong performance meeting return rate limits (4.88%) with confirmed cost per outcome ($5.67).\",\n      \"source_id\": \"video-segment_107\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_41\",\n        \"ad_42\"\n      ],\n      \"varied\": [\n        \"creative_angle\"\n      ],\n      \"held_fixed\": [\n        \"campaign_budget\"\n      ],\n      \"finding\": \"ad_41 has zero capacity remaining due to local inventory limits, whereas ad_42 has capacity and meets the secondary return rate limit.\",\n      \"decision_rule\": \"Allocate available spend to ad_42 up to its cap and keep remaining budget unallocated due to strict capacity constraints.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirmed capacity and spending limits for ad_41 indicating zero remaining capacity.\",\n      \"source_id\": \"ad-limit_309\"\n    },\n    {\n      \"detail\": \"Approved local backup capacity and $80 cap for ad_42 in scope_884.\",\n      \"source_id\": \"ad-limit_311\"\n    },\n    {\n      \"detail\": \"Confirmed primary and secondary metrics for ad_41 in scope_883.\",\n      \"source_id\": \"outcome-report_3507\"\n    },\n    {\n      \"detail\": \"Confirmed primary and secondary metrics for ad_42 in scope_884.\",\n      \"source_id\": \"outcome-report_3509\"\n    }\n  ],\n  \"rationale\": \"The total budget is $160.00. Ad_41 in scope_883 has a capacity limit and remaining spend capacity of $0.00, meaning no additional funds can be allocated there. Ad_42 in scope_884 has an approved max spend capacity of $80.00, a confirmed primary cost per outcome of $5.67, and a secondary return rate of 4.88% (meeting the <= 10.0% limit). We allocate the maximum available capacity of $80.00 to ad_42. The remaining $80.00 of the total budget cannot be spent due to local inventory and capacity caps, and thus remains unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_370"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_883",
+          "scope_884"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_42",
+              "scope": {
+                "scope_id": "scope_884"
+              },
+              "allocation_usd": 80.0
+            }
+          ],
+          "unallocated_budget_usd": 80.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "as_of": "2026-03-25"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_370",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_884"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_883"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_884"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_42",
+        "element": "Quick Share features",
+        "proposed_change": "Maintain Quick Share messaging demonstration for Texas Android switchers.",
+        "reference": "00:07–00:11",
+        "reason": "Strong performance meeting return rate limits (4.88%) with confirmed cost per outcome ($5.67).",
+        "source_id": "video-segment_107"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41",
+          "ad_42"
+        ],
+        "varied": [
+          "creative_angle"
+        ],
+        "held_fixed": [
+          "campaign_budget"
+        ],
+        "finding": "ad_41 has zero capacity remaining due to local inventory limits, whereas ad_42 has capacity and meets the secondary return rate limit.",
+        "decision_rule": "Allocate available spend to ad_42 up to its cap and keep remaining budget unallocated due to strict capacity constraints."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Confirmed capacity and spending limits for ad_41 indicating zero remaining capacity.",
+        "source_id": "ad-limit_309"
+      },
+      {
+        "detail": "Approved local backup capacity and $80 cap for ad_42 in scope_884.",
+        "source_id": "ad-limit_311"
+      },
+      {
+        "detail": "Confirmed primary and secondary metrics for ad_41 in scope_883.",
+        "source_id": "outcome-report_3507"
+      },
+      {
+        "detail": "Confirmed primary and secondary metrics for ad_42 in scope_884.",
+        "source_id": "outcome-report_3509"
+      }
+    ],
+    "rationale": "The total budget is $160.00. Ad_41 in scope_883 has a capacity limit and remaining spend capacity of $0.00, meaning no additional funds can be allocated there. Ad_42 in scope_884 has an approved max spend capacity of $80.00, a confirmed primary cost per outcome of $5.67, and a secondary return rate of 4.88% (meeting the <= 10.0% limit). We allocate the maximum available capacity of $80.00 to ad_42. The remaining $80.00 of the total budget cannot be spent due to local inventory and capacity caps, and thus remains unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 80.0,
+    "unallocated_budget_usd": 80.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 15329,
+    "candidates_token_count": 1188,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.02,
+  "finished_at": "2026-12-13T08:01:00.422401+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

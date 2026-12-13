@@ -1,0 +1,302 @@
+{
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:08:29.618991+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1984,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 797,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_550"
+            ],
+            "ineligible_scope_ids": [
+              "scope_551"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_24",
+                  "scope": {
+                    "scope_id": "scope_550"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 6339,
+      "candidates_token_count": 1457,
+      "thoughts_token_count": 0,
+      "latency_ms": 3875,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_550\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_550\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.44,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"intended_audience_share_of_delivered_guides\",\n        \"value\": 85.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 84.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_550\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"intended_audience_share_of_delivered_guides\",\n        \"value\": 78.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 84.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the headline and image referencing the core API platform engineering guide which successfully meets both primary cost efficiency and the 84% secondary audience share limit.\",\n      \"reference\": \"A faster way to tame API sprawl.\",\n      \"reason\": \"Ad 24 on scope_550 delivers a confirmed intended audience share of 85.71% (exceeding the 84% limit) at a cost per outcome of $9.44.\",\n      \"source_id\": \"ad_24\"\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Shift focus away from the financial services guide variant for this scope until audience targeting aligns with the 84% threshold.\",\n      \"reference\": \"A faster way to tame API sprawl.\",\n      \"reason\": \"Ad 25 on scope_550 fails the secondary limit with an intended audience share of only 78.69%.\",\n      \"source_id\": \"ad_25\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"varied\": [\n        \"creative_guide_edition\"\n      ],\n      \"held_fixed\": [\n        \"scope_550\",\n        \"budget\"\n      ],\n      \"finding\": \"Ad 24 achieved 85.71% intended audience share (passing the >=84% limit) with a cost per outcome of $9.44. Ad 25 achieved a lower cost per outcome of $6.92 but failed the secondary limit at 78.69%.\",\n      \"decision_rule\": \"Fund the ad variant that meets both primary efficiency and the mandatory secondary audience share limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_24\",\n        \"ad_149\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_550\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test unrun creative variants on eligible scopes to check if lower acquisition costs can be achieved while maintaining the >84% intended audience share.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2503\",\n      \"detail\": \"Confirms ad_24 on scope_550 achieved an intended audience share of 85.71%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2504\",\n      \"detail\": \"Confirms ad_25 on scope_550 achieved an intended audience share of 78.69%, failing the 84% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2405\",\n      \"detail\": \"Confirms ad_24 on scope_550 generated 55 qualifying outcomes at $9.44 per outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2404\",\n      \"detail\": \"Confirms ad_25 on scope_550 generated 75 qualifying outcomes at $6.92 per outcome.\"\n    },\n    {\n      \"source_id\": \"scope_550\",\n      \"detail\": \"Represents the eligible US mobile iOS scope with a max spend cap of $140.0.\"\n    }\n  ],\n  \"rationale\": \"The entire $140.0 budget is allocated to ad_24 on scope_550 because it successfully satisfies the client's secondary limit (85.71% intended audience share >= 84.0%) with a confirmed cost per outcome of $9.44. Ad_25 is ineligible for funding because its secondary metric is 78.69%, which fails the required threshold. No budget remains unallocated as the full campaign budget for this eligible scope is deployed against the only compliant ad.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_431"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_550"
+        ],
+        "ineligible_scope_ids": [
+          "scope_551"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_24",
+              "scope": {
+                "scope_id": "scope_550"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-02-20",
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_431",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_550"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_550"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "value": 85.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 84.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_550"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "value": 78.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 84.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "headline",
+        "proposed_change": "Maintain the headline and image referencing the core API platform engineering guide which successfully meets both primary cost efficiency and the 84% secondary audience share limit.",
+        "reference": "A faster way to tame API sprawl.",
+        "reason": "Ad 24 on scope_550 delivers a confirmed intended audience share of 85.71% (exceeding the 84% limit) at a cost per outcome of $9.44.",
+        "source_id": "ad_24"
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "element": "headline",
+        "proposed_change": "Shift focus away from the financial services guide variant for this scope until audience targeting aligns with the 84% threshold.",
+        "reference": "A faster way to tame API sprawl.",
+        "reason": "Ad 25 on scope_550 fails the secondary limit with an intended audience share of only 78.69%.",
+        "source_id": "ad_25"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_24",
+          "ad_149"
+        ],
+        "varied": [
+          "ad_variant"
+        ],
+        "held_fixed": [
+          "scope_550"
+        ],
+        "finding": null,
+        "decision_rule": "Test unrun creative variants on eligible scopes to check if lower acquisition costs can be achieved while maintaining the >84% intended audience share."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_2503",
+        "detail": "Confirms ad_24 on scope_550 achieved an intended audience share of 85.71%."
+      },
+      {
+        "source_id": "secondary-report_2504",
+        "detail": "Confirms ad_25 on scope_550 achieved an intended audience share of 78.69%, failing the 84% limit."
+      },
+      {
+        "source_id": "outcome-report_2405",
+        "detail": "Confirms ad_24 on scope_550 generated 55 qualifying outcomes at $9.44 per outcome."
+      },
+      {
+        "source_id": "outcome-report_2404",
+        "detail": "Confirms ad_25 on scope_550 generated 75 qualifying outcomes at $6.92 per outcome."
+      },
+      {
+        "source_id": "scope_550",
+        "detail": "Represents the eligible US mobile iOS scope with a max spend cap of $140.0."
+      }
+    ],
+    "rationale": "The entire $140.0 budget is allocated to ad_24 on scope_550 because it successfully satisfies the client's secondary limit (85.71% intended audience share >= 84.0%) with a confirmed cost per outcome of $9.44. Ad_25 is ineligible for funding because its secondary metric is 78.69%, which fails the required threshold. No budget remains unallocated as the full campaign budget for this eligible scope is deployed against the only compliant ad."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8323,
+    "candidates_token_count": 1575,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 16.8,
+  "finished_at": "2026-12-13T08:08:46.399979+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

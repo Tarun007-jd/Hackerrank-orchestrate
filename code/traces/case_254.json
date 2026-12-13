@@ -1,0 +1,282 @@
+{
+  "case_id": "case_254",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:10:46.633032+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1942,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 796,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_454"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_128",
+                  "scope": {
+                    "scope_id": "scope_454"
+                  },
+                  "allocation_usd": 80.0
+                }
+              ],
+              "unallocated_budget_usd": 80.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5141,
+      "candidates_token_count": 959,
+      "thoughts_token_count": 0,
+      "latency_ms": 3828,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_454\"\n      },\n      \"allocation_usd\": 80.0\n    }\n  ],\n  \"unallocated_budget_usd\": 80.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_454\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.27,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_454\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"visual_scenes\",\n      \"proposed_change\": \"Maintain the current 6s edit structure as it has proven effective.\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"The 6s creative is currently the only ad with confirmed primary outcomes meeting the substitution rate limit.\",\n      \"source_id\": \"ad_128\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_128\",\n        \"ad_127\"\n      ],\n      \"varied\": [\n        \"creative_length\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\"\n      ],\n      \"finding\": \"ad_128 has 13 confirmed outcomes while ad_127 has 0 pending outcomes.\",\n      \"decision_rule\": \"Fund only ads with at least 11 confirmed outcomes.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_97\",\n      \"detail\": \"Limits ad_128 to $80 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2069\",\n      \"detail\": \"Confirms 13 outcomes for ad_128.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1075\",\n      \"detail\": \"Confirms 8.11% substitution rate for ad_128.\"\n    }\n  ],\n  \"rationale\": \"The client requires at least 11 confirmed outcomes before funding an unproven option. ad_128 is the only ad that meets this criteria with 13 confirmed outcomes and a substitution rate of 8.11% (within the 10% limit). ad_128 is capped at $80 by ad-limit_97. The remaining $80 is left unallocated because no other ad has met the 11-outcome threshold, and we must prioritize proven performance to ensure the budget is spent effectively.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_254"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_454"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_128",
+              "scope": {
+                "scope_id": "scope_454"
+              },
+              "allocation_usd": 80.0
+            }
+          ],
+          "unallocated_budget_usd": 80.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-05",
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_254",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_128",
+        "element": "visual_scenes",
+        "proposed_change": "Maintain the current 6s edit structure as it has proven effective.",
+        "reference": "00:00–00:05",
+        "reason": "The 6s creative is currently the only ad with confirmed primary outcomes meeting the substitution rate limit.",
+        "source_id": "ad_128"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_128",
+          "ad_127"
+        ],
+        "varied": [
+          "creative_length"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform"
+        ],
+        "finding": "ad_128 has 13 confirmed outcomes while ad_127 has 0 pending outcomes.",
+        "decision_rule": "Fund only ads with at least 11 confirmed outcomes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_97",
+        "detail": "Limits ad_128 to $80 spend."
+      },
+      {
+        "source_id": "outcome-report_2069",
+        "detail": "Confirms 13 outcomes for ad_128."
+      },
+      {
+        "source_id": "secondary-report_1075",
+        "detail": "Confirms 8.11% substitution rate for ad_128."
+      }
+    ],
+    "rationale": "The client requires at least 11 confirmed outcomes before funding an unproven option. ad_128 is the only ad that meets this criteria with 13 confirmed outcomes and a substitution rate of 8.11% (within the 10% limit). ad_128 is capped at $80 by ad-limit_97. The remaining $80 is left unallocated because no other ad has met the 11-outcome threshold, and we must prioritize proven performance to ensure the budget is spent effectively."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 80.0,
+    "unallocated_budget_usd": 80.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7083,
+    "candidates_token_count": 1073,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.78,
+  "finished_at": "2026-12-13T08:11:11.401885+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

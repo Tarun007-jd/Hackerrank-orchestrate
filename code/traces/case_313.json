@@ -1,0 +1,326 @@
+{
+  "case_id": "case_313",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:17:33.245150+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1949,
+      "candidates_token_count": 110,
+      "thoughts_token_count": 0,
+      "latency_ms": 2672,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1403",
+              "scope_1404"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_81",
+                  "scope": {
+                    "scope_id": "scope_1403"
+                  },
+                  "allocation_usd": 95.0
+                },
+                {
+                  "ad_variant_id": "ad_82",
+                  "scope": {
+                    "scope_id": "scope_1404"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_170",
+              "ad_220",
+              "ad_221",
+              "ad_81",
+              "ad_82",
+              "ad_83",
+              "ad_84"
+            ],
+            "indexed": 7,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 10477,
+      "candidates_token_count": 1232,
+      "thoughts_token_count": 0,
+      "latency_ms": 5093,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1403\"\n      },\n      \"allocation_usd\": 95.0\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_1404\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1403\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_84\",\n      \"scope\": {\n        \"scope_id\": \"scope_1403\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 14.95,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_1404\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Keep the current sequence; it maintains high retention (65.44%–81.4%) and drives consistent CTA clicks.\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"Retention data shows the current flow is effective for the target audience.\",\n      \"source_id\": \"video-segment_203\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ZIP check first\",\n        \"Basket example first\"\n      ],\n      \"varied\": [\n        \"creative sequence\"\n      ],\n      \"held_fixed\": [\n        \"ad_copy\",\n        \"CTA\"\n      ],\n      \"finding\": \"The proposed test is awaiting approval. It should not affect today's spend until results confirm a lower cost_per_outcome without violating the 10% substitution_rate limit.\",\n      \"decision_rule\": \"If the ZIP check first arm yields a lower cost_per_outcome while maintaining a substitution_rate <= 10%, it should be prioritized for future budget allocation.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_530\",\n      \"detail\": \"Max spend cap for ad_81 in scope_1403 is $95.\"\n    },\n    {\n      \"source_id\": \"ad-limit_531\",\n      \"detail\": \"Max spend cap for ad_82 in scope_1404 is $90.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2417\",\n      \"detail\": \"ad_84 failed the substitution_rate limit (14.95% > 10%), disqualifying it from funding.\"\n    }\n  ],\n  \"rationale\": \"The budget of $160 is allocated to the two eligible ads that meet the secondary substitution_rate limit. ad_81 is funded to its $95 cap in scope_1403, and the remaining $65 is allocated to ad_82 in scope_1404 (which has a $90 cap). ad_84 is excluded due to failing the secondary metric limit. The proposed creative test is currently pending and should not influence current spend until validated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_313"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1403",
+          "scope_1404"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_81",
+              "scope": {
+                "scope_id": "scope_1403"
+              },
+              "allocation_usd": 95.0
+            },
+            {
+              "ad_variant_id": "ad_82",
+              "scope": {
+                "scope_id": "scope_1404"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "as_of": "2026-07-01"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "indexed": 7,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_313",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1403"
+        },
+        "allocation_usd": 95.0
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1404"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1403"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_84",
+        "scope": {
+          "scope_id": "scope_1403"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 14.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1404"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "opening phone shot",
+        "proposed_change": "Keep the current sequence; it maintains high retention (65.44%–81.4%) and drives consistent CTA clicks.",
+        "reference": "00:00–00:05",
+        "reason": "Retention data shows the current flow is effective for the target audience.",
+        "source_id": "video-segment_203"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ZIP check first",
+          "Basket example first"
+        ],
+        "varied": [
+          "creative sequence"
+        ],
+        "held_fixed": [
+          "ad_copy",
+          "CTA"
+        ],
+        "finding": "The proposed test is awaiting approval. It should not affect today's spend until results confirm a lower cost_per_outcome without violating the 10% substitution_rate limit.",
+        "decision_rule": "If the ZIP check first arm yields a lower cost_per_outcome while maintaining a substitution_rate <= 10%, it should be prioritized for future budget allocation."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_530",
+        "detail": "Max spend cap for ad_81 in scope_1403 is $95."
+      },
+      {
+        "source_id": "ad-limit_531",
+        "detail": "Max spend cap for ad_82 in scope_1404 is $90."
+      },
+      {
+        "source_id": "secondary-report_2417",
+        "detail": "ad_84 failed the substitution_rate limit (14.95% > 10%), disqualifying it from funding."
+      }
+    ],
+    "rationale": "The budget of $160 is allocated to the two eligible ads that meet the secondary substitution_rate limit. ad_81 is funded to its $95 cap in scope_1403, and the remaining $65 is allocated to ad_82 in scope_1404 (which has a $90 cap). ad_84 is excluded due to failing the secondary metric limit. The proposed creative test is currently pending and should not influence current spend until validated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12426,
+    "candidates_token_count": 1342,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.28,
+  "finished_at": "2026-12-13T08:18:00.519954+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

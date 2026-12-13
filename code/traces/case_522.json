@@ -1,0 +1,286 @@
+{
+  "case_id": "case_522",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:35:05.091851+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1948,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 1109,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_600"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_93",
+                  "scope": {
+                    "scope_id": "scope_600"
+                  },
+                  "allocation_usd": 62.0
+                }
+              ],
+              "unallocated_budget_usd": 63.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_173",
+              "ad_218",
+              "ad_219",
+              "ad_92",
+              "ad_93",
+              "ad_94",
+              "ad_95",
+              "ad_96"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7171,
+      "candidates_token_count": 1043,
+      "thoughts_token_count": 0,
+      "latency_ms": 12328,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_600\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_600\"\n      },\n      \"allocation_usd\": 63.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_600\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_600\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Update CTA from 'See available sizes' to 'Shop Now' to match the high-performing conversion intent seen in other campaign assets.\",\n      \"reference\": \"Shop Now\",\n      \"reason\": \"Consistency in CTA across campaign assets improves user journey clarity.\",\n      \"source_id\": \"ad_93\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_93\",\n        \"ad_92\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_600\"\n      ],\n      \"finding\": \"ad_93 has confirmed performance (10 outcomes, 8.2 USD/outcome) and meets return rate limits. ad_92 is pending outcome settlement but meets return rate limits.\",\n      \"decision_rule\": \"Prioritize confirmed outcomes (ad_93) while scaling ad_92 to gather more data within the remaining budget.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_116\",\n      \"detail\": \"Ad 93 has a max spend cap of 62 USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2569\",\n      \"detail\": \"Ad 93 confirmed 10 outcomes at 8.2 USD/outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1296\",\n      \"detail\": \"Ad 92 return rate is 7.89%, meeting the 10% limit.\"\n    }\n  ],\n  \"rationale\": \"The budget of $125 is fully allocated. Ad 93 is capped at $62 per the existing limit, which is fully utilized. The remaining $63 is allocated to ad 92, which has already met the secondary return rate limit (7.89% <= 10%) and is currently pending final outcome settlement. This plan maximizes spend on the proven performer (ad 93) while continuing to test ad 92 within the scope 600 constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_522"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_600"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_93",
+              "scope": {
+                "scope_id": "scope_600"
+              },
+              "allocation_usd": 62.0
+            }
+          ],
+          "unallocated_budget_usd": 63.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "as_of": "2026-09-23"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_522",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_600"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_600"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_600"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_93",
+        "element": "CTA label",
+        "proposed_change": "Update CTA from 'See available sizes' to 'Shop Now' to match the high-performing conversion intent seen in other campaign assets.",
+        "reference": "Shop Now",
+        "reason": "Consistency in CTA across campaign assets improves user journey clarity.",
+        "source_id": "ad_93"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_93",
+          "ad_92"
+        ],
+        "varied": [
+          "ad_variant"
+        ],
+        "held_fixed": [
+          "scope_600"
+        ],
+        "finding": "ad_93 has confirmed performance (10 outcomes, 8.2 USD/outcome) and meets return rate limits. ad_92 is pending outcome settlement but meets return rate limits.",
+        "decision_rule": "Prioritize confirmed outcomes (ad_93) while scaling ad_92 to gather more data within the remaining budget."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_116",
+        "detail": "Ad 93 has a max spend cap of 62 USD."
+      },
+      {
+        "source_id": "outcome-report_2569",
+        "detail": "Ad 93 confirmed 10 outcomes at 8.2 USD/outcome."
+      },
+      {
+        "source_id": "secondary-report_1296",
+        "detail": "Ad 92 return rate is 7.89%, meeting the 10% limit."
+      }
+    ],
+    "rationale": "The budget of $125 is fully allocated. Ad 93 is capped at $62 per the existing limit, which is fully utilized. The remaining $63 is allocated to ad 92, which has already met the secondary return rate limit (7.89% <= 10%) and is currently pending final outcome settlement. This plan maximizes spend on the proven performer (ad 93) while continuing to test ad 92 within the scope 600 constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [
+      "dropped ad_92/scope_600: primary result is not confirmed"
+    ],
+    "allocated_usd": 62.0,
+    "unallocated_budget_usd": 63.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9119,
+    "candidates_token_count": 1160,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.67,
+  "finished_at": "2026-12-13T08:35:31.764301+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,310 @@
+{
+  "case_id": "case_361",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T07:59:49.156542+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1966,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 875,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_513"
+            ],
+            "ineligible_scope_ids": [
+              "scope_514"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_85",
+                  "scope": {
+                    "scope_id": "scope_513"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 10968,
+      "candidates_token_count": 1096,
+      "thoughts_token_count": 0,
+      "latency_ms": 3656,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_513\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.79\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 10.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.37\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the current headline and image showing apparel to preserve strong cost efficiency.\",\n      \"reason\": \"ad_85 delivered the best confirmed cost per outcome ($3.79) within the eligible scope while meeting the secondary failure rate limit.\",\n      \"reference\": \"Shop styles available for your PIN code\",\n      \"source_id\": \"ad_85\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"varied\": [\n        \"creative_asset_and_headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_513\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_85 achieved a lower cost per outcome ($3.79 vs $5.37) compared to ad_86 while both satisfied the secondary delivery failure rate limit.\",\n      \"decision_rule\": \"Allocate the full budget to the ad variant with the lowest confirmed cost per outcome that meets the secondary delivery failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirmed outcome report for ad_85 in scope_513 showing cost per outcome of $3.79.\",\n      \"source_id\": \"outcome-report_2276\"\n    },\n    {\n      \"detail\": \"Confirmed secondary report for ad_85 in scope_513 showing a delivery failure rate of exactly 10%, meeting the <= 10% limit.\",\n      \"source_id\": \"secondary-report_1164\"\n    },\n    {\n      \"detail\": \"Confirmed outcome report for ad_86 in scope_513 showing cost per outcome of $5.37.\",\n      \"source_id\": \"outcome-report_2278\"\n    },\n    {\n      \"detail\": \"Confirmed secondary report for ad_86 in scope_513 showing a delivery failure rate of 8%.\",\n      \"source_id\": \"secondary-report_1165\"\n    },\n    {\n      \"detail\": \"Delivery record for ad_85 in scope_513.\",\n      \"source_id\": \"delivery_1095\"\n    }\n  ],\n  \"rationale\": \"The entire $120 budget is allocated to ad_85 under scope_513 because it achieved the lowest confirmed cost per outcome ($3.79) among eligible campaign ads while successfully meeting the secondary first-order delivery failure rate limit of 10% (at exactly 10%). ad_86 is a valid alternative with a cost per outcome of $5.37 and an 8% failure rate, but ad_85 provides superior efficiency. No budget remains unallocated as ad_85's allocation cap and scope max spend are fully utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_361"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_513"
+        ],
+        "ineligible_scope_ids": [
+          "scope_514"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_85",
+              "scope": {
+                "scope_id": "scope_513"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-21",
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_361",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_513"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_513"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_513"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "headline",
+        "proposed_change": "Maintain the current headline and image showing apparel to preserve strong cost efficiency.",
+        "reason": "ad_85 delivered the best confirmed cost per outcome ($3.79) within the eligible scope while meeting the secondary failure rate limit.",
+        "reference": "Shop styles available for your PIN code",
+        "source_id": "ad_85"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_86"
+        ],
+        "varied": [
+          "creative_asset_and_headline"
+        ],
+        "held_fixed": [
+          "scope_513",
+          "budget"
+        ],
+        "finding": "ad_85 achieved a lower cost per outcome ($3.79 vs $5.37) compared to ad_86 while both satisfied the secondary delivery failure rate limit.",
+        "decision_rule": "Allocate the full budget to the ad variant with the lowest confirmed cost per outcome that meets the secondary delivery failure rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Confirmed outcome report for ad_85 in scope_513 showing cost per outcome of $3.79.",
+        "source_id": "outcome-report_2276"
+      },
+      {
+        "detail": "Confirmed secondary report for ad_85 in scope_513 showing a delivery failure rate of exactly 10%, meeting the <= 10% limit.",
+        "source_id": "secondary-report_1164"
+      },
+      {
+        "detail": "Confirmed outcome report for ad_86 in scope_513 showing cost per outcome of $5.37.",
+        "source_id": "outcome-report_2278"
+      },
+      {
+        "detail": "Confirmed secondary report for ad_86 in scope_513 showing a delivery failure rate of 8%.",
+        "source_id": "secondary-report_1165"
+      },
+      {
+        "detail": "Delivery record for ad_85 in scope_513.",
+        "source_id": "delivery_1095"
+      }
+    ],
+    "rationale": "The entire $120 budget is allocated to ad_85 under scope_513 because it achieved the lowest confirmed cost per outcome ($3.79) among eligible campaign ads while successfully meeting the secondary first-order delivery failure rate limit of 10% (at exactly 10%). ad_86 is a valid alternative with a cost per outcome of $5.37 and an 8% failure rate, but ad_85 provides superior efficiency. No budget remains unallocated as ad_85's allocation cap and scope max spend are fully utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12934,
+    "candidates_token_count": 1251,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 28.81,
+  "finished_at": "2026-12-13T08:00:17.949768+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,333 @@
+{
+  "case_id": "case_320",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:18:38.999773+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1982,
+      "candidates_token_count": 130,
+      "thoughts_token_count": 0,
+      "latency_ms": 4328,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1407",
+              "scope_1408"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_117",
+                  "scope": {
+                    "scope_id": "scope_1407"
+                  },
+                  "allocation_usd": 55.0
+                },
+                {
+                  "ad_variant_id": "ad_118",
+                  "scope": {
+                    "scope_id": "scope_1408"
+                  },
+                  "allocation_usd": 85.0
+                }
+              ],
+              "unallocated_budget_usd": 10.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_117",
+              "ad_118",
+              "ad_119",
+              "ad_120",
+              "ad_121",
+              "ad_122",
+              "ad_181",
+              "ad_200",
+              "ad_201"
+            ],
+            "indexed": 9,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 10273,
+      "candidates_token_count": 1224,
+      "thoughts_token_count": 0,
+      "latency_ms": 13297,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1407\"\n      },\n      \"allocation_usd\": 55.0\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1408\"\n      },\n      \"allocation_usd\": 85.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1407\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_121\",\n      \"scope\": {\n        \"scope_id\": \"scope_1407\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 14.94,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1408\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"opening shot\",\n      \"proposed_change\": \"Edit the opening to feature a close-up of the ear fit while maintaining the training camp narrative.\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"The current narrative is strong, but testing the ear fit early may improve conversion for open-ear shoppers.\",\n      \"source_id\": \"ad_118\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (ad_118)\",\n        \"Test (New edit of ad_118)\"\n      ],\n      \"varied\": [\n        \"opening shot\"\n      ],\n      \"held_fixed\": [\n        \"use case\",\n        \"narrative\",\n        \"CTA\"\n      ],\n      \"finding\": \"Pending test to determine if ear-fit focus improves conversion without impacting return rates.\",\n      \"decision_rule\": \"If the test shows a lower cost_per_outcome while maintaining return rates <= 10%, adopt the new creative.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_538\",\n      \"detail\": \"Max spend for ad_117 in scope_1407 is 55 USD.\"\n    },\n    {\n      \"source_id\": \"ad-limit_539\",\n      \"detail\": \"Max spend for ad_118 in scope_1408 is 85 USD.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2423\",\n      \"detail\": \"ad_121 failed secondary limit (14.94% > 10%).\"\n    }\n  ],\n  \"rationale\": \"The allocation maximizes spend on confirmed, compliant ads (ad_117 and ad_118) within their respective caps. ad_121 is excluded due to failing the secondary return rate limit. The proposed creative test should not affect today's spend as it is currently awaiting approval and lacks performance data. The remaining 10 USD is unallocated to maintain a buffer for potential future testing or performance shifts.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_320"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1407",
+          "scope_1408"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_117",
+              "scope": {
+                "scope_id": "scope_1407"
+              },
+              "allocation_usd": 55.0
+            },
+            {
+              "ad_variant_id": "ad_118",
+              "scope": {
+                "scope_id": "scope_1408"
+              },
+              "allocation_usd": 85.0
+            }
+          ],
+          "unallocated_budget_usd": 10.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-07-14",
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "indexed": 9,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_320",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "allocation_usd": 55.0
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "allocation_usd": 85.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_121",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 14.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_118",
+        "element": "opening shot",
+        "proposed_change": "Edit the opening to feature a close-up of the ear fit while maintaining the training camp narrative.",
+        "reference": "00:00–00:05",
+        "reason": "The current narrative is strong, but testing the ear fit early may improve conversion for open-ear shoppers.",
+        "source_id": "ad_118"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (ad_118)",
+          "Test (New edit of ad_118)"
+        ],
+        "varied": [
+          "opening shot"
+        ],
+        "held_fixed": [
+          "use case",
+          "narrative",
+          "CTA"
+        ],
+        "finding": "Pending test to determine if ear-fit focus improves conversion without impacting return rates.",
+        "decision_rule": "If the test shows a lower cost_per_outcome while maintaining return rates <= 10%, adopt the new creative."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_538",
+        "detail": "Max spend for ad_117 in scope_1407 is 55 USD."
+      },
+      {
+        "source_id": "ad-limit_539",
+        "detail": "Max spend for ad_118 in scope_1408 is 85 USD."
+      },
+      {
+        "source_id": "secondary-report_2423",
+        "detail": "ad_121 failed secondary limit (14.94% > 10%)."
+      }
+    ],
+    "rationale": "The allocation maximizes spend on confirmed, compliant ads (ad_117 and ad_118) within their respective caps. ad_121 is excluded due to failing the secondary return rate limit. The proposed creative test should not affect today's spend as it is currently awaiting approval and lacks performance data. The remaining 10 USD is unallocated to maintain a buffer for potential future testing or performance shifts."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 10.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12255,
+    "candidates_token_count": 1354,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 34.11,
+  "finished_at": "2026-12-13T08:19:13.113460+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

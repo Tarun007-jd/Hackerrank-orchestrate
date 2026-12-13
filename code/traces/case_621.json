@@ -1,0 +1,313 @@
+{
+  "case_id": "case_621",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:05:30.823430+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1974,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 953,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_648"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_85",
+                  "scope": {
+                    "scope_id": "scope_648"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 10611,
+      "candidates_token_count": 1518,
+      "thoughts_token_count": 0,
+      "latency_ms": 4344,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_648\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.54,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 8.22,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the clear headline focusing on PIN code delivery and first-order offer availability.\",\n      \"reference\": \"Shop styles available for your PIN code\",\n      \"reason\": \"Ad ad_85 achieved strong confirmed performance with 22 qualifying outcomes at $4.46 CPO and 7.08% delivery failure rate.\",\n      \"source_id\": \"ad_85\"\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the successful home/app lifestyle angle while respecting the active $60 spend ceiling.\",\n      \"reference\": \"Start with something for your home\",\n      \"reason\": \"Ad ad_86 is proven with 13 confirmed outcomes (exceeding the 11-outcome requirement) and a safe 8.22% delivery failure rate.\",\n      \"source_id\": \"ad_86\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"varied\": [\n        \"creative headline and visual focus (apparel vs home accessories)\"\n      ],\n      \"held_fixed\": [\n        \"scope_648 audience and region\"\n      ],\n      \"finding\": \"Ad ad_85 delivered 22 qualifying outcomes at $4.46 CPO with 7.08% delivery failure rate, while ad_86 delivered 13 qualifying outcomes at $7.54 CPO with 8.22% delivery failure rate. Both meet the secondary limit of <=10% and exceed the 11 confirmed outcomes requirement.\",\n      \"decision_rule\": \"Allocate across both proven campaign variants within cap constraints to maximize qualifying first app orders before the deadline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1302\",\n      \"detail\": \"Confirmed delivery record for ad_85 under scope_648 supporting 22 qualifying outcomes at $4.46 CPO.\"\n    },\n    {\n      \"source_id\": \"delivery_1303\",\n      \"detail\": \"Confirmed delivery record for ad_86 under scope_648 supporting 13 qualifying outcomes at $7.54 CPO.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2743\",\n      \"detail\": \"Outcome report confirming 22 qualifying first-order app deliveries for ad_85.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2741\",\n      \"detail\": \"Outcome report confirming 13 qualifying first-order app deliveries for ad_86.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1371\",\n      \"detail\": \"Secondary delivery failure rate report confirming 7.08% for ad_85 (meeting <=10% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1372\",\n      \"detail\": \"Secondary delivery failure rate report confirming 8.22% for ad_86 (meeting <=10% limit).\"\n    },\n    {\n      \"source_id\": \"ad-limit_128\",\n      \"detail\": \"Active spending ceiling of USD 60 on ad_86.\"\n    }\n  ],\n  \"rationale\": \"The client requested to commit the remaining $120 budget across eligible campaign options before the booking deadline of 2026-11-20, requiring at least 11 confirmed outcomes before funding any unproven option. Both ad_85 and ad_86 have exceeded 11 confirmed qualifying outcomes (22 and 13 respectively) and comfortably meet the secondary failure rate limit of <=10%. Ad_86 is subject to an ad_max_spend_usd cap of $60 per ad-limit_128, so we allocate exactly $60.00 to ad_86 and the remaining $60.00 of the $120 budget to ad_85 (which fits comfortably within its scope and allocation caps). All constraints, caps, and decision rules are fully satisfied.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_621"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_648"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_85",
+              "scope": {
+                "scope_id": "scope_648"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "as_of": "2026-11-17"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_621",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_648"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "headline",
+        "proposed_change": "Maintain the clear headline focusing on PIN code delivery and first-order offer availability.",
+        "reference": "Shop styles available for your PIN code",
+        "reason": "Ad ad_85 achieved strong confirmed performance with 22 qualifying outcomes at $4.46 CPO and 7.08% delivery failure rate.",
+        "source_id": "ad_85"
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "element": "headline",
+        "proposed_change": "Keep the successful home/app lifestyle angle while respecting the active $60 spend ceiling.",
+        "reference": "Start with something for your home",
+        "reason": "Ad ad_86 is proven with 13 confirmed outcomes (exceeding the 11-outcome requirement) and a safe 8.22% delivery failure rate.",
+        "source_id": "ad_86"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1302",
+        "detail": "Confirmed delivery record for ad_85 under scope_648 supporting 22 qualifying outcomes at $4.46 CPO."
+      },
+      {
+        "source_id": "delivery_1303",
+        "detail": "Confirmed delivery record for ad_86 under scope_648 supporting 13 qualifying outcomes at $7.54 CPO."
+      },
+      {
+        "source_id": "outcome-report_2743",
+        "detail": "Outcome report confirming 22 qualifying first-order app deliveries for ad_85."
+      },
+      {
+        "source_id": "outcome-report_2741",
+        "detail": "Outcome report confirming 13 qualifying first-order app deliveries for ad_86."
+      },
+      {
+        "source_id": "secondary-report_1371",
+        "detail": "Secondary delivery failure rate report confirming 7.08% for ad_85 (meeting <=10% limit)."
+      },
+      {
+        "source_id": "secondary-report_1372",
+        "detail": "Secondary delivery failure rate report confirming 8.22% for ad_86 (meeting <=10% limit)."
+      },
+      {
+        "source_id": "ad-limit_128",
+        "detail": "Active spending ceiling of USD 60 on ad_86."
+      }
+    ],
+    "rationale": "The client requested to commit the remaining $120 budget across eligible campaign options before the booking deadline of 2026-11-20, requiring at least 11 confirmed outcomes before funding any unproven option. Both ad_85 and ad_86 have exceeded 11 confirmed qualifying outcomes (22 and 13 respectively) and comfortably meet the secondary failure rate limit of <=10%. Ad_86 is subject to an ad_max_spend_usd cap of $60 per ad-limit_128, so we allocate exactly $60.00 to ad_86 and the remaining $60.00 of the $120 budget to ad_85 (which fits comfortably within its scope and allocation caps). All constraints, caps, and decision rules are fully satisfied."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12585,
+    "candidates_token_count": 1673,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 38.88,
+  "finished_at": "2026-12-13T09:06:09.694180+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

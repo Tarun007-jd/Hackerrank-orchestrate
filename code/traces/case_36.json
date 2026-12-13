@@ -1,0 +1,280 @@
+{
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:29:26.056699+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1981,
+      "candidates_token_count": 107,
+      "thoughts_token_count": 0,
+      "latency_ms": 3125,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1379"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_09",
+                  "scope": {
+                    "scope_id": "scope_1379"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_06",
+              "ad_07",
+              "ad_08",
+              "ad_09",
+              "ad_10",
+              "ad_11",
+              "ad_145"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 7647,
+      "candidates_token_count": 1080,
+      "thoughts_token_count": 0,
+      "latency_ms": 3360,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -1340.64,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -1340.64,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.85,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain clear product naming and value proposition emphasizing AirPods Max 2 and Target Circle Card savings.\",\n      \"reference\": \"AirPods Max 2\",\n      \"reason\": \"ad_11 leads with a higher signed contribution of $25 per qualifying unit compared to $22 for ad_09, while maintaining late gift fulfillment within the 6.0% limit.\",\n      \"source_id\": \"ad_11\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"varied\": [\n        \"product featured (Apple Watch Series 12 vs AirPods Max 2)\"\n      ],\n      \"held_fixed\": [\n        \"scope_1379\",\n        \"budget block USD 125\"\n      ],\n      \"finding\": \"ad_11 yields a higher signed contribution per qualifying unit ($25) compared to ad_09 ($22) while preserving the secondary service limit (3.85% <= 6.0%).\",\n      \"decision_rule\": \"Allocate the USD 125 block to the product with the higher signed contribution per qualifying unit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2373\",\n      \"detail\": \"Campaign delivery record for ad_11 showing qualifying outcomes and confirmed secondary rate.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2384\",\n      \"detail\": \"Secondary metric report confirming late_gift_fulfillment_rate of 3.85% for ad_11.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4982\",\n      \"detail\": \"Outcome report confirming qualifying units for ad_11.\"\n    }\n  ],\n  \"rationale\": \"The client requested running one more $125 block for Target under campaign_02 to maximize contribution from retained eligible units while preserving the service limit (late_gift_fulfillment_rate <= 6.0%). Comparing the two eligible campaign ads (ad_09 and ad_11) in scope_1379, ad_11 offers a higher signed contribution of $25 per qualifying unit compared to $22 for ad_09. Both ads comfortably meet the secondary service limit (ad_11 at 3.85% and ad_09 at 3.61%). Therefore, allocating the full $125 budget block to ad_11 maximizes net contribution while respecting all caps and constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_36"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1379"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_09",
+              "scope": {
+                "scope_id": "scope_1379"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_36",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -1340.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -1340.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "headline",
+        "proposed_change": "Maintain clear product naming and value proposition emphasizing AirPods Max 2 and Target Circle Card savings.",
+        "reference": "AirPods Max 2",
+        "reason": "ad_11 leads with a higher signed contribution of $25 per qualifying unit compared to $22 for ad_09, while maintaining late gift fulfillment within the 6.0% limit.",
+        "source_id": "ad_11"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_09",
+          "ad_11"
+        ],
+        "varied": [
+          "product featured (Apple Watch Series 12 vs AirPods Max 2)"
+        ],
+        "held_fixed": [
+          "scope_1379",
+          "budget block USD 125"
+        ],
+        "finding": "ad_11 yields a higher signed contribution per qualifying unit ($25) compared to ad_09 ($22) while preserving the secondary service limit (3.85% <= 6.0%).",
+        "decision_rule": "Allocate the USD 125 block to the product with the higher signed contribution per qualifying unit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2373",
+        "detail": "Campaign delivery record for ad_11 showing qualifying outcomes and confirmed secondary rate."
+      },
+      {
+        "source_id": "secondary-report_2384",
+        "detail": "Secondary metric report confirming late_gift_fulfillment_rate of 3.85% for ad_11."
+      },
+      {
+        "source_id": "outcome-report_4982",
+        "detail": "Outcome report confirming qualifying units for ad_11."
+      }
+    ],
+    "rationale": "The client requested running one more $125 block for Target under campaign_02 to maximize contribution from retained eligible units while preserving the service limit (late_gift_fulfillment_rate <= 6.0%). Comparing the two eligible campaign ads (ad_09 and ad_11) in scope_1379, ad_11 offers a higher signed contribution of $25 per qualifying unit compared to $22 for ad_09. Both ads comfortably meet the secondary service limit (ad_11 at 3.85% and ad_09 at 3.61%). Therefore, allocating the full $125 budget block to ad_11 maximizes net contribution while respecting all caps and constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9628,
+    "candidates_token_count": 1187,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.06,
+  "finished_at": "2026-12-13T06:29:49.093296+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,313 @@
+{
+  "case_id": "case_401",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:04:34.710137+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2022,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1047,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1423",
+              "scope_1424"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_46",
+                  "scope": {
+                    "scope_id": "scope_1423"
+                  },
+                  "allocation_usd": 70.0
+                },
+                {
+                  "ad_variant_id": "ad_47",
+                  "scope": {
+                    "scope_id": "scope_1424"
+                  },
+                  "allocation_usd": 50.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_157",
+              "ad_158",
+              "ad_46",
+              "ad_47",
+              "ad_48",
+              "ad_49"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5412,
+      "candidates_token_count": 1243,
+      "thoughts_token_count": 0,
+      "latency_ms": 3235,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1423\"\n      },\n      \"allocation_usd\": 70.00\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_1424\"\n      },\n      \"allocation_usd\": 50.00\n    }\n  ],\n  \"unallocated_budget_usd\": 0.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1423\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 3.03,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_1424\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.03,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Make the audience explicit to test whether explicitly calling out data center planners and engineering leaders improves conversion efficiency.\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"reason\": \"Addresses the draft creative question about showing the audience more explicitly in the sizing guide ad.\",\n      \"source_id\": \"ad_47\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_47\",\n        \"ad_157\"\n      ],\n      \"varied\": [\n        \"headline/audience framing\"\n      ],\n      \"held_fixed\": [\n        \"media asset\",\n        \"CTA\",\n        \"brand\"\n      ],\n      \"finding\": \"Test awaiting approval to evaluate whether explicitly calling out the audience in the sizing guide improves unique confirmed AI factory guide downloads.\",\n      \"decision_rule\": \"If the variant with explicit audience framing yields a lower cost per outcome while keeping the failed guide delivery rate at or below 8.0%, adopt it for future scaling.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_570\",\n      \"detail\": \"Sets the maximum spend clearance for ad_46 at USD 70 under scope_1423.\"\n    },\n    {\n      \"source_id\": \"ad-limit_571\",\n      \"detail\": \"Sets the maximum spend clearance for ad_47 at USD 50 under scope_1424.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5092\",\n      \"detail\": \"Confirms cost_per_outcome of USD 4.52 for ad_46.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5094\",\n      \"detail\": \"Confirms cost_per_outcome of USD 6.03 for ad_47.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2439\",\n      \"detail\": \"Confirms failed_guide_delivery_rate of 3.03% for ad_46, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2440\",\n      \"detail\": \"Confirms failed_guide_delivery_rate of 5.26% for ad_47, meeting the <= 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The client's remaining budget of $120 is fully allocated across the two eligible campaign placements, ad_46 ($70.00) and ad_47 ($50.00), strictly respecting their respective caps and scope limitations. Both placements have confirmed primary performance and meet the secondary failed guide delivery rate limit of 8.0%. No budget is left unallocated. A proposed comparison is included to address the pending creative question regarding explicit audience framing for the sizing guide.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_401"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1423",
+          "scope_1424"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_46",
+              "scope": {
+                "scope_id": "scope_1423"
+              },
+              "allocation_usd": 70.0
+            },
+            {
+              "ad_variant_id": "ad_47",
+              "scope": {
+                "scope_id": "scope_1424"
+              },
+              "allocation_usd": 50.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ],
+        "as_of": "2026-08-19"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_401",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1423"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1424"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1423"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 3.03,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1424"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_47",
+        "element": "headline",
+        "proposed_change": "Make the audience explicit to test whether explicitly calling out data center planners and engineering leaders improves conversion efficiency.",
+        "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+        "reason": "Addresses the draft creative question about showing the audience more explicitly in the sizing guide ad.",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_47",
+          "ad_157"
+        ],
+        "varied": [
+          "headline/audience framing"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "brand"
+        ],
+        "finding": "Test awaiting approval to evaluate whether explicitly calling out the audience in the sizing guide improves unique confirmed AI factory guide downloads.",
+        "decision_rule": "If the variant with explicit audience framing yields a lower cost per outcome while keeping the failed guide delivery rate at or below 8.0%, adopt it for future scaling."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_570",
+        "detail": "Sets the maximum spend clearance for ad_46 at USD 70 under scope_1423."
+      },
+      {
+        "source_id": "ad-limit_571",
+        "detail": "Sets the maximum spend clearance for ad_47 at USD 50 under scope_1424."
+      },
+      {
+        "source_id": "outcome-report_5092",
+        "detail": "Confirms cost_per_outcome of USD 4.52 for ad_46."
+      },
+      {
+        "source_id": "outcome-report_5094",
+        "detail": "Confirms cost_per_outcome of USD 6.03 for ad_47."
+      },
+      {
+        "source_id": "secondary-report_2439",
+        "detail": "Confirms failed_guide_delivery_rate of 3.03% for ad_46, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "secondary-report_2440",
+        "detail": "Confirms failed_guide_delivery_rate of 5.26% for ad_47, meeting the <= 8.0% limit."
+      }
+    ],
+    "rationale": "The client's remaining budget of $120 is fully allocated across the two eligible campaign placements, ad_46 ($70.00) and ad_47 ($50.00), strictly respecting their respective caps and scope limitations. Both placements have confirmed primary performance and meet the secondary failed guide delivery rate limit of 8.0%. No budget is left unallocated. A proposed comparison is included to address the pending creative question regarding explicit audience framing for the sizing guide."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7434,
+    "candidates_token_count": 1345,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.22,
+  "finished_at": "2026-12-13T08:05:00.923411+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

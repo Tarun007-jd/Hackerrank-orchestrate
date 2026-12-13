@@ -1,0 +1,306 @@
+{
+  "case_id": "case_333",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:20:08.284083+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2023,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1610,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1413",
+              "scope_1414"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_72",
+                  "scope": {
+                    "scope_id": "scope_1413"
+                  },
+                  "allocation_usd": 85.0
+                },
+                {
+                  "ad_variant_id": "ad_71",
+                  "scope": {
+                    "scope_id": "scope_1414"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5951,
+      "candidates_token_count": 1072,
+      "thoughts_token_count": 0,
+      "latency_ms": 3891,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1413\"\n      },\n      \"allocation_usd\": 85.0\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1414\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1413\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1414\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Move the parlour name to the start of the headline to test if it reduces location errors.\",\n      \"reference\": \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\",\n      \"reason\": \"The client suspects that clarifying the location immediately will reduce invalid campaign code rates caused by users visiting the wrong parlour.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_71 (current)\",\n        \"ad_74 (proposed variant)\"\n      ],\n      \"varied\": [\n        \"headline placement\"\n      ],\n      \"held_fixed\": [\n        \"visual assets\",\n        \"CTA\"\n      ],\n      \"finding\": \"Testing whether prioritizing the parlour name in the headline reduces location-based invalid campaign code rates.\",\n      \"decision_rule\": \"If the proposed variant shows a statistically significant reduction in invalid_campaign_code_rate while maintaining cost_per_outcome, adopt the new headline structure.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_550\",\n      \"detail\": \"Confirmed spend cap of $85 for ad_72.\"\n    },\n    {\n      \"source_id\": \"ad-limit_551\",\n      \"detail\": \"Confirmed spend cap of $65 for ad_71.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2429\",\n      \"detail\": \"Confirmed secondary metric for ad_72 (8% <= 10%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2430\",\n      \"detail\": \"Confirmed secondary metric for ad_71 (9.09% <= 10%).\"\n    }\n  ],\n  \"rationale\": \"The total budget of $150 is fully allocated to the two active campaign ads, ad_72 and ad_71, respecting their individual spend caps of $85 and $65 respectively. Both ads are performing within the secondary limit for invalid_campaign_code_rate. The proposed comparison addresses the client's hypothesis regarding location errors by testing a headline change in ad_71 against ad_74, which targets the same region.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_333"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1413",
+          "scope_1414"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_72",
+              "scope": {
+                "scope_id": "scope_1413"
+              },
+              "allocation_usd": 85.0
+            },
+            {
+              "ad_variant_id": "ad_71",
+              "scope": {
+                "scope_id": "scope_1414"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "as_of": "2026-05-19"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_333",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1413"
+        },
+        "allocation_usd": 85.0
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1414"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1413"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1414"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "headline",
+        "proposed_change": "Move the parlour name to the start of the headline to test if it reduces location errors.",
+        "reference": "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+        "reason": "The client suspects that clarifying the location immediately will reduce invalid campaign code rates caused by users visiting the wrong parlour.",
+        "source_id": "ad_71"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_71 (current)",
+          "ad_74 (proposed variant)"
+        ],
+        "varied": [
+          "headline placement"
+        ],
+        "held_fixed": [
+          "visual assets",
+          "CTA"
+        ],
+        "finding": "Testing whether prioritizing the parlour name in the headline reduces location-based invalid campaign code rates.",
+        "decision_rule": "If the proposed variant shows a statistically significant reduction in invalid_campaign_code_rate while maintaining cost_per_outcome, adopt the new headline structure."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_550",
+        "detail": "Confirmed spend cap of $85 for ad_72."
+      },
+      {
+        "source_id": "ad-limit_551",
+        "detail": "Confirmed spend cap of $65 for ad_71."
+      },
+      {
+        "source_id": "secondary-report_2429",
+        "detail": "Confirmed secondary metric for ad_72 (8% <= 10%)."
+      },
+      {
+        "source_id": "secondary-report_2430",
+        "detail": "Confirmed secondary metric for ad_71 (9.09% <= 10%)."
+      }
+    ],
+    "rationale": "The total budget of $150 is fully allocated to the two active campaign ads, ad_72 and ad_71, respecting their individual spend caps of $85 and $65 respectively. Both ads are performing within the secondary limit for invalid_campaign_code_rate. The proposed comparison addresses the client's hypothesis regarding location errors by testing a headline change in ad_71 against ad_74, which targets the same region."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7974,
+    "candidates_token_count": 1174,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.59,
+  "finished_at": "2026-12-13T08:20:33.875821+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

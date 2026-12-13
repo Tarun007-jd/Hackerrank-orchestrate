@@ -1,0 +1,291 @@
+{
+  "case_id": "case_520",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:34:39.892749+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1992,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 1438,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_596"
+            ],
+            "ineligible_scope_ids": [
+              "scope_597"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_12",
+                  "scope": {
+                    "scope_id": "scope_596"
+                  },
+                  "allocation_usd": 60.0
+                }
+              ],
+              "unallocated_budget_usd": 70.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 14616,
+      "candidates_token_count": 1001,
+      "thoughts_token_count": 0,
+      "latency_ms": 11422,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_596\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 70.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_596\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 119.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_596\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 91.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Update CTA to 'Install Now' to match high-performing segments\",\n      \"reference\": \"00:03–00:04\",\n      \"reason\": \"Retention is highest (91.4%) in this segment, indicating strong user interest at this point in the video.\",\n      \"source_id\": \"video-segment_461\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_12\",\n        \"ad_13\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_596\"\n      ],\n      \"finding\": \"ad_12 shows higher historical outcomes (119) compared to ad_13 (91) in the same scope.\",\n      \"decision_rule\": \"Prioritize ad_12 for the Seattle placement due to higher outcome volume.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_722\",\n      \"detail\": \"Confirms $60 limit for ad_12 in scope_596.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1291\",\n      \"detail\": \"Confirms seven_day_uninstall_rate of 7.14% for ad_12, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2557\",\n      \"detail\": \"Confirms 119 qualifying outcomes for ad_12.\"\n    }\n  ],\n  \"rationale\": \"The budget is $130.0. Ad_12 is selected for the Seattle placement (scope_596) at its full block price of $60.0, as it delivers 119 outcomes and meets the secondary limit (7.14% <= 10%). Ad_13 is not funded because the remaining budget ($70.0) is insufficient to cover its $123.0 block price. The unallocated budget remains unallocated because no other eligible, indivisible blocks can be fully funded within the remaining $70.0.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_520"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_596"
+        ],
+        "ineligible_scope_ids": [
+          "scope_597"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_12",
+              "scope": {
+                "scope_id": "scope_596"
+              },
+              "allocation_usd": 60.0
+            }
+          ],
+          "unallocated_budget_usd": 70.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-04",
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_520",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 70.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 119.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 91.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "CTA label",
+        "proposed_change": "Update CTA to 'Install Now' to match high-performing segments",
+        "reference": "00:03–00:04",
+        "reason": "Retention is highest (91.4%) in this segment, indicating strong user interest at this point in the video.",
+        "source_id": "video-segment_461"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_12",
+          "ad_13"
+        ],
+        "varied": [
+          "ad_variant"
+        ],
+        "held_fixed": [
+          "scope_596"
+        ],
+        "finding": "ad_12 shows higher historical outcomes (119) compared to ad_13 (91) in the same scope.",
+        "decision_rule": "Prioritize ad_12 for the Seattle placement due to higher outcome volume."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_722",
+        "detail": "Confirms $60 limit for ad_12 in scope_596."
+      },
+      {
+        "source_id": "secondary-report_1291",
+        "detail": "Confirms seven_day_uninstall_rate of 7.14% for ad_12, meeting the limit."
+      },
+      {
+        "source_id": "outcome-report_2557",
+        "detail": "Confirms 119 qualifying outcomes for ad_12."
+      }
+    ],
+    "rationale": "The budget is $130.0. Ad_12 is selected for the Seattle placement (scope_596) at its full block price of $60.0, as it delivers 119 outcomes and meets the secondary limit (7.14% <= 10%). Ad_13 is not funded because the remaining budget ($70.0) is insufficient to cover its $123.0 block price. The unallocated budget remains unallocated because no other eligible, indivisible blocks can be fully funded within the remaining $70.0."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 60.0,
+    "unallocated_budget_usd": 70.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16608,
+    "candidates_token_count": 1125,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 33.81,
+  "finished_at": "2026-12-13T08:35:13.699070+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,281 @@
+{
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:06:25.257584+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1927,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 1125,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1172"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1171",
+              "scope_1173"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_131",
+                  "scope": {
+                    "scope_id": "scope_1172"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5673,
+      "candidates_token_count": 974,
+      "thoughts_token_count": 0,
+      "latency_ms": 5594,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1172\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.23,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline as it aligns with the successful cost-per-outcome performance.\",\n      \"reference\": \"Cut the bull$pend.\",\n      \"reason\": \"The ad is currently the most cost-effective option for the target scope.\",\n      \"source_id\": \"ad_131\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_1172\"\n      ],\n      \"finding\": \"Ad 131 (CPO 7.18) outperformed Ad 132 (CPO 9.23) in the Texas scope.\",\n      \"decision_rule\": \"Allocate budget to the lowest cost-per-outcome ad that meets the secondary failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2086\",\n      \"detail\": \"Confirmed performance for ad_131 in scope_1172.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4383\",\n      \"detail\": \"Outcome data for ad_131 in scope_1172.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2137\",\n      \"detail\": \"Secondary metric report for ad_131 in scope_1172.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $120.0 is allocated entirely to ad_131 in scope_1172. Ad_131 demonstrated a superior cost-per-outcome of $7.18 compared to ad_132's $9.23, while both met the secondary failure rate limit of <= 10%. The allocation respects the scope_max_spend_usd of $120.0 for scope_1172.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_217"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1172"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1171",
+          "scope_1173"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_131",
+              "scope": {
+                "scope_id": "scope_1172"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "as_of": "2026-08-29"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_217",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "headline",
+        "proposed_change": "Keep the current headline as it aligns with the successful cost-per-outcome performance.",
+        "reference": "Cut the bull$pend.",
+        "reason": "The ad is currently the most cost-effective option for the target scope.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_132"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_1172"
+        ],
+        "finding": "Ad 131 (CPO 7.18) outperformed Ad 132 (CPO 9.23) in the Texas scope.",
+        "decision_rule": "Allocate budget to the lowest cost-per-outcome ad that meets the secondary failure rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2086",
+        "detail": "Confirmed performance for ad_131 in scope_1172."
+      },
+      {
+        "source_id": "outcome-report_4383",
+        "detail": "Outcome data for ad_131 in scope_1172."
+      },
+      {
+        "source_id": "secondary-report_2137",
+        "detail": "Secondary metric report for ad_131 in scope_1172."
+      }
+    ],
+    "rationale": "The total budget of $120.0 is allocated entirely to ad_131 in scope_1172. Ad_131 demonstrated a superior cost-per-outcome of $7.18 compared to ad_132's $9.23, while both met the secondary failure rate limit of <= 10%. The allocation respects the scope_max_spend_usd of $120.0 for scope_1172."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7600,
+    "candidates_token_count": 1072,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 28.5,
+  "finished_at": "2026-12-13T08:06:53.757334+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

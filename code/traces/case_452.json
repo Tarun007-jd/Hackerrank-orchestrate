@@ -1,0 +1,284 @@
+{
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:25:42.187565+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1929,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1547,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1296",
+              "scope_1297"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1298"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_71",
+                  "scope": {
+                    "scope_id": "scope_1296"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5972,
+      "candidates_token_count": 957,
+      "thoughts_token_count": 0,
+      "latency_ms": 2968,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1297\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_1296\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1297\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Update to explicitly state 'Parbhani Participating Parlour' to reduce location confusion.\",\n      \"reference\": \"ALL OF AMUL. ALL IN ONE PLACE.\",\n      \"reason\": \"The client requires specific Parbhani participating parlour wording to ensure location accuracy and meet placement approval standards.\",\n      \"source_id\": \"ad_72\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_72\",\n        \"new_variant\"\n      ],\n      \"varied\": [\n        \"headline_wording\"\n      ],\n      \"held_fixed\": [\n        \"storefront_image\"\n      ],\n      \"finding\": \"Current ad_72 meets secondary limits but requires clearer parlour identification to reduce location errors.\",\n      \"decision_rule\": \"Test updated headline against current ad_72 to confirm reduction in invalid_campaign_code_rate.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_72\",\n      \"detail\": \"Confirmed eligible ad for Parbhani scope with secondary metric 8% <= 10%.\"\n    },\n    {\n      \"source_id\": \"scope_1297\",\n      \"detail\": \"Scope for Parbhani region, eligible for funding.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2285\",\n      \"detail\": \"Confirms invalid_campaign_code_rate for ad_72 is 8%.\"\n    }\n  ],\n  \"rationale\": \"Ad 72 is the only eligible ad for the Parbhani region (scope_1297) that meets the secondary limit (8% <= 10%). While ad 71 is also eligible, it targets Nashik, and the client specifically requested Parbhani-focused creative. The full budget of $150 is allocated to ad 72 to maximize performance in the Parbhani market. The creative recommendation addresses the client's concern regarding location errors by suggesting a more explicit headline.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_452"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1296",
+          "scope_1297"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1298"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_71",
+              "scope": {
+                "scope_id": "scope_1296"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "as_of": "2026-05-21"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_452",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1297"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1296"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1297"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "headline",
+        "proposed_change": "Update to explicitly state 'Parbhani Participating Parlour' to reduce location confusion.",
+        "reference": "ALL OF AMUL. ALL IN ONE PLACE.",
+        "reason": "The client requires specific Parbhani participating parlour wording to ensure location accuracy and meet placement approval standards.",
+        "source_id": "ad_72"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_72",
+          "new_variant"
+        ],
+        "varied": [
+          "headline_wording"
+        ],
+        "held_fixed": [
+          "storefront_image"
+        ],
+        "finding": "Current ad_72 meets secondary limits but requires clearer parlour identification to reduce location errors.",
+        "decision_rule": "Test updated headline against current ad_72 to confirm reduction in invalid_campaign_code_rate."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_72",
+        "detail": "Confirmed eligible ad for Parbhani scope with secondary metric 8% <= 10%."
+      },
+      {
+        "source_id": "scope_1297",
+        "detail": "Scope for Parbhani region, eligible for funding."
+      },
+      {
+        "source_id": "secondary-report_2285",
+        "detail": "Confirms invalid_campaign_code_rate for ad_72 is 8%."
+      }
+    ],
+    "rationale": "Ad 72 is the only eligible ad for the Parbhani region (scope_1297) that meets the secondary limit (8% <= 10%). While ad 71 is also eligible, it targets Nashik, and the client specifically requested Parbhani-focused creative. The full budget of $150 is allocated to ad 72 to maximize performance in the Parbhani market. The creative recommendation addresses the client's concern regarding location errors by suggesting a more explicit headline."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7901,
+    "candidates_token_count": 1059,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.38,
+  "finished_at": "2026-12-13T08:26:03.564414+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

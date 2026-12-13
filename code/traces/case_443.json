@@ -1,0 +1,285 @@
+{
+  "case_id": "case_443",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:24:29.366699+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1900,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 969,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_923",
+              "scope_924"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_63",
+                  "scope": {
+                    "scope_id": "scope_923"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_164",
+              "ad_165",
+              "ad_63",
+              "ad_64",
+              "ad_65",
+              "ad_66"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6548,
+      "candidates_token_count": 999,
+      "thoughts_token_count": 0,
+      "latency_ms": 10016,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_923\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_923\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.27,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.54,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_924\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.98,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 1.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep as is; it is currently the most efficient performer.\",\n      \"reference\": \"INTRODUCING BATTLE ROYALE\",\n      \"reason\": \"Ad 63 has the lowest cost_per_outcome (4.27 USD) and meets all secondary limits.\",\n      \"source_id\": \"ad_63\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"varied\": [\n        \"creative_theme\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\"\n      ],\n      \"finding\": \"Ad 63 (Battle Royale theme) outperforms Ad 64 (Winning Lineup theme) in cost efficiency.\",\n      \"decision_rule\": \"Prioritize the lower cost_per_outcome while maintaining secondary limit compliance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_347\",\n      \"detail\": \"Confirms max_spend_usd of 140 for ad_63 in scope_923.\"\n    },\n    {\n      \"source_id\": \"ad-limit_349\",\n      \"detail\": \"Confirms max_spend_usd of 70 for ad_64 in scope_924.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3626\",\n      \"detail\": \"Primary performance data for ad_63.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1794\",\n      \"detail\": \"Secondary performance data for ad_63.\"\n    }\n  ],\n  \"rationale\": \"The total budget of 140.0 USD is fully allocated to ad_63, which demonstrates the most efficient cost_per_outcome (4.27 USD) while remaining well within the secondary limit for install_eligibility_rejection_rate (2.54% vs 5.0% limit). Ad 64 is also eligible but less efficient (5.98 USD). Given the budget constraint, prioritizing the most efficient ad ensures maximum outcome delivery.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_443"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_923",
+          "scope_924"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_63",
+              "scope": {
+                "scope_id": "scope_923"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-09-16",
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_443",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_923"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_923"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_924"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_63",
+        "element": "headline",
+        "proposed_change": "Keep as is; it is currently the most efficient performer.",
+        "reference": "INTRODUCING BATTLE ROYALE",
+        "reason": "Ad 63 has the lowest cost_per_outcome (4.27 USD) and meets all secondary limits.",
+        "source_id": "ad_63"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63",
+          "ad_64"
+        ],
+        "varied": [
+          "creative_theme"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform"
+        ],
+        "finding": "Ad 63 (Battle Royale theme) outperforms Ad 64 (Winning Lineup theme) in cost efficiency.",
+        "decision_rule": "Prioritize the lower cost_per_outcome while maintaining secondary limit compliance."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_347",
+        "detail": "Confirms max_spend_usd of 140 for ad_63 in scope_923."
+      },
+      {
+        "source_id": "ad-limit_349",
+        "detail": "Confirms max_spend_usd of 70 for ad_64 in scope_924."
+      },
+      {
+        "source_id": "outcome-report_3626",
+        "detail": "Primary performance data for ad_63."
+      },
+      {
+        "source_id": "secondary-report_1794",
+        "detail": "Secondary performance data for ad_63."
+      }
+    ],
+    "rationale": "The total budget of 140.0 USD is fully allocated to ad_63, which demonstrates the most efficient cost_per_outcome (4.27 USD) while remaining well within the secondary limit for install_eligibility_rejection_rate (2.54% vs 5.0% limit). Ad 64 is also eligible but less efficient (5.98 USD). Given the budget constraint, prioritizing the most efficient ad ensures maximum outcome delivery."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8448,
+    "candidates_token_count": 1101,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 28.3,
+  "finished_at": "2026-12-13T08:24:57.654741+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

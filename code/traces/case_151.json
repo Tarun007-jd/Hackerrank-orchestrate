@@ -1,0 +1,279 @@
+{
+  "case_id": "case_151",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:58:41.414231+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1911,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 1047,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_394"
+            ],
+            "ineligible_scope_ids": [
+              "scope_395"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_124",
+                  "scope": {
+                    "scope_id": "scope_394"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6109,
+      "candidates_token_count": 977,
+      "thoughts_token_count": 0,
+      "latency_ms": 2579,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 4162.76,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 9.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_394\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 2692.76,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Change 'Check availability' to 'Shop Now' to align with high-performing creative CTA patterns.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"The current CTA 'Check availability' is less direct than 'Shop Now', which is used in other high-performing assets.\",\n      \"source_id\": \"video-segment_339\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_124\",\n        \"ad_126\"\n      ],\n      \"varied\": [\n        \"creative_cta\"\n      ],\n      \"held_fixed\": [\n        \"scope_394\"\n      ],\n      \"finding\": \"ad_124 meets the return rate limit (6%) while ad_123 fails (9%). ad_124 is the only eligible, compliant creative for scope_394.\",\n      \"decision_rule\": \"Prioritize creatives that meet the secondary return rate limit of <= 8%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_984\",\n      \"detail\": \"Confirms ad_124 return rate is 6%, meeting the 8% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_983\",\n      \"detail\": \"Confirms ad_123 return rate is 9%, failing the 8% limit.\"\n    },\n    {\n      \"source_id\": \"scope_394\",\n      \"detail\": \"Eligible scope for New York shoppers with a $155 max spend.\"\n    }\n  ],\n  \"rationale\": \"The budget of $155 is allocated entirely to ad_124 within scope_394. ad_124 is the only eligible creative that meets the secondary return rate limit of 8% (at 6%). ad_123 was excluded because its return rate of 9% exceeds the client's limit. No other eligible ads were identified for this scope.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_151"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_394"
+        ],
+        "ineligible_scope_ids": [
+          "scope_395"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_124",
+              "scope": {
+                "scope_id": "scope_394"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-21",
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_151",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_394"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_394"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 4162.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_394"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 2692.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "CTA label",
+        "proposed_change": "Change 'Check availability' to 'Shop Now' to align with high-performing creative CTA patterns.",
+        "reference": "00:00–00:01",
+        "reason": "The current CTA 'Check availability' is less direct than 'Shop Now', which is used in other high-performing assets.",
+        "source_id": "video-segment_339"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_124",
+          "ad_126"
+        ],
+        "varied": [
+          "creative_cta"
+        ],
+        "held_fixed": [
+          "scope_394"
+        ],
+        "finding": "ad_124 meets the return rate limit (6%) while ad_123 fails (9%). ad_124 is the only eligible, compliant creative for scope_394.",
+        "decision_rule": "Prioritize creatives that meet the secondary return rate limit of <= 8%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_984",
+        "detail": "Confirms ad_124 return rate is 6%, meeting the 8% limit."
+      },
+      {
+        "source_id": "secondary-report_983",
+        "detail": "Confirms ad_123 return rate is 9%, failing the 8% limit."
+      },
+      {
+        "source_id": "scope_394",
+        "detail": "Eligible scope for New York shoppers with a $155 max spend."
+      }
+    ],
+    "rationale": "The budget of $155 is allocated entirely to ad_124 within scope_394. ad_124 is the only eligible creative that meets the secondary return rate limit of 8% (at 6%). ad_123 was excluded because its return rate of 9% exceeds the client's limit. No other eligible ads were identified for this scope."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8020,
+    "candidates_token_count": 1075,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.56,
+  "finished_at": "2026-12-13T07:59:06.969628+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

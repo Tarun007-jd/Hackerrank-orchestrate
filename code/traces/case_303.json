@@ -1,0 +1,298 @@
+{
+  "case_id": "case_303",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:16:16.044032+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1928,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 1484,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1225"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1226"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_33",
+                  "scope": {
+                    "scope_id": "scope_1225"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_153",
+              "ad_32",
+              "ad_33",
+              "ad_34",
+              "ad_35",
+              "ad_36"
+            ],
+            "indexed": 6,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8397,
+      "candidates_token_count": 1249,
+      "thoughts_token_count": 0,
+      "latency_ms": 3656,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1225\"\n      },\n      \"allocation_usd\": 75.0\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1225\"\n      },\n      \"allocation_usd\": 75.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1225\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.42,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1225\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.42,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"gallery sequence\",\n      \"proposed_change\": \"Reorder gallery to lead with the multi-color case card, followed by the dark-red in-hand shot.\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\",\n      \"reason\": \"Per ad-limit_668, swipe inventory requires starting on the color choice card and keeping the in-hand shot for the Mumbai placement.\",\n      \"source_id\": \"ad_33\"\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"gallery sequence\",\n      \"proposed_change\": \"Ensure the multi-color case card is the primary visual, followed by the dark-red in-hand shot.\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\",\n      \"reason\": \"Per ad-limit_671, the unit must align with the signed-off swipe gallery requirements for the Mumbai slot.\",\n      \"source_id\": \"ad_34\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"varied\": [\n        \"creative_gallery_order\"\n      ],\n      \"held_fixed\": [\n        \"scope_1225\",\n        \"budget\"\n      ],\n      \"finding\": \"Both ads currently perform at an identical cost_per_outcome of 4.42 USD, with ad_34 showing a slightly better return rate (7.55% vs 8.0%).\",\n      \"decision_rule\": \"Split budget equally to validate if the gallery reordering improves conversion efficiency while maintaining return rate limits.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_668\",\n      \"detail\": \"Mandates starting on the multi-color case card and keeping the dark-red in-hand frame for ad_33.\"\n    },\n    {\n      \"source_id\": \"ad-limit_671\",\n      \"detail\": \"Mandates the same gallery requirements for ad_34 as ad_33.\"\n    },\n    {\n      \"source_id\": \"scope_1225\",\n      \"detail\": \"Eligible scope for Mumbai with a 150 USD cap.\"\n    }\n  ],\n  \"rationale\": \"The budget of 150 USD is fully allocated between ad_33 and ad_34 (75 USD each) to test the impact of the requested gallery reordering within the Mumbai scope (scope_1225). Both ads meet the secondary return rate limit of <= 10%. The gallery reordering is strictly required by the placement sign-off (ad-limit_668 and ad-limit_671) to ensure the color choices are presented before fit details.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_303"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1225"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1226"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_33",
+              "scope": {
+                "scope_id": "scope_1225"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-15",
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "indexed": 6,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_303",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "gallery sequence",
+        "proposed_change": "Reorder gallery to lead with the multi-color case card, followed by the dark-red in-hand shot.",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+        "reason": "Per ad-limit_668, swipe inventory requires starting on the color choice card and keeping the in-hand shot for the Mumbai placement.",
+        "source_id": "ad_33"
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "element": "gallery sequence",
+        "proposed_change": "Ensure the multi-color case card is the primary visual, followed by the dark-red in-hand shot.",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+        "reason": "Per ad-limit_671, the unit must align with the signed-off swipe gallery requirements for the Mumbai slot.",
+        "source_id": "ad_34"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_33",
+          "ad_34"
+        ],
+        "varied": [
+          "creative_gallery_order"
+        ],
+        "held_fixed": [
+          "scope_1225",
+          "budget"
+        ],
+        "finding": "Both ads currently perform at an identical cost_per_outcome of 4.42 USD, with ad_34 showing a slightly better return rate (7.55% vs 8.0%).",
+        "decision_rule": "Split budget equally to validate if the gallery reordering improves conversion efficiency while maintaining return rate limits."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_668",
+        "detail": "Mandates starting on the multi-color case card and keeping the dark-red in-hand frame for ad_33."
+      },
+      {
+        "source_id": "ad-limit_671",
+        "detail": "Mandates the same gallery requirements for ad_34 as ad_33."
+      },
+      {
+        "source_id": "scope_1225",
+        "detail": "Eligible scope for Mumbai with a 150 USD cap."
+      }
+    ],
+    "rationale": "The budget of 150 USD is fully allocated between ad_33 and ad_34 (75 USD each) to test the impact of the requested gallery reordering within the Mumbai scope (scope_1225). Both ads meet the secondary return rate limit of <= 10%. The gallery reordering is strictly required by the placement sign-off (ad-limit_668 and ad-limit_671) to ensure the color choices are presented before fit details."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10325,
+    "candidates_token_count": 1350,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.69,
+  "finished_at": "2026-12-13T08:16:41.739043+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

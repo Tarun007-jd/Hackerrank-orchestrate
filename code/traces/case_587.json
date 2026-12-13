@@ -1,0 +1,278 @@
+{
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:45:27.434153+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1937,
+      "candidates_token_count": 109,
+      "thoughts_token_count": 0,
+      "latency_ms": 656,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1351"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1350",
+              "scope_1352"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_58",
+                  "scope": {
+                    "scope_id": "scope_1351"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_162",
+              "ad_163",
+              "ad_58",
+              "ad_59",
+              "ad_60",
+              "ad_61",
+              "ad_62"
+            ],
+            "indexed": 0,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 4918,
+      "candidates_token_count": 1204,
+      "thoughts_token_count": 0,
+      "latency_ms": 3469,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1351\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.77\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1351\"\n      },\n      \"secondary\": {\n        \"limit\": 12.0,\n        \"meets_limit\": true,\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 10.42\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.14\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1351\"\n      },\n      \"secondary\": {\n        \"limit\": 12.0,\n        \"meets_limit\": true,\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 9.8\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain the direct prompt and calendar focus which yielded a strong primary outcome cost.\",\n      \"reference\": \"Schedule a test post\\nOpen on the calendar\",\n      \"reason\": \"ad_58 achieved the lowest confirmed cost_per_outcome ($3.77) within scope_1351 while meeting the secondary failure rate limit.\",\n      \"source_id\": \"ad_58\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"delivery_2335\",\n        \"delivery_2332\"\n      ],\n      \"varied\": [\n        \"delivery date / past campaign report\"\n      ],\n      \"held_fixed\": [\n        \"ad_58\",\n        \"scope_1350\"\n      ],\n      \"finding\": \"Reference extract delivery_2335 (associated with scope_1350) returned unavailable primary and secondary metrics, making it unusable as a direct performance benchmark for this client. In contrast, delivery_2332 under scope_1351 produced confirmed results meeting the secondary limit.\",\n      \"decision_rule\": \"Rely solely on eligible scopes with confirmed primary and secondary performance rather than unavailable past campaign extractions.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2335\",\n      \"detail\": \"Reference extract for past campaign review showing unavailable metrics for ad_58 in scope_1350.\"\n    },\n    {\n      \"source_id\": \"delivery_2332\",\n      \"detail\": \"Delivery record for ad_58 in scope_1351 showing confirmed outcome performance.\"\n    },\n    {\n      \"source_id\": \"delivery_2333\",\n      \"detail\": \"Delivery record for ad_61 in scope_1351 showing confirmed outcome performance.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4897\",\n      \"detail\": \"Outcome report confirming 90 qualifying outcomes for ad_58 under scope_1351.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2347\",\n      \"detail\": \"Secondary report confirming a 10.42% publication failure rate for ad_58 under scope_1351.\"\n    }\n  ],\n  \"rationale\": \"The client requested an evaluation of past delivery_2335 to check its suitability as a benchmark. Reviewing the dossiers confirms that delivery_2335 (scope_1350) yielded unavailable metrics and is therefore an unusable benchmark, whereas delivery_2332 (scope_1351) provides confirmed results. Within eligible scope_1351, ad_58 achieved a superior cost_per_outcome of $3.77 compared to ad_61's $5.14, while both met the secondary failure rate limit of <= 12%. Allocating the full $135.00 budget to ad_58 maximizes efficiency within the scope capacity cap and leaves $0.00 unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_587"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1351"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1350",
+          "scope_1352"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_58",
+              "scope": {
+                "scope_id": "scope_1351"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "as_of": "2026-04-11"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "indexed": 0,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_587",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "ad_copy",
+        "proposed_change": "Maintain the direct prompt and calendar focus which yielded a strong primary outcome cost.",
+        "reference": "Schedule a test post\nOpen on the calendar",
+        "reason": "ad_58 achieved the lowest confirmed cost_per_outcome ($3.77) within scope_1351 while meeting the secondary failure rate limit.",
+        "source_id": "ad_58"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2335",
+        "detail": "Reference extract for past campaign review showing unavailable metrics for ad_58 in scope_1350."
+      },
+      {
+        "source_id": "delivery_2332",
+        "detail": "Delivery record for ad_58 in scope_1351 showing confirmed outcome performance."
+      },
+      {
+        "source_id": "delivery_2333",
+        "detail": "Delivery record for ad_61 in scope_1351 showing confirmed outcome performance."
+      },
+      {
+        "source_id": "outcome-report_4897",
+        "detail": "Outcome report confirming 90 qualifying outcomes for ad_58 under scope_1351."
+      },
+      {
+        "source_id": "secondary-report_2347",
+        "detail": "Secondary report confirming a 10.42% publication failure rate for ad_58 under scope_1351."
+      }
+    ],
+    "rationale": "The client requested an evaluation of past delivery_2335 to check its suitability as a benchmark. Reviewing the dossiers confirms that delivery_2335 (scope_1350) yielded unavailable metrics and is therefore an unusable benchmark, whereas delivery_2332 (scope_1351) provides confirmed results. Within eligible scope_1351, ad_58 achieved a superior cost_per_outcome of $3.77 compared to ad_61's $5.14, while both met the secondary failure rate limit of <= 12%. Allocating the full $135.00 budget to ad_58 maximizes efficiency within the scope capacity cap and leaves $0.00 unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6855,
+    "candidates_token_count": 1313,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.8,
+  "finished_at": "2026-12-13T08:45:52.239816+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,296 @@
+{
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:31:48.826699+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1929,
+      "candidates_token_count": 97,
+      "thoughts_token_count": 0,
+      "latency_ms": 1343,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_241"
+            ],
+            "ineligible_scope_ids": [
+              "scope_242",
+              "scope_243"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_131",
+                  "scope": {
+                    "scope_id": "scope_241"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5885,
+      "candidates_token_count": 1379,
+      "thoughts_token_count": 0,
+      "latency_ms": 3875,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"scope\": {\n        \"scope_id\": \"scope_241\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.77,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_184\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the introductory sandbox caption for future tests once primary settlement completes.\",\n      \"reference\": \"Create a draft in the sandbox, then publish your first test campaign.\",\n      \"reason\": \"Ad ad_184 includes the new sandbox caption variant but its primary outcome results settle after the decision deadline on 2026-09-01, making it ineligible for immediate funding.\",\n      \"source_id\": \"ad_184\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_58\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds \\u201cCreate a draft in the sandbox, then publish your first test campaign.\\u201d before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"Arm 1 (incumbent ad_131) achieved confirmed cost_per_outcome of $11.2 with 55 qualifying outcomes and a confirmed secondary failure rate of 8.89%. Arm 2 (treatment ad_184) recorded 0 qualifying outcomes with its primary result pending settlement until 2026-09-01 and a secondary failure rate of 8.77%.\",\n      \"decision_rule\": \"Fund the confirmed performing incumbent ad_131 while waiting for the treatment ad_184 primary outcome report to settle.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_241\",\n      \"detail\": \"Defines the eligible scope for Texas B2B marketers with a max spend of $120.0.\"\n    },\n    {\n      \"source_id\": \"delivery_697\",\n      \"detail\": \"Records delivery for incumbent ad_131 under scope_241 yielding confirmed primary and secondary metrics.\"\n    },\n    {\n      \"source_id\": \"delivery_698\",\n      \"detail\": \"Records delivery for treatment ad_184 under scope_241 with pending primary outcomes.\"\n    },\n    {\n      \"source_id\": \"delivery_699\",\n      \"detail\": \"Additional delivery record for treatment ad_184 under scope_241.\"\n    },\n    {\n      \"source_id\": \"secondary-report_795\",\n      \"detail\": \"Confirms secondary publish failure rate of 8.89% for ad_131.\"\n    },\n    {\n      \"source_id\": \"secondary-report_796\",\n      \"detail\": \"Confirms secondary publish failure rate of 8.77% for ad_184.\"\n    },\n    {\n      \"source_id\": \"ab-test_58\",\n      \"detail\": \"Documents the A/B test comparing incumbent ad_131 and treatment ad_184.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $120.0 is allocated entirely to ad_131 under scope_241 because it has confirmed primary outcomes (cost per outcome of $11.20) and meets the secondary failure rate limit of 10.0% (actual 8.89%). The newer sandbox ad (ad_184) features the updated caption but has a pending primary outcome status that settles on 2026-09-01, which is after the decision deadline of 2026-08-31. Therefore, ad_184 cannot be funded for this enrollment, and all budget is directed to ad_131.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_58"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_241"
+        ],
+        "ineligible_scope_ids": [
+          "scope_242",
+          "scope_243"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_131",
+              "scope": {
+                "scope_id": "scope_241"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "as_of": "2026-08-28"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_58",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_184",
+        "element": "ad_copy",
+        "proposed_change": "Keep the introductory sandbox caption for future tests once primary settlement completes.",
+        "reference": "Create a draft in the sandbox, then publish your first test campaign.",
+        "reason": "Ad ad_184 includes the new sandbox caption variant but its primary outcome results settle after the decision deadline on 2026-09-01, making it ineligible for immediate funding.",
+        "source_id": "ad_184"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_58",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Arm 1 (incumbent ad_131) achieved confirmed cost_per_outcome of $11.2 with 55 qualifying outcomes and a confirmed secondary failure rate of 8.89%. Arm 2 (treatment ad_184) recorded 0 qualifying outcomes with its primary result pending settlement until 2026-09-01 and a secondary failure rate of 8.77%.",
+        "decision_rule": "Fund the confirmed performing incumbent ad_131 while waiting for the treatment ad_184 primary outcome report to settle."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_241",
+        "detail": "Defines the eligible scope for Texas B2B marketers with a max spend of $120.0."
+      },
+      {
+        "source_id": "delivery_697",
+        "detail": "Records delivery for incumbent ad_131 under scope_241 yielding confirmed primary and secondary metrics."
+      },
+      {
+        "source_id": "delivery_698",
+        "detail": "Records delivery for treatment ad_184 under scope_241 with pending primary outcomes."
+      },
+      {
+        "source_id": "delivery_699",
+        "detail": "Additional delivery record for treatment ad_184 under scope_241."
+      },
+      {
+        "source_id": "secondary-report_795",
+        "detail": "Confirms secondary publish failure rate of 8.89% for ad_131."
+      },
+      {
+        "source_id": "secondary-report_796",
+        "detail": "Confirms secondary publish failure rate of 8.77% for ad_184."
+      },
+      {
+        "source_id": "ab-test_58",
+        "detail": "Documents the A/B test comparing incumbent ad_131 and treatment ad_184."
+      }
+    ],
+    "rationale": "The total budget of $120.0 is allocated entirely to ad_131 under scope_241 because it has confirmed primary outcomes (cost per outcome of $11.20) and meets the secondary failure rate limit of 10.0% (actual 8.89%). The newer sandbox ad (ad_184) features the updated caption but has a pending primary outcome status that settles on 2026-09-01, which is after the decision deadline of 2026-08-31. Therefore, ad_184 cannot be funded for this enrollment, and all budget is directed to ad_131."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7814,
+    "candidates_token_count": 1476,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.34,
+  "finished_at": "2026-12-13T06:32:13.173168+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

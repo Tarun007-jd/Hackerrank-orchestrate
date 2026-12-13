@@ -1,0 +1,295 @@
+{
+  "case_id": "case_77",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:34:17.355596+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1911,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 3265,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_167"
+            ],
+            "ineligible_scope_ids": [
+              "scope_168"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_158",
+                  "scope": {
+                    "scope_id": "scope_167"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_157",
+              "ad_158",
+              "ad_46",
+              "ad_47",
+              "ad_48",
+              "ad_49"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5597,
+      "candidates_token_count": 1263,
+      "thoughts_token_count": 0,
+      "latency_ms": 3531,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.23,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep the CTA label set to 'See Details' as tested against 'Learn more' in the analyzed A/B test.\",\n      \"reference\": \"See Details\",\n      \"reason\": \"The A/B test (ab-test_77) demonstrated that changing the CTA from 'Learn more' to 'See Details' significantly improved the cost per outcome from $9.23 (ad_46) down to $4.45 (ad_158) while maintaining the secondary limit.\",\n      \"source_id\": \"ad_158\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_77\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The CTA changed from “Learn more” to “See Details”.\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_158 with CTA 'See Details') achieved a cost per outcome of $4.45 with 162 qualifying outcomes and a failed guide delivery rate of 7.14%, whereas Arm A (ad_46 with CTA 'Learn more') achieved $9.23 with 78 qualifying outcomes and a failed guide delivery rate of 7.14%.\",\n      \"decision_rule\": \"Fund the winning variant (ad_158) that improves cost per outcome while keeping the secondary metric within the required limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_77\",\n      \"detail\": \"Confirms the A/B test results showing the superior performance of ad_158 ('See Details') over ad_46 ('Learn more').\"\n    },\n    {\n      \"source_id\": \"delivery_585\",\n      \"detail\": \"Records delivery data for ad_158 in scope_167.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1226\",\n      \"detail\": \"Records outcome count and cost per outcome for ad_158.\"\n    },\n    {\n      \"source_id\": \"secondary-report_676\",\n      \"detail\": \"Confirms the secondary metric (failed_guide_delivery_rate) for ad_158 meets the limit.\"\n    },\n    {\n      \"source_id\": \"scope_167\",\n      \"detail\": \"Defines the eligible scope parameters and max spend cap ($120.00).\"\n    }\n  ],\n  \"rationale\": \"The entire $120.00 budget is allocated to ad_158 in scope_167. This placement achieves the primary objective of cost_per_outcome ($4.45) with confirmed data and successfully meets the secondary limit for failed_guide_delivery_rate (7.14% <= 8.0%). The analyzed A/B test (ab-test_77) proves that updating the CTA label to 'See Details' directly improves performance over the control ('Learn more'). No budget is left unallocated as the single eligible scope cap is fully utilized by the winning variant.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_77"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_167"
+        ],
+        "ineligible_scope_ids": [
+          "scope_168"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_158",
+              "scope": {
+                "scope_id": "scope_167"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ],
+        "as_of": "2026-08-22"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_77",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_158",
+        "element": "CTA label",
+        "proposed_change": "Keep the CTA label set to 'See Details' as tested against 'Learn more' in the analyzed A/B test.",
+        "reference": "See Details",
+        "reason": "The A/B test (ab-test_77) demonstrated that changing the CTA from 'Learn more' to 'See Details' significantly improved the cost per outcome from $9.23 (ad_46) down to $4.45 (ad_158) while maintaining the secondary limit.",
+        "source_id": "ad_158"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The CTA changed from “Learn more” to “See Details”."
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_158 with CTA 'See Details') achieved a cost per outcome of $4.45 with 162 qualifying outcomes and a failed guide delivery rate of 7.14%, whereas Arm A (ad_46 with CTA 'Learn more') achieved $9.23 with 78 qualifying outcomes and a failed guide delivery rate of 7.14%.",
+        "decision_rule": "Fund the winning variant (ad_158) that improves cost per outcome while keeping the secondary metric within the required limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_77",
+        "detail": "Confirms the A/B test results showing the superior performance of ad_158 ('See Details') over ad_46 ('Learn more')."
+      },
+      {
+        "source_id": "delivery_585",
+        "detail": "Records delivery data for ad_158 in scope_167."
+      },
+      {
+        "source_id": "outcome-report_1226",
+        "detail": "Records outcome count and cost per outcome for ad_158."
+      },
+      {
+        "source_id": "secondary-report_676",
+        "detail": "Confirms the secondary metric (failed_guide_delivery_rate) for ad_158 meets the limit."
+      },
+      {
+        "source_id": "scope_167",
+        "detail": "Defines the eligible scope parameters and max spend cap ($120.00)."
+      }
+    ],
+    "rationale": "The entire $120.00 budget is allocated to ad_158 in scope_167. This placement achieves the primary objective of cost_per_outcome ($4.45) with confirmed data and successfully meets the secondary limit for failed_guide_delivery_rate (7.14% <= 8.0%). The analyzed A/B test (ab-test_77) proves that updating the CTA label to 'See Details' directly improves performance over the control ('Learn more'). No budget is left unallocated as the single eligible scope cap is fully utilized by the winning variant."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7508,
+    "candidates_token_count": 1364,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 28.17,
+  "finished_at": "2026-12-13T06:34:45.535828+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

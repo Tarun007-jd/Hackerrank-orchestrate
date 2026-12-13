@@ -1,0 +1,301 @@
+{
+  "case_id": "case_48",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:30:23.516874+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1903,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 1688,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_173"
+            ],
+            "ineligible_scope_ids": [
+              "scope_174"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_160",
+                  "scope": {
+                    "scope_id": "scope_173"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5430,
+      "candidates_token_count": 1433,
+      "thoughts_token_count": 0,
+      "latency_ms": 3750,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"scope\": {\n        \"scope_id\": \"scope_173\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"scope\": {\n        \"scope_id\": \"scope_173\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.42\n      },\n      \"secondary\": {\n        \"limit\": 20,\n        \"meets_limit\": true,\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 19.2\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_173\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.78\n      },\n      \"secondary\": {\n        \"limit\": 20,\n        \"meets_limit\": true,\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 18.75\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"element\": \"caption opening line\",\n      \"proposed_change\": \"Keep the headline addition 'See which team owns a charge before your next AI-spend review.' as it successfully lowered cost per outcome compared to control.\",\n      \"reference\": \"See which team owns a charge before your next AI-spend review.\",\n      \"reason\": \"A/B test ab-test_48 demonstrates that adding this opening line to the existing creative improved cost per outcome from USD 7.78 to USD 3.42 while maintaining the secondary limit.\",\n      \"source_id\": \"ad_160\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_48\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"This is the Ramp control in Northeast. The caption opens with \\u201cNeed to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace\\u2026\\u201d The button reads \\u201cLearn More\\u201d. Arm\\u2026\",\n        \"This is the Ramp treatment in Northeast. The caption opens with \\u201cSee which team owns a charge before your next AI-spend review.\\u201d The button reads \\u201cLearn More\\u201d. Added an opening line to the existing a\\u2026\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm A (control ad_54) achieved a primary cost per outcome of USD 7.78 with a secondary qualified demo no-show rate of 18.75% across 44 qualifying outcomes. Arm B (treatment ad_160) achieved a primary cost per outcome of USD 3.42 with a secondary no-show rate of 19.2% across 100 qualifying outcomes, successfully meeting the secondary limit <= 20.0.\",\n      \"decision_rule\": \"Allocate budget to the winning creative variant that satisfies the primary objective and secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_48\",\n      \"detail\": \"A/B test comparing control ad_54 and treatment ad_160 in Northeast.\"\n    },\n    {\n      \"source_id\": \"delivery_594\",\n      \"detail\": \"Delivery record for winning treatment ad_160 in scope_173.\"\n    },\n    {\n      \"source_id\": \"delivery_593\",\n      \"detail\": \"Delivery record for control ad_54 in scope_173.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1244\",\n      \"detail\": \"Outcome report confirming 100 qualifying outcomes for ad_160.\"\n    },\n    {\n      \"source_id\": \"secondary-report_686\",\n      \"detail\": \"Secondary metric report confirming 19.2% qualified demo no-show rate for ad_160.\"\n    },\n    {\n      \"source_id\": \"scope_173\",\n      \"detail\": \"Eligible scope for US Northeast with max spend cap of USD 130.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full USD 130 budget to ad_160 in scope_173, which is the winning variant from the completed A/B test (ab-test_48). Ad_160 achieved a superior cost per outcome of USD 3.42 compared to control ad_54's USD 7.78, while comfortably meeting the secondary qualified demo no-show rate limit of 19.2% (<= 20.0%). All constraints, spending caps, and eligibility requirements are fully respected with zero unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_48"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_173"
+        ],
+        "ineligible_scope_ids": [
+          "scope_174"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_160",
+              "scope": {
+                "scope_id": "scope_173"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "as_of": "2026-01-16"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_48",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_160",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_160",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_160",
+        "element": "caption opening line",
+        "proposed_change": "Keep the headline addition 'See which team owns a charge before your next AI-spend review.' as it successfully lowered cost per outcome compared to control.",
+        "reference": "See which team owns a charge before your next AI-spend review.",
+        "reason": "A/B test ab-test_48 demonstrates that adding this opening line to the existing creative improved cost per outcome from USD 7.78 to USD 3.42 while maintaining the secondary limit.",
+        "source_id": "ad_160"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Ramp control in Northeast. The caption opens with “Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace…” The button reads “Learn More”. Arm…",
+          "This is the Ramp treatment in Northeast. The caption opens with “See which team owns a charge before your next AI-spend review.” The button reads “Learn More”. Added an opening line to the existing a…"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (control ad_54) achieved a primary cost per outcome of USD 7.78 with a secondary qualified demo no-show rate of 18.75% across 44 qualifying outcomes. Arm B (treatment ad_160) achieved a primary cost per outcome of USD 3.42 with a secondary no-show rate of 19.2% across 100 qualifying outcomes, successfully meeting the secondary limit <= 20.0.",
+        "decision_rule": "Allocate budget to the winning creative variant that satisfies the primary objective and secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_48",
+        "detail": "A/B test comparing control ad_54 and treatment ad_160 in Northeast."
+      },
+      {
+        "source_id": "delivery_594",
+        "detail": "Delivery record for winning treatment ad_160 in scope_173."
+      },
+      {
+        "source_id": "delivery_593",
+        "detail": "Delivery record for control ad_54 in scope_173."
+      },
+      {
+        "source_id": "outcome-report_1244",
+        "detail": "Outcome report confirming 100 qualifying outcomes for ad_160."
+      },
+      {
+        "source_id": "secondary-report_686",
+        "detail": "Secondary metric report confirming 19.2% qualified demo no-show rate for ad_160."
+      },
+      {
+        "source_id": "scope_173",
+        "detail": "Eligible scope for US Northeast with max spend cap of USD 130."
+      }
+    ],
+    "rationale": "The plan allocates the full USD 130 budget to ad_160 in scope_173, which is the winning variant from the completed A/B test (ab-test_48). Ad_160 achieved a superior cost per outcome of USD 3.42 compared to control ad_54's USD 7.78, while comfortably meeting the secondary qualified demo no-show rate limit of 19.2% (<= 20.0%). All constraints, spending caps, and eligibility requirements are fully respected with zero unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7333,
+    "candidates_token_count": 1534,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.91,
+  "finished_at": "2026-12-13T06:30:51.419314+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

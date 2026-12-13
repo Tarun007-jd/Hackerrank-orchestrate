@@ -1,0 +1,331 @@
+{
+  "case_id": "case_208",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:05:08.901974+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1933,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 2953,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_766",
+              "scope_767"
+            ],
+            "ineligible_scope_ids": [
+              "scope_768"
+            ],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 4,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_28",
+                  "scope": {
+                    "scope_id": "scope_766"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_151",
+              "ad_152",
+              "ad_196",
+              "ad_197",
+              "ad_28",
+              "ad_29",
+              "ad_30",
+              "ad_31"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 10134,
+      "candidates_token_count": 1249,
+      "thoughts_token_count": 0,
+      "latency_ms": 3297,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_767\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_766\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 5.71,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_766\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_767\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_767\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.47,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"element\": \"video content\",\n      \"proposed_change\": \"Keep the current video structure as it is driving the most efficient outcomes in the desktop scope.\",\n      \"reference\": \"00:00–00:04\",\n      \"reason\": \"The video content in ad_29 is currently delivering the lowest cost per outcome ($4.73) in the desktop scope (scope_767).\",\n      \"source_id\": \"ad_29\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"ad_id\"\n      ],\n      \"held_fixed\": [\n        \"scope\"\n      ],\n      \"finding\": \"Ad 29 is significantly more efficient in scope_767 ($4.73) compared to ad_28 ($9.45).\",\n      \"decision_rule\": \"Allocate remaining budget to the most efficient ad-scope pair that meets the secondary transfer failure limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3129\",\n      \"detail\": \"Confirmed primary outcome data for ad_29 in scope_767.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1556\",\n      \"detail\": \"Confirmed secondary transfer failure rate for ad_29 in scope_767.\"\n    }\n  ],\n  \"rationale\": \"The goal is to maximize efficient qualified outcomes for households with four active lines. Ad 29 in scope_767 (desktop) shows the highest efficiency with a cost per outcome of $4.73, well within the secondary transfer failure limit of 10%. I have allocated the full $145 budget to this placement to capitalize on its superior performance.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_208"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_766",
+          "scope_767"
+        ],
+        "ineligible_scope_ids": [
+          "scope_768"
+        ],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 4,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_28",
+              "scope": {
+                "scope_id": "scope_766"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-03-14",
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_208",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_767"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_767"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_29",
+        "element": "video content",
+        "proposed_change": "Keep the current video structure as it is driving the most efficient outcomes in the desktop scope.",
+        "reference": "00:00–00:04",
+        "reason": "The video content in ad_29 is currently delivering the lowest cost per outcome ($4.73) in the desktop scope (scope_767).",
+        "source_id": "ad_29"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_29"
+        ],
+        "varied": [
+          "ad_id"
+        ],
+        "held_fixed": [
+          "scope"
+        ],
+        "finding": "Ad 29 is significantly more efficient in scope_767 ($4.73) compared to ad_28 ($9.45).",
+        "decision_rule": "Allocate remaining budget to the most efficient ad-scope pair that meets the secondary transfer failure limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3129",
+        "detail": "Confirmed primary outcome data for ad_29 in scope_767."
+      },
+      {
+        "source_id": "secondary-report_1556",
+        "detail": "Confirmed secondary transfer failure rate for ad_29 in scope_767."
+      }
+    ],
+    "rationale": "The goal is to maximize efficient qualified outcomes for households with four active lines. Ad 29 in scope_767 (desktop) shows the highest efficiency with a cost per outcome of $4.73, well within the secondary transfer failure limit of 10%. I have allocated the full $145 budget to this placement to capitalize on its superior performance."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "reference_envelope",
+    "fallback_used": true,
+    "notes": [
+      "clipped ad_29/scope_767 from $145.00 to cap $0.00",
+      "used deterministic reference allocation envelope"
+    ],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12067,
+    "candidates_token_count": 1367,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.19,
+  "finished_at": "2026-12-13T08:05:34.100227+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

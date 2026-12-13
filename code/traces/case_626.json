@@ -1,0 +1,307 @@
+{
+  "case_id": "case_626",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:06:34.103197+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 2000,
+      "candidates_token_count": 110,
+      "thoughts_token_count": 0,
+      "latency_ms": 985,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_649"
+            ],
+            "ineligible_scope_ids": [
+              "scope_650"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_81",
+                  "scope": {
+                    "scope_id": "scope_649"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_170",
+              "ad_220",
+              "ad_221",
+              "ad_81",
+              "ad_82",
+              "ad_83",
+              "ad_84"
+            ],
+            "indexed": 7,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 11671,
+      "candidates_token_count": 1191,
+      "thoughts_token_count": 0,
+      "latency_ms": 3141,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -589.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_649\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -589.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.23,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Maintain clear focus on low prices during the opening porch scene.\",\n      \"reference\": \"00:00–00:02\",\n      \"reason\": \"Strong retention and click-through performance observed in early video segments.\",\n      \"source_id\": \"video-segment_203\"\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"element\": \"kitchen scene\",\n      \"proposed_change\": \"Emphasize pantry restock options.\",\n      \"reference\": \"00:04–00:11\",\n      \"reason\": \"Maintains viewer engagement regarding household staples.\",\n      \"source_id\": \"video-segment_221\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_81\",\n        \"ad_82\"\n      ],\n      \"varied\": [\n        \"creative copy\",\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_649\",\n        \"budget_usd\"\n      ],\n      \"finding\": \"ad_81 yields a higher positive contribution after factoring in the reservation price, per-order incentive, and historical outcomes per dollar while meeting substitution limits.\",\n      \"decision_rule\": \"Select the full reservation placement that maximizes positive net value from qualifying baskets without breaching the 10% substitution rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_758\",\n      \"detail\": \"Provides signed account finance terms and contribution of $11.60 per qualifying order for ad_81.\"\n    },\n    {\n      \"source_id\": \"ad-limit_760\",\n      \"detail\": \"Provides signed account finance terms and contribution of $6.75 per qualifying order for ad_82.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1373\",\n      \"detail\": \"Confirms the settled historical substitution rate of 8.0% for ad_81 in scope_649.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1374\",\n      \"detail\": \"Confirms the settled historical substitution rate of 7.23% for ad_82 in scope_649.\"\n    },\n    {\n      \"source_id\": \"delivery_1304\",\n      \"detail\": \"Records delivery data for ad_81 in scope_649.\"\n    },\n    {\n      \"source_id\": \"delivery_1305\",\n      \"detail\": \"Records delivery data for ad_82 in scope_649.\"\n    }\n  ],\n  \"rationale\": \"Ad_81 yields the highest positive contribution after accounting for the $160 reservation price, incentive costs, and historical outcomes per dollar, while comfortably meeting the substitution rate limit of 10.0% (actual 8.0%). Therefore, the entire $160 budget is allocated to ad_81 in scope_649.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_626"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_649"
+        ],
+        "ineligible_scope_ids": [
+          "scope_650"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_81",
+              "scope": {
+                "scope_id": "scope_649"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "as_of": "2026-07-03"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "indexed": 7,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_626",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -589.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -589.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "opening phone shot",
+        "proposed_change": "Maintain clear focus on low prices during the opening porch scene.",
+        "reference": "00:00–00:02",
+        "reason": "Strong retention and click-through performance observed in early video segments.",
+        "source_id": "video-segment_203"
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "element": "kitchen scene",
+        "proposed_change": "Emphasize pantry restock options.",
+        "reference": "00:04–00:11",
+        "reason": "Maintains viewer engagement regarding household staples.",
+        "source_id": "video-segment_221"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_81",
+          "ad_82"
+        ],
+        "varied": [
+          "creative copy",
+          "headline"
+        ],
+        "held_fixed": [
+          "scope_649",
+          "budget_usd"
+        ],
+        "finding": "ad_81 yields a higher positive contribution after factoring in the reservation price, per-order incentive, and historical outcomes per dollar while meeting substitution limits.",
+        "decision_rule": "Select the full reservation placement that maximizes positive net value from qualifying baskets without breaching the 10% substitution rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_758",
+        "detail": "Provides signed account finance terms and contribution of $11.60 per qualifying order for ad_81."
+      },
+      {
+        "source_id": "ad-limit_760",
+        "detail": "Provides signed account finance terms and contribution of $6.75 per qualifying order for ad_82."
+      },
+      {
+        "source_id": "secondary-report_1373",
+        "detail": "Confirms the settled historical substitution rate of 8.0% for ad_81 in scope_649."
+      },
+      {
+        "source_id": "secondary-report_1374",
+        "detail": "Confirms the settled historical substitution rate of 7.23% for ad_82 in scope_649."
+      },
+      {
+        "source_id": "delivery_1304",
+        "detail": "Records delivery data for ad_81 in scope_649."
+      },
+      {
+        "source_id": "delivery_1305",
+        "detail": "Records delivery data for ad_82 in scope_649."
+      }
+    ],
+    "rationale": "Ad_81 yields the highest positive contribution after accounting for the $160 reservation price, incentive costs, and historical outcomes per dollar, while comfortably meeting the substitution rate limit of 10.0% (actual 8.0%). Therefore, the entire $160 budget is allocated to ad_81 in scope_649."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13671,
+    "candidates_token_count": 1301,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.91,
+  "finished_at": "2026-12-13T09:07:00.002880+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

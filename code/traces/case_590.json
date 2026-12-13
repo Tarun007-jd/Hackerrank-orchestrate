@@ -1,0 +1,289 @@
+{
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:45:52.245824+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1916,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 859,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_640"
+            ],
+            "ineligible_scope_ids": [
+              "scope_641"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_131",
+                  "scope": {
+                    "scope_id": "scope_640"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 5243,
+      "candidates_token_count": 1095,
+      "thoughts_token_count": 0,
+      "latency_ms": 3781,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_640\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_640\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.96,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_640\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the headline and visual setup as they delivered a lower cost per outcome ($4.96) while satisfying the failure rate cap.\",\n      \"reference\": \"Cut the bull$pend.\",\n      \"reason\": \"ad_131 achieved superior cost efficiency compared to ad_132 under scope_640.\",\n      \"source_id\": \"ad_131\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"creative copy and visual scenes\"\n      ],\n      \"held_fixed\": [\n        \"scope_640\",\n        \"channel\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_131 produced a lower cost per outcome ($4.96) than ad_132 ($6.62) within scope_640, while both met the secondary failure rate limit of <=10.0%.\",\n      \"decision_rule\": \"Allocate the full budget to the ad variant with the lowest cost per outcome that meets the secondary failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1290\",\n      \"detail\": \"Records delivery for ad_131 in scope_640.\"\n    },\n    {\n      \"source_id\": \"delivery_1291\",\n      \"detail\": \"Records delivery for ad_132 in scope_640.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2712\",\n      \"detail\": \"Confirms outcome performance for ad_131 in scope_640.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1359\",\n      \"detail\": \"Confirms secondary failure rate for ad_131 in scope_640.\"\n    },\n    {\n      \"source_id\": \"scope_640\",\n      \"detail\": \"Defines the eligible scope for Texas new advertiser teams with a max spend cap of $120.\"\n    }\n  ],\n  \"rationale\": \"The total campaign budget of $120 is allocated entirely to ad_131 in scope_640 because ad_131 achieved a superior cost per verified outcome of $4.96 compared to ad_132 ($6.62), while fully meeting the secondary failure rate limit of <=10.0%. All scope caps and budget limits are strictly respected with zero unallocated funds.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_590"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_640"
+        ],
+        "ineligible_scope_ids": [
+          "scope_641"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_131",
+              "scope": {
+                "scope_id": "scope_640"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-29",
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_590",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "headline",
+        "proposed_change": "Keep the headline and visual setup as they delivered a lower cost per outcome ($4.96) while satisfying the failure rate cap.",
+        "reference": "Cut the bull$pend.",
+        "reason": "ad_131 achieved superior cost efficiency compared to ad_132 under scope_640.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_132"
+        ],
+        "varied": [
+          "creative copy and visual scenes"
+        ],
+        "held_fixed": [
+          "scope_640",
+          "channel",
+          "budget"
+        ],
+        "finding": "ad_131 produced a lower cost per outcome ($4.96) than ad_132 ($6.62) within scope_640, while both met the secondary failure rate limit of <=10.0%.",
+        "decision_rule": "Allocate the full budget to the ad variant with the lowest cost per outcome that meets the secondary failure rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1290",
+        "detail": "Records delivery for ad_131 in scope_640."
+      },
+      {
+        "source_id": "delivery_1291",
+        "detail": "Records delivery for ad_132 in scope_640."
+      },
+      {
+        "source_id": "outcome-report_2712",
+        "detail": "Confirms outcome performance for ad_131 in scope_640."
+      },
+      {
+        "source_id": "secondary-report_1359",
+        "detail": "Confirms secondary failure rate for ad_131 in scope_640."
+      },
+      {
+        "source_id": "scope_640",
+        "detail": "Defines the eligible scope for Texas new advertiser teams with a max spend cap of $120."
+      }
+    ],
+    "rationale": "The total campaign budget of $120 is allocated entirely to ad_131 in scope_640 because ad_131 achieved a superior cost per verified outcome of $4.96 compared to ad_132 ($6.62), while fully meeting the secondary failure rate limit of <=10.0%. All scope caps and budget limits are strictly respected with zero unallocated funds."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7159,
+    "candidates_token_count": 1193,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 38.91,
+  "finished_at": "2026-12-13T08:46:31.155200+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,292 @@
+{
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:26:47.838703+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1940,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1219,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1306"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1305",
+              "scope_1307"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_24",
+                  "scope": {
+                    "scope_id": "scope_1306"
+                  },
+                  "allocation_usd": 110.0
+                }
+              ],
+              "unallocated_budget_usd": 30.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6888,
+      "candidates_token_count": 1059,
+      "thoughts_token_count": 0,
+      "latency_ms": 4765,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_1306\"\n      },\n      \"allocation_usd\": 110.0\n    }\n  ],\n  \"unallocated_budget_usd\": 30.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_1306\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.65,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_1306\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Test a variation focusing on 'API sprawl' vs 'API ownership' to isolate the primary driver of engagement.\",\n      \"reference\": \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\n      \"reason\": \"The current copy is performing well; testing a variation allows for a controlled A/B test of the opening hook while preserving the proven PDF and CTA.\",\n      \"source_id\": \"ad_24\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_24\",\n        \"ad_27\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"PDF\",\n        \"CTA\",\n        \"placement\"\n      ],\n      \"finding\": \"Proposed test to compare the current high-performing ad_24 copy against ad_27 to determine if a more direct appeal to 'Platform engineering leaders' improves download rates.\",\n      \"decision_rule\": \"Select the variant with the lower cost_per_outcome, provided it meets the failed_guide_delivery_rate <= 8.0 limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_701\",\n      \"detail\": \"Defines the $110 max spend for scope_1306 and the operational constraints for the US general guide.\"\n    },\n    {\n      \"source_id\": \"ad_24\",\n      \"detail\": \"Confirmed primary cost_per_outcome of 5.29 and secondary rate of 4.65%.\"\n    },\n    {\n      \"source_id\": \"ad_25\",\n      \"detail\": \"Confirmed primary cost_per_outcome of 7.40 and secondary rate of 6.38%.\"\n    }\n  ],\n  \"rationale\": \"The plan prioritizes the highest-performing eligible ad (ad_24) in scope_1306, which has a confirmed cost_per_outcome of $5.29 and meets the secondary delivery rate limit. The $110 allocation exhausts the scope's max_spend_usd. The remaining $30 is unallocated as no other eligible scopes are available for this campaign. The proposed test between ad_24 and ad_27 allows for a meaningful opening-copy evaluation by the February 25 deadline while preserving the PDF, CTA, and placement as requested.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_459"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1306"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1305",
+          "scope_1307"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_24",
+              "scope": {
+                "scope_id": "scope_1306"
+              },
+              "allocation_usd": 110.0
+            }
+          ],
+          "unallocated_budget_usd": 30.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "as_of": "2026-02-22"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_459",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "allocation_usd": 110.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "ad_copy",
+        "proposed_change": "Test a variation focusing on 'API sprawl' vs 'API ownership' to isolate the primary driver of engagement.",
+        "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+        "reason": "The current copy is performing well; testing a variation allows for a controlled A/B test of the opening hook while preserving the proven PDF and CTA.",
+        "source_id": "ad_24"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_24",
+          "ad_27"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "PDF",
+          "CTA",
+          "placement"
+        ],
+        "finding": "Proposed test to compare the current high-performing ad_24 copy against ad_27 to determine if a more direct appeal to 'Platform engineering leaders' improves download rates.",
+        "decision_rule": "Select the variant with the lower cost_per_outcome, provided it meets the failed_guide_delivery_rate <= 8.0 limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_701",
+        "detail": "Defines the $110 max spend for scope_1306 and the operational constraints for the US general guide."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Confirmed primary cost_per_outcome of 5.29 and secondary rate of 4.65%."
+      },
+      {
+        "source_id": "ad_25",
+        "detail": "Confirmed primary cost_per_outcome of 7.40 and secondary rate of 6.38%."
+      }
+    ],
+    "rationale": "The plan prioritizes the highest-performing eligible ad (ad_24) in scope_1306, which has a confirmed cost_per_outcome of $5.29 and meets the secondary delivery rate limit. The $110 allocation exhausts the scope's max_spend_usd. The remaining $30 is unallocated as no other eligible scopes are available for this campaign. The proposed test between ad_24 and ad_27 allows for a meaningful opening-copy evaluation by the February 25 deadline while preserving the PDF, CTA, and placement as requested."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 110.0,
+    "unallocated_budget_usd": 30.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8828,
+    "candidates_token_count": 1177,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.22,
+  "finished_at": "2026-12-13T08:27:14.058922+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

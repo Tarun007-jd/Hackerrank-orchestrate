@@ -1,0 +1,270 @@
+{
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:43:09.164678+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1931,
+      "candidates_token_count": 99,
+      "thoughts_token_count": 0,
+      "latency_ms": 1766,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1337"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1338"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_131",
+                  "scope": {
+                    "scope_id": "scope_1337"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 5308,
+      "candidates_token_count": 1176,
+      "thoughts_token_count": 0,
+      "latency_ms": 4031,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1337\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1337\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.48,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1337\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.48,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the first sandbox publish walkthrough copy visible as required by placement approval, placing the draft-to-publish step clearly before the high-level benefit.\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Placement approval requires the shipped creative to use first sandbox publish walkthrough copy and correctly sequence the draft-to-publish step before the benefit.\",\n      \"source_id\": \"ad_131\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"headline\",\n        \"creative_cta\",\n        \"scope\"\n      ],\n      \"finding\": \"Both ad_131 and ad_132 achieved a confirmed cost_per_outcome of $8.48 and successfully met the secondary limit of first_sandbox_publish_failure_rate <= 10.0 (7.84% and 6.35% respectively).\",\n      \"decision_rule\": \"Fund ad_131 within scope_1337 because it includes the required first sandbox publish walkthrough copy, satisfying placement approval.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2315\",\n      \"detail\": \"Documents delivery and performance for ad_131 in scope_1337.\"\n    },\n    {\n      \"source_id\": \"delivery_2316\",\n      \"detail\": \"Documents delivery and performance for ad_132 in scope_1337.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4863\",\n      \"detail\": \"Confirms qualifying outcomes for ad_131.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2332\",\n      \"detail\": \"Confirms the secondary failure rate for ad_131 meets the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"scope_1337\",\n      \"detail\": \"Eligible scope in Texas with a max spend cap of $120.0.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $120.0 is allocated entirely to ad_131 under eligible scope scope_1337. ad_131 meets the primary objective of cost_per_outcome ($8.48) and successfully satisfies the secondary limit (first_sandbox_publish_failure_rate of 7.84% <= 10.0%). Furthermore, ad_131 includes the specific first sandbox publish walkthrough copy required for placement approval, placing the draft-to-publish step correctly before the high-level benefit. No budget remains unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_572"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1337"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1338"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_131",
+              "scope": {
+                "scope_id": "scope_1337"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "as_of": "2026-08-27"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_572",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "ad_copy",
+        "proposed_change": "Keep the first sandbox publish walkthrough copy visible as required by placement approval, placing the draft-to-publish step clearly before the high-level benefit.",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "reason": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy and correctly sequence the draft-to-publish step before the benefit.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2315",
+        "detail": "Documents delivery and performance for ad_131 in scope_1337."
+      },
+      {
+        "source_id": "delivery_2316",
+        "detail": "Documents delivery and performance for ad_132 in scope_1337."
+      },
+      {
+        "source_id": "outcome-report_4863",
+        "detail": "Confirms qualifying outcomes for ad_131."
+      },
+      {
+        "source_id": "secondary-report_2332",
+        "detail": "Confirms the secondary failure rate for ad_131 meets the <= 10.0% limit."
+      },
+      {
+        "source_id": "scope_1337",
+        "detail": "Eligible scope in Texas with a max spend cap of $120.0."
+      }
+    ],
+    "rationale": "The total budget of $120.0 is allocated entirely to ad_131 under eligible scope scope_1337. ad_131 meets the primary objective of cost_per_outcome ($8.48) and successfully satisfies the secondary limit (first_sandbox_publish_failure_rate of 7.84% <= 10.0%). Furthermore, ad_131 includes the specific first sandbox publish walkthrough copy required for placement approval, placing the draft-to-publish step correctly before the high-level benefit. No budget remains unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7239,
+    "candidates_token_count": 1275,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.28,
+  "finished_at": "2026-12-13T08:43:35.443492+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

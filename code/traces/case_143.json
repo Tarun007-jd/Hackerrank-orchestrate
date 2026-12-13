@@ -1,0 +1,312 @@
+{
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:57:51.072321+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2039,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 1579,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1385",
+              "scope_1386"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_113",
+                  "scope": {
+                    "scope_id": "scope_1385"
+                  },
+                  "allocation_usd": 82.0
+                },
+                {
+                  "ad_variant_id": "ad_114",
+                  "scope": {
+                    "scope_id": "scope_1386"
+                  },
+                  "allocation_usd": 63.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_113",
+              "ad_114",
+              "ad_115",
+              "ad_116",
+              "ad_179",
+              "ad_180",
+              "ad_198",
+              "ad_199"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5632,
+      "candidates_token_count": 1115,
+      "thoughts_token_count": 0,
+      "latency_ms": 4125,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1385\"\n      },\n      \"allocation_usd\": 82.0\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1386\"\n      },\n      \"allocation_usd\": 63.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1385\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1386\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate the workflow check instruction earlier in the copy to test if earlier prompting improves verification rates.\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"reason\": \"The client is testing when the workflow check should appear; moving this instruction earlier may reduce post-publish failures.\",\n      \"source_id\": \"ad_113\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_113\",\n        \"ad_179\"\n      ],\n      \"varied\": [\n        \"workflow_check_timing\"\n      ],\n      \"held_fixed\": [\n        \"media_path\",\n        \"target_audience\"\n      ],\n      \"finding\": \"Awaiting test approval to determine if earlier workflow check prompting reduces post-publish verification failure rates.\",\n      \"decision_rule\": \"Compare cost_per_outcome and post_publish_verification_failure_rate between the control (ad_113) and the variant (ad_179) to optimize the workflow check placement.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_498\",\n      \"detail\": \"Max spend for ad_113 is $82.\"\n    },\n    {\n      \"source_id\": \"ad-limit_499\",\n      \"detail\": \"Max spend for ad_114 is $63.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2392\",\n      \"detail\": \"Confirmed secondary metric for ad_113 (7.69%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2393\",\n      \"detail\": \"Confirmed secondary metric for ad_114 (7.45%).\"\n    }\n  ],\n  \"rationale\": \"The total budget of $145 is fully allocated to ad_113 ($82) and ad_114 ($63) based on their respective spend caps and confirmed performance. Both ads meet the secondary limit of <= 10% failure rate. No budget remains unallocated. The proposed comparison addresses the client's question regarding the timing of the workflow check by testing ad_113 against ad_179, which features a slightly different copy structure regarding the workflow check.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_143"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1385",
+          "scope_1386"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_113",
+              "scope": {
+                "scope_id": "scope_1385"
+              },
+              "allocation_usd": 82.0
+            },
+            {
+              "ad_variant_id": "ad_114",
+              "scope": {
+                "scope_id": "scope_1386"
+              },
+              "allocation_usd": 63.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "as_of": "2026-02-04"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_143",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "allocation_usd": 82.0
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "allocation_usd": 63.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_113",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate the workflow check instruction earlier in the copy to test if earlier prompting improves verification rates.",
+        "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+        "reason": "The client is testing when the workflow check should appear; moving this instruction earlier may reduce post-publish failures.",
+        "source_id": "ad_113"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_113",
+          "ad_179"
+        ],
+        "varied": [
+          "workflow_check_timing"
+        ],
+        "held_fixed": [
+          "media_path",
+          "target_audience"
+        ],
+        "finding": "Awaiting test approval to determine if earlier workflow check prompting reduces post-publish verification failure rates.",
+        "decision_rule": "Compare cost_per_outcome and post_publish_verification_failure_rate between the control (ad_113) and the variant (ad_179) to optimize the workflow check placement."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_498",
+        "detail": "Max spend for ad_113 is $82."
+      },
+      {
+        "source_id": "ad-limit_499",
+        "detail": "Max spend for ad_114 is $63."
+      },
+      {
+        "source_id": "secondary-report_2392",
+        "detail": "Confirmed secondary metric for ad_113 (7.69%)."
+      },
+      {
+        "source_id": "secondary-report_2393",
+        "detail": "Confirmed secondary metric for ad_114 (7.45%)."
+      }
+    ],
+    "rationale": "The total budget of $145 is fully allocated to ad_113 ($82) and ad_114 ($63) based on their respective spend caps and confirmed performance. Both ads meet the secondary limit of <= 10% failure rate. No budget remains unallocated. The proposed comparison addresses the client's question regarding the timing of the workflow check by testing ad_113 against ad_179, which features a slightly different copy structure regarding the workflow check."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7671,
+    "candidates_token_count": 1237,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.95,
+  "finished_at": "2026-12-13T07:58:17.016169+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

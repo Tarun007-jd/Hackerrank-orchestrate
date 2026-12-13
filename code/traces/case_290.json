@@ -1,0 +1,280 @@
+{
+  "case_id": "case_290",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:14:37.119872+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1918,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 1187,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_824",
+              "scope_825"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_128",
+                  "scope": {
+                    "scope_id": "scope_825"
+                  },
+                  "allocation_usd": 80.0
+                }
+              ],
+              "unallocated_budget_usd": 80.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6653,
+      "candidates_token_count": 990,
+      "thoughts_token_count": 0,
+      "latency_ms": 3391,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_825\"\n      },\n      \"allocation_usd\": 80.0\n    }\n  ],\n  \"unallocated_budget_usd\": 80.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_824\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.41,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 6.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_825\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.59,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Increase emphasis on the 'Shop Now' CTA during the 00:02–00:03 window where retention is highest (88.71%).\",\n      \"reference\": \"00:02–00:03\",\n      \"reason\": \"High retention in the final segment suggests viewers are engaged; optimizing the CTA here could improve conversion.\",\n      \"source_id\": \"video-segment_605\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [],\n      \"varied\": [],\n      \"held_fixed\": [],\n      \"finding\": \"No active A/B tests. Future tests should compare ad_127 and ad_128 to determine if the lower cost-per-outcome in scope_824 can be replicated in scope_825.\",\n      \"decision_rule\": \"Prioritize scope with lowest cost-per-outcome while maintaining substitution rate below 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_253\",\n      \"detail\": \"ad_127 has 0 remaining capacity due to local stock limitations.\"\n    },\n    {\n      \"source_id\": \"ad-limit_255\",\n      \"detail\": \"ad_128 has 80 USD remaining capacity.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3329\",\n      \"detail\": \"Confirmed primary result for ad_127.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3331\",\n      \"detail\": \"Confirmed primary result for ad_128.\"\n    }\n  ],\n  \"rationale\": \"The total budget is 160 USD. ad_127 is ineligible for further spend due to zero remaining capacity (ad-limit_253). ad_128 is eligible and meets the secondary substitution rate limit (7.59% <= 10%). We allocate the remaining 80 USD capacity to ad_128. The remaining 80 USD is unallocated because no other eligible ads have capacity.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_290"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_824",
+          "scope_825"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_128",
+              "scope": {
+                "scope_id": "scope_825"
+              },
+              "allocation_usd": 80.0
+            }
+          ],
+          "unallocated_budget_usd": 80.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "as_of": "2026-05-06"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_290",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_824"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_209",
+        "element": "CTA label",
+        "proposed_change": "Increase emphasis on the 'Shop Now' CTA during the 00:02–00:03 window where retention is highest (88.71%).",
+        "reference": "00:02–00:03",
+        "reason": "High retention in the final segment suggests viewers are engaged; optimizing the CTA here could improve conversion.",
+        "source_id": "video-segment_605"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [],
+        "varied": [],
+        "held_fixed": [],
+        "finding": "No active A/B tests. Future tests should compare ad_127 and ad_128 to determine if the lower cost-per-outcome in scope_824 can be replicated in scope_825.",
+        "decision_rule": "Prioritize scope with lowest cost-per-outcome while maintaining substitution rate below 10%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_253",
+        "detail": "ad_127 has 0 remaining capacity due to local stock limitations."
+      },
+      {
+        "source_id": "ad-limit_255",
+        "detail": "ad_128 has 80 USD remaining capacity."
+      },
+      {
+        "source_id": "outcome-report_3329",
+        "detail": "Confirmed primary result for ad_127."
+      },
+      {
+        "source_id": "outcome-report_3331",
+        "detail": "Confirmed primary result for ad_128."
+      }
+    ],
+    "rationale": "The total budget is 160 USD. ad_127 is ineligible for further spend due to zero remaining capacity (ad-limit_253). ad_128 is eligible and meets the secondary substitution rate limit (7.59% <= 10%). We allocate the remaining 80 USD capacity to ad_128. The remaining 80 USD is unallocated because no other eligible ads have capacity."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 80.0,
+    "unallocated_budget_usd": 80.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8571,
+    "candidates_token_count": 1104,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.61,
+  "finished_at": "2026-12-13T08:15:02.721989+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

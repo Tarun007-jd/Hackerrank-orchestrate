@@ -1,0 +1,284 @@
+{
+  "case_id": "case_147",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:58:12.948182+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1911,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 2500,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_391"
+            ],
+            "ineligible_scope_ids": [
+              "scope_392"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_55",
+                  "scope": {
+                    "scope_id": "scope_391"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 4999,
+      "candidates_token_count": 969,
+      "thoughts_token_count": 0,
+      "latency_ms": 4109,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_391\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_391\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.05,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 21.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_391\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.49,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 18.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline 'AI spend changed. Know why.' as it effectively addresses the pain point of cost visibility.\",\n      \"reference\": \"AI spend changed. Know why.\",\n      \"reason\": \"The ad is currently meeting the secondary no-show rate limit, unlike ad_54, and provides clear value proposition for finance teams.\",\n      \"source_id\": \"ad_55\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"varied\": [\n        \"creative_copy\",\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"channel\"\n      ],\n      \"finding\": \"Ad 55 meets the secondary no-show rate limit (18% <= 20%), whereas Ad 54 fails (21% > 20%).\",\n      \"decision_rule\": \"Prioritize creatives that meet the secondary no-show rate limit to ensure high-quality demo attendance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_978\",\n      \"detail\": \"Confirms ad_54 failed the qualified_demo_no_show_rate limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_979\",\n      \"detail\": \"Confirms ad_55 passed the qualified_demo_no_show_rate limit.\"\n    },\n    {\n      \"source_id\": \"scope_391\",\n      \"detail\": \"Defines the eligible scope for the campaign with a $130 max spend.\"\n    }\n  ],\n  \"rationale\": \"Ad 55 is the only eligible creative that meets the secondary no-show rate limit of 20%. Ad 54, while having a lower cost per outcome, fails the secondary requirement (21%). Therefore, the entire $130 budget is allocated to ad_55 to ensure compliance with the client's quality standards for demo attendance.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_147"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_391"
+        ],
+        "ineligible_scope_ids": [
+          "scope_392"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_55",
+              "scope": {
+                "scope_id": "scope_391"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "as_of": "2026-01-17"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_147",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 21.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_55",
+        "element": "headline",
+        "proposed_change": "Keep the current headline 'AI spend changed. Know why.' as it effectively addresses the pain point of cost visibility.",
+        "reference": "AI spend changed. Know why.",
+        "reason": "The ad is currently meeting the secondary no-show rate limit, unlike ad_54, and provides clear value proposition for finance teams.",
+        "source_id": "ad_55"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_54",
+          "ad_55"
+        ],
+        "varied": [
+          "creative_copy",
+          "headline"
+        ],
+        "held_fixed": [
+          "audience",
+          "channel"
+        ],
+        "finding": "Ad 55 meets the secondary no-show rate limit (18% <= 20%), whereas Ad 54 fails (21% > 20%).",
+        "decision_rule": "Prioritize creatives that meet the secondary no-show rate limit to ensure high-quality demo attendance."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_978",
+        "detail": "Confirms ad_54 failed the qualified_demo_no_show_rate limit."
+      },
+      {
+        "source_id": "secondary-report_979",
+        "detail": "Confirms ad_55 passed the qualified_demo_no_show_rate limit."
+      },
+      {
+        "source_id": "scope_391",
+        "detail": "Defines the eligible scope for the campaign with a $130 max spend."
+      }
+    ],
+    "rationale": "Ad 55 is the only eligible creative that meets the secondary no-show rate limit of 20%. Ad 54, while having a lower cost per outcome, fails the secondary requirement (21%). Therefore, the entire $130 budget is allocated to ad_55 to ensure compliance with the client's quality standards for demo attendance."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6910,
+    "candidates_token_count": 1071,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.5,
+  "finished_at": "2026-12-13T07:58:38.459601+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,332 @@
+{
+  "case_id": "case_340",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:21:00.707640+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1924,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 2312,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_854",
+              "scope_855"
+            ],
+            "ineligible_scope_ids": [
+              "scope_856"
+            ],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 4,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_113",
+                  "scope": {
+                    "scope_id": "scope_854"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_113",
+              "ad_114",
+              "ad_115",
+              "ad_116",
+              "ad_179",
+              "ad_180",
+              "ad_198",
+              "ad_199"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 10485,
+      "candidates_token_count": 1299,
+      "thoughts_token_count": 0,
+      "latency_ms": 5187,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_855\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_854\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 6.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_854\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.26,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.62,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_855\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.29,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.87,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_855\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.91,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"video segment 00:01–00:05\",\n      \"proposed_change\": \"Maintain high retention focus\",\n      \"reference\": \"00:01–00:05\",\n      \"reason\": \"This segment shows strong engagement and conversion efficiency for the primary objective.\",\n      \"source_id\": \"video-segment_274\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_114_scope_855\",\n        \"ad_113_scope_854\"\n      ],\n      \"varied\": [\n        \"ad_id\",\n        \"scope_id\"\n      ],\n      \"held_fixed\": [\n        \"campaign_id\"\n      ],\n      \"finding\": \"ad_114 in scope_855 demonstrates the lowest cost per outcome at 4.91 USD.\",\n      \"decision_rule\": \"Allocate budget to the lowest cost_per_outcome while meeting secondary failure rate limits.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3416\",\n      \"detail\": \"Confirmed primary outcome data for ad_114 in scope_855.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1693\",\n      \"detail\": \"Confirmed secondary verification failure rate for ad_114 in scope_855.\"\n    }\n  ],\n  \"rationale\": \"The allocation of $145.0 to ad_114 in scope_855 is based on its superior performance (4.91 USD cost per outcome) compared to all other eligible ad/scope combinations. This placement meets the secondary limit of 10% failure rate (actual 6.67%). The breakdown by device (desktop vs mobile) is critical here, as desktop users in the Northeast (scope_855) are currently converting more efficiently than mobile users (scope_854) for this specific creative.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_340"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_854",
+          "scope_855"
+        ],
+        "ineligible_scope_ids": [
+          "scope_856"
+        ],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 4,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_113",
+              "scope": {
+                "scope_id": "scope_854"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "as_of": "2026-02-07"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_340",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_114",
+        "element": "video segment 00:01–00:05",
+        "proposed_change": "Maintain high retention focus",
+        "reference": "00:01–00:05",
+        "reason": "This segment shows strong engagement and conversion efficiency for the primary objective.",
+        "source_id": "video-segment_274"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_114_scope_855",
+          "ad_113_scope_854"
+        ],
+        "varied": [
+          "ad_id",
+          "scope_id"
+        ],
+        "held_fixed": [
+          "campaign_id"
+        ],
+        "finding": "ad_114 in scope_855 demonstrates the lowest cost per outcome at 4.91 USD.",
+        "decision_rule": "Allocate budget to the lowest cost_per_outcome while meeting secondary failure rate limits."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3416",
+        "detail": "Confirmed primary outcome data for ad_114 in scope_855."
+      },
+      {
+        "source_id": "secondary-report_1693",
+        "detail": "Confirmed secondary verification failure rate for ad_114 in scope_855."
+      }
+    ],
+    "rationale": "The allocation of $145.0 to ad_114 in scope_855 is based on its superior performance (4.91 USD cost per outcome) compared to all other eligible ad/scope combinations. This placement meets the secondary limit of 10% failure rate (actual 6.67%). The breakdown by device (desktop vs mobile) is critical here, as desktop users in the Northeast (scope_855) are currently converting more efficiently than mobile users (scope_854) for this specific creative."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "reference_envelope",
+    "fallback_used": true,
+    "notes": [
+      "clipped ad_114/scope_855 from $145.00 to cap $0.00",
+      "used deterministic reference allocation envelope"
+    ],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12409,
+    "candidates_token_count": 1421,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.7,
+  "finished_at": "2026-12-13T08:21:22.407802+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

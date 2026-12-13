@@ -1,0 +1,285 @@
+{
+  "case_id": "case_189",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:02:59.901938+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1999,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 1109,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_415"
+            ],
+            "ineligible_scope_ids": [
+              "scope_416"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_140",
+                  "scope": {
+                    "scope_id": "scope_415"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_139",
+              "ad_140",
+              "ad_141",
+              "ad_142",
+              "ad_187",
+              "ad_202",
+              "ad_203"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6696,
+      "candidates_token_count": 979,
+      "thoughts_token_count": 0,
+      "latency_ms": 2812,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"correct_practice_org_share_of_workflow_starts\",\n        \"value\": 83.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 82.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_415\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"correct_practice_org_share_of_workflow_starts\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \">=\",\n        \"limit\": 82.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep as is; current performance meets secondary audit requirements.\",\n      \"reference\": \"Download\",\n      \"reason\": \"This ad is the only eligible candidate with a confirmed secondary audit result meeting the 82% threshold.\",\n      \"source_id\": \"ad_139\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139\",\n        \"ad_140\"\n      ],\n      \"varied\": [\n        \"ad_id\"\n      ],\n      \"held_fixed\": [\n        \"scope_415\"\n      ],\n      \"finding\": \"ad_140 has a lower cost per outcome (5.18 vs 6.66) but its secondary audit is pending until 2026-11-18, which is after the decision deadline.\",\n      \"decision_rule\": \"Prioritize ads with confirmed secondary audit results meeting the 82% threshold per client instructions.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2516\",\n      \"detail\": \"Confirmed secondary audit result for ad_139 (83.33%) meeting the 82% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2517\",\n      \"detail\": \"Pending secondary audit result for ad_140, settling after the decision deadline.\"\n    },\n    {\n      \"source_id\": \"scope_415\",\n      \"detail\": \"Eligible scope for the Northeast region.\"\n    }\n  ],\n  \"rationale\": \"The client requires a minimum 82% correct practice organization share for workflow starts. Ad_140 has a lower cost per outcome but its secondary audit is pending until after the decision deadline. Per the instructions, I must defer ad_140 and use the settled eligible alternative, ad_139, which has a confirmed secondary audit of 83.33%. Therefore, the full budget is allocated to ad_139.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_189"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_415"
+        ],
+        "ineligible_scope_ids": [
+          "scope_416"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_140",
+              "scope": {
+                "scope_id": "scope_415"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "as_of": "2026-11-13"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_189",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 83.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "CTA label",
+        "proposed_change": "Keep as is; current performance meets secondary audit requirements.",
+        "reference": "Download",
+        "reason": "This ad is the only eligible candidate with a confirmed secondary audit result meeting the 82% threshold.",
+        "source_id": "ad_139"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139",
+          "ad_140"
+        ],
+        "varied": [
+          "ad_id"
+        ],
+        "held_fixed": [
+          "scope_415"
+        ],
+        "finding": "ad_140 has a lower cost per outcome (5.18 vs 6.66) but its secondary audit is pending until 2026-11-18, which is after the decision deadline.",
+        "decision_rule": "Prioritize ads with confirmed secondary audit results meeting the 82% threshold per client instructions."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_2516",
+        "detail": "Confirmed secondary audit result for ad_139 (83.33%) meeting the 82% limit."
+      },
+      {
+        "source_id": "secondary-report_2517",
+        "detail": "Pending secondary audit result for ad_140, settling after the decision deadline."
+      },
+      {
+        "source_id": "scope_415",
+        "detail": "Eligible scope for the Northeast region."
+      }
+    ],
+    "rationale": "The client requires a minimum 82% correct practice organization share for workflow starts. Ad_140 has a lower cost per outcome but its secondary audit is pending until after the decision deadline. Per the instructions, I must defer ad_140 and use the settled eligible alternative, ad_139, which has a confirmed secondary audit of 83.33%. Therefore, the full budget is allocated to ad_139."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8695,
+    "candidates_token_count": 1093,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.88,
+  "finished_at": "2026-12-13T08:03:24.784836+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

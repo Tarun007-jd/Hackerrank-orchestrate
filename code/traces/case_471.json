@@ -1,0 +1,290 @@
+{
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:28:29.833903+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1911,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 1172,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_152"
+            ],
+            "ineligible_scope_ids": [
+              "scope_153"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_153",
+                  "scope": {
+                    "scope_id": "scope_152"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_153",
+              "ad_32",
+              "ad_33",
+              "ad_34",
+              "ad_35",
+              "ad_36"
+            ],
+            "indexed": 6,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8464,
+      "candidates_token_count": 1057,
+      "thoughts_token_count": 0,
+      "latency_ms": 2860,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"scope\": {\n        \"scope_id\": \"scope_152\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"scope\": {\n        \"scope_id\": \"scope_152\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 9.2,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_152\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.76,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 8.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Retain the opening line: “Check your iPhone model before choosing a Stack Leatherette color.”\",\n      \"reference\": \"ad_153\",\n      \"reason\": \"A/B test ab-test_471 confirmed that this specific opening line (Arm B) significantly improved cost_per_outcome (5.33 USD vs 8.76 USD) while maintaining a return rate below the 10% limit.\",\n      \"source_id\": \"ad_153\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_471\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_153) achieved a lower cost_per_outcome of 5.33 USD compared to Arm A (ad_33) at 8.76 USD, both meeting the secondary return rate limit.\",\n      \"decision_rule\": \"Select the creative variant with the lowest cost_per_outcome that meets the secondary return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_471\",\n      \"detail\": \"A/B test comparing ad copy variations in Mumbai.\"\n    },\n    {\n      \"source_id\": \"ad_153\",\n      \"detail\": \"Winning ad variant with confirmed primary and secondary metrics.\"\n    },\n    {\n      \"source_id\": \"scope_152\",\n      \"detail\": \"Eligible scope for Mumbai campaign.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost_per_outcome while keeping the return rate under 10%. Based on the A/B test (ab-test_471), ad_153 (Arm B) outperformed ad_33 (Arm A) with a cost_per_outcome of 5.33 USD vs 8.76 USD. Both ads meet the secondary limit. Therefore, the full budget of 150 USD is allocated to ad_153 to maximize outcomes.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_471"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_152"
+        ],
+        "ineligible_scope_ids": [
+          "scope_153"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_153",
+              "scope": {
+                "scope_id": "scope_152"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "as_of": "2026-05-16"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "indexed": 6,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_471",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 9.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "ad copy",
+        "proposed_change": "Retain the opening line: “Check your iPhone model before choosing a Stack Leatherette color.”",
+        "reference": "ad_153",
+        "reason": "A/B test ab-test_471 confirmed that this specific opening line (Arm B) significantly improved cost_per_outcome (5.33 USD vs 8.76 USD) while maintaining a return rate below the 10% limit.",
+        "source_id": "ad_153"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line of ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_153) achieved a lower cost_per_outcome of 5.33 USD compared to Arm A (ad_33) at 8.76 USD, both meeting the secondary return rate limit.",
+        "decision_rule": "Select the creative variant with the lowest cost_per_outcome that meets the secondary return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_471",
+        "detail": "A/B test comparing ad copy variations in Mumbai."
+      },
+      {
+        "source_id": "ad_153",
+        "detail": "Winning ad variant with confirmed primary and secondary metrics."
+      },
+      {
+        "source_id": "scope_152",
+        "detail": "Eligible scope for Mumbai campaign."
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost_per_outcome while keeping the return rate under 10%. Based on the A/B test (ab-test_471), ad_153 (Arm B) outperformed ad_33 (Arm A) with a cost_per_outcome of 5.33 USD vs 8.76 USD. Both ads meet the secondary limit. Therefore, the full budget of 150 USD is allocated to ad_153 to maximize outcomes."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10375,
+    "candidates_token_count": 1158,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.44,
+  "finished_at": "2026-12-13T08:28:55.261793+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,333 @@
+{
+  "case_id": "case_546",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-12",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:40:21.993682+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1954,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1079,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1008",
+              "scope_1009"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_29",
+                  "scope": {
+                    "scope_id": "scope_1008"
+                  },
+                  "allocation_usd": 72.0
+                },
+                {
+                  "ad_variant_id": "ad_29",
+                  "scope": {
+                    "scope_id": "scope_1009"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 38.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_151",
+              "ad_152",
+              "ad_196",
+              "ad_197",
+              "ad_28",
+              "ad_29",
+              "ad_30",
+              "ad_31"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 9121,
+      "candidates_token_count": 1276,
+      "thoughts_token_count": 0,
+      "latency_ms": 3625,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1008\"\n      },\n      \"allocation_usd\": 72.0\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1009\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 38.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1008\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.67,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 8.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1008\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1009\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.42,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_payload\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"element\": \"video opening segment\",\n      \"proposed_change\": \"Keep the opening video segment showcasing household device check and phone compatibility for four lines.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"Maintains high viewer retention and strong conversion efficiency for four-line household switches.\",\n      \"source_id\": \"video-segment_79\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"creative asset type and copy\"\n      ],\n      \"held_fixed\": [\n        \"target audience\",\n        \"market\"\n      ],\n      \"finding\": \"ad_29 achieved a superior cost_per_outcome of $4.12 compared to ad_28 at $5.67 in scope_1008 while safely meeting the secondary transfer failure rate limit.\",\n      \"decision_rule\": \"Fund the best-performing creative variant per market up to the approved maximum spend caps.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1850\",\n      \"detail\": \"Confirmed delivery and outcome data for ad_29 in scope_1008.\"\n    },\n    {\n      \"source_id\": \"delivery_1851\",\n      \"detail\": \"Confirmed delivery and outcome data for ad_29 in scope_1009.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1919\",\n      \"detail\": \"Confirmed transfer failure rate for ad_29 in scope_1008 meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1920\",\n      \"detail\": \"Confirmed transfer failure rate for ad_29 in scope_1009 meeting the <= 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The allocation fully funds ad_29 across both eligible markets (scope_1008 up to its $72 cap and scope_1009 up to its $35 cap) where confirmed delivery results prove strong primary performance and compliance with the secondary number transfer failure rate limit. The remaining $38.00 of the $145.00 budget is left unallocated because all available approved market capacity with verified performance has been fully utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_546"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1008",
+          "scope_1009"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_29",
+              "scope": {
+                "scope_id": "scope_1008"
+              },
+              "allocation_usd": 72.0
+            },
+            {
+              "ad_variant_id": "ad_29",
+              "scope": {
+                "scope_id": "scope_1009"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 38.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-03-12",
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_546",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1009"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 38.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1009"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_29",
+        "element": "video opening segment",
+        "proposed_change": "Keep the opening video segment showcasing household device check and phone compatibility for four lines.",
+        "reference": "00:00–00:01",
+        "reason": "Maintains high viewer retention and strong conversion efficiency for four-line household switches.",
+        "source_id": "video-segment_79"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_29"
+        ],
+        "varied": [
+          "creative asset type and copy"
+        ],
+        "held_fixed": [
+          "target audience",
+          "market"
+        ],
+        "finding": "ad_29 achieved a superior cost_per_outcome of $4.12 compared to ad_28 at $5.67 in scope_1008 while safely meeting the secondary transfer failure rate limit.",
+        "decision_rule": "Fund the best-performing creative variant per market up to the approved maximum spend caps."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1850",
+        "detail": "Confirmed delivery and outcome data for ad_29 in scope_1008."
+      },
+      {
+        "source_id": "delivery_1851",
+        "detail": "Confirmed delivery and outcome data for ad_29 in scope_1009."
+      },
+      {
+        "source_id": "secondary-report_1919",
+        "detail": "Confirmed transfer failure rate for ad_29 in scope_1008 meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "secondary-report_1920",
+        "detail": "Confirmed transfer failure rate for ad_29 in scope_1009 meeting the <= 10.0% limit."
+      }
+    ],
+    "rationale": "The allocation fully funds ad_29 across both eligible markets (scope_1008 up to its $72 cap and scope_1009 up to its $35 cap) where confirmed delivery results prove strong primary performance and compliance with the secondary number transfer failure rate limit. The remaining $38.00 of the $145.00 budget is left unallocated because all available approved market capacity with verified performance has been fully utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 107.0,
+    "unallocated_budget_usd": 38.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11075,
+    "candidates_token_count": 1394,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 17.02,
+  "finished_at": "2026-12-13T08:40:38.995771+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

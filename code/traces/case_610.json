@@ -1,0 +1,280 @@
+{
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:04:12.895101+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1923,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 3344,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1369"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1370"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_123",
+                  "scope": {
+                    "scope_id": "scope_1369"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 5556,
+      "candidates_token_count": 1016,
+      "thoughts_token_count": 0,
+      "latency_ms": 2984,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1369\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1369\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 4185.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1369\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 4185.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the availability check messaging prominent before the collection focus to clarify stock levels.\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"reason\": \"Placing actual SKU availability before the collection message helps maintain high net contribution and satisfies placement review requirements while using Coastal Collection open-ear earbuds.\",\n      \"source_id\": \"ad_123\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"creative copy and headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_1369\",\n        \"budget\"\n      ],\n      \"finding\": \"Both ads meet the secondary return rate limit and generate strong positive net value within scope_1369.\",\n      \"decision_rule\": \"Fund ad_123 up to the scope max spend of USD 155.0 since it successfully emphasizes SKU availability and open-ear earbuds.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2357\",\n      \"detail\": \"Confirmed delivery for ad_123 under scope_1369.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4950\",\n      \"detail\": \"Confirmed positive net_value primary outcome for ad_123.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2368\",\n      \"detail\": \"Confirmed coastal_collection_return_rate of 5.0% for ad_123, meeting the <= 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The plan fully allocates the USD 155.0 budget to ad_123 under eligible scope_1369. Ad_123 satisfies the primary objective of net_value and meets the secondary return rate limit of 8.0% (actual return rate is 5.0%). Putting actual SKU availability before the collection message helps customer clarity and aligns with placement approval for Coastal Collection open-ear earbuds. All caps are respected and unallocated budget is zero.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_610"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1369"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1370"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_123",
+              "scope": {
+                "scope_id": "scope_1369"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-19",
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_610",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 4185.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 4185.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "ad_copy",
+        "proposed_change": "Keep the availability check messaging prominent before the collection focus to clarify stock levels.",
+        "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+        "reason": "Placing actual SKU availability before the collection message helps maintain high net contribution and satisfies placement review requirements while using Coastal Collection open-ear earbuds.",
+        "source_id": "ad_123"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_123",
+          "ad_124"
+        ],
+        "varied": [
+          "creative copy and headline"
+        ],
+        "held_fixed": [
+          "scope_1369",
+          "budget"
+        ],
+        "finding": "Both ads meet the secondary return rate limit and generate strong positive net value within scope_1369.",
+        "decision_rule": "Fund ad_123 up to the scope max spend of USD 155.0 since it successfully emphasizes SKU availability and open-ear earbuds."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2357",
+        "detail": "Confirmed delivery for ad_123 under scope_1369."
+      },
+      {
+        "source_id": "outcome-report_4950",
+        "detail": "Confirmed positive net_value primary outcome for ad_123."
+      },
+      {
+        "source_id": "secondary-report_2368",
+        "detail": "Confirmed coastal_collection_return_rate of 5.0% for ad_123, meeting the <= 8.0% limit."
+      }
+    ],
+    "rationale": "The plan fully allocates the USD 155.0 budget to ad_123 under eligible scope_1369. Ad_123 satisfies the primary objective of net_value and meets the secondary return rate limit of 8.0% (actual return rate is 5.0%). Putting actual SKU availability before the collection message helps customer clarity and aligns with placement approval for Coastal Collection open-ear earbuds. All caps are respected and unallocated budget is zero."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7479,
+    "candidates_token_count": 1114,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.28,
+  "finished_at": "2026-12-13T09:04:38.180279+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

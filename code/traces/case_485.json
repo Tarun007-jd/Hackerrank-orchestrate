@@ -1,0 +1,284 @@
+{
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:30:07.134554+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1929,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1234,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1315"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1314",
+              "scope_1316"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_46",
+                  "scope": {
+                    "scope_id": "scope_1315"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_157",
+              "ad_158",
+              "ad_46",
+              "ad_47",
+              "ad_48",
+              "ad_49"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5668,
+      "candidates_token_count": 969,
+      "thoughts_token_count": 0,
+      "latency_ms": 3140,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1315\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1315\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_1315\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline as it is driving the most efficient cost per outcome.\",\n      \"reference\": \"Build your AI factory on NVIDIA DGX SuperPOD™\",\n      \"reason\": \"Ad 46 is currently the most efficient performer in scope 1315 with a cost per outcome of $4.80.\",\n      \"source_id\": \"ad_46\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"varied\": [\n        \"creative_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_1315\"\n      ],\n      \"finding\": \"Ad 46 (CPO $4.80) is currently outperforming Ad 47 (CPO $6.00) in the same scope.\",\n      \"decision_rule\": \"Allocate full budget to the lowest cost per outcome ad that meets the secondary delivery rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2286\",\n      \"detail\": \"Reference delivery for campaign performance review.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4795\",\n      \"detail\": \"Confirmed outcome report for ad_46 in scope_1315.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2305\",\n      \"detail\": \"Confirmed secondary metric report for ad_46 in scope_1315.\"\n    }\n  ],\n  \"rationale\": \"Ad 46 is the most efficient ad in the eligible scope (scope_1315) with a cost per outcome of $4.80, which is significantly lower than Ad 47's $6.00. Both ads meet the secondary failed_guide_delivery_rate limit of 8%. Given the $120 budget cap for this scope, allocating the entire budget to Ad 46 maximizes the number of unique confirmed AI factory guide downloads within the deadline.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_485"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1315"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1314",
+          "scope_1316"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_46",
+              "scope": {
+                "scope_id": "scope_1315"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-23",
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_485",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "headline",
+        "proposed_change": "Keep the current headline as it is driving the most efficient cost per outcome.",
+        "reference": "Build your AI factory on NVIDIA DGX SuperPOD™",
+        "reason": "Ad 46 is currently the most efficient performer in scope 1315 with a cost per outcome of $4.80.",
+        "source_id": "ad_46"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_46",
+          "ad_47"
+        ],
+        "varied": [
+          "creative_copy"
+        ],
+        "held_fixed": [
+          "scope_1315"
+        ],
+        "finding": "Ad 46 (CPO $4.80) is currently outperforming Ad 47 (CPO $6.00) in the same scope.",
+        "decision_rule": "Allocate full budget to the lowest cost per outcome ad that meets the secondary delivery rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2286",
+        "detail": "Reference delivery for campaign performance review."
+      },
+      {
+        "source_id": "outcome-report_4795",
+        "detail": "Confirmed outcome report for ad_46 in scope_1315."
+      },
+      {
+        "source_id": "secondary-report_2305",
+        "detail": "Confirmed secondary metric report for ad_46 in scope_1315."
+      }
+    ],
+    "rationale": "Ad 46 is the most efficient ad in the eligible scope (scope_1315) with a cost per outcome of $4.80, which is significantly lower than Ad 47's $6.00. Both ads meet the secondary failed_guide_delivery_rate limit of 8%. Given the $120 budget cap for this scope, allocating the entire budget to Ad 46 maximizes the number of unique confirmed AI factory guide downloads within the deadline."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7597,
+    "candidates_token_count": 1071,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.95,
+  "finished_at": "2026-12-13T08:30:30.072840+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

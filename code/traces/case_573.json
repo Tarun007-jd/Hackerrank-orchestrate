@@ -1,0 +1,307 @@
+{
+  "case_id": "case_573",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:43:31.553371+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1944,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 985,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1340"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1339",
+              "scope_1341"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_113",
+                  "scope": {
+                    "scope_id": "scope_1340"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_113",
+              "ad_114",
+              "ad_115",
+              "ad_116",
+              "ad_179",
+              "ad_180",
+              "ad_198",
+              "ad_199"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 10404,
+      "candidates_token_count": 1276,
+      "thoughts_token_count": 0,
+      "latency_ms": 3375,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1340\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1340\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.26,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1340\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 6.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the concise verification guidance and emphasize starter workflow compliance before publishing.\",\n      \"reference\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\",\n      \"reason\": \"ad_113 achieved the lowest verified cost per outcome ($4.26) under scope_1340 while comfortably meeting the verification failure limit.\",\n      \"source_id\": \"ad_113\"\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Refine copy to match ad_113's direct workflow prompt to improve cost efficiency.\",\n      \"reference\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\n      \"reason\": \"ad_114 meets secondary limits under scope_1340 but has a slightly higher cost per outcome ($5.57).\",\n      \"source_id\": \"ad_114\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_1340\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_113 delivered verified first published working projects at $4.26 per outcome with a 7.32% verification failure rate, outperforming ad_114 ($5.57 per outcome).\",\n      \"decision_rule\": \"Allocate the full eligible budget to the best-performing eligible variant meeting secondary limits.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2321\",\n      \"detail\": \"Reference extract used to review historical campaign benchmark delivery.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4869\",\n      \"detail\": \"Confirms verified first published working projects and cost per outcome for ad_113 under scope_1340.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2335\",\n      \"detail\": \"Confirms post-publish verification failure rate of 7.32% for ad_113 under scope_1340.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4871\",\n      \"detail\": \"Confirms outcome report and cost per outcome of $5.57 for ad_114 under scope_1340.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2336\",\n      \"detail\": \"Confirms post-publish verification failure rate of 6.38% for ad_114 under scope_1340.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $145.00 budget to ad_113 under eligible scope_1340 because it achieved the lowest verified cost per outcome ($4.26) while satisfying the secondary limit of post_publish_verification_failure_rate <= 10.0% (actual 7.32%). All budget constraints, caps, and eligibility requirements are fully respected with zero unallocated funds.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_573"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1340"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1339",
+          "scope_1341"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_113",
+              "scope": {
+                "scope_id": "scope_1340"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-02-08",
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_573",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_113",
+        "element": "headline",
+        "proposed_change": "Keep the concise verification guidance and emphasize starter workflow compliance before publishing.",
+        "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+        "reason": "ad_113 achieved the lowest verified cost per outcome ($4.26) under scope_1340 while comfortably meeting the verification failure limit.",
+        "source_id": "ad_113"
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "element": "headline",
+        "proposed_change": "Refine copy to match ad_113's direct workflow prompt to improve cost efficiency.",
+        "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+        "reason": "ad_114 meets secondary limits under scope_1340 but has a slightly higher cost per outcome ($5.57).",
+        "source_id": "ad_114"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_113",
+          "ad_114"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "scope_1340",
+          "budget"
+        ],
+        "finding": "ad_113 delivered verified first published working projects at $4.26 per outcome with a 7.32% verification failure rate, outperforming ad_114 ($5.57 per outcome).",
+        "decision_rule": "Allocate the full eligible budget to the best-performing eligible variant meeting secondary limits."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2321",
+        "detail": "Reference extract used to review historical campaign benchmark delivery."
+      },
+      {
+        "source_id": "outcome-report_4869",
+        "detail": "Confirms verified first published working projects and cost per outcome for ad_113 under scope_1340."
+      },
+      {
+        "source_id": "secondary-report_2335",
+        "detail": "Confirms post-publish verification failure rate of 7.32% for ad_113 under scope_1340."
+      },
+      {
+        "source_id": "outcome-report_4871",
+        "detail": "Confirms outcome report and cost per outcome of $5.57 for ad_114 under scope_1340."
+      },
+      {
+        "source_id": "secondary-report_2336",
+        "detail": "Confirms post-publish verification failure rate of 6.38% for ad_114 under scope_1340."
+      }
+    ],
+    "rationale": "The plan allocates the full $145.00 budget to ad_113 under eligible scope_1340 because it achieved the lowest verified cost per outcome ($4.26) while satisfying the secondary limit of post_publish_verification_failure_rate <= 10.0% (actual 7.32%). All budget constraints, caps, and eligibility requirements are fully respected with zero unallocated funds."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12348,
+    "candidates_token_count": 1398,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.67,
+  "finished_at": "2026-12-13T08:43:56.222038+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

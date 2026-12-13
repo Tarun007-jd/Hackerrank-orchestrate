@@ -1,0 +1,299 @@
+{
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:02:47.100083+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1937,
+      "candidates_token_count": 109,
+      "thoughts_token_count": 0,
+      "latency_ms": 1063,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1358"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1359"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_58",
+                  "scope": {
+                    "scope_id": "scope_1358"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_162",
+              "ad_163",
+              "ad_58",
+              "ad_59",
+              "ad_60",
+              "ad_61",
+              "ad_62"
+            ],
+            "indexed": 0,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 4544,
+      "candidates_token_count": 1138,
+      "thoughts_token_count": 0,
+      "latency_ms": 3313,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1358\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1358\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.54,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.68,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1358\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.54,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 8.2,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep calendar-first text proof with no checklist visible.\",\n      \"reference\": \"Schedule a test post \\nOpen on the calendar\",\n      \"reason\": \"Meets placement approval requirements by using calendar-first text proof without any checklist.\",\n      \"source_id\": \"ad_58\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"ad_copy inclusion of scheduling checklist\"\n      ],\n      \"held_fixed\": [\n        \"scope\",\n        \"CTA\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_58 and ad_61 both achieve a cost_per_outcome of USD 5.54 with secondary publication failure rates well under the 12% limit. However, placement approval requires no checklist.\",\n      \"decision_rule\": \"Fund ad_58 because it satisfies the placement review rule requiring calendar-first text proof with no checklist.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2342\",\n      \"detail\": \"Confirmed delivery for ad_58 on scope_1358.\"\n    },\n    {\n      \"source_id\": \"delivery_2343\",\n      \"detail\": \"Confirmed delivery for ad_61 on scope_1358.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4918\",\n      \"detail\": \"Confirmed outcome report for ad_58 showing USD 5.54 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2356\",\n      \"detail\": \"Secondary metric report for ad_58 showing 9.68% failure rate, meeting the 12% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2357\",\n      \"detail\": \"Secondary metric report for ad_61 showing 8.2% failure rate, meeting the 12% limit.\"\n    },\n    {\n      \"source_id\": \"ad_58\",\n      \"detail\": \"Creative copy showing calendar-first text proof with no checklist.\"\n    }\n  ],\n  \"rationale\": \"The campaign budget of USD 135.0 is fully allocated to ad_58 on scope_1358, which meets both the primary objective (cost_per_outcome of USD 5.54) and the secondary limit (two_channel_publication_failure_rate of 9.68% <= 12.0%). Ad_58 satisfies the client request for calendar-first text proof with no checklist, unlike ad_61 which includes a checklist.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_599"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1358"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1359"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_58",
+              "scope": {
+                "scope_id": "scope_1358"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "as_of": "2026-04-09"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "indexed": 0,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_599",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "ad_copy",
+        "proposed_change": "Keep calendar-first text proof with no checklist visible.",
+        "reference": "Schedule a test post \nOpen on the calendar",
+        "reason": "Meets placement approval requirements by using calendar-first text proof without any checklist.",
+        "source_id": "ad_58"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_61"
+        ],
+        "varied": [
+          "ad_copy inclusion of scheduling checklist"
+        ],
+        "held_fixed": [
+          "scope",
+          "CTA",
+          "budget"
+        ],
+        "finding": "ad_58 and ad_61 both achieve a cost_per_outcome of USD 5.54 with secondary publication failure rates well under the 12% limit. However, placement approval requires no checklist.",
+        "decision_rule": "Fund ad_58 because it satisfies the placement review rule requiring calendar-first text proof with no checklist."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2342",
+        "detail": "Confirmed delivery for ad_58 on scope_1358."
+      },
+      {
+        "source_id": "delivery_2343",
+        "detail": "Confirmed delivery for ad_61 on scope_1358."
+      },
+      {
+        "source_id": "outcome-report_4918",
+        "detail": "Confirmed outcome report for ad_58 showing USD 5.54 cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_2356",
+        "detail": "Secondary metric report for ad_58 showing 9.68% failure rate, meeting the 12% limit."
+      },
+      {
+        "source_id": "secondary-report_2357",
+        "detail": "Secondary metric report for ad_61 showing 8.2% failure rate, meeting the 12% limit."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Creative copy showing calendar-first text proof with no checklist."
+      }
+    ],
+    "rationale": "The campaign budget of USD 135.0 is fully allocated to ad_58 on scope_1358, which meets both the primary objective (cost_per_outcome of USD 5.54) and the secondary limit (two_channel_publication_failure_rate of 9.68% <= 12.0%). Ad_58 satisfies the client request for calendar-first text proof with no checklist, unlike ad_61 which includes a checklist."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6481,
+    "candidates_token_count": 1247,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 16.97,
+  "finished_at": "2026-12-13T09:03:04.075892+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

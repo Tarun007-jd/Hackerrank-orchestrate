@@ -1,0 +1,276 @@
+{
+  "case_id": "case_149",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:58:36.829414+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1924,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 1047,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_393"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_131",
+                  "scope": {
+                    "scope_id": "scope_393"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_131",
+              "ad_132",
+              "ad_133",
+              "ad_134",
+              "ad_184"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 4885,
+      "candidates_token_count": 982,
+      "thoughts_token_count": 0,
+      "latency_ms": 3563,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.28,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_393\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.05,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 8.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline as it is driving the most efficient outcomes.\",\n      \"reference\": \"Cut the bull$pend.\",\n      \"reason\": \"Ad 131 is the top performer with a cost per outcome of $5.82, significantly lower than the alternative.\",\n      \"source_id\": \"ad_131\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"creative_visual\"\n      ],\n      \"held_fixed\": [\n        \"target_audience\",\n        \"headline\"\n      ],\n      \"finding\": \"Ad 131 (modern art chair) outperformed Ad 132 (smoking coffee) in cost efficiency ($5.82 vs $11.05).\",\n      \"decision_rule\": \"Allocate budget to the lowest cost_per_outcome while maintaining secondary failure rate <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_131\",\n      \"detail\": \"Top performing ad with 19 qualifying outcomes, meeting the requirement of >8 outcomes.\"\n    },\n    {\n      \"source_id\": \"scope_393\",\n      \"detail\": \"Eligible scope with a max spend of $120.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1857\",\n      \"detail\": \"Confirmed 19 outcomes for ad_131.\"\n    }\n  ],\n  \"rationale\": \"Ad 131 is the clear winner, having already achieved 19 qualifying outcomes (exceeding the 8-outcome threshold) at a highly efficient cost of $5.82 per outcome. Ad 132 is significantly less efficient at $11.05 per outcome. Given the total budget of $120 and the scope cap of $120, allocating the full amount to ad_131 maximizes the number of verified first sandbox campaigns published while staying within all constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_149"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_393"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_131",
+              "scope": {
+                "scope_id": "scope_393"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-25",
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_133",
+          "ad_134",
+          "ad_184"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_149",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "headline",
+        "proposed_change": "Keep the current headline as it is driving the most efficient outcomes.",
+        "reference": "Cut the bull$pend.",
+        "reason": "Ad 131 is the top performer with a cost per outcome of $5.82, significantly lower than the alternative.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_132"
+        ],
+        "varied": [
+          "creative_visual"
+        ],
+        "held_fixed": [
+          "target_audience",
+          "headline"
+        ],
+        "finding": "Ad 131 (modern art chair) outperformed Ad 132 (smoking coffee) in cost efficiency ($5.82 vs $11.05).",
+        "decision_rule": "Allocate budget to the lowest cost_per_outcome while maintaining secondary failure rate <= 10%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_131",
+        "detail": "Top performing ad with 19 qualifying outcomes, meeting the requirement of >8 outcomes."
+      },
+      {
+        "source_id": "scope_393",
+        "detail": "Eligible scope with a max spend of $120."
+      },
+      {
+        "source_id": "outcome-report_1857",
+        "detail": "Confirmed 19 outcomes for ad_131."
+      }
+    ],
+    "rationale": "Ad 131 is the clear winner, having already achieved 19 qualifying outcomes (exceeding the 8-outcome threshold) at a highly efficient cost of $5.82 per outcome. Ad 132 is significantly less efficient at $11.05 per outcome. Given the total budget of $120 and the scope cap of $120, allocating the full amount to ad_131 maximizes the number of verified first sandbox campaigns published while staying within all constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6809,
+    "candidates_token_count": 1080,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.55,
+  "finished_at": "2026-12-13T07:58:59.378478+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

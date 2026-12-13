@@ -1,0 +1,304 @@
+{
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:56:07.741127+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2025,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1296,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1122"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1123"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_197",
+                  "scope": {
+                    "scope_id": "scope_1122"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_151",
+              "ad_152",
+              "ad_196",
+              "ad_197",
+              "ad_28",
+              "ad_29",
+              "ad_30",
+              "ad_31"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 10499,
+      "candidates_token_count": 1213,
+      "thoughts_token_count": 0,
+      "latency_ms": 3968,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_196\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 31.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1122\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 23.07,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Change 'Shop Now' to 'Learn More' to test if a lower-friction CTA improves conversion for the four-line switch offer.\",\n      \"reference\": \"00:07–00:08\",\n      \"reason\": \"The current 'Shop Now' CTA is performing well, but testing 'Learn More' may capture users who are still in the research phase of checking phone compatibility.\",\n      \"source_id\": \"video-segment_534\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_127\",\n      \"arms\": [\n        \"ad_196\",\n        \"ad_197\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Ad 197 (Shop Now) achieved a lower cost_per_outcome of $23.07 compared to Ad 196 (Learn More) at $31.57, while maintaining a lower number_transfer_failure_rate (6.45% vs 7.35%).\",\n      \"decision_rule\": \"Select the variant with the lowest cost_per_outcome that meets the secondary transfer failure limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_197_current\",\n        \"ad_197_new_cta\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"Audience, placement, offer, destination, and video content.\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Compare conversion rates between 'Shop Now' and 'Learn More' to optimize for the four-line activation goal.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_127\",\n      \"detail\": \"Comparison of ad_196 and ad_197 performance.\"\n    },\n    {\n      \"source_id\": \"ad-limit_796\",\n      \"detail\": \"Spending cap and scope eligibility for ad_197.\"\n    },\n    {\n      \"source_id\": \"video-segment_534\",\n      \"detail\": \"Performance data for ad_197 CTA segment.\"\n    }\n  ],\n  \"rationale\": \"Ad 197 is the clear winner based on the historical A/B test (ab-test_127), delivering a significantly lower cost_per_outcome ($23.07) and a better secondary metric (6.45% failure rate) compared to Ad 196. The full budget of $145.0 is allocated to Ad 197 to maximize outcomes within the Dallas–Fort Worth scope (scope_1122). The proposed A/B test will evaluate if changing the CTA from 'Shop Now' to 'Learn More' can further improve performance.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_127"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1122"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1123"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_197",
+              "scope": {
+                "scope_id": "scope_1122"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "as_of": "2026-03-13"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_127",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 31.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 23.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "CTA label",
+        "proposed_change": "Change 'Shop Now' to 'Learn More' to test if a lower-friction CTA improves conversion for the four-line switch offer.",
+        "reference": "00:07–00:08",
+        "reason": "The current 'Shop Now' CTA is performing well, but testing 'Learn More' may capture users who are still in the research phase of checking phone compatibility.",
+        "source_id": "video-segment_534"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_127",
+        "arms": [
+          "ad_196",
+          "ad_197"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Ad 197 (Shop Now) achieved a lower cost_per_outcome of $23.07 compared to Ad 196 (Learn More) at $31.57, while maintaining a lower number_transfer_failure_rate (6.45% vs 7.35%).",
+        "decision_rule": "Select the variant with the lowest cost_per_outcome that meets the secondary transfer failure limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_197_current",
+          "ad_197_new_cta"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "Audience, placement, offer, destination, and video content."
+        ],
+        "finding": null,
+        "decision_rule": "Compare conversion rates between 'Shop Now' and 'Learn More' to optimize for the four-line activation goal."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_127",
+        "detail": "Comparison of ad_196 and ad_197 performance."
+      },
+      {
+        "source_id": "ad-limit_796",
+        "detail": "Spending cap and scope eligibility for ad_197."
+      },
+      {
+        "source_id": "video-segment_534",
+        "detail": "Performance data for ad_197 CTA segment."
+      }
+    ],
+    "rationale": "Ad 197 is the clear winner based on the historical A/B test (ab-test_127), delivering a significantly lower cost_per_outcome ($23.07) and a better secondary metric (6.45% failure rate) compared to Ad 196. The full budget of $145.0 is allocated to Ad 197 to maximize outcomes within the Dallas–Fort Worth scope (scope_1122). The proposed A/B test will evaluate if changing the CTA from 'Shop Now' to 'Learn More' can further improve performance."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12524,
+    "candidates_token_count": 1331,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.08,
+  "finished_at": "2026-12-13T07:56:33.819637+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

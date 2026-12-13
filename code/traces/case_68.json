@@ -1,0 +1,295 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:33:04.338242+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1963,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 1171,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1092"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1093"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_92",
+                  "scope": {
+                    "scope_id": "scope_1092"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_173",
+              "ad_218",
+              "ad_219",
+              "ad_92",
+              "ad_93",
+              "ad_94",
+              "ad_95",
+              "ad_96"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 7650,
+      "candidates_token_count": 1117,
+      "thoughts_token_count": 0,
+      "latency_ms": 3468,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.54\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.25\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 6.19\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.35\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Incorporate a clear engagement or promotion incentive inspired by competitor messaging to drive higher interaction rates.\",\n      \"reference\": \"Take up to 40% off select styles.\",\n      \"reason\": \"Peer creative ad_95 (delivery_1977) demonstrates strong engagement language around promotional offers that can inform Nike's engagement targets.\",\n      \"source_id\": \"delivery_1977\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"ad_92\",\n        \"ad_93\"\n      ],\n      \"comparison_id\": null,\n      \"decision_rule\": \"Select the campaign placement meeting the secondary return rate limit with the lowest confirmed cost per retained Air Monarch IV order.\",\n      \"finding\": \"Ad ad_92 achieved a confirmed cost per outcome of USD 4.54 with a 6.25% return rate, whereas ad_93 achieved USD 6.19 with a 7.35% return rate within scope_1092.\",\n      \"held_fixed\": [\n        \"scope_1092\",\n        \"delivery window\"\n      ],\n      \"status\": \"proposed\",\n      \"varied\": [\n        \"ad_variant_id\"\n      ]\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Reference delivery extract for peer creative review and engagement target benchmarking.\",\n      \"source_id\": \"delivery_1977\"\n    },\n    {\n      \"detail\": \"Outcome report confirming primary cost per outcome for ad_92 in scope_1092.\",\n      \"source_id\": \"outcome-report_4148\"\n    },\n    {\n      \"detail\": \"Secondary report confirming return rate for ad_92 in scope_1092.\",\n      \"source_id\": \"secondary-report_2041\"\n    },\n    {\n      \"detail\": \"Outcome report confirming primary cost per outcome for ad_93 in scope_1092.\",\n      \"source_id\": \"outcome-report_4150\"\n    },\n    {\n      \"detail\": \"Secondary report confirming return rate for ad_93 in scope_1092.\",\n      \"source_id\": \"secondary-report_2042\"\n    }\n  ],\n  \"rationale\": \"The full budget of USD 125.00 is allocated entirely to ad_92 within the eligible scope_1092 because it achieved the lowest confirmed cost per retained Air Monarch IV order (USD 4.54) while comfortably meeting the secondary return rate limit of <= 10.0% (actual 6.25%). Ad_93 is kept as a reference comparison but receives no allocation as its primary cost is higher (USD 6.19). Peer ad_95 (delivery_1977) is used to inspire an engagement and promotion-oriented creative target without direct funding. Unallocated budget is USD 0.00.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_68"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1092"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1093"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_92",
+              "scope": {
+                "scope_id": "scope_1092"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "as_of": "2026-09-27"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_68",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "CTA label",
+        "proposed_change": "Incorporate a clear engagement or promotion incentive inspired by competitor messaging to drive higher interaction rates.",
+        "reference": "Take up to 40% off select styles.",
+        "reason": "Peer creative ad_95 (delivery_1977) demonstrates strong engagement language around promotional offers that can inform Nike's engagement targets.",
+        "source_id": "delivery_1977"
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "ad_92",
+          "ad_93"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Select the campaign placement meeting the secondary return rate limit with the lowest confirmed cost per retained Air Monarch IV order.",
+        "finding": "Ad ad_92 achieved a confirmed cost per outcome of USD 4.54 with a 6.25% return rate, whereas ad_93 achieved USD 6.19 with a 7.35% return rate within scope_1092.",
+        "held_fixed": [
+          "scope_1092",
+          "delivery window"
+        ],
+        "status": "proposed",
+        "varied": [
+          "ad_variant_id"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Reference delivery extract for peer creative review and engagement target benchmarking.",
+        "source_id": "delivery_1977"
+      },
+      {
+        "detail": "Outcome report confirming primary cost per outcome for ad_92 in scope_1092.",
+        "source_id": "outcome-report_4148"
+      },
+      {
+        "detail": "Secondary report confirming return rate for ad_92 in scope_1092.",
+        "source_id": "secondary-report_2041"
+      },
+      {
+        "detail": "Outcome report confirming primary cost per outcome for ad_93 in scope_1092.",
+        "source_id": "outcome-report_4150"
+      },
+      {
+        "detail": "Secondary report confirming return rate for ad_93 in scope_1092.",
+        "source_id": "secondary-report_2042"
+      }
+    ],
+    "rationale": "The full budget of USD 125.00 is allocated entirely to ad_92 within the eligible scope_1092 because it achieved the lowest confirmed cost per retained Air Monarch IV order (USD 4.54) while comfortably meeting the secondary return rate limit of <= 10.0% (actual 6.25%). Ad_93 is kept as a reference comparison but receives no allocation as its primary cost is higher (USD 6.19). Peer ad_95 (delivery_1977) is used to inspire an engagement and promotion-oriented creative target without direct funding. Unallocated budget is USD 0.00."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9613,
+    "candidates_token_count": 1233,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.73,
+  "finished_at": "2026-12-13T06:33:30.074289+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

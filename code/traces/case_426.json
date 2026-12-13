@@ -1,0 +1,340 @@
+{
+  "case_id": "case_426",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:07:35.784606+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1934,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 641,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_297",
+              "scope_298"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_21",
+                  "scope": {
+                    "scope_id": "scope_297"
+                  },
+                  "allocation_usd": 58.0
+                },
+                {
+                  "ad_variant_id": "ad_23",
+                  "scope": {
+                    "scope_id": "scope_298"
+                  },
+                  "allocation_usd": 77.0
+                }
+              ],
+              "unallocated_budget_usd": 46.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 14351,
+      "candidates_token_count": 1586,
+      "thoughts_token_count": 0,
+      "latency_ms": 4078,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"allocation_usd\": 58.0,\n      \"scope\": {\n        \"scope_id\": \"scope_297\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"allocation_usd\": 77.0,\n      \"scope\": {\n        \"scope_id\": \"scope_298\"\n      }\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"ad_21 (Greater London)\",\n        \"ad_23 (West Midlands)\"\n      ],\n      \"comparison_id\": null,\n      \"decision_rule\": \"Reserve eligible Greater London and West Midlands placements under budget caps and secondary limit of rejected_eligible_area_claim_rate <= 8.0%.\",\n      \"finding\": \"ad_21 on scope_297 achieved confirmed primary cost_per_outcome of USD 4.67 and secondary rate of 5.88% (passing the <= 8.0% limit). ad_23 on scope_298 achieved confirmed primary cost_per_outcome of USD 6.22 and secondary rate of 6.25% (passing the limit), whereas ad_23 on scope_297 failed with 10.17% secondary rate and is excluded.\",\n      \"held_fixed\": [\n        \"Campaign 04 Secret Santa postal service positioning\",\n        \"Targeting rules\"\n      ],\n      \"status\": \"proposed\",\n      \"varied\": [\n        \"Creative variant\",\n        \"Geographic scope\"\n      ]\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.67\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_297\"\n      },\n      \"secondary\": {\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 5.88\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.61\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_297\"\n      },\n      \"secondary\": {\n        \"limit\": 8.0,\n        \"meets_limit\": false,\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 10.17\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 6.22\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_298\"\n      },\n      \"secondary\": {\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.25\n      }\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirmed outcome report for ad_21 on scope_297 showing USD 4.67 cost per confirmed gift claim.\",\n      \"source_id\": \"outcome-report_1529\"\n    },\n    {\n      \"detail\": \"Confirmed secondary report for ad_21 on scope_297 showing 5.88% rejected claim rate, meeting the <= 8.0% limit.\",\n      \"source_id\": \"secondary-report_834\"\n    },\n    {\n      \"detail\": \"Ad limit and clearance record for ad_21 on scope_297 setting max spend USD 58 with rollout clearance.\",\n      \"source_id\": \"ad-limit_25\"\n    },\n    {\n      \"detail\": \"Confirmed outcome report for ad_23 on scope_298 showing USD 6.22 cost per confirmed gift claim.\",\n      \"source_id\": \"outcome-report_1531\"\n    },\n    {\n      \"detail\": \"Confirmed secondary report for ad_23 on scope_298 showing 6.25% rejected claim rate, meeting the <= 8.0% limit.\",\n      \"source_id\": \"secondary-report_835\"\n    },\n    {\n      \"detail\": \"Confirmed secondary report for ad_23 on scope_297 showing 10.17% rejected claim rate, failing the <= 8.0% limit.\",\n      \"source_id\": \"secondary-report_836\"\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"element\": \"opening postal worker shot\",\n      \"proposed_change\": \"Put the poster instructions earlier in the booth cut using the actual footage to accelerate instruction comprehension before the December 13 review.\",\n      \"reason\": \"Viewer retention drops during opening delivery segments; moving instructions earlier improves engagement and aligns with client goals.\",\n      \"reference\": \"00:00–00:01\",\n      \"source_id\": \"video-segment_452\"\n    }\n  ],\n  \"rationale\": \"The plan reserves the eligible London (scope_297, ad_21) and West Midlands (scope_298, ad_23) placements that meet the secondary limit of rejected_eligible_area_claim_rate <= 8.0% and respect all ad/scope spending caps (USD 58 for ad_21 on scope_297 and USD 77 for ad_23 on scope_298). Total allocated spend is USD 135.00, leaving USD 46.00 unallocated from the USD 181.00 budget. ad_23 on scope_297 is excluded because its secondary metric failed the limit (10.17%).\",\n  \"unallocated_budget_usd\": 46.0\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_426"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_297",
+          "scope_298"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_21",
+              "scope": {
+                "scope_id": "scope_297"
+              },
+              "allocation_usd": 58.0
+            },
+            {
+              "ad_variant_id": "ad_23",
+              "scope": {
+                "scope_id": "scope_298"
+              },
+              "allocation_usd": 77.0
+            }
+          ],
+          "unallocated_budget_usd": 46.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "as_of": "2026-12-09"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_426",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "allocation_usd": 58.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_298"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "ad_21 (Greater London)",
+          "ad_23 (West Midlands)"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Reserve eligible Greater London and West Midlands placements under budget caps and secondary limit of rejected_eligible_area_claim_rate <= 8.0%.",
+        "finding": "ad_21 on scope_297 achieved confirmed primary cost_per_outcome of USD 4.67 and secondary rate of 5.88% (passing the <= 8.0% limit). ad_23 on scope_298 achieved confirmed primary cost_per_outcome of USD 6.22 and secondary rate of 6.25% (passing the limit), whereas ad_23 on scope_297 failed with 10.17% secondary rate and is excluded.",
+        "held_fixed": [
+          "Campaign 04 Secret Santa postal service positioning",
+          "Targeting rules"
+        ],
+        "status": "proposed",
+        "varied": [
+          "Creative variant",
+          "Geographic scope"
+        ]
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 10.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_298"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Confirmed outcome report for ad_21 on scope_297 showing USD 4.67 cost per confirmed gift claim.",
+        "source_id": "outcome-report_1529"
+      },
+      {
+        "detail": "Confirmed secondary report for ad_21 on scope_297 showing 5.88% rejected claim rate, meeting the <= 8.0% limit.",
+        "source_id": "secondary-report_834"
+      },
+      {
+        "detail": "Ad limit and clearance record for ad_21 on scope_297 setting max spend USD 58 with rollout clearance.",
+        "source_id": "ad-limit_25"
+      },
+      {
+        "detail": "Confirmed outcome report for ad_23 on scope_298 showing USD 6.22 cost per confirmed gift claim.",
+        "source_id": "outcome-report_1531"
+      },
+      {
+        "detail": "Confirmed secondary report for ad_23 on scope_298 showing 6.25% rejected claim rate, meeting the <= 8.0% limit.",
+        "source_id": "secondary-report_835"
+      },
+      {
+        "detail": "Confirmed secondary report for ad_23 on scope_297 showing 10.17% rejected claim rate, failing the <= 8.0% limit.",
+        "source_id": "secondary-report_836"
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "opening postal worker shot",
+        "proposed_change": "Put the poster instructions earlier in the booth cut using the actual footage to accelerate instruction comprehension before the December 13 review.",
+        "reason": "Viewer retention drops during opening delivery segments; moving instructions earlier improves engagement and aligns with client goals.",
+        "reference": "00:00–00:01",
+        "source_id": "video-segment_452",
+        "ad_variant_id": null
+      }
+    ],
+    "rationale": "The plan reserves the eligible London (scope_297, ad_21) and West Midlands (scope_298, ad_23) placements that meet the secondary limit of rejected_eligible_area_claim_rate <= 8.0% and respect all ad/scope spending caps (USD 58 for ad_21 on scope_297 and USD 77 for ad_23 on scope_298). Total allocated spend is USD 135.00, leaving USD 46.00 unallocated from the USD 181.00 budget. ad_23 on scope_297 is excluded because its secondary metric failed the limit (10.17%).",
+    "unallocated_budget_usd": 46.0
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 46.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16285,
+    "candidates_token_count": 1702,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.38,
+  "finished_at": "2026-12-13T08:08:02.157708+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

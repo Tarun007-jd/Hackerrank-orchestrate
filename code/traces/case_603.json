@@ -1,0 +1,290 @@
+{
+  "case_id": "case_603",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:03:17.506336+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1897,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 906,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1050"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1051",
+              "scope_1052"
+            ],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_67",
+                  "scope": {
+                    "scope_id": "scope_1050"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_166",
+              "ad_67",
+              "ad_68",
+              "ad_69",
+              "ad_70"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 9860,
+      "candidates_token_count": 1187,
+      "thoughts_token_count": 0,
+      "latency_ms": 3484,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1050\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1050\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.06,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 5.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1050\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 5.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"opening animation and CTA structure\",\n      \"proposed_change\": \"Maintain the current festive animation and clear retailer call-to-action to sustain high conversion efficiency.\",\n      \"reference\": \"00:00–00:04\",\n      \"reason\": \"Ad 67 delivered the lowest cost per fulfilled featured multipack order ($5.06) in scope_1050 while easily meeting the secondary cancellation limit.\",\n      \"source_id\": \"video-segment_175\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_67\",\n        \"ad_68\"\n      ],\n      \"varied\": [\n        \"creative variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_1050\",\n        \"budget\"\n      ],\n      \"finding\": \"Ad 67 outperformed ad 68 in scope_1050 with a lower cost per outcome ($5.06 vs $9.56) while both met the stock-related cancellation rate limit.\",\n      \"decision_rule\": \"Allocate remaining eligible budget to the creative variant with the lowest confirmed cost per outcome within the eligible scope.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4018\",\n      \"detail\": \"Confirms 85 qualifying outcomes for ad_67 in scope_1050 at $5.06 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1980\",\n      \"detail\": \"Confirms ad_67 stock_related_cancellation_rate of 5.35% in scope_1050, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4020\",\n      \"detail\": \"Confirms 45 qualifying outcomes for ad_68 in scope_1050 at $9.56 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1981\",\n      \"detail\": \"Confirms ad_68 stock_related_cancellation_rate of 5.33% in scope_1050, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"scope_1050\",\n      \"detail\": \"Eligible scope for Greater London mobile iOS audience with max spend cap of $145.0.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $145.0 budget to ad_67 in scope_1050 because it achieves the most efficient qualified delivery for fulfilled featured multipack orders, with a confirmed cost per outcome of $5.06, well below ad_68's $9.56. Both ads satisfy the secondary stock-related cancellation rate limit (<= 8.0%). Scope breakdown by region, channel, and device matters because only scope_1050 is eligible, and all budget is exhausted against its cap.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_603"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1050"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1051",
+          "scope_1052"
+        ],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_67",
+              "scope": {
+                "scope_id": "scope_1050"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "as_of": "2026-12-19"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_603",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.06,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "opening animation and CTA structure",
+        "proposed_change": "Maintain the current festive animation and clear retailer call-to-action to sustain high conversion efficiency.",
+        "reference": "00:00–00:04",
+        "reason": "Ad 67 delivered the lowest cost per fulfilled featured multipack order ($5.06) in scope_1050 while easily meeting the secondary cancellation limit.",
+        "source_id": "video-segment_175"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_67",
+          "ad_68"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "scope_1050",
+          "budget"
+        ],
+        "finding": "Ad 67 outperformed ad 68 in scope_1050 with a lower cost per outcome ($5.06 vs $9.56) while both met the stock-related cancellation rate limit.",
+        "decision_rule": "Allocate remaining eligible budget to the creative variant with the lowest confirmed cost per outcome within the eligible scope."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4018",
+        "detail": "Confirms 85 qualifying outcomes for ad_67 in scope_1050 at $5.06 cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_1980",
+        "detail": "Confirms ad_67 stock_related_cancellation_rate of 5.35% in scope_1050, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "outcome-report_4020",
+        "detail": "Confirms 45 qualifying outcomes for ad_68 in scope_1050 at $9.56 cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_1981",
+        "detail": "Confirms ad_68 stock_related_cancellation_rate of 5.33% in scope_1050, meeting the limit."
+      },
+      {
+        "source_id": "scope_1050",
+        "detail": "Eligible scope for Greater London mobile iOS audience with max spend cap of $145.0."
+      }
+    ],
+    "rationale": "The plan allocates the full $145.0 budget to ad_67 in scope_1050 because it achieves the most efficient qualified delivery for fulfilled featured multipack orders, with a confirmed cost per outcome of $5.06, well below ad_68's $9.56. Both ads satisfy the secondary stock-related cancellation rate limit (<= 8.0%). Scope breakdown by region, channel, and device matters because only scope_1050 is eligible, and all budget is exhausted against its cap."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11757,
+    "candidates_token_count": 1281,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.38,
+  "finished_at": "2026-12-13T09:03:42.886487+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

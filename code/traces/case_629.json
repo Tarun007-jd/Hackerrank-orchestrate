@@ -1,0 +1,296 @@
+{
+  "case_id": "case_629",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:08:06.384963+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1921,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 922,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1077",
+              "scope_1078"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 5,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_76",
+                  "scope": {
+                    "scope_id": "scope_1078"
+                  },
+                  "allocation_usd": 77.0
+                }
+              ],
+              "unallocated_budget_usd": 78.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_168",
+              "ad_169",
+              "ad_75",
+              "ad_76",
+              "ad_77",
+              "ad_78",
+              "ad_79",
+              "ad_80"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 8567,
+      "candidates_token_count": 1335,
+      "thoughts_token_count": 0,
+      "latency_ms": 4047,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_1078\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_1077\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.31,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.62,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_1078\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.07,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the strong fleet-focused headline and street-parked van visual which successfully generated qualifying attended test drives under the secondary limit.\",\n      \"reference\": \"RENAULT KANGOO E-TECH ELECTRIC\",\n      \"reason\": \"Ad ad_76 has proven efficacy in West Midlands (scope_1078) with a confirmed primary cost per outcome of $4.55 and a dealer no-show rate of 15.07%, meeting the client limit of <=18.0%.\",\n      \"source_id\": \"ad_76\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_76 in scope_1078\",\n        \"ad_75 in scope_1077\"\n      ],\n      \"varied\": [\n        \"ad_variant\",\n        \"scope_id\"\n      ],\n      \"held_fixed\": [\n        \"campaign_17\",\n        \"secondary limit\"\n      ],\n      \"finding\": \"ad_76 achieved 64 outcomes at $4.55 per outcome with a 15.07% no-show rate and local capacity of $77. ad_75 achieved 88 outcomes at $3.31 per outcome with a 15.62% no-show rate, but its local capacity / max spend is $0 per ad-limit_484.\",\n      \"decision_rule\": \"Allocate available testing budget to eligible ad/scope pairs that have confirmed positive capacity and meet the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1956\",\n      \"detail\": \"Supports delivery tracking for campaign ad ad_76 in scope_1078.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4111\",\n      \"detail\": \"Confirms 64 qualifying outcomes for ad_76 in scope_1078.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2025\",\n      \"detail\": \"Confirms dealer no-show rate of 15.07% for ad_76 in scope_1078.\"\n    },\n    {\n      \"source_id\": \"ad-limit_486\",\n      \"detail\": \"Establishes max spend capacity of $77 for ad_76 in scope_1078.\"\n    },\n    {\n      \"source_id\": \"ad-limit_484\",\n      \"detail\": \"Establishes max spend capacity of $0 for ad_75 in scope_1077 due to local capacity constraints.\"\n    }\n  ],\n  \"rationale\": \"The campaign goal is to drive attended eligible Kangoo E-Tech test drives while keeping the dealer no-show rate at or below 18.0%. Between the two eligible campaign placements, ad_75 in scope_1077 has zero remaining capacity ($0 max spend per ad-limit_484), whereas ad_76 in scope_1078 has an approved local backup capacity and max spend of $77. Ad ad_76 meets the secondary limit with a confirmed dealer no-show rate of 15.07% (<= 18.0%) and a confirmed primary cost per outcome of $4.55. Therefore, we allocate the maximum available capacity of $77.00 to ad_76 in scope_1078. The remaining $78.00 of the $155.00 total budget is left unallocated because no other eligible placements have remaining capacity or positive allocation caps before the next operating cutoff.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_629"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1077",
+          "scope_1078"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 5,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_76",
+              "scope": {
+                "scope_id": "scope_1078"
+              },
+              "allocation_usd": 77.0
+            }
+          ],
+          "unallocated_budget_usd": 78.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ],
+        "as_of": "2026-04-23"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_629",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1078"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1077"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1078"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_76",
+        "element": "headline",
+        "proposed_change": "Maintain the strong fleet-focused headline and street-parked van visual which successfully generated qualifying attended test drives under the secondary limit.",
+        "reference": "RENAULT KANGOO E-TECH ELECTRIC",
+        "reason": "Ad ad_76 has proven efficacy in West Midlands (scope_1078) with a confirmed primary cost per outcome of $4.55 and a dealer no-show rate of 15.07%, meeting the client limit of <=18.0%.",
+        "source_id": "ad_76"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_76 in scope_1078",
+          "ad_75 in scope_1077"
+        ],
+        "varied": [
+          "ad_variant",
+          "scope_id"
+        ],
+        "held_fixed": [
+          "campaign_17",
+          "secondary limit"
+        ],
+        "finding": "ad_76 achieved 64 outcomes at $4.55 per outcome with a 15.07% no-show rate and local capacity of $77. ad_75 achieved 88 outcomes at $3.31 per outcome with a 15.62% no-show rate, but its local capacity / max spend is $0 per ad-limit_484.",
+        "decision_rule": "Allocate available testing budget to eligible ad/scope pairs that have confirmed positive capacity and meet the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1956",
+        "detail": "Supports delivery tracking for campaign ad ad_76 in scope_1078."
+      },
+      {
+        "source_id": "outcome-report_4111",
+        "detail": "Confirms 64 qualifying outcomes for ad_76 in scope_1078."
+      },
+      {
+        "source_id": "secondary-report_2025",
+        "detail": "Confirms dealer no-show rate of 15.07% for ad_76 in scope_1078."
+      },
+      {
+        "source_id": "ad-limit_486",
+        "detail": "Establishes max spend capacity of $77 for ad_76 in scope_1078."
+      },
+      {
+        "source_id": "ad-limit_484",
+        "detail": "Establishes max spend capacity of $0 for ad_75 in scope_1077 due to local capacity constraints."
+      }
+    ],
+    "rationale": "The campaign goal is to drive attended eligible Kangoo E-Tech test drives while keeping the dealer no-show rate at or below 18.0%. Between the two eligible campaign placements, ad_75 in scope_1077 has zero remaining capacity ($0 max spend per ad-limit_484), whereas ad_76 in scope_1078 has an approved local backup capacity and max spend of $77. Ad ad_76 meets the secondary limit with a confirmed dealer no-show rate of 15.07% (<= 18.0%) and a confirmed primary cost per outcome of $4.55. Therefore, we allocate the maximum available capacity of $77.00 to ad_76 in scope_1078. The remaining $78.00 of the $155.00 total budget is left unallocated because no other eligible placements have remaining capacity or positive allocation caps before the next operating cutoff."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 77.0,
+    "unallocated_budget_usd": 78.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10488,
+    "candidates_token_count": 1451,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 50.42,
+  "finished_at": "2026-12-13T09:08:56.804977+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

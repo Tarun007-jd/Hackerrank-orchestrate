@@ -1,0 +1,288 @@
+{
+  "case_id": "case_440",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:24:04.015145+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2006,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1469,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_556"
+            ],
+            "ineligible_scope_ids": [
+              "scope_557"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_28",
+                  "scope": {
+                    "scope_id": "scope_556"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 80.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_151",
+              "ad_152",
+              "ad_196",
+              "ad_197",
+              "ad_28",
+              "ad_29",
+              "ad_30",
+              "ad_31"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 9029,
+      "candidates_token_count": 983,
+      "thoughts_token_count": 0,
+      "latency_ms": 6312,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_556\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 80.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_556\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 88.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_556\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 64.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.46,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the headline as it is currently driving the highest outcome count in the eligible scope.\",\n      \"reference\": \"AT&T unlimited starting at $25/mo per line for 4 lines\",\n      \"reason\": \"This creative is performing optimally for the primary objective in the Dallas–Fort Worth market.\",\n      \"source_id\": \"ad_28\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"creative_format\"\n      ],\n      \"held_fixed\": [\n        \"scope_556\"\n      ],\n      \"finding\": \"ad_28 outperformed ad_29 in primary outcomes (88 vs 64) while both remained well within the secondary transfer failure rate limit.\",\n      \"decision_rule\": \"Select the ad with the highest confirmed primary outcomes that meets the secondary failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_710\",\n      \"detail\": \"Fixed budget cap for ad_28 in scope_556.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2424\",\n      \"detail\": \"Confirmed outcomes for ad_28 in scope_556.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1229\",\n      \"detail\": \"Confirmed secondary failure rate for ad_28.\"\n    }\n  ],\n  \"rationale\": \"The Dallas–Fort Worth team (scope_556) requires maximizing confirmed outcomes. Ad_28 is the top performer with 88 outcomes compared to ad_29's 64. Both ads meet the secondary failure rate limit of <= 10%. Ad_28 is booked at its full, indivisible block price of $65.00 as per the account note. The remaining $80.00 of the $145.00 budget is left unallocated as no other eligible, high-performing blocks are available within the current constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_440"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_556"
+        ],
+        "ineligible_scope_ids": [
+          "scope_557"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_28",
+              "scope": {
+                "scope_id": "scope_556"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 80.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "as_of": "2026-03-13"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_440",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_556"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_556"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 88.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_556"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_28",
+        "element": "headline",
+        "proposed_change": "Keep the headline as it is currently driving the highest outcome count in the eligible scope.",
+        "reference": "AT&T unlimited starting at $25/mo per line for 4 lines",
+        "reason": "This creative is performing optimally for the primary objective in the Dallas–Fort Worth market.",
+        "source_id": "ad_28"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_29"
+        ],
+        "varied": [
+          "creative_format"
+        ],
+        "held_fixed": [
+          "scope_556"
+        ],
+        "finding": "ad_28 outperformed ad_29 in primary outcomes (88 vs 64) while both remained well within the secondary transfer failure rate limit.",
+        "decision_rule": "Select the ad with the highest confirmed primary outcomes that meets the secondary failure rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_710",
+        "detail": "Fixed budget cap for ad_28 in scope_556."
+      },
+      {
+        "source_id": "outcome-report_2424",
+        "detail": "Confirmed outcomes for ad_28 in scope_556."
+      },
+      {
+        "source_id": "secondary-report_1229",
+        "detail": "Confirmed secondary failure rate for ad_28."
+      }
+    ],
+    "rationale": "The Dallas–Fort Worth team (scope_556) requires maximizing confirmed outcomes. Ad_28 is the top performer with 88 outcomes compared to ad_29's 64. Both ads meet the secondary failure rate limit of <= 10%. Ad_28 is booked at its full, indivisible block price of $65.00 as per the account note. The remaining $80.00 of the $145.00 budget is left unallocated as no other eligible, high-performing blocks are available within the current constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 65.0,
+    "unallocated_budget_usd": 80.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11035,
+    "candidates_token_count": 1101,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.17,
+  "finished_at": "2026-12-13T08:24:28.183084+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

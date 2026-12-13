@@ -1,0 +1,294 @@
+{
+  "case_id": "case_197",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:03:55.449908+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1997,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 1328,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_417"
+            ],
+            "ineligible_scope_ids": [
+              "scope_418"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 5,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_75",
+                  "scope": {
+                    "scope_id": "scope_417"
+                  },
+                  "allocation_usd": 69.0
+                }
+              ],
+              "unallocated_budget_usd": 86.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_168",
+              "ad_169",
+              "ad_75",
+              "ad_76",
+              "ad_77",
+              "ad_78",
+              "ad_79",
+              "ad_80"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 9081,
+      "candidates_token_count": 1032,
+      "thoughts_token_count": 0,
+      "latency_ms": 2891,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_417\"\n      },\n      \"allocation_usd\": 69.0\n    }\n  ],\n  \"unallocated_budget_usd\": 86.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_417\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 130.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.66,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_417\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 100.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Update to include specific E-Tech electric branding to match the success of ad_76.\",\n      \"reference\": \"RENAULT KANGOO VAN\",\n      \"reason\": \"Ad_75 is the top performer but lacks the explicit 'E-Tech electric' callout in the headline that ad_76 uses, which may further improve conversion.\",\n      \"source_id\": \"ad_75\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_75\",\n        \"ad_76\"\n      ],\n      \"varied\": [\n        \"headline\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"region\"\n      ],\n      \"finding\": \"Ad_75 (130 outcomes) outperformed Ad_76 (100 outcomes) in scope_417.\",\n      \"decision_rule\": \"Select the ad with the highest historical qualifying outcomes that meets the secondary no-show rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_725\",\n      \"detail\": \"Signed booking for ad_75 in scope_417 at $69.\"\n    },\n    {\n      \"source_id\": \"ad-limit_727\",\n      \"detail\": \"Signed booking for ad_76 in scope_417 at $142.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1938\",\n      \"detail\": \"Confirmed 130 outcomes for ad_75.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1940\",\n      \"detail\": \"Confirmed 100 outcomes for ad_76.\"\n    }\n  ],\n  \"rationale\": \"Ad_75 is selected for scope_417 because it delivered 130 qualifying outcomes compared to 100 for ad_76, both meeting the dealer_no_show_rate limit of <= 18%. Ad_75's booking is $69, which fits within the $155 budget. Ad_76 was not selected as it would exceed the remaining budget if combined with other potential spend, and ad_75 is the more efficient performer.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_197"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_417"
+        ],
+        "ineligible_scope_ids": [
+          "scope_418"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 5,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_75",
+              "scope": {
+                "scope_id": "scope_417"
+              },
+              "allocation_usd": 69.0
+            }
+          ],
+          "unallocated_budget_usd": 86.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-04-24",
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_197",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 69.0
+      }
+    ],
+    "unallocated_budget_usd": 86.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 130.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 100.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "headline",
+        "proposed_change": "Update to include specific E-Tech electric branding to match the success of ad_76.",
+        "reference": "RENAULT KANGOO VAN",
+        "reason": "Ad_75 is the top performer but lacks the explicit 'E-Tech electric' callout in the headline that ad_76 uses, which may further improve conversion.",
+        "source_id": "ad_75"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_75",
+          "ad_76"
+        ],
+        "varied": [
+          "headline",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "region"
+        ],
+        "finding": "Ad_75 (130 outcomes) outperformed Ad_76 (100 outcomes) in scope_417.",
+        "decision_rule": "Select the ad with the highest historical qualifying outcomes that meets the secondary no-show rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_725",
+        "detail": "Signed booking for ad_75 in scope_417 at $69."
+      },
+      {
+        "source_id": "ad-limit_727",
+        "detail": "Signed booking for ad_76 in scope_417 at $142."
+      },
+      {
+        "source_id": "outcome-report_1938",
+        "detail": "Confirmed 130 outcomes for ad_75."
+      },
+      {
+        "source_id": "outcome-report_1940",
+        "detail": "Confirmed 100 outcomes for ad_76."
+      }
+    ],
+    "rationale": "Ad_75 is selected for scope_417 because it delivered 130 qualifying outcomes compared to 100 for ad_76, both meeting the dealer_no_show_rate limit of <= 18%. Ad_75's booking is $69, which fits within the $155 budget. Ad_76 was not selected as it would exceed the remaining budget if combined with other potential spend, and ad_75 is the more efficient performer."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 69.0,
+    "unallocated_budget_usd": 86.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11078,
+    "candidates_token_count": 1148,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.22,
+  "finished_at": "2026-12-13T08:04:20.676808+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

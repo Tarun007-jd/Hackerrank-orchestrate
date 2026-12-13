@@ -1,0 +1,300 @@
+{
+  "case_id": "case_382",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:01:57.061843+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2037,
+      "candidates_token_count": 146,
+      "thoughts_token_count": 0,
+      "latency_ms": 4984,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_525"
+            ],
+            "ineligible_scope_ids": [
+              "scope_526"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_107",
+                  "scope": {
+                    "scope_id": "scope_525"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_107",
+              "ad_108",
+              "ad_109",
+              "ad_110",
+              "ad_111",
+              "ad_112",
+              "ad_177",
+              "ad_178",
+              "ad_191",
+              "ad_204",
+              "ad_205"
+            ],
+            "indexed": 11,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 16430,
+      "candidates_token_count": 1172,
+      "thoughts_token_count": 0,
+      "latency_ms": 4281,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_525\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope\": {\n        \"scope_id\": \"scope_525\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.95,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_attempt_assigned_test_link_share\",\n        \"value\": 95.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 95.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_108\",\n      \"scope\": {\n        \"scope_id\": \"scope_525\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.31,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_attempt_assigned_test_link_share\",\n        \"value\": 91.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 95.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Maintain the current visual demonstrating the 30-second payment link workflow, ensuring strong retention and clear testing instructions.\",\n      \"reference\": \"00:00–00:06\",\n      \"reason\": \"Ad 107 meets both the primary cost-per-outcome objective and passes the secondary 95% first-attempt routing floor.\",\n      \"source_id\": \"video-segment_237\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_107\",\n        \"ad_108\"\n      ],\n      \"varied\": [\n        \"creative_copy_and_cta\"\n      ],\n      \"held_fixed\": [\n        \"scope_525\",\n        \"budget\"\n      ],\n      \"finding\": \"Ad 107 successfully meets the secondary routing threshold of 95.0% (achieving exactly 95.0%), whereas ad_108 fails the secondary threshold at 91.0%, making ad_107 the only compliant and eligible selection.\",\n      \"decision_rule\": \"Fund the eligible campaign ad that meets both the primary outcome objective and satisfies the secondary first-attempt routing floor of >= 95%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2320\",\n      \"detail\": \"Confirms 91 qualifying outcomes for ad_107 in scope_525 at $6.95 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2522\",\n      \"detail\": \"Confirms ad_107 achieved a first_attempt_assigned_test_link_share of 95.0% in scope_525, meeting the 95% floor.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2523\",\n      \"detail\": \"Shows ad_108 achieved a first_attempt_assigned_test_link_share of 91.0% in scope_525, failing the secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_525\",\n      \"detail\": \"Defines the eligible US Eastern desktop campaign scope with a $140.00 max spend capacity.\"\n    }\n  ],\n  \"rationale\": \"The total campaign budget of $140.00 is allocated entirely to ad_107 under scope_525. Ad_107 satisfies the primary objective of minimizing cost per outcome while fully meeting the client's mandatory secondary limit of at least 95.0% for first-attempt assigned test link share (achieving 95.0%). Ad_108 is excluded because its secondary rate is only 91.0%, which fails the required floor. All budget caps and deadlines are strictly respected with zero unallocated funds.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_382"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_525"
+        ],
+        "ineligible_scope_ids": [
+          "scope_526"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_107",
+              "scope": {
+                "scope_id": "scope_525"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ],
+        "as_of": "2026-10-23"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_107",
+          "ad_108",
+          "ad_109",
+          "ad_110",
+          "ad_111",
+          "ad_112",
+          "ad_177",
+          "ad_178",
+          "ad_191",
+          "ad_204",
+          "ad_205"
+        ],
+        "indexed": 11,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_382",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_525"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_525"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_attempt_assigned_test_link_share",
+          "value": 95.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 95.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_525"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_attempt_assigned_test_link_share",
+          "value": 91.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 95.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_107",
+        "element": "opening phone shot",
+        "proposed_change": "Maintain the current visual demonstrating the 30-second payment link workflow, ensuring strong retention and clear testing instructions.",
+        "reference": "00:00–00:06",
+        "reason": "Ad 107 meets both the primary cost-per-outcome objective and passes the secondary 95% first-attempt routing floor.",
+        "source_id": "video-segment_237"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_107",
+          "ad_108"
+        ],
+        "varied": [
+          "creative_copy_and_cta"
+        ],
+        "held_fixed": [
+          "scope_525",
+          "budget"
+        ],
+        "finding": "Ad 107 successfully meets the secondary routing threshold of 95.0% (achieving exactly 95.0%), whereas ad_108 fails the secondary threshold at 91.0%, making ad_107 the only compliant and eligible selection.",
+        "decision_rule": "Fund the eligible campaign ad that meets both the primary outcome objective and satisfies the secondary first-attempt routing floor of >= 95%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2320",
+        "detail": "Confirms 91 qualifying outcomes for ad_107 in scope_525 at $6.95 cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_2522",
+        "detail": "Confirms ad_107 achieved a first_attempt_assigned_test_link_share of 95.0% in scope_525, meeting the 95% floor."
+      },
+      {
+        "source_id": "secondary-report_2523",
+        "detail": "Shows ad_108 achieved a first_attempt_assigned_test_link_share of 91.0% in scope_525, failing the secondary limit."
+      },
+      {
+        "source_id": "scope_525",
+        "detail": "Defines the eligible US Eastern desktop campaign scope with a $140.00 max spend capacity."
+      }
+    ],
+    "rationale": "The total campaign budget of $140.00 is allocated entirely to ad_107 under scope_525. Ad_107 satisfies the primary objective of minimizing cost per outcome while fully meeting the client's mandatory secondary limit of at least 95.0% for first-attempt assigned test link share (achieving 95.0%). Ad_108 is excluded because its secondary rate is only 91.0%, which fails the required floor. All budget caps and deadlines are strictly respected with zero unallocated funds."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 18467,
+    "candidates_token_count": 1318,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.06,
+  "finished_at": "2026-12-13T08:02:23.124214+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

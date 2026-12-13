@@ -1,0 +1,332 @@
+{
+  "case_id": "case_88",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:51:59.909337+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1951,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 1438,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_289",
+              "scope_290"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_01",
+                  "scope": {
+                    "scope_id": "scope_289"
+                  },
+                  "allocation_usd": 81.0
+                },
+                {
+                  "ad_variant_id": "ad_05",
+                  "scope": {
+                    "scope_id": "scope_290"
+                  },
+                  "allocation_usd": 68.0
+                }
+              ],
+              "unallocated_budget_usd": 17.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_01",
+              "ad_02",
+              "ad_03",
+              "ad_04",
+              "ad_05",
+              "ad_143",
+              "ad_144",
+              "ad_212",
+              "ad_213"
+            ],
+            "indexed": 9,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6664,
+      "candidates_token_count": 1249,
+      "thoughts_token_count": 0,
+      "latency_ms": 3828,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_289\"\n      },\n      \"allocation_usd\": 81.0\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_290\"\n      },\n      \"allocation_usd\": 68.0\n    }\n  ],\n  \"unallocated_budget_usd\": 17.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_289\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_289\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.25,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 14.29,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_290\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.07,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 8.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Include explicit instruction to check dresser model eligibility before requesting.\",\n      \"reference\": \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\",\n      \"reason\": \"Ad 05 has a high rejection rate (14.29%) in NYC; adding model-check copy (as seen in ad_212) may improve eligibility.\",\n      \"source_id\": \"ad_05\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_05\",\n        \"ad_212\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"visual_scene\",\n        \"scope\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test if adding model-check copy to ad_05 reduces the kit_eligibility_rejection_rate below the 12% limit in NYC.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_13\",\n      \"detail\": \"Defines the $81 cap for ad_01 and the testing requirements.\"\n    },\n    {\n      \"source_id\": \"secondary-report_824\",\n      \"detail\": \"Confirms ad_05 failed the secondary limit in scope_289.\"\n    },\n    {\n      \"source_id\": \"secondary-report_823\",\n      \"detail\": \"Confirms ad_05 passed the secondary limit in scope_290.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates $81 to ad_01 (NYC) and $68 to ad_05 (Chicago), adhering to all caps and secondary limits. Ad_05 in NYC is excluded due to failing the secondary limit (14.29% > 12%). The remaining $17 is unallocated because no other eligible ads currently meet the secondary limit requirements. The balance is insufficient to fund a new model-check test in NYC, as the required media floor is $22 per arm plus $6 setup, totaling $50, which exceeds the $17 remaining budget. The January 31 deadline cannot be met for new tests due to the required delivery and review lead times.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_88"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_289",
+          "scope_290"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_01",
+              "scope": {
+                "scope_id": "scope_289"
+              },
+              "allocation_usd": 81.0
+            },
+            {
+              "ad_variant_id": "ad_05",
+              "scope": {
+                "scope_id": "scope_290"
+              },
+              "allocation_usd": 68.0
+            }
+          ],
+          "unallocated_budget_usd": 17.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_01",
+          "ad_02",
+          "ad_03",
+          "ad_04",
+          "ad_05",
+          "ad_143",
+          "ad_144",
+          "ad_212",
+          "ad_213"
+        ],
+        "as_of": "2026-01-27"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_01",
+          "ad_02",
+          "ad_03",
+          "ad_04",
+          "ad_05",
+          "ad_143",
+          "ad_144",
+          "ad_212",
+          "ad_213"
+        ],
+        "indexed": 9,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_88",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_289"
+        },
+        "allocation_usd": 81.0
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_290"
+        },
+        "allocation_usd": 68.0
+      }
+    ],
+    "unallocated_budget_usd": 17.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_289"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_289"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_290"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_05",
+        "element": "ad_copy",
+        "proposed_change": "Include explicit instruction to check dresser model eligibility before requesting.",
+        "reference": "Anchoring furniture keeps homes safer Make your home safer Safer homes start here",
+        "reason": "Ad 05 has a high rejection rate (14.29%) in NYC; adding model-check copy (as seen in ad_212) may improve eligibility.",
+        "source_id": "ad_05"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_05",
+          "ad_212"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "visual_scene",
+          "scope"
+        ],
+        "finding": null,
+        "decision_rule": "Test if adding model-check copy to ad_05 reduces the kit_eligibility_rejection_rate below the 12% limit in NYC."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_13",
+        "detail": "Defines the $81 cap for ad_01 and the testing requirements."
+      },
+      {
+        "source_id": "secondary-report_824",
+        "detail": "Confirms ad_05 failed the secondary limit in scope_289."
+      },
+      {
+        "source_id": "secondary-report_823",
+        "detail": "Confirms ad_05 passed the secondary limit in scope_290."
+      }
+    ],
+    "rationale": "The plan allocates $81 to ad_01 (NYC) and $68 to ad_05 (Chicago), adhering to all caps and secondary limits. Ad_05 in NYC is excluded due to failing the secondary limit (14.29% > 12%). The remaining $17 is unallocated because no other eligible ads currently meet the secondary limit requirements. The balance is insufficient to fund a new model-check test in NYC, as the required media floor is $22 per arm plus $6 setup, totaling $50, which exceeds the $17 remaining budget. The January 31 deadline cannot be met for new tests due to the required delivery and review lead times."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 149.0,
+    "unallocated_budget_usd": 17.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8615,
+    "candidates_token_count": 1373,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.72,
+  "finished_at": "2026-12-13T07:52:24.621497+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

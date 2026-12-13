@@ -1,0 +1,331 @@
+{
+  "case_id": "case_205",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:04:47.816571+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1952,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1531,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1392",
+              "scope_1393"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_63",
+                  "scope": {
+                    "scope_id": "scope_1392"
+                  },
+                  "allocation_usd": 85.0
+                },
+                {
+                  "ad_variant_id": "ad_64",
+                  "scope": {
+                    "scope_id": "scope_1393"
+                  },
+                  "allocation_usd": 55.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_164",
+              "ad_165",
+              "ad_63",
+              "ad_64",
+              "ad_65",
+              "ad_66"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7225,
+      "candidates_token_count": 1328,
+      "thoughts_token_count": 0,
+      "latency_ms": 4781,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1392\"\n      },\n      \"allocation_usd\": 85.0\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1393\"\n      },\n      \"allocation_usd\": 55.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope\": {\n        \"scope_id\": \"scope_1392\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.37,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 9.57,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1392\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.8,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1393\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.35,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.65,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Simplify the explanation of the first session to directly address the user's question about the app experience.\",\n      \"reference\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\n      \"reason\": \"The current copy is generic; clarifying the first-session experience may improve conversion quality and verified opens.\",\n      \"source_id\": \"ad_64\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_64\",\n        \"ad_66\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"visual_scenes\",\n        \"headline\"\n      ],\n      \"finding\": \"Proposed test to determine if plain-language explanations of the first session improve verified opens.\",\n      \"decision_rule\": \"If the test shows a statistically significant improvement in verified opens without increasing the rejection rate, roll out the clearer copy.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_510\",\n      \"detail\": \"Confirmed max spend for ad_63 in scope_1392.\"\n    },\n    {\n      \"source_id\": \"ad-limit_511\",\n      \"detail\": \"Confirmed max spend for ad_64 in scope_1393.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2403\",\n      \"detail\": \"ad_164 failed secondary limit (9.57% > 5%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2401\",\n      \"detail\": \"ad_63 passed secondary limit (2.8% <= 5%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2402\",\n      \"detail\": \"ad_64 passed secondary limit (2.65% <= 5%).\"\n    }\n  ],\n  \"rationale\": \"The allocation prioritizes ads that meet the secondary eligibility rejection rate limit (<= 5%). ad_164 is excluded due to failing the secondary limit (9.57%). ad_63 and ad_64 are the only eligible, compliant ads. The $140 budget is fully allocated to these two placements, respecting their individual caps ($85 for ad_63, $80 for ad_64). The proposed creative comparison is recommended to address the client's question about improving verified opens through clearer messaging, but it does not affect today's spend as the test is not yet active.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_205"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1392",
+          "scope_1393"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_63",
+              "scope": {
+                "scope_id": "scope_1392"
+              },
+              "allocation_usd": 85.0
+            },
+            {
+              "ad_variant_id": "ad_64",
+              "scope": {
+                "scope_id": "scope_1393"
+              },
+              "allocation_usd": 55.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-09-15",
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_205",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "allocation_usd": 85.0
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1393"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 9.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1393"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_64",
+        "element": "ad_copy",
+        "proposed_change": "Simplify the explanation of the first session to directly address the user's question about the app experience.",
+        "reference": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+        "reason": "The current copy is generic; clarifying the first-session experience may improve conversion quality and verified opens.",
+        "source_id": "ad_64"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_64",
+          "ad_66"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "visual_scenes",
+          "headline"
+        ],
+        "finding": "Proposed test to determine if plain-language explanations of the first session improve verified opens.",
+        "decision_rule": "If the test shows a statistically significant improvement in verified opens without increasing the rejection rate, roll out the clearer copy."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_510",
+        "detail": "Confirmed max spend for ad_63 in scope_1392."
+      },
+      {
+        "source_id": "ad-limit_511",
+        "detail": "Confirmed max spend for ad_64 in scope_1393."
+      },
+      {
+        "source_id": "secondary-report_2403",
+        "detail": "ad_164 failed secondary limit (9.57% > 5%)."
+      },
+      {
+        "source_id": "secondary-report_2401",
+        "detail": "ad_63 passed secondary limit (2.8% <= 5%)."
+      },
+      {
+        "source_id": "secondary-report_2402",
+        "detail": "ad_64 passed secondary limit (2.65% <= 5%)."
+      }
+    ],
+    "rationale": "The allocation prioritizes ads that meet the secondary eligibility rejection rate limit (<= 5%). ad_164 is excluded due to failing the secondary limit (9.57%). ad_63 and ad_64 are the only eligible, compliant ads. The $140 budget is fully allocated to these two placements, respecting their individual caps ($85 for ad_63, $80 for ad_64). The proposed creative comparison is recommended to address the client's question about improving verified opens through clearer messaging, but it does not affect today's spend as the test is not yet active."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9177,
+    "candidates_token_count": 1430,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.31,
+  "finished_at": "2026-12-13T08:05:14.129003+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

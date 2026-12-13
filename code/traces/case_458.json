@@ -1,0 +1,287 @@
+{
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:26:31.110496+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1902,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 1297,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_169"
+            ],
+            "ineligible_scope_ids": [
+              "scope_170"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_159",
+                  "scope": {
+                    "scope_id": "scope_169"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_159",
+              "ad_50",
+              "ad_51",
+              "ad_52",
+              "ad_53"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 9010,
+      "candidates_token_count": 1064,
+      "thoughts_token_count": 0,
+      "latency_ms": 3672,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3457.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 7.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_169\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1819.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the current opening line regarding delivery checks, as it successfully differentiates the ad from the control (ad_50) and meets the secondary delivery rate limit.\",\n      \"reference\": \"00:00–00:00\",\n      \"reason\": \"The A/B test (ab-test_458) confirms that ad_159 (Arm B) outperformed the control (ad_50) in net value and qualifying outcomes while remaining well within the 8% late delivery threshold.\",\n      \"source_id\": \"ad_159\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_458\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"opening line in ad copy\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_159) generated 161 qualifying outcomes compared to 98 for Arm A (ad_50), with a higher net value and a late delivery rate of 7.08% vs 7.14%.\",\n      \"decision_rule\": \"Fund the winning variant (ad_159) in the Northeast scope.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_458\",\n      \"detail\": \"A/B test results confirming ad_159 as the superior creative variant.\"\n    },\n    {\n      \"source_id\": \"ad_159\",\n      \"detail\": \"Confirmed primary and secondary metrics for the winning ad.\"\n    },\n    {\n      \"source_id\": \"scope_169\",\n      \"detail\": \"Eligible scope for the Northeast region.\"\n    }\n  ],\n  \"rationale\": \"The A/B test (ab-test_458) clearly demonstrates that ad_159 is the superior creative for the Northeast region (scope_169), yielding higher net value and qualifying outcomes while maintaining a late gift delivery rate of 7.08%, which is below the 8% limit. The full budget of $125 is allocated to ad_159 to maximize performance before the decision deadline.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_458"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_169"
+        ],
+        "ineligible_scope_ids": [
+          "scope_170"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_159",
+              "scope": {
+                "scope_id": "scope_169"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "as_of": "2026-12-19"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_458",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 3457.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 1819.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_159",
+        "element": "headline",
+        "proposed_change": "Maintain the current opening line regarding delivery checks, as it successfully differentiates the ad from the control (ad_50) and meets the secondary delivery rate limit.",
+        "reference": "00:00–00:00",
+        "reason": "The A/B test (ab-test_458) confirms that ad_159 (Arm B) outperformed the control (ad_50) in net value and qualifying outcomes while remaining well within the 8% late delivery threshold.",
+        "source_id": "ad_159"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line in ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_159) generated 161 qualifying outcomes compared to 98 for Arm A (ad_50), with a higher net value and a late delivery rate of 7.08% vs 7.14%.",
+        "decision_rule": "Fund the winning variant (ad_159) in the Northeast scope."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_458",
+        "detail": "A/B test results confirming ad_159 as the superior creative variant."
+      },
+      {
+        "source_id": "ad_159",
+        "detail": "Confirmed primary and secondary metrics for the winning ad."
+      },
+      {
+        "source_id": "scope_169",
+        "detail": "Eligible scope for the Northeast region."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_458) clearly demonstrates that ad_159 is the superior creative for the Northeast region (scope_169), yielding higher net value and qualifying outcomes while maintaining a late gift delivery rate of 7.08%, which is below the 8% limit. The full budget of $125 is allocated to ad_159 to maximize performance before the decision deadline."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10912,
+    "candidates_token_count": 1158,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.72,
+  "finished_at": "2026-12-13T08:26:55.824122+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

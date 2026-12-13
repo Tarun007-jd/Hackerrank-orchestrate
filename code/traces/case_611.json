@@ -1,0 +1,338 @@
+{
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:04:30.328955+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1933,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 1343,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1058",
+              "scope_1059"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1060"
+            ],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 4,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_135",
+                  "scope": {
+                    "scope_id": "scope_1058"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_135",
+              "ad_136",
+              "ad_137",
+              "ad_138",
+              "ad_185",
+              "ad_186",
+              "ad_206",
+              "ad_207"
+            ],
+            "indexed": 8,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 10603,
+      "candidates_token_count": 1435,
+      "thoughts_token_count": 0,
+      "latency_ms": 4156,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1058\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1058\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.34,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1058\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 9.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1059\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.75,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 9.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1059\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 9.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Maintain the engaging hook and clear call-to-action regarding reviewing agent work faster.\",\n      \"reference\": \"00:00–00:02\",\n      \"reason\": \"Delivers strong user retention and aligns with efficient delivery on mobile devices.\",\n      \"source_id\": \"ad_135\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"scope_1058 (Mobile, Northeast)\",\n        \"scope_1059 (Desktop, Northeast)\"\n      ],\n      \"varied\": [\n        \"device type\",\n        \"ad variant efficiency per scope\"\n      ],\n      \"held_fixed\": [\n        \"campaign_29 objective\",\n        \"target region\"\n      ],\n      \"finding\": \"Mobile scope_1058 delivers ad_135 at $3.71 per qualifying outcome meeting the secondary failure rate limit, whereas scope_1059 prefers ad_136 at $3.10.\",\n      \"decision_rule\": \"Allocate next budget based on max_spend_usd and allocation caps per scope while prioritizing the most efficient confirmed delivery.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1926\",\n      \"detail\": \"Confirms ad_135 delivery on scope_1058.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4049\",\n      \"detail\": \"Provides qualifying outcomes and primary cost metrics for ad_135 on scope_1058.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1995\",\n      \"detail\": \"Confirms first_exercise_test_failure_rate for ad_135 on scope_1058 meets the <= 12% limit.\"\n    },\n    {\n      \"source_id\": \"scope_1058\",\n      \"detail\": \"Specifies max_spend_usd cap of $125.0 for mobile developers in the Northeast.\"\n    }\n  ],\n  \"rationale\": \"The budget of $125.0 is allocated entirely to ad_135 on scope_1058, matching the eligible scope maximum spend cap and leveraging confirmed efficient delivery with a cost per outcome of $3.71 and a secondary failure rate of 10.34% (meeting the <=12.0% limit). All other scopes have zero allocation caps or are ineligible. Unallocated budget is 0.0 as the full cap is utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_611"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1058",
+          "scope_1059"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1060"
+        ],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 4,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_135",
+              "scope": {
+                "scope_id": "scope_1058"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "as_of": "2026-10-09"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "indexed": 8,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_611",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "opening phone shot",
+        "proposed_change": "Maintain the engaging hook and clear call-to-action regarding reviewing agent work faster.",
+        "reference": "00:00–00:02",
+        "reason": "Delivers strong user retention and aligns with efficient delivery on mobile devices.",
+        "source_id": "ad_135"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "scope_1058 (Mobile, Northeast)",
+          "scope_1059 (Desktop, Northeast)"
+        ],
+        "varied": [
+          "device type",
+          "ad variant efficiency per scope"
+        ],
+        "held_fixed": [
+          "campaign_29 objective",
+          "target region"
+        ],
+        "finding": "Mobile scope_1058 delivers ad_135 at $3.71 per qualifying outcome meeting the secondary failure rate limit, whereas scope_1059 prefers ad_136 at $3.10.",
+        "decision_rule": "Allocate next budget based on max_spend_usd and allocation caps per scope while prioritizing the most efficient confirmed delivery."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1926",
+        "detail": "Confirms ad_135 delivery on scope_1058."
+      },
+      {
+        "source_id": "outcome-report_4049",
+        "detail": "Provides qualifying outcomes and primary cost metrics for ad_135 on scope_1058."
+      },
+      {
+        "source_id": "secondary-report_1995",
+        "detail": "Confirms first_exercise_test_failure_rate for ad_135 on scope_1058 meets the <= 12% limit."
+      },
+      {
+        "source_id": "scope_1058",
+        "detail": "Specifies max_spend_usd cap of $125.0 for mobile developers in the Northeast."
+      }
+    ],
+    "rationale": "The budget of $125.0 is allocated entirely to ad_135 on scope_1058, matching the eligible scope maximum spend cap and leveraging confirmed efficient delivery with a cost per outcome of $3.71 and a secondary failure rate of 10.34% (meeting the <=12.0% limit). All other scopes have zero allocation caps or are ineligible. Unallocated budget is 0.0 as the full cap is utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12536,
+    "candidates_token_count": 1557,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.19,
+  "finished_at": "2026-12-13T09:04:56.510695+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

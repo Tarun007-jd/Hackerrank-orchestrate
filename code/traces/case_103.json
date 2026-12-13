@@ -1,0 +1,298 @@
+{
+  "case_id": "case_103",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:53:33.520375+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1924,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1609,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1115"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1116"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_54",
+                  "scope": {
+                    "scope_id": "scope_1115"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5357,
+      "candidates_token_count": 1190,
+      "thoughts_token_count": 0,
+      "latency_ms": 3766,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_1115\"\n      },\n      \"allocation_usd\": 108.0\n    },\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_1115\"\n      },\n      \"allocation_usd\": 22.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_1115\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 13.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 17.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_1115\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 13.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 16.98,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep as 'Request a demo' to match the reserved destination requirement.\",\n      \"reference\": \"Request a demo\",\n      \"reason\": \"The ad limit for scope_1115 explicitly requires the CTA to be 'Request a demo' for the Northeast Ramp follow-up.\",\n      \"source_id\": \"ad-limit_644\"\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"on-screen text\",\n      \"proposed_change\": \"Retain the explicit mention of 'Trace changes by provider and model'.\",\n      \"reference\": \"Trace changes by provider and model\",\n      \"reason\": \"The ad limit requires the artwork to explicitly use provider and model as dimensions for tracing AI spend.\",\n      \"source_id\": \"ad-limit_644\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Creative visual\",\n        \"Headline\"\n      ],\n      \"finding\": \"Both ads perform identically on primary cost_per_outcome (13.15 USD), but ad_55 shows a lower no-show rate (16.98% vs 17.74%).\",\n      \"decision_rule\": \"Prioritize ad_55 due to superior secondary metric performance while meeting all creative constraints.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_644\",\n      \"detail\": \"Specifies requirements for ad_55: provider/model tracing in artwork and 'Request a demo' CTA.\"\n    },\n    {\n      \"source_id\": \"ad-limit_647\",\n      \"detail\": \"Specifies requirements for ad_54: provider/model tracing in artwork and 'Request a demo' CTA.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2072\",\n      \"detail\": \"Confirms ad_55 secondary metric (16.98%) meets the 20% limit.\"\n    }\n  ],\n  \"rationale\": \"The budget of $130 is allocated to scope_1115 (Northeast). ad_55 is prioritized as it has a lower no-show rate (16.98%) compared to ad_54 (17.74%). ad_55 is funded up to its cap of $108, and the remaining $22 is allocated to ad_54 to utilize the full budget. Both ads meet the creative requirements for provider/model tracing and the 'Request a demo' CTA.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_103"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1115"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1116"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_54",
+              "scope": {
+                "scope_id": "scope_1115"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "as_of": "2026-01-15"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_103",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "allocation_usd": 108.0
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "allocation_usd": 22.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_55",
+        "element": "CTA label",
+        "proposed_change": "Keep as 'Request a demo' to match the reserved destination requirement.",
+        "reference": "Request a demo",
+        "reason": "The ad limit for scope_1115 explicitly requires the CTA to be 'Request a demo' for the Northeast Ramp follow-up.",
+        "source_id": "ad-limit_644"
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "element": "on-screen text",
+        "proposed_change": "Retain the explicit mention of 'Trace changes by provider and model'.",
+        "reference": "Trace changes by provider and model",
+        "reason": "The ad limit requires the artwork to explicitly use provider and model as dimensions for tracing AI spend.",
+        "source_id": "ad-limit_644"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_54",
+          "ad_55"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "Creative visual",
+          "Headline"
+        ],
+        "finding": "Both ads perform identically on primary cost_per_outcome (13.15 USD), but ad_55 shows a lower no-show rate (16.98% vs 17.74%).",
+        "decision_rule": "Prioritize ad_55 due to superior secondary metric performance while meeting all creative constraints."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_644",
+        "detail": "Specifies requirements for ad_55: provider/model tracing in artwork and 'Request a demo' CTA."
+      },
+      {
+        "source_id": "ad-limit_647",
+        "detail": "Specifies requirements for ad_54: provider/model tracing in artwork and 'Request a demo' CTA."
+      },
+      {
+        "source_id": "secondary-report_2072",
+        "detail": "Confirms ad_55 secondary metric (16.98%) meets the 20% limit."
+      }
+    ],
+    "rationale": "The budget of $130 is allocated to scope_1115 (Northeast). ad_55 is prioritized as it has a lower no-show rate (16.98%) compared to ad_54 (17.74%). ad_55 is funded up to its cap of $108, and the remaining $22 is allocated to ad_54 to utilize the full budget. Both ads meet the creative requirements for provider/model tracing and the 'Request a demo' CTA."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7281,
+    "candidates_token_count": 1292,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.49,
+  "finished_at": "2026-12-13T07:53:59.007481+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

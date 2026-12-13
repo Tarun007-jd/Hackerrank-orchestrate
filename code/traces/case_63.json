@@ -1,0 +1,299 @@
+{
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:32:29.896988+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2007,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 4328,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_345"
+            ],
+            "ineligible_scope_ids": [
+              "scope_346"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_29",
+                  "scope": {
+                    "scope_id": "scope_345"
+                  },
+                  "allocation_usd": 62.0
+                }
+              ],
+              "unallocated_budget_usd": 83.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_151",
+              "ad_152",
+              "ad_196",
+              "ad_197",
+              "ad_28",
+              "ad_29",
+              "ad_30",
+              "ad_31"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 9013,
+      "candidates_token_count": 1220,
+      "thoughts_token_count": 0,
+      "latency_ms": 3328,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 83.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 48.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 64.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.46,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain clear instruction on checking compatible unlocked phones before switching four lines.\",\n      \"reference\": \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\",\n      \"reason\": \"Successfully drives qualifying four-line household conversions well within transfer-failure limits.\",\n      \"source_id\": \"ad_29\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"creative formatting and spend quote\"\n      ],\n      \"held_fixed\": [\n        \"market\",\n        \"audience\"\n      ],\n      \"finding\": \"Ad 29 yields a higher projected household completion count per allocated block quote ($62) compared to Ad 28 ($131 block quote).\",\n      \"decision_rule\": \"Select the single activation block that maximizes confirmed four-line household switches within budget and secondary failure rate ceilings.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_709\",\n      \"detail\": \"Signed indivisible booking quote of $62 for ad_29 in scope_345.\"\n    },\n    {\n      \"source_id\": \"ad-limit_707\",\n      \"detail\": \"Signed indivisible booking quote of $131 for ad_28 in scope_345.\"\n    },\n    {\n      \"source_id\": \"secondary-report_907\",\n      \"detail\": \"Confirmed settled secondary transfer failure rate of 7.46% for ad_29, meeting the 10% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_906\",\n      \"detail\": \"Confirmed settled secondary transfer failure rate of 7.69% for ad_28, meeting the 10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1681\",\n      \"detail\": \"Confirmed qualifying outcomes of 64 for ad_29.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1682\",\n      \"detail\": \"Confirmed qualifying outcomes of 48 for ad_28.\"\n    }\n  ],\n  \"rationale\": \"The client requested booking exactly one activation block in Dallas–Fort Worth (scope_345) under a $145.0 total budget while meeting the secondary transfer-failure ceiling of <= 10.0%. Evaluating the signed block quotes: ad_29 requires exactly $62.00 (within its $62 limit and the total $145 budget), whereas ad_28 requires $131.00. Both ads meet the secondary limit (ad_29 at 7.46% and ad_28 at 7.69%). Ad 29 delivers 64 qualifying outcomes for its historical spend, making it the more efficient and productive block. Allocating $62.00 to ad_29 leaves $83.00 unallocated, satisfying all budget, cap, and eligibility rules exactly.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_63"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_345"
+        ],
+        "ineligible_scope_ids": [
+          "scope_346"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_29",
+              "scope": {
+                "scope_id": "scope_345"
+              },
+              "allocation_usd": 62.0
+            }
+          ],
+          "unallocated_budget_usd": 83.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "as_of": "2026-03-13"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_63",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 83.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 48.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_29",
+        "element": "headline",
+        "proposed_change": "Maintain clear instruction on checking compatible unlocked phones before switching four lines.",
+        "reference": "Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.",
+        "reason": "Successfully drives qualifying four-line household conversions well within transfer-failure limits.",
+        "source_id": "ad_29"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_29"
+        ],
+        "varied": [
+          "creative formatting and spend quote"
+        ],
+        "held_fixed": [
+          "market",
+          "audience"
+        ],
+        "finding": "Ad 29 yields a higher projected household completion count per allocated block quote ($62) compared to Ad 28 ($131 block quote).",
+        "decision_rule": "Select the single activation block that maximizes confirmed four-line household switches within budget and secondary failure rate ceilings."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_709",
+        "detail": "Signed indivisible booking quote of $62 for ad_29 in scope_345."
+      },
+      {
+        "source_id": "ad-limit_707",
+        "detail": "Signed indivisible booking quote of $131 for ad_28 in scope_345."
+      },
+      {
+        "source_id": "secondary-report_907",
+        "detail": "Confirmed settled secondary transfer failure rate of 7.46% for ad_29, meeting the 10% limit."
+      },
+      {
+        "source_id": "secondary-report_906",
+        "detail": "Confirmed settled secondary transfer failure rate of 7.69% for ad_28, meeting the 10% limit."
+      },
+      {
+        "source_id": "outcome-report_1681",
+        "detail": "Confirmed qualifying outcomes of 64 for ad_29."
+      },
+      {
+        "source_id": "outcome-report_1682",
+        "detail": "Confirmed qualifying outcomes of 48 for ad_28."
+      }
+    ],
+    "rationale": "The client requested booking exactly one activation block in Dallas–Fort Worth (scope_345) under a $145.0 total budget while meeting the secondary transfer-failure ceiling of <= 10.0%. Evaluating the signed block quotes: ad_29 requires exactly $62.00 (within its $62 limit and the total $145 budget), whereas ad_28 requires $131.00. Both ads meet the secondary limit (ad_29 at 7.46% and ad_28 at 7.69%). Ad 29 delivers 64 qualifying outcomes for its historical spend, making it the more efficient and productive block. Allocating $62.00 to ad_29 leaves $83.00 unallocated, satisfying all budget, cap, and eligibility rules exactly."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 62.0,
+    "unallocated_budget_usd": 83.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11020,
+    "candidates_token_count": 1338,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.69,
+  "finished_at": "2026-12-13T06:32:55.582748+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

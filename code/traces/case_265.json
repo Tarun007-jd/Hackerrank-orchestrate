@@ -1,0 +1,326 @@
+{
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:12:03.507986+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1929,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 1625,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_808",
+              "scope_809"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_33",
+                  "scope": {
+                    "scope_id": "scope_808"
+                  },
+                  "allocation_usd": 75.0
+                },
+                {
+                  "ad_variant_id": "ad_34",
+                  "scope": {
+                    "scope_id": "scope_809"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 40.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_153",
+              "ad_32",
+              "ad_33",
+              "ad_34",
+              "ad_35",
+              "ad_36"
+            ],
+            "indexed": 6,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8519,
+      "candidates_token_count": 1272,
+      "thoughts_token_count": 0,
+      "latency_ms": 4110,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_808\"\n      },\n      \"allocation_usd\": 75.0\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_809\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 40.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_808\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_808\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 8.51,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_809\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.95,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"visual scene\",\n      \"proposed_change\": \"Maintain current static imagery showing multiple colorways on a table, as it is currently the top performer for cost per outcome.\",\n      \"reference\": \"Three phones with colorful cases lie on a red circular table.\",\n      \"reason\": \"This creative is delivering the lowest cost per outcome ($3.08) while remaining well within the secondary return rate limit.\",\n      \"source_id\": \"ad_33\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"varied\": [\n        \"creative_visual\"\n      ],\n      \"held_fixed\": [\n        \"scope_808\"\n      ],\n      \"finding\": \"In scope_808, ad_33 (static) outperformed ad_34 (lifestyle image) with a lower cost per outcome ($3.08 vs $4.40).\",\n      \"decision_rule\": \"Prioritize the static creative variant that demonstrates higher efficiency in conversion while maintaining return rates below the 10% threshold.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_239\",\n      \"detail\": \"Confirms max spend capacity of $75 for ad_33 in scope_808.\"\n    },\n    {\n      \"source_id\": \"ad-limit_238\",\n      \"detail\": \"Confirms max spend capacity of $75 for ad_34 in scope_808.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3278\",\n      \"detail\": \"Supports primary performance for ad_33 in scope_808.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1627\",\n      \"detail\": \"Confirms secondary return rate for ad_33 in scope_808 is 7.55%.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $75 capacity to ad_33 in scope_808 due to its superior cost-per-outcome performance. Additionally, $35 is allocated to ad_34 in scope_809, which is the only eligible creative for that market. The remaining $40 is unallocated because no other eligible ad/scope combinations have remaining capacity or confirmed performance metrics that justify further spend within the current budget constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_265"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_808",
+          "scope_809"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_33",
+              "scope": {
+                "scope_id": "scope_808"
+              },
+              "allocation_usd": 75.0
+            },
+            {
+              "ad_variant_id": "ad_34",
+              "scope": {
+                "scope_id": "scope_809"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 40.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-14",
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "indexed": 6,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_265",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_809"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 40.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_809"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "visual scene",
+        "proposed_change": "Maintain current static imagery showing multiple colorways on a table, as it is currently the top performer for cost per outcome.",
+        "reference": "Three phones with colorful cases lie on a red circular table.",
+        "reason": "This creative is delivering the lowest cost per outcome ($3.08) while remaining well within the secondary return rate limit.",
+        "source_id": "ad_33"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_33",
+          "ad_34"
+        ],
+        "varied": [
+          "creative_visual"
+        ],
+        "held_fixed": [
+          "scope_808"
+        ],
+        "finding": "In scope_808, ad_33 (static) outperformed ad_34 (lifestyle image) with a lower cost per outcome ($3.08 vs $4.40).",
+        "decision_rule": "Prioritize the static creative variant that demonstrates higher efficiency in conversion while maintaining return rates below the 10% threshold."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_239",
+        "detail": "Confirms max spend capacity of $75 for ad_33 in scope_808."
+      },
+      {
+        "source_id": "ad-limit_238",
+        "detail": "Confirms max spend capacity of $75 for ad_34 in scope_808."
+      },
+      {
+        "source_id": "outcome-report_3278",
+        "detail": "Supports primary performance for ad_33 in scope_808."
+      },
+      {
+        "source_id": "secondary-report_1627",
+        "detail": "Confirms secondary return rate for ad_33 in scope_808 is 7.55%."
+      }
+    ],
+    "rationale": "The plan allocates the full $75 capacity to ad_33 in scope_808 due to its superior cost-per-outcome performance. Additionally, $35 is allocated to ad_34 in scope_809, which is the only eligible creative for that market. The remaining $40 is unallocated because no other eligible ad/scope combinations have remaining capacity or confirmed performance metrics that justify further spend within the current budget constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 110.0,
+    "unallocated_budget_usd": 40.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10448,
+    "candidates_token_count": 1373,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.42,
+  "finished_at": "2026-12-13T08:12:28.916768+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

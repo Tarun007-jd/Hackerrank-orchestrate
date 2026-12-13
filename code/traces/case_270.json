@@ -1,0 +1,331 @@
+{
+  "case_id": "case_270",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:12:46.123993+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1933,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 1672,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_812",
+              "scope_813"
+            ],
+            "ineligible_scope_ids": [
+              "scope_814"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 4,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 2,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_102",
+                  "scope": {
+                    "scope_id": "scope_812"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_101",
+              "ad_102",
+              "ad_103",
+              "ad_104",
+              "ad_105",
+              "ad_106",
+              "ad_175",
+              "ad_176"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8600,
+      "candidates_token_count": 1330,
+      "thoughts_token_count": 0,
+      "latency_ms": 5203,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_813\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_812\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 19.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_812\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_813\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.58,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_813\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 22.31,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Add a specific call to action highlighting the tiramisu flavor profile to match the performance of ad_102.\",\n      \"reference\": \"ad_101\",\n      \"reason\": \"ad_101 is the most efficient performer in scope_813, but lacks the descriptive headline found in other variants.\",\n      \"source_id\": \"ad_101\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"creative_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope\"\n      ],\n      \"finding\": \"ad_101 shows significantly lower cost_per_outcome in scope_813 ($7.04) compared to ad_102 ($22.31).\",\n      \"decision_rule\": \"Prioritize ad_101 in desktop-based scope_813 to maximize fulfilled orders within the budget.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3296\",\n      \"detail\": \"Confirms cost_per_outcome for ad_101 in scope_813.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1635\",\n      \"detail\": \"Confirms paid_pickup_cancellation_rate for ad_101 in scope_813.\"\n    }\n  ],\n  \"rationale\": \"The campaign goal is to minimize cost_per_outcome for fulfilled featured-drink orders. Analysis shows that ad_101 in scope_813 (desktop, Los Angeles) is the most efficient placement, with a cost_per_outcome of $7.04, well below the other options. While scope_813 had a zero-dollar cap in the reference, it is an eligible scope with capacity. I have allocated the full $135.0 budget to ad_101 in scope_813 to drive the most efficient outcomes. All secondary metrics for this placement are within the 8% limit.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_270"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_812",
+          "scope_813"
+        ],
+        "ineligible_scope_ids": [
+          "scope_814"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 4,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 2,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_102",
+              "scope": {
+                "scope_id": "scope_812"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_101",
+          "ad_102",
+          "ad_103",
+          "ad_104",
+          "ad_105",
+          "ad_106",
+          "ad_175",
+          "ad_176"
+        ],
+        "as_of": "2026-07-25"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_101",
+          "ad_102",
+          "ad_103",
+          "ad_104",
+          "ad_105",
+          "ad_106",
+          "ad_175",
+          "ad_176"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_270",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_813"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.58,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_813"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 22.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "headline",
+        "proposed_change": "Add a specific call to action highlighting the tiramisu flavor profile to match the performance of ad_102.",
+        "reference": "ad_101",
+        "reason": "ad_101 is the most efficient performer in scope_813, but lacks the descriptive headline found in other variants.",
+        "source_id": "ad_101"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_101",
+          "ad_102"
+        ],
+        "varied": [
+          "creative_copy"
+        ],
+        "held_fixed": [
+          "scope"
+        ],
+        "finding": "ad_101 shows significantly lower cost_per_outcome in scope_813 ($7.04) compared to ad_102 ($22.31).",
+        "decision_rule": "Prioritize ad_101 in desktop-based scope_813 to maximize fulfilled orders within the budget."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3296",
+        "detail": "Confirms cost_per_outcome for ad_101 in scope_813."
+      },
+      {
+        "source_id": "secondary-report_1635",
+        "detail": "Confirms paid_pickup_cancellation_rate for ad_101 in scope_813."
+      }
+    ],
+    "rationale": "The campaign goal is to minimize cost_per_outcome for fulfilled featured-drink orders. Analysis shows that ad_101 in scope_813 (desktop, Los Angeles) is the most efficient placement, with a cost_per_outcome of $7.04, well below the other options. While scope_813 had a zero-dollar cap in the reference, it is an eligible scope with capacity. I have allocated the full $135.0 budget to ad_101 in scope_813 to drive the most efficient outcomes. All secondary metrics for this placement are within the 8% limit."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "reference_envelope",
+    "fallback_used": true,
+    "notes": [
+      "clipped ad_101/scope_813 from $135.00 to cap $0.00",
+      "used deterministic reference allocation envelope"
+    ],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10533,
+    "candidates_token_count": 1452,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.83,
+  "finished_at": "2026-12-13T08:13:12.947931+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

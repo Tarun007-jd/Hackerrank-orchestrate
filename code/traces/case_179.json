@@ -1,0 +1,285 @@
+{
+  "case_id": "case_179",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:02:04.985201+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1920,
+      "candidates_token_count": 108,
+      "thoughts_token_count": 0,
+      "latency_ms": 1110,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_409"
+            ],
+            "ineligible_scope_ids": [
+              "scope_410"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_09",
+                  "scope": {
+                    "scope_id": "scope_409"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_06",
+              "ad_07",
+              "ad_08",
+              "ad_09",
+              "ad_10",
+              "ad_11",
+              "ad_145"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7923,
+      "candidates_token_count": 955,
+      "thoughts_token_count": 0,
+      "latency_ms": 14406,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_409\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_409\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 198.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_409\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 153.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the headline as it is currently driving the highest volume of confirmed outcomes.\",\n      \"reference\": \"The most accurate heart rate sensing in a wearable.\",\n      \"reason\": \"Ad 09 is the top performer for net fulfilled units within the eligible scope.\",\n      \"source_id\": \"ad_09\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_409\"\n      ],\n      \"finding\": \"Ad 09 outperformed Ad 11 in primary outcomes (198 vs 153) while remaining within the secondary limit.\",\n      \"decision_rule\": \"Allocate budget to the creative with the highest confirmed primary outcome count that meets the secondary fulfillment rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1913\",\n      \"detail\": \"Confirmed 198 outcomes for ad_09 in scope_409.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1006\",\n      \"detail\": \"Confirmed late_gift_fulfillment_rate of 6% for ad_09 in scope_409, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1915\",\n      \"detail\": \"Confirmed 153 outcomes for ad_11 in scope_409.\"\n    }\n  ],\n  \"rationale\": \"Ad 09 is the most effective creative for maximizing net fulfilled featured Apple units within the eligible scope (scope_409) while strictly adhering to the 6% late gift fulfillment rate limit. Ad 11 also meets the limit but has a lower primary outcome count. Therefore, the entire $125 budget is allocated to ad_09 to maximize the primary objective.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_179"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_409"
+        ],
+        "ineligible_scope_ids": [
+          "scope_410"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_09",
+              "scope": {
+                "scope_id": "scope_409"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-20",
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_179",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 198.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 153.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "headline",
+        "proposed_change": "Keep the headline as it is currently driving the highest volume of confirmed outcomes.",
+        "reference": "The most accurate heart rate sensing in a wearable.",
+        "reason": "Ad 09 is the top performer for net fulfilled units within the eligible scope.",
+        "source_id": "ad_09"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_09",
+          "ad_11"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_409"
+        ],
+        "finding": "Ad 09 outperformed Ad 11 in primary outcomes (198 vs 153) while remaining within the secondary limit.",
+        "decision_rule": "Allocate budget to the creative with the highest confirmed primary outcome count that meets the secondary fulfillment rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1913",
+        "detail": "Confirmed 198 outcomes for ad_09 in scope_409."
+      },
+      {
+        "source_id": "secondary-report_1006",
+        "detail": "Confirmed late_gift_fulfillment_rate of 6% for ad_09 in scope_409, meeting the limit."
+      },
+      {
+        "source_id": "outcome-report_1915",
+        "detail": "Confirmed 153 outcomes for ad_11 in scope_409."
+      }
+    ],
+    "rationale": "Ad 09 is the most effective creative for maximizing net fulfilled featured Apple units within the eligible scope (scope_409) while strictly adhering to the 6% late gift fulfillment rate limit. Ad 11 also meets the limit but has a lower primary outcome count. Therefore, the entire $125 budget is allocated to ad_09 to maximize the primary objective."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9843,
+    "candidates_token_count": 1063,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 31.34,
+  "finished_at": "2026-12-13T08:02:36.325116+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

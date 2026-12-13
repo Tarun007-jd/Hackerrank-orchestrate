@@ -1,0 +1,300 @@
+{
+  "case_id": "case_593",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "gemini-3.6-flash",
+  "started_at": "2026-12-13T09:01:20.461679+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1921,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 1094,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1041"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1042",
+              "scope_1043"
+            ],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_139",
+                  "scope": {
+                    "scope_id": "scope_1041"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_139",
+              "ad_140",
+              "ad_141",
+              "ad_142",
+              "ad_187",
+              "ad_202",
+              "ad_203"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 7859,
+      "candidates_token_count": 1355,
+      "thoughts_token_count": 0,
+      "latency_ms": 39094,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1041\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1041\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.76,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.22,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1041\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.91,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 9.7,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad copy text\",\n      \"proposed_change\": \"Keep clear action-oriented copy focused on running assigned release-notes workflow steps and checking output in practice organization.\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"Clear workflow verification instructions drive high engagement and lower cost per verified outcome.\",\n      \"source_id\": \"ad_139\"\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Incorporate explicit verification messaging into the main headline rather than broader multi-repo patch messaging.\",\n      \"reference\": \"A single change, scaled across the stack.\",\n      \"reason\": \"Direct focus on practice workflow verification improves conversion efficiency toward the specific verified outcome metric.\",\n      \"source_id\": \"ad_140\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": null,\n      \"varied\": null,\n      \"held_fixed\": null,\n      \"finding\": null,\n      \"decision_rule\": \"If future testing on scope_1041 shows ad_140 primary cost per outcome dropping below ad_139 while staying under the 12% secondary failure rate limit, reallocate spend to ad_140.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1893\",\n      \"detail\": \"Delivery report for ad_139 in scope_1041 showing spend of $248.28 across 24,255 impressions and 1,783 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3982\",\n      \"detail\": \"Outcome report confirming 66 qualifying outcomes for ad_139 in scope_1041, resulting in cost per outcome of $3.76.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1962\",\n      \"detail\": \"Secondary report showing 42 verification failures out of 411 (10.22% failure rate), satisfying the <=12.0% limit for ad_139 in scope_1041.\"\n    },\n    {\n      \"source_id\": \"delivery_1894\",\n      \"detail\": \"Delivery report for ad_140 in scope_1041 showing spend of $248.28 across 25,703 impressions and 1,255 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3984\",\n      \"detail\": \"Outcome report confirming 42 qualifying outcomes for ad_140 in scope_1041, resulting in cost per outcome of $5.91.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1963\",\n      \"detail\": \"Secondary report showing 39 verification failures out of 402 (9.70% failure rate) for ad_140 in scope_1041.\"\n    }\n  ],\n  \"rationale\": \"The full $130.0 budget is allocated to ad_139 under eligible scope_1041 (iOS, US Northeast maintainers in app_acquisition). Ad_139 achieves the best primary cost per outcome ($3.76 vs ad_140's $5.91) while comfortably satisfying the client's secondary limit with a 10.22% workflow verification failure rate (limit <= 12.0%). Scope_1041 has a cap of $130.0, matching the total budget perfectly.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_593"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1041"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1042",
+          "scope_1043"
+        ],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_139",
+              "scope": {
+                "scope_id": "scope_1041"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "as_of": "2026-11-14"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_593",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "ad copy text",
+        "proposed_change": "Keep clear action-oriented copy focused on running assigned release-notes workflow steps and checking output in practice organization.",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+        "reason": "Clear workflow verification instructions drive high engagement and lower cost per verified outcome.",
+        "source_id": "ad_139"
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "element": "headline",
+        "proposed_change": "Incorporate explicit verification messaging into the main headline rather than broader multi-repo patch messaging.",
+        "reference": "A single change, scaled across the stack.",
+        "reason": "Direct focus on practice workflow verification improves conversion efficiency toward the specific verified outcome metric.",
+        "source_id": "ad_140"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [],
+        "varied": [],
+        "held_fixed": [],
+        "finding": null,
+        "decision_rule": "If future testing on scope_1041 shows ad_140 primary cost per outcome dropping below ad_139 while staying under the 12% secondary failure rate limit, reallocate spend to ad_140."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1893",
+        "detail": "Delivery report for ad_139 in scope_1041 showing spend of $248.28 across 24,255 impressions and 1,783 clicks."
+      },
+      {
+        "source_id": "outcome-report_3982",
+        "detail": "Outcome report confirming 66 qualifying outcomes for ad_139 in scope_1041, resulting in cost per outcome of $3.76."
+      },
+      {
+        "source_id": "secondary-report_1962",
+        "detail": "Secondary report showing 42 verification failures out of 411 (10.22% failure rate), satisfying the <=12.0% limit for ad_139 in scope_1041."
+      },
+      {
+        "source_id": "delivery_1894",
+        "detail": "Delivery report for ad_140 in scope_1041 showing spend of $248.28 across 25,703 impressions and 1,255 clicks."
+      },
+      {
+        "source_id": "outcome-report_3984",
+        "detail": "Outcome report confirming 42 qualifying outcomes for ad_140 in scope_1041, resulting in cost per outcome of $5.91."
+      },
+      {
+        "source_id": "secondary-report_1963",
+        "detail": "Secondary report showing 39 verification failures out of 402 (9.70% failure rate) for ad_140 in scope_1041."
+      }
+    ],
+    "rationale": "The full $130.0 budget is allocated to ad_139 under eligible scope_1041 (iOS, US Northeast maintainers in app_acquisition). Ad_139 achieves the best primary cost per outcome ($3.76 vs ad_140's $5.91) while comfortably satisfying the client's secondary limit with a 10.22% workflow verification failure rate (limit <= 12.0%). Scope_1041 has a cap of $130.0, matching the total budget perfectly."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9780,
+    "candidates_token_count": 1469,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 81.45,
+  "finished_at": "2026-12-13T09:02:41.909148+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

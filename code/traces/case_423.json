@@ -1,0 +1,281 @@
+{
+  "case_id": "case_423",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:07:10.475291+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1900,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 953,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_908",
+              "scope_909"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_64",
+                  "scope": {
+                    "scope_id": "scope_909"
+                  },
+                  "allocation_usd": 70.0
+                }
+              ],
+              "unallocated_budget_usd": 70.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_164",
+              "ad_165",
+              "ad_63",
+              "ad_64",
+              "ad_65",
+              "ad_66"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 6531,
+      "candidates_token_count": 1389,
+      "thoughts_token_count": 0,
+      "latency_ms": 3469,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_909\"\n      },\n      \"allocation_usd\": 70.00\n    }\n  ],\n  \"unallocated_budget_usd\": 70.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_908\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.86,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.54,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_909\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 1.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the winning lineup headline and social proof style as it successfully drives conversions under the secondary limit.\",\n      \"reference\": \"THIS PLAYER WON $50,000 WITH ONE $3 LINEUP\",\n      \"reason\": \"Demonstrated strong performance with a confirmed cost per outcome of $5.40 and a low rejection rate of 1.92%.\",\n      \"source_id\": \"ad_64\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"varied\": [\n        \"creative_and_scope\"\n      ],\n      \"held_fixed\": [\n        \"campaign_budget\"\n      ],\n      \"finding\": \"ad_63 in scope_908 achieved a cost per outcome of $3.86 with a 2.54% rejection rate (capacity max_spend is $0), while ad_64 in scope_909 achieved a cost per outcome of $5.40 with a 1.92% rejection rate and available capacity of $70.00.\",\n      \"decision_rule\": \"Fund ad_64 up to its capacity cap of $70.00 since ad_63 has zero remaining capacity.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1705\",\n      \"detail\": \"Delivery record for ad_63 in scope_908 showing spend and outcome metrics.\"\n    },\n    {\n      \"source_id\": \"delivery_1706\",\n      \"detail\": \"Delivery record for ad_64 in scope_909 showing spend and outcome metrics.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3584\",\n      \"detail\": \"Primary outcome report for ad_63 confirming cost_per_outcome of $3.86.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3586\",\n      \"detail\": \"Primary outcome report for ad_64 confirming cost_per_outcome of $5.40.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1774\",\n      \"detail\": \"Secondary metric report for ad_63 showing install_eligibility_rejection_rate of 2.54%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1775\",\n      \"detail\": \"Secondary metric report for ad_64 showing install_eligibility_rejection_rate of 1.92%.\"\n    },\n    {\n      \"source_id\": \"ad-limit_335\",\n      \"detail\": \"Ad limit for ad_63 showing max_spend_usd of 0 due to local capacity constraints.\"\n    },\n    {\n      \"source_id\": \"ad-limit_337\",\n      \"detail\": \"Ad limit for ad_64 showing max_spend_usd of 70 for approved local backup capacity.\"\n    }\n  ],\n  \"rationale\": \"The total budget is $140.00. Ad ad_63 in scope_908 has an operational max spend limit of $0 (ad-limit_335), meaning no additional funds can be allocated there. Ad ad_64 in scope_909 has an approved local backup capacity cap of $70.00 (ad-limit_337) and meets the secondary limit with an install eligibility rejection rate of 1.92% (well below the 5.0% limit). Therefore, we allocate the maximum allowed $70.00 to ad_64. The remaining $70.00 of the total budget must stay unallocated because scope_908 has zero remaining capacity and scope_909 is capped at $70.00.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_423"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_908",
+          "scope_909"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_64",
+              "scope": {
+                "scope_id": "scope_909"
+              },
+              "allocation_usd": 70.0
+            }
+          ],
+          "unallocated_budget_usd": 70.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "as_of": "2026-09-16"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_423",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_909"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 70.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_908"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_909"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_64",
+        "element": "headline",
+        "proposed_change": "Keep the winning lineup headline and social proof style as it successfully drives conversions under the secondary limit.",
+        "reference": "THIS PLAYER WON $50,000 WITH ONE $3 LINEUP",
+        "reason": "Demonstrated strong performance with a confirmed cost per outcome of $5.40 and a low rejection rate of 1.92%.",
+        "source_id": "ad_64"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1705",
+        "detail": "Delivery record for ad_63 in scope_908 showing spend and outcome metrics."
+      },
+      {
+        "source_id": "delivery_1706",
+        "detail": "Delivery record for ad_64 in scope_909 showing spend and outcome metrics."
+      },
+      {
+        "source_id": "outcome-report_3584",
+        "detail": "Primary outcome report for ad_63 confirming cost_per_outcome of $3.86."
+      },
+      {
+        "source_id": "outcome-report_3586",
+        "detail": "Primary outcome report for ad_64 confirming cost_per_outcome of $5.40."
+      },
+      {
+        "source_id": "secondary-report_1774",
+        "detail": "Secondary metric report for ad_63 showing install_eligibility_rejection_rate of 2.54%."
+      },
+      {
+        "source_id": "secondary-report_1775",
+        "detail": "Secondary metric report for ad_64 showing install_eligibility_rejection_rate of 1.92%."
+      },
+      {
+        "source_id": "ad-limit_335",
+        "detail": "Ad limit for ad_63 showing max_spend_usd of 0 due to local capacity constraints."
+      },
+      {
+        "source_id": "ad-limit_337",
+        "detail": "Ad limit for ad_64 showing max_spend_usd of 70 for approved local backup capacity."
+      }
+    ],
+    "rationale": "The total budget is $140.00. Ad ad_63 in scope_908 has an operational max spend limit of $0 (ad-limit_335), meaning no additional funds can be allocated there. Ad ad_64 in scope_909 has an approved local backup capacity cap of $70.00 (ad-limit_337) and meets the secondary limit with an install eligibility rejection rate of 1.92% (well below the 5.0% limit). Therefore, we allocate the maximum allowed $70.00 to ad_64. The remaining $70.00 of the total budget must stay unallocated because scope_908 has zero remaining capacity and scope_909 is capped at $70.00."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 70.0,
+    "unallocated_budget_usd": 70.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8431,
+    "candidates_token_count": 1491,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.31,
+  "finished_at": "2026-12-13T08:07:35.778055+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,283 @@
+{
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:40:05.324722+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 1946,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 26,
+      "latency_ms": 3562,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_608"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_98",
+                  "scope": {
+                    "scope_id": "scope_608"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 65.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_100",
+              "ad_174",
+              "ad_97",
+              "ad_98",
+              "ad_99"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 4436,
+      "candidates_token_count": 1151,
+      "thoughts_token_count": 0,
+      "latency_ms": 2781,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_608\"\n      },\n      \"allocation_usd\": 65.00\n    }\n  ],\n  \"unallocated_budget_usd\": 65.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_608\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_608\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.95,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain headline highlighting app experience and exclusive access.\",\n      \"reference\": \"It's Better On The App\",\n      \"reason\": \"Ad_98 has successfully achieved 11 confirmed qualifying outcomes and meets the secondary uninstall rate limit.\",\n      \"source_id\": \"ad_98\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"varied\": [\n        \"ad copy and creative\"\n      ],\n      \"held_fixed\": [\n        \"scope_608\"\n      ],\n      \"finding\": \"Ad_98 has reached 11 confirmed outcomes and meets the cost per outcome and secondary limits. Ad_97 has 0 qualifying outcomes and pending primary status.\",\n      \"decision_rule\": \"Require at least 9 confirmed outcomes before funding an unproven option; keep budget allocated to the proven performer ad_98 up to its cap and leave the remainder unallocated.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_119\",\n      \"detail\": \"Ad limit for ad_98 setting max spend to $65 on scope_608.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1310\",\n      \"detail\": \"Confirms seven_day_uninstall_rate of 7.95% for ad_98.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2600\",\n      \"detail\": \"Confirms 11 qualifying outcomes for ad_98.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1309\",\n      \"detail\": \"Confirms seven_day_uninstall_rate of 7.25% for ad_97.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2601\",\n      \"detail\": \"Reports 0 qualifying outcomes for ad_97 (pending status).\"\n    }\n  ],\n  \"rationale\": \"The total budget is $130.00. Based on client requirements to require at least 9 confirmed outcomes before funding an unproven option, ad_97 cannot be funded because it has 0 qualifying outcomes (pending primary status). Ad_98 has 11 confirmed outcomes, a confirmed cost per outcome of $10.79, and a seven_day_uninstall_rate of 7.95% (passing the <= 10.0% limit). Ad_98 is capped at $65.00 by ad-limit_119. Allocating $65.00 to ad_98 exhausts its approved ceiling; the remaining $65.00 of the total budget stays unallocated because no other eligible ad meets the 9-confirmed-outcomes threshold.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_545"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_608"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_98",
+              "scope": {
+                "scope_id": "scope_608"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 65.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "as_of": "2026-10-14"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_545",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_608"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_608"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_608"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_98",
+        "element": "headline",
+        "proposed_change": "Maintain headline highlighting app experience and exclusive access.",
+        "reference": "It's Better On The App",
+        "reason": "Ad_98 has successfully achieved 11 confirmed qualifying outcomes and meets the secondary uninstall rate limit.",
+        "source_id": "ad_98"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_97",
+          "ad_98"
+        ],
+        "varied": [
+          "ad copy and creative"
+        ],
+        "held_fixed": [
+          "scope_608"
+        ],
+        "finding": "Ad_98 has reached 11 confirmed outcomes and meets the cost per outcome and secondary limits. Ad_97 has 0 qualifying outcomes and pending primary status.",
+        "decision_rule": "Require at least 9 confirmed outcomes before funding an unproven option; keep budget allocated to the proven performer ad_98 up to its cap and leave the remainder unallocated."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_119",
+        "detail": "Ad limit for ad_98 setting max spend to $65 on scope_608."
+      },
+      {
+        "source_id": "secondary-report_1310",
+        "detail": "Confirms seven_day_uninstall_rate of 7.95% for ad_98."
+      },
+      {
+        "source_id": "outcome-report_2600",
+        "detail": "Confirms 11 qualifying outcomes for ad_98."
+      },
+      {
+        "source_id": "secondary-report_1309",
+        "detail": "Confirms seven_day_uninstall_rate of 7.25% for ad_97."
+      },
+      {
+        "source_id": "outcome-report_2601",
+        "detail": "Reports 0 qualifying outcomes for ad_97 (pending status)."
+      }
+    ],
+    "rationale": "The total budget is $130.00. Based on client requirements to require at least 9 confirmed outcomes before funding an unproven option, ad_97 cannot be funded because it has 0 qualifying outcomes (pending primary status). Ad_98 has 11 confirmed outcomes, a confirmed cost per outcome of $10.79, and a seven_day_uninstall_rate of 7.95% (passing the <= 10.0% limit). Ad_98 is capped at $65.00 by ad-limit_119. Allocating $65.00 to ad_98 exhausts its approved ceiling; the remaining $65.00 of the total budget stays unallocated because no other eligible ad meets the 9-confirmed-outcomes threshold."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 65.0,
+    "unallocated_budget_usd": 65.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6382,
+    "candidates_token_count": 1249,
+    "thoughts_token_count": 26
+  },
+  "elapsed_seconds": 19.95,
+  "finished_at": "2026-12-13T08:40:25.277969+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

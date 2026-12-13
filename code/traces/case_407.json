@@ -1,0 +1,291 @@
+{
+  "case_id": "case_407",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:05:18.221875+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1917,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 1079,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1279"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1280"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_50",
+                  "scope": {
+                    "scope_id": "scope_1279"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_159",
+              "ad_50",
+              "ad_51",
+              "ad_52",
+              "ad_53"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8631,
+      "candidates_token_count": 1125,
+      "thoughts_token_count": 0,
+      "latency_ms": 3282,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1279\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1279\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1315.51,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 5.77,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1279\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 1315.51,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Keep the delivery check reminder visible in ad copy while emphasizing the Country Home playset variant to satisfy placement rules.\",\n      \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\",\n      \"source_id\": \"ad_50\",\n      \"reason\": \"Maintains clear delivery expectations for holiday gift shoppers while aligning with Country Home placement approval requirements.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_50 (Cozy Cottage)\",\n        \"ad_51 (Country Home)\"\n      ],\n      \"varied\": [\n        \"playset variant and creative asset\"\n      ],\n      \"held_fixed\": [\n        \"target audience\",\n        \"budget\",\n        \"placement scope\"\n      ],\n      \"finding\": \"Both ads meet the secondary limit of late_gift_delivery_rate <= 8.0 and deliver strong net value, but ad_50 is eligible in scope_1279 under current campaign constraints.\",\n      \"decision_rule\": \"Fund the eligible ad variant that meets placement guidelines and achieves the required net value while maintaining the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2235\",\n      \"detail\": \"Confirms delivery and spend for ad_50 in scope_1279.\"\n    },\n    {\n      \"source_id\": \"delivery_2236\",\n      \"detail\": \"Confirms delivery and spend for ad_51 in scope_1279.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4697\",\n      \"detail\": \"Reports qualifying net value for ad_50.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2263\",\n      \"detail\": \"Confirms ad_50 meets the late gift delivery rate secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_1279\",\n      \"detail\": \"Defines the eligible audience scope and max spend cap of USD 125.0.\"\n    },\n    {\n      \"source_id\": \"ad_50\",\n      \"detail\": \"Provides ad copy and media path for the candidate ad.\"\n    }\n  ],\n  \"rationale\": \"The allocation fully utilizes the USD 125.0 budget on ad_50 within eligible scope_1279. Ad_50 confirms a strong net value of USD 1315.51 and satisfies the secondary limit for late_gift_delivery_rate (5.77% <= 8.0%). Ad_51 also meets criteria but ad_50 matches the scope cap exactly. All caps and deadline constraints are fully respected.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_407"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1279"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1280"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_50",
+              "scope": {
+                "scope_id": "scope_1279"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-18",
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_407",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1279"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1279"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 1315.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1279"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 1315.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_50",
+        "element": "ad copy",
+        "proposed_change": "Keep the delivery check reminder visible in ad copy while emphasizing the Country Home playset variant to satisfy placement rules.",
+        "reference": "Check when the Cozy Cottage playset can arrive before ordering.",
+        "source_id": "ad_50",
+        "reason": "Maintains clear delivery expectations for holiday gift shoppers while aligning with Country Home placement approval requirements."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_50 (Cozy Cottage)",
+          "ad_51 (Country Home)"
+        ],
+        "varied": [
+          "playset variant and creative asset"
+        ],
+        "held_fixed": [
+          "target audience",
+          "budget",
+          "placement scope"
+        ],
+        "finding": "Both ads meet the secondary limit of late_gift_delivery_rate <= 8.0 and deliver strong net value, but ad_50 is eligible in scope_1279 under current campaign constraints.",
+        "decision_rule": "Fund the eligible ad variant that meets placement guidelines and achieves the required net value while maintaining the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2235",
+        "detail": "Confirms delivery and spend for ad_50 in scope_1279."
+      },
+      {
+        "source_id": "delivery_2236",
+        "detail": "Confirms delivery and spend for ad_51 in scope_1279."
+      },
+      {
+        "source_id": "outcome-report_4697",
+        "detail": "Reports qualifying net value for ad_50."
+      },
+      {
+        "source_id": "secondary-report_2263",
+        "detail": "Confirms ad_50 meets the late gift delivery rate secondary limit."
+      },
+      {
+        "source_id": "scope_1279",
+        "detail": "Defines the eligible audience scope and max spend cap of USD 125.0."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Provides ad copy and media path for the candidate ad."
+      }
+    ],
+    "rationale": "The allocation fully utilizes the USD 125.0 budget on ad_50 within eligible scope_1279. Ad_50 confirms a strong net value of USD 1315.51 and satisfies the secondary limit for late_gift_delivery_rate (5.77% <= 8.0%). Ad_51 also meets criteria but ad_50 matches the scope cap exactly. All caps and deadline constraints are fully respected."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10548,
+    "candidates_token_count": 1219,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.7,
+  "finished_at": "2026-12-13T08:05:43.921240+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

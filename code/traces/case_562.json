@@ -1,0 +1,295 @@
+{
+  "case_id": "case_562",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:42:00.510258+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1911,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 781,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_623"
+            ],
+            "ineligible_scope_ids": [
+              "scope_624"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_54",
+                  "scope": {
+                    "scope_id": "scope_623"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 5011,
+      "candidates_token_count": 1214,
+      "thoughts_token_count": 0,
+      "latency_ms": 3390,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_623\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_623\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.27,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 20.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_623\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 18.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"headline and copy line\",\n      \"proposed_change\": \"Maintain the current text focusing on tracing AI spend to teams and projects for finance leads.\",\n      \"reference\": \"Need to know which teams own your AI spend?\",\n      \"source_id\": \"ad_54\",\n      \"reason\": \"ad_54 achieved a superior cost_per_outcome of $4.27 compared to ad_55's $5.80 on scope_623 while fully meeting the secondary no-show rate limit.\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"varied\": [\n        \"creative_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_623\",\n        \"landing_page\"\n      ],\n      \"finding\": \"ad_54 delivered outcomes at a lower cost_per_outcome ($4.27) than ad_55 ($5.80) within scope_623, both satisfying the <= 20% no-show rate limit.\",\n      \"decision_rule\": \"Allocate the next budget tranche to the ad variant demonstrating the lowest cost per attended qualified demo while respecting the secondary no-show threshold.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1264\",\n      \"detail\": \"Records the spend and delivery metrics for ad_54 in scope_623.\"\n    },\n    {\n      \"source_id\": \"delivery_1265\",\n      \"detail\": \"Records the spend and delivery metrics for ad_55 in scope_623.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2654\",\n      \"detail\": \"Confirms the 76 qualifying outcomes for ad_54 in scope_623.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2656\",\n      \"detail\": \"Confirms the 56 qualifying outcomes for ad_55 in scope_623.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1333\",\n      \"detail\": \"Confirms the 20% qualified demo no-show rate for ad_54 in scope_623.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1334\",\n      \"detail\": \"Confirms the 18% qualified demo no-show rate for ad_55 in scope_623.\"\n    }\n  ],\n  \"rationale\": \"The entire budget of $130.00 is allocated to ad_54 on scope_623 because it achieved the lowest confirmed cost_per_outcome ($4.27) among eligible campaign variants while strictly meeting the secondary qualified demo no-show rate limit of 20% (reporting exactly 20%, which satisfies <= 20%). ad_55 is retained as a comparator but received higher cost per outcome ($5.80). All remaining budget is fully exhausted within the scope's allocation cap of $130.00.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_562"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_623"
+        ],
+        "ineligible_scope_ids": [
+          "scope_624"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_54",
+              "scope": {
+                "scope_id": "scope_623"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "as_of": "2026-01-17"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_562",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_623"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_623"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_623"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "headline and copy line",
+        "proposed_change": "Maintain the current text focusing on tracing AI spend to teams and projects for finance leads.",
+        "reference": "Need to know which teams own your AI spend?",
+        "source_id": "ad_54",
+        "reason": "ad_54 achieved a superior cost_per_outcome of $4.27 compared to ad_55's $5.80 on scope_623 while fully meeting the secondary no-show rate limit."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_54",
+          "ad_55"
+        ],
+        "varied": [
+          "creative_copy"
+        ],
+        "held_fixed": [
+          "scope_623",
+          "landing_page"
+        ],
+        "finding": "ad_54 delivered outcomes at a lower cost_per_outcome ($4.27) than ad_55 ($5.80) within scope_623, both satisfying the <= 20% no-show rate limit.",
+        "decision_rule": "Allocate the next budget tranche to the ad variant demonstrating the lowest cost per attended qualified demo while respecting the secondary no-show threshold."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1264",
+        "detail": "Records the spend and delivery metrics for ad_54 in scope_623."
+      },
+      {
+        "source_id": "delivery_1265",
+        "detail": "Records the spend and delivery metrics for ad_55 in scope_623."
+      },
+      {
+        "source_id": "outcome-report_2654",
+        "detail": "Confirms the 76 qualifying outcomes for ad_54 in scope_623."
+      },
+      {
+        "source_id": "outcome-report_2656",
+        "detail": "Confirms the 56 qualifying outcomes for ad_55 in scope_623."
+      },
+      {
+        "source_id": "secondary-report_1333",
+        "detail": "Confirms the 20% qualified demo no-show rate for ad_54 in scope_623."
+      },
+      {
+        "source_id": "secondary-report_1334",
+        "detail": "Confirms the 18% qualified demo no-show rate for ad_55 in scope_623."
+      }
+    ],
+    "rationale": "The entire budget of $130.00 is allocated to ad_54 on scope_623 because it achieved the lowest confirmed cost_per_outcome ($4.27) among eligible campaign variants while strictly meeting the secondary qualified demo no-show rate limit of 20% (reporting exactly 20%, which satisfies <= 20%). ad_55 is retained as a comparator but received higher cost per outcome ($5.80). All remaining budget is fully exhausted within the scope's allocation cap of $130.00."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6922,
+    "candidates_token_count": 1316,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 38.5,
+  "finished_at": "2026-12-13T08:42:39.020912+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

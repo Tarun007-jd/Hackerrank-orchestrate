@@ -1,0 +1,312 @@
+{
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:04:34.709259+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 2025,
+      "candidates_token_count": 119,
+      "thoughts_token_count": 0,
+      "latency_ms": 1156,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1371"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1372"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_197",
+                  "scope": {
+                    "scope_id": "scope_1371"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_151",
+              "ad_152",
+              "ad_196",
+              "ad_197",
+              "ad_28",
+              "ad_29",
+              "ad_30",
+              "ad_31"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 10489,
+      "candidates_token_count": 1507,
+      "thoughts_token_count": 0,
+      "latency_ms": 4469,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"scope\": {\n        \"scope_id\": \"scope_1371\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_196\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 31.57\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1371\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"number_transfer_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.35\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 23.07\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1371\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"number_transfer_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.45\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_197\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Maintain the winning 'Shop Now' call-to-action button which outperformed 'Learn More' by securing a lower cost per outcome ($23.07 vs $31.57).\",\n      \"reference\": \"00:07–00:11\",\n      \"reason\": \"The completed A/B test ab-test_612 proved that ad_197 with 'Shop Now' generated 26 qualifying households at $23.07 primary cost compared to ad_196 with 'Learn More' generating 19 households at $31.57.\",\n      \"source_id\": \"video-segment_539\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_612\",\n      \"arms\": [\n        \"ad_196\",\n        \"ad_197\"\n      ],\n      \"varied\": [\n        \"The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm ad_196 ('Learn More') delivered 19 qualifying outcomes at a primary cost of $31.57 USD with a 7.35% transfer failure rate. Arm ad_197 ('Shop Now') delivered 26 qualifying outcomes at a primary cost of $23.07 USD with a 6.45% transfer failure rate. Both arms met the secondary limit of <= 10.0%.\",\n      \"decision_rule\": \"Select the arm with the lower cost per outcome while meeting the secondary transfer failure limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_197_variant_a\",\n        \"ad_197_variant_b\"\n      ],\n      \"varied\": [\n        \"Headline pricing emphasis or starting monthly price typography\"\n      ],\n      \"held_fixed\": [\n        \"Audience in Dallas–Fort Worth scope_1371, Instagram feed placement, 'Shop Now' CTA, offer, destination, and four-line qualifier terms\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test whether emphasizing the $25/mo per line framing directly in the opening hook improves the primary cost per qualifying household further while keeping the transfer failure rate below 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_612\",\n      \"detail\": \"Completed A/B test comparing ad_196 and ad_197 in scope_1371.\"\n    },\n    {\n      \"source_id\": \"delivery_2361\",\n      \"detail\": \"Delivery record for winning creative ad_197 in scope_1371.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2372\",\n      \"detail\": \"Confirmed secondary report showing 6.45% transfer failure rate for ad_197.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5229\",\n      \"detail\": \"Outcome report showing 26 qualifying households for ad_197.\"\n    },\n    {\n      \"source_id\": \"ad-limit_802\",\n      \"detail\": \"Ad spending cap of $145 USD for ad_197 in scope_1371.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the entire $145.00 budget to ad_197 within scope_1371 (Dallas–Fort Worth) because the historical A/B test (ab-test_612) conclusively established ad_197 as the superior variant with a cost per outcome of $23.07 compared to ad_196's $31.57. Both ads comfortably satisfied the secondary limit of number_transfer_failure_rate <= 10.0% (ad_197 achieved 6.45%). The allocation respects the $145 ad and scope maximum spend caps, and leaves zero unallocated budget. All required decision metrics and evidence references are included verbatim from the dossier.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_612"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1371"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1372"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_197",
+              "scope": {
+                "scope_id": "scope_1371"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "as_of": "2026-03-13"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_612",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_196",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 31.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_197",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 23.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "CTA label",
+        "proposed_change": "Maintain the winning 'Shop Now' call-to-action button which outperformed 'Learn More' by securing a lower cost per outcome ($23.07 vs $31.57).",
+        "reference": "00:07–00:11",
+        "reason": "The completed A/B test ab-test_612 proved that ad_197 with 'Shop Now' generated 26 qualifying households at $23.07 primary cost compared to ad_196 with 'Learn More' generating 19 households at $31.57.",
+        "source_id": "video-segment_539"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_612",
+        "arms": [
+          "ad_196",
+          "ad_197"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm ad_196 ('Learn More') delivered 19 qualifying outcomes at a primary cost of $31.57 USD with a 7.35% transfer failure rate. Arm ad_197 ('Shop Now') delivered 26 qualifying outcomes at a primary cost of $23.07 USD with a 6.45% transfer failure rate. Both arms met the secondary limit of <= 10.0%.",
+        "decision_rule": "Select the arm with the lower cost per outcome while meeting the secondary transfer failure limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_197_variant_a",
+          "ad_197_variant_b"
+        ],
+        "varied": [
+          "Headline pricing emphasis or starting monthly price typography"
+        ],
+        "held_fixed": [
+          "Audience in Dallas–Fort Worth scope_1371, Instagram feed placement, 'Shop Now' CTA, offer, destination, and four-line qualifier terms"
+        ],
+        "finding": null,
+        "decision_rule": "Test whether emphasizing the $25/mo per line framing directly in the opening hook improves the primary cost per qualifying household further while keeping the transfer failure rate below 10.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_612",
+        "detail": "Completed A/B test comparing ad_196 and ad_197 in scope_1371."
+      },
+      {
+        "source_id": "delivery_2361",
+        "detail": "Delivery record for winning creative ad_197 in scope_1371."
+      },
+      {
+        "source_id": "secondary-report_2372",
+        "detail": "Confirmed secondary report showing 6.45% transfer failure rate for ad_197."
+      },
+      {
+        "source_id": "outcome-report_5229",
+        "detail": "Outcome report showing 26 qualifying households for ad_197."
+      },
+      {
+        "source_id": "ad-limit_802",
+        "detail": "Ad spending cap of $145 USD for ad_197 in scope_1371."
+      }
+    ],
+    "rationale": "The plan allocates the entire $145.00 budget to ad_197 within scope_1371 (Dallas–Fort Worth) because the historical A/B test (ab-test_612) conclusively established ad_197 as the superior variant with a cost per outcome of $23.07 compared to ad_196's $31.57. Both ads comfortably satisfied the secondary limit of number_transfer_failure_rate <= 10.0% (ad_197 achieved 6.45%). The allocation respects the $145 ad and scope maximum spend caps, and leaves zero unallocated budget. All required decision metrics and evidence references are included verbatim from the dossier."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12514,
+    "candidates_token_count": 1626,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.41,
+  "finished_at": "2026-12-13T09:05:01.116647+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

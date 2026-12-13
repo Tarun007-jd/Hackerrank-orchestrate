@@ -1,0 +1,299 @@
+{
+  "case_id": "case_427",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:07:52.760334+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1937,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 797,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_244"
+            ],
+            "ineligible_scope_ids": [
+              "scope_245"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_185",
+                  "scope": {
+                    "scope_id": "scope_244"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_135",
+              "ad_136",
+              "ad_137",
+              "ad_138",
+              "ad_185",
+              "ad_186",
+              "ad_206",
+              "ad_207"
+            ],
+            "indexed": 8,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 9481,
+      "candidates_token_count": 1367,
+      "thoughts_token_count": 0,
+      "latency_ms": 14516,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_185\",\n      \"scope\": {\n        \"scope_id\": \"scope_244\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_244\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.68,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_185\",\n      \"scope\": {\n        \"scope_id\": \"scope_244\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.87,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_185\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the introductory sentence instructing developers to run the starter tests before submitting their first agent-change review.\",\n      \"reference\": \"Run the starter tests before submitting your first agent-change review.\",\n      \"reason\": \"This specific copy edit drove a substantial improvement in cost_per_outcome ($2.72 vs $5.90) while keeping the secondary test failure rate well within the 12% limit.\",\n      \"source_id\": \"ad_185\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_427\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"This is the Cursor control in Northeast. The caption opens with \\u201cRun one prompt across multiple models. Pick the best output, then ship. Review your agent\\u2019s work\\u2026\\u201d The button reads \\u201cOpen the starter \\u2026\",\n        \"This is the Cursor treatment in Northeast. The caption opens with \\u201cRun the starter tests before submitting your first agent-change review.\\u201d The button reads \\u201cOpen the starter exercise\\u2026 Added an open\\u2026\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_185) achieved a cost_per_outcome of $2.72 with a secondary test failure rate of 10.87% (qualifying outcomes: 78), outperforming Arm A (ad_135) which had a cost_per_outcome of $5.90 and a test failure rate of 10.68% (qualifying outcomes: 36).\",\n      \"decision_rule\": \"Fund the winning treatment ad variant (ad_185) up to the scope max spend cap while meeting the secondary test failure rate limit <= 12.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1460\",\n      \"detail\": \"Confirms 78 qualifying outcomes and $2.72 cost per outcome for ad_185 in scope_244.\"\n    },\n    {\n      \"source_id\": \"secondary-report_800\",\n      \"detail\": \"Confirms first_exercise_test_failure_rate of 10.87% for ad_185, meeting the <= 12.0% limit.\"\n    },\n    {\n      \"source_id\": \"ab-test_427\",\n      \"detail\": \"Provides the A/B test results comparing control ad_135 and treatment ad_185.\"\n    },\n    {\n      \"source_id\": \"ad_185\",\n      \"detail\": \"Identifies the winning creative variant with the successful caption edit.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the entire $125.00 budget to ad_185 in scope_244, which proved highly effective in the Northeast A/B test by achieving a cost_per_outcome of $2.72 (compared to $5.90 for control ad_135) and a confirmed secondary test failure rate of 10.87%, satisfying the client's limit of <= 12.0%. No budget is left unallocated as the single eligible scope cap is fully utilized with verified positive evidence.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_427"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_244"
+        ],
+        "ineligible_scope_ids": [
+          "scope_245"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_185",
+              "scope": {
+                "scope_id": "scope_244"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-10-09",
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "indexed": 8,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_427",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_185",
+        "element": "ad_copy",
+        "proposed_change": "Keep the introductory sentence instructing developers to run the starter tests before submitting their first agent-change review.",
+        "reference": "Run the starter tests before submitting your first agent-change review.",
+        "reason": "This specific copy edit drove a substantial improvement in cost_per_outcome ($2.72 vs $5.90) while keeping the secondary test failure rate well within the 12% limit.",
+        "source_id": "ad_185"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter …",
+          "This is the Cursor treatment in Northeast. The caption opens with “Run the starter tests before submitting your first agent-change review.” The button reads “Open the starter exercise… Added an open…"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_185) achieved a cost_per_outcome of $2.72 with a secondary test failure rate of 10.87% (qualifying outcomes: 78), outperforming Arm A (ad_135) which had a cost_per_outcome of $5.90 and a test failure rate of 10.68% (qualifying outcomes: 36).",
+        "decision_rule": "Fund the winning treatment ad variant (ad_185) up to the scope max spend cap while meeting the secondary test failure rate limit <= 12.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1460",
+        "detail": "Confirms 78 qualifying outcomes and $2.72 cost per outcome for ad_185 in scope_244."
+      },
+      {
+        "source_id": "secondary-report_800",
+        "detail": "Confirms first_exercise_test_failure_rate of 10.87% for ad_185, meeting the <= 12.0% limit."
+      },
+      {
+        "source_id": "ab-test_427",
+        "detail": "Provides the A/B test results comparing control ad_135 and treatment ad_185."
+      },
+      {
+        "source_id": "ad_185",
+        "detail": "Identifies the winning creative variant with the successful caption edit."
+      }
+    ],
+    "rationale": "The plan allocates the entire $125.00 budget to ad_185 in scope_244, which proved highly effective in the Northeast A/B test by achieving a cost_per_outcome of $2.72 (compared to $5.90 for control ad_135) and a confirmed secondary test failure rate of 10.87%, satisfying the client's limit of <= 12.0%. No budget is left unallocated as the single eligible scope cap is fully utilized with verified positive evidence."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11418,
+    "candidates_token_count": 1489,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 37.05,
+  "finished_at": "2026-12-13T08:08:29.806966+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

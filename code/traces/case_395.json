@@ -1,0 +1,288 @@
+{
+  "case_id": "case_395",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:03:44.487827+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1966,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 797,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_530"
+            ],
+            "ineligible_scope_ids": [
+              "scope_531"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_86",
+                  "scope": {
+                    "scope_id": "scope_530"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 10970,
+      "candidates_token_count": 1150,
+      "thoughts_token_count": 0,
+      "latency_ms": 3610,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_530\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_530\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_530\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 8,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep headline 'Start with something for your home' and home fitness accessory visual as it successfully meets the secondary limit and achieves a reliable cost per outcome.\",\n      \"reference\": \"Start with something for your home\",\n      \"reason\": \"ad_86 meets the secondary limit of 10% delivery failure rate (at 8%) within eligible scope_530, unlike ad_85 which fails at 11%.\",\n      \"source_id\": \"ad_86\"\n    }\n  ],\n    \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"varied\": [\n        \"creative_visual\",\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_530\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_85 achieved a lower primary cost_per_outcome ($3.74) but failed the secondary delivery failure rate limit at 11% (>10%). ad_86 achieved a compliant secondary delivery failure rate of 8% (<10%) with a confirmed primary cost_per_outcome of $5.30.\",\n      \"decision_rule\": \"Select creatives that satisfy both the primary objective and the strict secondary delivery failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1122\",\n      \"detail\": \"Confirms campaign delivery and performance for ad_86 in scope_530.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1191\",\n      \"detail\": \"Confirms the 8% first_order_delivery_failure_rate for ad_86 in scope_530, meeting the <= 10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2338\",\n      \"detail\": \"Confirms 156 qualifying outcomes and $5.30 primary cost per outcome for ad_86 in scope_530.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1190\",\n      \"detail\": \"Confirms an 11% delivery failure rate for ad_85 in scope_530, which violates the 10% limit.\"\n    }\n  ],\n  \"rationale\": \"The full budget of $120.00 is allocated entirely to ad_86 in scope_530. Although ad_85 has a slightly lower cost per outcome ($3.74 vs $5.30), it fails the client's mandatory secondary limit with an 11% first_order_delivery_failure_rate (exceeding the 10.0% cap). Ad_86 successfully meets the secondary limit with an 8% failure rate, satisfying all campaign constraints and capacity caps.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_395"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_530"
+        ],
+        "ineligible_scope_ids": [
+          "scope_531"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_86",
+              "scope": {
+                "scope_id": "scope_530"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "as_of": "2026-11-21"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_395",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_530"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_530"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_530"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_86",
+        "element": "headline",
+        "proposed_change": "Keep headline 'Start with something for your home' and home fitness accessory visual as it successfully meets the secondary limit and achieves a reliable cost per outcome.",
+        "reference": "Start with something for your home",
+        "reason": "ad_86 meets the secondary limit of 10% delivery failure rate (at 8%) within eligible scope_530, unlike ad_85 which fails at 11%.",
+        "source_id": "ad_86"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1122",
+        "detail": "Confirms campaign delivery and performance for ad_86 in scope_530."
+      },
+      {
+        "source_id": "secondary-report_1191",
+        "detail": "Confirms the 8% first_order_delivery_failure_rate for ad_86 in scope_530, meeting the <= 10% limit."
+      },
+      {
+        "source_id": "outcome-report_2338",
+        "detail": "Confirms 156 qualifying outcomes and $5.30 primary cost per outcome for ad_86 in scope_530."
+      },
+      {
+        "source_id": "secondary-report_1190",
+        "detail": "Confirms an 11% delivery failure rate for ad_85 in scope_530, which violates the 10% limit."
+      }
+    ],
+    "rationale": "The full budget of $120.00 is allocated entirely to ad_86 in scope_530. Although ad_85 has a slightly lower cost per outcome ($3.74 vs $5.30), it fails the client's mandatory secondary limit with an 11% first_order_delivery_failure_rate (exceeding the 10.0% cap). Ad_86 successfully meets the secondary limit with an 8% failure rate, satisfying all campaign constraints and capacity caps."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12936,
+    "candidates_token_count": 1305,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.27,
+  "finished_at": "2026-12-13T08:04:09.748404+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

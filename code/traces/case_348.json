@@ -1,0 +1,278 @@
+{
+  "case_id": "case_348",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:21:42.708974+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1926,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 2203,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_506"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_33",
+                  "scope": {
+                    "scope_id": "scope_506"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_153",
+              "ad_32",
+              "ad_33",
+              "ad_34",
+              "ad_35",
+              "ad_36"
+            ],
+            "indexed": 6,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7651,
+      "candidates_token_count": 972,
+      "thoughts_token_count": 0,
+      "latency_ms": 19344,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_506\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_506\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.16,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_506\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"visual imagery\",\n      \"proposed_change\": \"Maintain current high-performing static imagery.\",\n      \"reference\": \"Three phones with colorful cases lie on a red circular table.\",\n      \"reason\": \"Ad 33 is the most efficient performer with 22 qualifying outcomes, exceeding the 11-outcome threshold for proven performance.\",\n      \"source_id\": \"ad_33\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"varied\": [\n        \"creative_asset\"\n      ],\n      \"held_fixed\": [\n        \"scope_506\"\n      ],\n      \"finding\": \"Ad 33 (CPO 6.16) significantly outperforms Ad 34 (CPO 10.43) while both remain within the return rate limit.\",\n      \"decision_rule\": \"Allocate budget to the lowest CPO ad that meets the 11-outcome threshold and secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2254\",\n      \"detail\": \"Confirmed 22 qualifying outcomes for ad_33.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1153\",\n      \"detail\": \"Confirmed 7.41% return rate for ad_33, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_105\",\n      \"detail\": \"Ad 34 has a max spend cap of 75 USD.\"\n    }\n  ],\n  \"rationale\": \"The budget is fully allocated to ad_33 because it is the most efficient performer (CPO 6.16) and has already surpassed the client's requirement of 11 confirmed outcomes. Ad 34, while also meeting the secondary limit, has a higher CPO (10.43) and a spend cap of 75 USD, making it less optimal for maximizing retained eligible orders within the remaining 150 USD budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_348"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_506"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_33",
+              "scope": {
+                "scope_id": "scope_506"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "as_of": "2026-05-13"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "indexed": 6,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_348",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "visual imagery",
+        "proposed_change": "Maintain current high-performing static imagery.",
+        "reference": "Three phones with colorful cases lie on a red circular table.",
+        "reason": "Ad 33 is the most efficient performer with 22 qualifying outcomes, exceeding the 11-outcome threshold for proven performance.",
+        "source_id": "ad_33"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_33",
+          "ad_34"
+        ],
+        "varied": [
+          "creative_asset"
+        ],
+        "held_fixed": [
+          "scope_506"
+        ],
+        "finding": "Ad 33 (CPO 6.16) significantly outperforms Ad 34 (CPO 10.43) while both remain within the return rate limit.",
+        "decision_rule": "Allocate budget to the lowest CPO ad that meets the 11-outcome threshold and secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2254",
+        "detail": "Confirmed 22 qualifying outcomes for ad_33."
+      },
+      {
+        "source_id": "secondary-report_1153",
+        "detail": "Confirmed 7.41% return rate for ad_33, meeting the <=10% limit."
+      },
+      {
+        "source_id": "ad-limit_105",
+        "detail": "Ad 34 has a max spend cap of 75 USD."
+      }
+    ],
+    "rationale": "The budget is fully allocated to ad_33 because it is the most efficient performer (CPO 6.16) and has already surpassed the client's requirement of 11 confirmed outcomes. Ad 34, while also meeting the secondary limit, has a higher CPO (10.43) and a spend cap of 75 USD, making it less optimal for maximizing retained eligible orders within the remaining 150 USD budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9577,
+    "candidates_token_count": 1073,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 32.55,
+  "finished_at": "2026-12-13T08:22:15.248066+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

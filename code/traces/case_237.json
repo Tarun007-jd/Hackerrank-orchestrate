@@ -1,0 +1,288 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:08:54.255856+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1935,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 1157,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1181"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1182"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 7,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_21",
+                  "scope": {
+                    "scope_id": "scope_1181"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 15342,
+      "candidates_token_count": 983,
+      "thoughts_token_count": 0,
+      "latency_ms": 3641,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_1181\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_1181\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_1181\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"opening graphic\",\n      \"proposed_change\": \"Retain the silent graphic cut showing the gift promise and the Cadbury Secret Santa search line as per production sign-off.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"The production note for ad_23 explicitly mandates this silent graphic cut for the London placement, excluding live performer openings.\",\n      \"source_id\": \"ad-limit_674\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"creative_cut\"\n      ],\n      \"held_fixed\": [\n        \"scope_1181\"\n      ],\n      \"finding\": \"Both ads perform identically on primary cost_per_outcome (5.14 USD), but ad_23 shows a superior secondary rejected_eligible_area_claim_rate (4.55% vs 5.0%).\",\n      \"decision_rule\": \"Select the creative with the lower rejected claim rate while adhering to the silent graphic production requirement.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_674\",\n      \"detail\": \"Mandates the silent graphic cut for ad_23 in scope_1181.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2150\",\n      \"detail\": \"Confirms ad_23 secondary metric performance.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4414\",\n      \"detail\": \"Confirms ad_23 primary metric performance.\"\n    }\n  ],\n  \"rationale\": \"Ad_23 is selected for the London placement (scope_1181) as it meets the secondary limit and has a lower rejected claim rate (4.55%) compared to ad_21 (5.0%). The allocation of $135.0 exhausts the scope capacity and the total campaign budget. The creative choice adheres to the production note requiring a silent graphic cut for the first second of the ad.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_237"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1181"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1182"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 7,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_21",
+              "scope": {
+                "scope_id": "scope_1181"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "as_of": "2026-12-11"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_237",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "opening graphic",
+        "proposed_change": "Retain the silent graphic cut showing the gift promise and the Cadbury Secret Santa search line as per production sign-off.",
+        "reference": "00:00–00:01",
+        "reason": "The production note for ad_23 explicitly mandates this silent graphic cut for the London placement, excluding live performer openings.",
+        "source_id": "ad-limit_674"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_21",
+          "ad_23"
+        ],
+        "varied": [
+          "creative_cut"
+        ],
+        "held_fixed": [
+          "scope_1181"
+        ],
+        "finding": "Both ads perform identically on primary cost_per_outcome (5.14 USD), but ad_23 shows a superior secondary rejected_eligible_area_claim_rate (4.55% vs 5.0%).",
+        "decision_rule": "Select the creative with the lower rejected claim rate while adhering to the silent graphic production requirement."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_674",
+        "detail": "Mandates the silent graphic cut for ad_23 in scope_1181."
+      },
+      {
+        "source_id": "secondary-report_2150",
+        "detail": "Confirms ad_23 secondary metric performance."
+      },
+      {
+        "source_id": "outcome-report_4414",
+        "detail": "Confirms ad_23 primary metric performance."
+      }
+    ],
+    "rationale": "Ad_23 is selected for the London placement (scope_1181) as it meets the secondary limit and has a lower rejected claim rate (4.55%) compared to ad_21 (5.0%). The allocation of $135.0 exhausts the scope capacity and the total campaign budget. The creative choice adheres to the production note requiring a silent graphic cut for the first second of the ad."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 17277,
+    "candidates_token_count": 1099,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.05,
+  "finished_at": "2026-12-13T08:09:15.299497+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

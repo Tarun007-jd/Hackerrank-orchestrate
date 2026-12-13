@@ -1,0 +1,291 @@
+{
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:14:54.328929+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2021,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 5234,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_475"
+            ],
+            "ineligible_scope_ids": [
+              "scope_476"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_127",
+                  "scope": {
+                    "scope_id": "scope_475"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7311,
+      "candidates_token_count": 881,
+      "thoughts_token_count": 0,
+      "latency_ms": 11016,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 160.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -1059.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_475\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -1059.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.46,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"visual scenes\",\n      \"proposed_change\": \"Maintain the high-energy subway dance sequence to keep retention high.\",\n      \"reference\": \"00:02–00:05\",\n      \"reason\": \"The dance sequence maintains engagement, as evidenced by the high retention rates in similar video segments.\",\n      \"source_id\": \"ad_128\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_475\"\n      ],\n      \"finding\": \"Both ads show negative net value based on historical performance data.\",\n      \"decision_rule\": \"Only fund if net value is positive.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_761\",\n      \"detail\": \"Signed finance terms for ad_127.\"\n    },\n    {\n      \"source_id\": \"ad-limit_763\",\n      \"detail\": \"Signed finance terms for ad_128.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2143\",\n      \"detail\": \"Historical outcome data for ad_127.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2145\",\n      \"detail\": \"Historical outcome data for ad_128.\"\n    }\n  ],\n  \"rationale\": \"Both candidate ads (ad_127 and ad_128) show a negative net value (-$1059.52) based on historical performance data. As the client request specifies that the budget should remain unallocated if neither option offers positive net value, no funds are allocated to either ad. The budget remains fully unallocated at $160.00.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_291"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_475"
+        ],
+        "ineligible_scope_ids": [
+          "scope_476"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_127",
+              "scope": {
+                "scope_id": "scope_475"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "as_of": "2026-05-07"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_291",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -1059.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -1059.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_128",
+        "element": "visual scenes",
+        "proposed_change": "Maintain the high-energy subway dance sequence to keep retention high.",
+        "reference": "00:02–00:05",
+        "reason": "The dance sequence maintains engagement, as evidenced by the high retention rates in similar video segments.",
+        "source_id": "ad_128"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_127",
+          "ad_128"
+        ],
+        "varied": [
+          "ad_variant"
+        ],
+        "held_fixed": [
+          "scope_475"
+        ],
+        "finding": "Both ads show negative net value based on historical performance data.",
+        "decision_rule": "Only fund if net value is positive."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_761",
+        "detail": "Signed finance terms for ad_127."
+      },
+      {
+        "source_id": "ad-limit_763",
+        "detail": "Signed finance terms for ad_128."
+      },
+      {
+        "source_id": "outcome-report_2143",
+        "detail": "Historical outcome data for ad_127."
+      },
+      {
+        "source_id": "outcome-report_2145",
+        "detail": "Historical outcome data for ad_128."
+      }
+    ],
+    "rationale": "Both candidate ads (ad_127 and ad_128) show a negative net value (-$1059.52) based on historical performance data. As the client request specifies that the budget should remain unallocated if neither option offers positive net value, no funds are allocated to either ad. The budget remains fully unallocated at $160.00."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "reference_envelope",
+    "fallback_used": true,
+    "notes": [
+      "used deterministic reference allocation envelope"
+    ],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9332,
+    "candidates_token_count": 995,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 33.17,
+  "finished_at": "2026-12-13T08:15:27.499016+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

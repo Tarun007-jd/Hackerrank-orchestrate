@@ -1,0 +1,278 @@
+{
+  "case_id": "case_468",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:28:09.687236+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1898,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 5860,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_947",
+              "scope_948"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_123",
+                  "scope": {
+                    "scope_id": "scope_947"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5353,
+      "candidates_token_count": 961,
+      "thoughts_token_count": 0,
+      "latency_ms": 2703,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_947\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_947\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 9821.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_948\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 7049.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline 'Flex a cool hue' as it aligns with the high net value performance in the New York market.\",\n      \"reference\": \"Flex a cool hue\",\n      \"reason\": \"The ad is performing well within the secondary limit and has the highest primary net value.\",\n      \"source_id\": \"ad_123\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"ad_id\",\n        \"scope_id\"\n      ],\n      \"held_fixed\": [\n        \"campaign_id\"\n      ],\n      \"finding\": \"Both ads are performing well under the 8% return rate limit. ad_123 shows higher net value in the New York market.\",\n      \"decision_rule\": \"Allocate budget to the highest performing ad within the scope capacity.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_365\",\n      \"detail\": \"Confirms max spend of 155 USD for ad_123 in scope_947.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1833\",\n      \"detail\": \"Confirms return rate of 4.76% for ad_123, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3707\",\n      \"detail\": \"Confirms net value of 9821.9 USD for ad_123.\"\n    }\n  ],\n  \"rationale\": \"The total budget of 155 USD is fully allocated to ad_123 in scope_947, which has demonstrated the highest net value performance while remaining well within the secondary return rate limit of 8%. ad_124 is also performing well but is constrained by its own lower capacity and the total budget limit. No further budget is available to allocate.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_468"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_947",
+          "scope_948"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_123",
+              "scope": {
+                "scope_id": "scope_947"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-18",
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_468",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 9821.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_948"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 7049.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "headline",
+        "proposed_change": "Keep the current headline 'Flex a cool hue' as it aligns with the high net value performance in the New York market.",
+        "reference": "Flex a cool hue",
+        "reason": "The ad is performing well within the secondary limit and has the highest primary net value.",
+        "source_id": "ad_123"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_123",
+          "ad_124"
+        ],
+        "varied": [
+          "ad_id",
+          "scope_id"
+        ],
+        "held_fixed": [
+          "campaign_id"
+        ],
+        "finding": "Both ads are performing well under the 8% return rate limit. ad_123 shows higher net value in the New York market.",
+        "decision_rule": "Allocate budget to the highest performing ad within the scope capacity."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_365",
+        "detail": "Confirms max spend of 155 USD for ad_123 in scope_947."
+      },
+      {
+        "source_id": "secondary-report_1833",
+        "detail": "Confirms return rate of 4.76% for ad_123, meeting the limit."
+      },
+      {
+        "source_id": "outcome-report_3707",
+        "detail": "Confirms net value of 9821.9 USD for ad_123."
+      }
+    ],
+    "rationale": "The total budget of 155 USD is fully allocated to ad_123 in scope_947, which has demonstrated the highest net value performance while remaining well within the secondary return rate limit of 8%. ad_124 is also performing well but is constrained by its own lower capacity and the total budget limit. No further budget is available to allocate."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7251,
+    "candidates_token_count": 1059,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.92,
+  "finished_at": "2026-12-13T08:28:33.610291+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

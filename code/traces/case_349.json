@@ -1,0 +1,288 @@
+{
+  "case_id": "case_349",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:22:01.339606+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1979,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 2875,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_507"
+            ],
+            "ineligible_scope_ids": [
+              "scope_508"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_25",
+                  "scope": {
+                    "scope_id": "scope_507"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6320,
+      "candidates_token_count": 966,
+      "thoughts_token_count": 0,
+      "latency_ms": 4735,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.01,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"intended_audience_share_of_delivered_guides\",\n        \"value\": 77.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_507\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.01,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"intended_audience_share_of_delivered_guides\",\n        \"value\": 80.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline as it effectively targets the financial services audience.\",\n      \"reference\": \"A faster way to tame API sprawl.\",\n      \"reason\": \"The ad is currently meeting the secondary audience audit requirement, suggesting the messaging resonates with the intended segment.\",\n      \"source_id\": \"ad_25\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_24\",\n        \"ad_25\"\n      ],\n      \"varied\": [\n        \"guide_edition\"\n      ],\n      \"held_fixed\": [\n        \"scope_507\"\n      ],\n      \"finding\": \"Ad 24 (general guide) failed the audience audit (77.5%), while Ad 25 (FinServ guide) passed (80%).\",\n      \"decision_rule\": \"Prioritize ads that meet the 80% audience audit threshold to ensure high-quality guide delivery.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2501\",\n      \"detail\": \"Audience audit report for ad_24 showing 77.5% share.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2502\",\n      \"detail\": \"Audience audit report for ad_25 showing 80% share.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2258\",\n      \"detail\": \"Confirmed outcomes for ad_25.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost per outcome while maintaining an audience audit share of at least 80%. Ad 24, while cheaper ($5.01 vs $7.01), failed the secondary audit (77.5%). Ad 25 passed the audit (80%) and is the only eligible ad currently meeting the client's quality standard. Therefore, the full $140 budget is allocated to ad_25 in scope_507.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_349"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_507"
+        ],
+        "ineligible_scope_ids": [
+          "scope_508"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_25",
+              "scope": {
+                "scope_id": "scope_507"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "as_of": "2026-02-20"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_349",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_507"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_507"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "value": 77.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_507"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "value": 80.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_25",
+        "element": "headline",
+        "proposed_change": "Keep the current headline as it effectively targets the financial services audience.",
+        "reference": "A faster way to tame API sprawl.",
+        "reason": "The ad is currently meeting the secondary audience audit requirement, suggesting the messaging resonates with the intended segment.",
+        "source_id": "ad_25"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_24",
+          "ad_25"
+        ],
+        "varied": [
+          "guide_edition"
+        ],
+        "held_fixed": [
+          "scope_507"
+        ],
+        "finding": "Ad 24 (general guide) failed the audience audit (77.5%), while Ad 25 (FinServ guide) passed (80%).",
+        "decision_rule": "Prioritize ads that meet the 80% audience audit threshold to ensure high-quality guide delivery."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_2501",
+        "detail": "Audience audit report for ad_24 showing 77.5% share."
+      },
+      {
+        "source_id": "secondary-report_2502",
+        "detail": "Audience audit report for ad_25 showing 80% share."
+      },
+      {
+        "source_id": "outcome-report_2258",
+        "detail": "Confirmed outcomes for ad_25."
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost per outcome while maintaining an audience audit share of at least 80%. Ad 24, while cheaper ($5.01 vs $7.01), failed the secondary audit (77.5%). Ad 25 passed the audit (80%) and is the only eligible ad currently meeting the client's quality standard. Therefore, the full $140 budget is allocated to ad_25 in scope_507."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8299,
+    "candidates_token_count": 1084,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 16.48,
+  "finished_at": "2026-12-13T08:22:17.804891+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

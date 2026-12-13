@@ -1,0 +1,294 @@
+{
+  "case_id": "case_160",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:59:50.830302+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1950,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 4640,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1144"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1145"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_21",
+                  "scope": {
+                    "scope_id": "scope_1144"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 14014,
+      "candidates_token_count": 1064,
+      "thoughts_token_count": 0,
+      "latency_ms": 5688,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_1144\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_1144\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.11,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 4.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_1144\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.35,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 5.77,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"visual scene\",\n      \"proposed_change\": \"Incorporate a festive, high-contrast product display similar to the Lindt peer creative to improve visual engagement.\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"The Lindt peer creative (ad_20) uses a festive, high-contrast product display that effectively captures attention; integrating this aesthetic into the Cadbury Secret Santa booth scene could improve engagement.\",\n      \"source_id\": \"ad_20\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"creative_length\",\n        \"narrative_style\"\n      ],\n      \"held_fixed\": [\n        \"scope_1144\",\n        \"cta\"\n      ],\n      \"finding\": \"ad_21 (6s) currently outperforms ad_23 (10s) in cost_per_outcome (8.11 vs 11.35).\",\n      \"decision_rule\": \"Continue testing creative length and narrative style to optimize cost_per_outcome while maintaining secondary limit compliance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2050\",\n      \"detail\": \"Reference delivery for Lindt peer creative engagement analysis.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4301\",\n      \"detail\": \"Confirmed primary outcome report for ad_21.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2104\",\n      \"detail\": \"Confirmed secondary metric report for ad_21.\"\n    },\n    {\n      \"source_id\": \"ad_20\",\n      \"detail\": \"Peer creative used for visual engagement benchmarking.\"\n    }\n  ],\n  \"rationale\": \"The budget of $135.0 is fully allocated to ad_21 in scope_1144, which is the most efficient performer (cost_per_outcome $8.11) and comfortably meets the secondary limit (4% vs 8% limit). ad_23 is also eligible but less efficient ($11.35). Lindt's creative (ad_20) provides a strong visual benchmark for festive engagement, which informs the recommendation to update the Cadbury creative's visual presentation. No budget remains unallocated as ad_21 is performing well within the scope's capacity.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_160"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1144"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1145"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_21",
+              "scope": {
+                "scope_id": "scope_1144"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-13",
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_160",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "visual scene",
+        "proposed_change": "Incorporate a festive, high-contrast product display similar to the Lindt peer creative to improve visual engagement.",
+        "reference": "00:00–00:05",
+        "reason": "The Lindt peer creative (ad_20) uses a festive, high-contrast product display that effectively captures attention; integrating this aesthetic into the Cadbury Secret Santa booth scene could improve engagement.",
+        "source_id": "ad_20"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_21",
+          "ad_23"
+        ],
+        "varied": [
+          "creative_length",
+          "narrative_style"
+        ],
+        "held_fixed": [
+          "scope_1144",
+          "cta"
+        ],
+        "finding": "ad_21 (6s) currently outperforms ad_23 (10s) in cost_per_outcome (8.11 vs 11.35).",
+        "decision_rule": "Continue testing creative length and narrative style to optimize cost_per_outcome while maintaining secondary limit compliance."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2050",
+        "detail": "Reference delivery for Lindt peer creative engagement analysis."
+      },
+      {
+        "source_id": "outcome-report_4301",
+        "detail": "Confirmed primary outcome report for ad_21."
+      },
+      {
+        "source_id": "secondary-report_2104",
+        "detail": "Confirmed secondary metric report for ad_21."
+      },
+      {
+        "source_id": "ad_20",
+        "detail": "Peer creative used for visual engagement benchmarking."
+      }
+    ],
+    "rationale": "The budget of $135.0 is fully allocated to ad_21 in scope_1144, which is the most efficient performer (cost_per_outcome $8.11) and comfortably meets the secondary limit (4% vs 8% limit). ad_23 is also eligible but less efficient ($11.35). Lindt's creative (ad_20) provides a strong visual benchmark for festive engagement, which informs the recommendation to update the Cadbury creative's visual presentation. No budget remains unallocated as ad_21 is performing well within the scope's capacity."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 15964,
+    "candidates_token_count": 1180,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.98,
+  "finished_at": "2026-12-13T08:00:18.807153+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

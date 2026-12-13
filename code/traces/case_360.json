@@ -1,0 +1,272 @@
+{
+  "case_id": "case_360",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:23:07.439769+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1905,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 672,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_511"
+            ],
+            "ineligible_scope_ids": [
+              "scope_512"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_68",
+                  "scope": {
+                    "scope_id": "scope_511"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_166",
+              "ad_67",
+              "ad_68",
+              "ad_69",
+              "ad_70"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8550,
+      "candidates_token_count": 933,
+      "thoughts_token_count": 0,
+      "latency_ms": 2969,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_511\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_511\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 9.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_511\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"spoken audio\",\n      \"proposed_change\": \"Keep the current audio track as it aligns with the high retention and successful conversion metrics observed in the 00:02–00:04 window.\",\n      \"reference\": \"00:02–00:04\",\n      \"reason\": \"The retention rate of 85.97% and 85.69% in the final segment suggests the audio and visual combination is highly effective at driving the CTA.\",\n      \"source_id\": \"video-segment_194\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [],\n      \"varied\": [],\n      \"held_fixed\": [],\n      \"finding\": \"Ad 68 is the only eligible creative that meets the secondary limit of <= 8% stock-related cancellation rate. Ad 67 fails the limit at 9%.\",\n      \"decision_rule\": \"Prioritize ads meeting the secondary limit to ensure fulfillment reliability during the holiday peak.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_1161\",\n      \"detail\": \"Confirmed ad_67 cancellation rate of 9% (fails limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1162\",\n      \"detail\": \"Confirmed ad_68 cancellation rate of 6% (passes limit).\"\n    },\n    {\n      \"source_id\": \"video-segment_194\",\n      \"detail\": \"High retention and CTA performance for ad_68.\"\n    }\n  ],\n  \"rationale\": \"The budget of $145 is allocated entirely to ad_68 within scope_511. Ad 68 is the only eligible creative that satisfies the secondary limit (6% <= 8%), whereas ad_67 failed the limit (9%). This allocation ensures the campaign optimizes for fulfilled orders while adhering to the strict cancellation threshold required for the holiday fulfillment window.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_360"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_511"
+        ],
+        "ineligible_scope_ids": [
+          "scope_512"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_68",
+              "scope": {
+                "scope_id": "scope_511"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "as_of": "2026-12-20"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_360",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_511"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_511"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_511"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "spoken audio",
+        "proposed_change": "Keep the current audio track as it aligns with the high retention and successful conversion metrics observed in the 00:02–00:04 window.",
+        "reference": "00:02–00:04",
+        "reason": "The retention rate of 85.97% and 85.69% in the final segment suggests the audio and visual combination is highly effective at driving the CTA.",
+        "source_id": "video-segment_194"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [],
+        "varied": [],
+        "held_fixed": [],
+        "finding": "Ad 68 is the only eligible creative that meets the secondary limit of <= 8% stock-related cancellation rate. Ad 67 fails the limit at 9%.",
+        "decision_rule": "Prioritize ads meeting the secondary limit to ensure fulfillment reliability during the holiday peak."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_1161",
+        "detail": "Confirmed ad_67 cancellation rate of 9% (fails limit)."
+      },
+      {
+        "source_id": "secondary-report_1162",
+        "detail": "Confirmed ad_68 cancellation rate of 6% (passes limit)."
+      },
+      {
+        "source_id": "video-segment_194",
+        "detail": "High retention and CTA performance for ad_68."
+      }
+    ],
+    "rationale": "The budget of $145 is allocated entirely to ad_68 within scope_511. Ad 68 is the only eligible creative that satisfies the secondary limit (6% <= 8%), whereas ad_67 failed the limit (9%). This allocation ensures the campaign optimizes for fulfilled orders while adhering to the strict cancellation threshold required for the holiday fulfillment window."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10455,
+    "candidates_token_count": 1027,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.86,
+  "finished_at": "2026-12-13T08:23:33.302090+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

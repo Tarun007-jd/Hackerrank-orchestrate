@@ -1,0 +1,327 @@
+{
+  "case_id": "case_394",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:03:41.189990+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2010,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 875,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_896"
+            ],
+            "ineligible_scope_ids": [
+              "scope_895",
+              "scope_897"
+            ],
+            "deliveries": 10,
+            "ad_scope_metrics": 10,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_193",
+                  "scope": {
+                    "scope_id": "scope_896"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 17256,
+      "candidates_token_count": 1544,
+      "thoughts_token_count": 0,
+      "latency_ms": 4391,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"allocation_usd\": 130.0,\n      \"scope\": {\n        \"scope_id\": \"scope_896\"\n      }\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"comparison_id\": \"ab-test_394\",\n      \"decision_rule\": \"Select the variant with the lower cost per first fulfilled attributed app order while meeting the secondary seven-day uninstall rate limit of <= 10.0%.\",\n      \"finding\": \"Arm_01 (ad_193, Install Now CTA) achieved a cost_per_outcome of $15.62 with 38 qualifying outcomes and a 6.54% seven-day uninstall rate. Arm_02 (ad_192, Learn More CTA) achieved a cost_per_outcome of $21.19 with 28 qualifying outcomes and a 5.13% seven-day uninstall rate.\",\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"status\": \"analyzed\",\n      \"varied\": [\n        \"The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.\"\n      ]\n    },\n    {\n      \"arms\": [\n        \"ad_193 (Install Now)\",\n        \"ad_193 with scheduled time-slot tap highlight\"\n      ],\n      \"comparison_id\": null,\n      \"decision_rule\": \"Test whether highlighting a direct time-slot tap within the opening pickup sequence improves conversion efficiency without increasing uninstall rates.\",\n      \"finding\": \"Proposed follow-up A/B test on the rollout-ready creative to optimize opening engagement.\",\n      \"held_fixed\": [\n        \"Audience, placement, offer, destination, and CTA\"\n      ],\n      \"status\": \"proposed\",\n      \"varied\": [\n        \"Opening pickup-time selection highlight\"\n      ]\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep the 'Install Now' call-to-action label as established by ad_193 rather than 'Learn More' from ad_192.\",\n      \"reason\": \"Ad_193 generated 38 qualifying outcomes at $15.62 per outcome, significantly outperforming ad_192's $21.19 per outcome under identical eligible scope caps.\",\n      \"reference\": \"Install Now\",\n      \"source_id\": \"ad_193\"\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_192\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 21.19\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_896\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 5.13\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 15.62\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_896\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.54\n      }\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Identifies campaign details, budget of $130.0, objective, and secondary limit.\",\n      \"source_id\": \"campaign_03\"\n    },\n    {\n      \"detail\": \"Establishes scope_896 eligibility and max spend cap of $130.0 for Seattle Instagram feed placement.\",\n      \"source_id\": \"scope_896\"\n    },\n    {\n      \"detail\": \"Provides completed A/B test results comparing ad_192 and ad_193.\",\n      \"source_id\": \"ab-test_394\"\n    },\n    {\n      \"detail\": \"Reports confirmed primary and secondary performance metrics for ad_193.\",\n      \"source_id\": \"outcome-report_5221\"\n    },\n    {\n      \"detail\": \"Reports confirmed primary and secondary performance metrics for ad_192.\",\n      \"source_id\": \"outcome-report_5220\"\n    },\n    {\n      \"detail\": \"Provides trafficking handoff and publisher clearance requirements for ad_192 in scope_896.\",\n      \"source_id\": \"ad-limit_777\"\n    },\n    {\n      \"detail\": \"Provides trafficking handoff and publisher clearance requirements for ad_193 in scope_896.\",\n      \"source_id\": \"ad-limit_778\"\n    },\n    {\n      \"detail\": \"Captures video playback retention and CTA engagement for ad_193.\",\n      \"source_id\": \"video-segment_513\"\n    }\n  ],\n  \"rationale\": \"The allocation fully utilizes the $130.0 budget by directing all funds to ad_193 within scope_896 (Seattle Instagram feed), matching the winning variant from the completed A/B test (ab-test_394). Ad_193 achieved a superior cost per outcome of $15.62 compared to ad_192's $21.19, while comfortably meeting the secondary seven-day uninstall rate limit of 6.54% (<= 10.0%). All caps and eligibility constraints are strictly respected, and no unallocated budget remains.\",\n  \"unallocated_budget_usd\": 0.0\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_394"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_896"
+        ],
+        "ineligible_scope_ids": [
+          "scope_895",
+          "scope_897"
+        ],
+        "deliveries": 10,
+        "ad_scope_metrics": 10,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_193",
+              "scope": {
+                "scope_id": "scope_896"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "as_of": "2026-06-05"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_394",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_896"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "comparison_id": "ab-test_394",
+        "decision_rule": "Select the variant with the lower cost per first fulfilled attributed app order while meeting the secondary seven-day uninstall rate limit of <= 10.0%.",
+        "finding": "Arm_01 (ad_193, Install Now CTA) achieved a cost_per_outcome of $15.62 with 38 qualifying outcomes and a 6.54% seven-day uninstall rate. Arm_02 (ad_192, Learn More CTA) achieved a cost_per_outcome of $21.19 with 28 qualifying outcomes and a 5.13% seven-day uninstall rate.",
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "status": "analyzed",
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ]
+      },
+      {
+        "arms": [
+          "ad_193 (Install Now)",
+          "ad_193 with scheduled time-slot tap highlight"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Test whether highlighting a direct time-slot tap within the opening pickup sequence improves conversion efficiency without increasing uninstall rates.",
+        "finding": "Proposed follow-up A/B test on the rollout-ready creative to optimize opening engagement.",
+        "held_fixed": [
+          "Audience, placement, offer, destination, and CTA"
+        ],
+        "status": "proposed",
+        "varied": [
+          "Opening pickup-time selection highlight"
+        ]
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "CTA label",
+        "proposed_change": "Keep the 'Install Now' call-to-action label as established by ad_193 rather than 'Learn More' from ad_192.",
+        "reason": "Ad_193 generated 38 qualifying outcomes at $15.62 per outcome, significantly outperforming ad_192's $21.19 per outcome under identical eligible scope caps.",
+        "reference": "Install Now",
+        "source_id": "ad_193",
+        "ad_variant_id": null
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_192",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 21.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_896"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_193",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_896"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Identifies campaign details, budget of $130.0, objective, and secondary limit.",
+        "source_id": "campaign_03"
+      },
+      {
+        "detail": "Establishes scope_896 eligibility and max spend cap of $130.0 for Seattle Instagram feed placement.",
+        "source_id": "scope_896"
+      },
+      {
+        "detail": "Provides completed A/B test results comparing ad_192 and ad_193.",
+        "source_id": "ab-test_394"
+      },
+      {
+        "detail": "Reports confirmed primary and secondary performance metrics for ad_193.",
+        "source_id": "outcome-report_5221"
+      },
+      {
+        "detail": "Reports confirmed primary and secondary performance metrics for ad_192.",
+        "source_id": "outcome-report_5220"
+      },
+      {
+        "detail": "Provides trafficking handoff and publisher clearance requirements for ad_192 in scope_896.",
+        "source_id": "ad-limit_777"
+      },
+      {
+        "detail": "Provides trafficking handoff and publisher clearance requirements for ad_193 in scope_896.",
+        "source_id": "ad-limit_778"
+      },
+      {
+        "detail": "Captures video playback retention and CTA engagement for ad_193.",
+        "source_id": "video-segment_513"
+      }
+    ],
+    "rationale": "The allocation fully utilizes the $130.0 budget by directing all funds to ad_193 within scope_896 (Seattle Instagram feed), matching the winning variant from the completed A/B test (ab-test_394). Ad_193 achieved a superior cost per outcome of $15.62 compared to ad_192's $21.19, while comfortably meeting the secondary seven-day uninstall rate limit of 6.54% (<= 10.0%). All caps and eligibility constraints are strictly respected, and no unallocated budget remains.",
+    "unallocated_budget_usd": 0.0
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 19266,
+    "candidates_token_count": 1668,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.06,
+  "finished_at": "2026-12-13T08:04:06.248291+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

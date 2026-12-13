@@ -1,0 +1,320 @@
+{
+  "case_id": "case_224",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:07:00.476236+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1957,
+      "candidates_token_count": 95,
+      "thoughts_token_count": 0,
+      "latency_ms": 672,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1398",
+              "scope_1399"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_97",
+                  "scope": {
+                    "scope_id": "scope_1398"
+                  },
+                  "allocation_usd": 45.0
+                },
+                {
+                  "ad_variant_id": "ad_98",
+                  "scope": {
+                    "scope_id": "scope_1399"
+                  },
+                  "allocation_usd": 75.0
+                }
+              ],
+              "unallocated_budget_usd": 10.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_100",
+              "ad_174",
+              "ad_97",
+              "ad_98",
+              "ad_99"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5277,
+      "candidates_token_count": 1266,
+      "thoughts_token_count": 0,
+      "latency_ms": 4687,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"allocation_usd\": 45.0\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"allocation_usd\": 75.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"scope\": {\n        \"scope_id\": \"scope_1398\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.93,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 15.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1399\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"on_screen_text\",\n      \"proposed_change\": \"Move the first-order cue to the opening frame (00:00-00:02) to test if early intent signaling reduces post-install churn.\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"The current creative introduces the brand first; shifting the order incentive earlier may filter for higher-intent users.\",\n      \"source_id\": \"ad_98\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (current ad_98)\",\n        \"Variant (ad_98 with early-order cue)\"\n      ],\n      \"varied\": [\n        \"on_screen_text timing\"\n      ],\n      \"held_fixed\": [\n        \"visual_scenes\",\n        \"cta\"\n      ],\n      \"finding\": \"The proposed test aims to determine if moving the first-order cue earlier reduces low-intent installs, addressing the secondary metric performance concerns observed in ad_99.\",\n      \"decision_rule\": \"If the variant shows a statistically significant reduction in seven_day_uninstall_rate while maintaining cost_per_outcome, adopt the new creative structure.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_522\",\n      \"detail\": \"Max spend cap for ad_97 in scope_1398 is 45 USD.\"\n    },\n    {\n      \"source_id\": \"ad-limit_523\",\n      \"detail\": \"Max spend cap for ad_98 in scope_1399 is 75 USD.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2410\",\n      \"detail\": \"ad_99 failed the secondary limit (15% > 10%), so it is excluded from funding.\"\n    }\n  ],\n  \"rationale\": \"The allocation prioritizes ads that meet the secondary seven_day_uninstall_rate limit. ad_97 and ad_98 are funded to their respective caps of 45 USD and 75 USD, totaling 120 USD. ad_99 is excluded due to failing the secondary limit. The remaining 10 USD is unallocated as all eligible, passing ads are at their current spend caps. The proposed creative test is recommended to address the high uninstall rate observed in other variants.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_224"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1398",
+          "scope_1399"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_97",
+              "scope": {
+                "scope_id": "scope_1398"
+              },
+              "allocation_usd": 45.0
+            },
+            {
+              "ad_variant_id": "ad_98",
+              "scope": {
+                "scope_id": "scope_1399"
+              },
+              "allocation_usd": 75.0
+            }
+          ],
+          "unallocated_budget_usd": 10.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-10-14",
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_224",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "allocation_usd": 45.0
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1399"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_99",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1399"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_98",
+        "element": "on_screen_text",
+        "proposed_change": "Move the first-order cue to the opening frame (00:00–00:02) to test if early intent signaling reduces post-install churn.",
+        "reference": "00:00–00:05",
+        "reason": "The current creative introduces the brand first; shifting the order incentive earlier may filter for higher-intent users.",
+        "source_id": "ad_98"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current ad_98)",
+          "Variant (ad_98 with early-order cue)"
+        ],
+        "varied": [
+          "on_screen_text timing"
+        ],
+        "held_fixed": [
+          "visual_scenes",
+          "cta"
+        ],
+        "finding": "The proposed test aims to determine if moving the first-order cue earlier reduces low-intent installs, addressing the secondary metric performance concerns observed in ad_99.",
+        "decision_rule": "If the variant shows a statistically significant reduction in seven_day_uninstall_rate while maintaining cost_per_outcome, adopt the new creative structure."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_522",
+        "detail": "Max spend cap for ad_97 in scope_1398 is 45 USD."
+      },
+      {
+        "source_id": "ad-limit_523",
+        "detail": "Max spend cap for ad_98 in scope_1399 is 75 USD."
+      },
+      {
+        "source_id": "secondary-report_2410",
+        "detail": "ad_99 failed the secondary limit (15% > 10%), so it is excluded from funding."
+      }
+    ],
+    "rationale": "The allocation prioritizes ads that meet the secondary seven_day_uninstall_rate limit. ad_97 and ad_98 are funded to their respective caps of 45 USD and 75 USD, totaling 120 USD. ad_99 is excluded due to failing the secondary limit. The remaining 10 USD is unallocated as all eligible, passing ads are at their current spend caps. The proposed creative test is recommended to address the high uninstall rate observed in other variants."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 10.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7234,
+    "candidates_token_count": 1361,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.73,
+  "finished_at": "2026-12-13T08:07:27.198859+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

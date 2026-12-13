@@ -1,0 +1,310 @@
+{
+  "case_id": "case_249",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:10:14.442132+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2010,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 3422,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_792"
+            ],
+            "ineligible_scope_ids": [
+              "scope_793",
+              "scope_794"
+            ],
+            "deliveries": 10,
+            "ad_scope_metrics": 10,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_193",
+                  "scope": {
+                    "scope_id": "scope_792"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 17273,
+      "candidates_token_count": 1202,
+      "thoughts_token_count": 0,
+      "latency_ms": 5797,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"scope\": {\n        \"scope_id\": \"scope_792\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_192\",\n      \"scope\": {\n        \"scope_id\": \"scope_792\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 21.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 5.13,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"scope\": {\n        \"scope_id\": \"scope_792\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 15.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.54,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Change CTA from 'Install Now' to 'Order Ahead'\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"The current CTA 'Install Now' is generic; testing 'Order Ahead' aligns with the primary value proposition of the pickup placement.\",\n      \"source_id\": \"video-segment_510\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_249\",\n      \"arms\": [\n        \"ad_192\",\n        \"ad_193\"\n      ],\n      \"varied\": [\n        \"CTA label\",\n        \"video duration\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"ad_193 (10s video, 'Install Now') achieved a lower cost_per_outcome ($15.62) compared to ad_192 (3s video, 'Learn More') at $21.19, while maintaining a safe uninstall rate.\",\n      \"decision_rule\": \"Select the variant with the lowest cost_per_outcome that meets the secondary limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_193_original\",\n        \"ad_193_test\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"Audience, placement, offer, destination, and video content.\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test if changing the CTA to 'Order Ahead' improves conversion efficiency over the current 'Install Now' baseline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_249\",\n      \"detail\": \"Comparison between ad_192 and ad_193 showing ad_193 as the more efficient performer.\"\n    },\n    {\n      \"source_id\": \"ad-limit_772\",\n      \"detail\": \"Confirms the $130 budget cap for ad_193 in scope_792.\"\n    },\n    {\n      \"source_id\": \"video-segment_510\",\n      \"detail\": \"Baseline performance data for the 00:00-00:03 segment of ad_193.\"\n    }\n  ],\n  \"rationale\": \"ad_193 is the clear winner from the ab-test_249 comparison, delivering a cost_per_outcome of $15.62 compared to $21.19 for ad_192. Both ads met the secondary limit of <= 10% seven_day_uninstall_rate. I have allocated the full $130 budget to ad_193 to maximize outcomes within the scope_792 cap. The proposed A/B test focuses on optimizing the CTA to further improve performance.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_249"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_792"
+        ],
+        "ineligible_scope_ids": [
+          "scope_793",
+          "scope_794"
+        ],
+        "deliveries": 10,
+        "ad_scope_metrics": 10,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_193",
+              "scope": {
+                "scope_id": "scope_792"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-05",
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_249",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_192",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 21.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_193",
+        "element": "CTA label",
+        "proposed_change": "Change CTA from 'Install Now' to 'Order Ahead'",
+        "reference": "00:00–00:03",
+        "reason": "The current CTA 'Install Now' is generic; testing 'Order Ahead' aligns with the primary value proposition of the pickup placement.",
+        "source_id": "video-segment_510"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_249",
+        "arms": [
+          "ad_192",
+          "ad_193"
+        ],
+        "varied": [
+          "CTA label",
+          "video duration"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "ad_193 (10s video, 'Install Now') achieved a lower cost_per_outcome ($15.62) compared to ad_192 (3s video, 'Learn More') at $21.19, while maintaining a safe uninstall rate.",
+        "decision_rule": "Select the variant with the lowest cost_per_outcome that meets the secondary limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_193_original",
+          "ad_193_test"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "Audience, placement, offer, destination, and video content."
+        ],
+        "finding": null,
+        "decision_rule": "Test if changing the CTA to 'Order Ahead' improves conversion efficiency over the current 'Install Now' baseline."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_249",
+        "detail": "Comparison between ad_192 and ad_193 showing ad_193 as the more efficient performer."
+      },
+      {
+        "source_id": "ad-limit_772",
+        "detail": "Confirms the $130 budget cap for ad_193 in scope_792."
+      },
+      {
+        "source_id": "video-segment_510",
+        "detail": "Baseline performance data for the 00:00-00:03 segment of ad_193."
+      }
+    ],
+    "rationale": "ad_193 is the clear winner from the ab-test_249 comparison, delivering a cost_per_outcome of $15.62 compared to $21.19 for ad_192. Both ads met the secondary limit of <= 10% seven_day_uninstall_rate. I have allocated the full $130 budget to ad_193 to maximize outcomes within the scope_792 cap. The proposed A/B test focuses on optimizing the CTA to further improve performance."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 19283,
+    "candidates_token_count": 1326,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 28.91,
+  "finished_at": "2026-12-13T08:10:43.349173+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,278 @@
+{
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:17:29.568026+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1891,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 1031,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_838",
+              "scope_839"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_67",
+                  "scope": {
+                    "scope_id": "scope_838"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_166",
+              "ad_67",
+              "ad_68",
+              "ad_69",
+              "ad_70"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8414,
+      "candidates_token_count": 1025,
+      "thoughts_token_count": 0,
+      "latency_ms": 9562,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_838\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_838\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.75,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_839\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.13,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"video segment 00:02–00:04\",\n      \"proposed_change\": \"Keep as is; this segment shows high retention (83.08%+) and strong CTA engagement.\",\n      \"reference\": \"00:02–00:04\",\n      \"reason\": \"High retention and CTA clicks indicate this segment effectively drives the desired outcome.\",\n      \"source_id\": \"video-segment_176\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_67\",\n        \"ad_68\"\n      ],\n      \"varied\": [\n        \"creative_content\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"campaign_id\"\n      ],\n      \"finding\": \"ad_67 (Greater London) shows a significantly lower cost_per_outcome (4.75 USD) compared to ad_68 (West Midlands, 7.13 USD).\",\n      \"decision_rule\": \"Allocate full budget to the highest performing scope (scope_838) to maximize fulfilled orders.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_269\",\n      \"detail\": \"Confirms max_spend_usd of 145 for scope_838.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3369\",\n      \"detail\": \"Confirms primary cost_per_outcome of 4.75 for ad_67.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1671\",\n      \"detail\": \"Confirms secondary stock_related_cancellation_rate of 5.56% for ad_67, meeting the 8% limit.\"\n    }\n  ],\n  \"rationale\": \"The budget of $145 is fully allocated to ad_67 in scope_838. This placement has the lowest cost_per_outcome (4.75 USD) and comfortably meets the secondary stock_related_cancellation_rate limit (5.56% vs 8% limit). ad_68 was considered but rejected due to its higher cost_per_outcome (7.13 USD) and the budget constraint, which is fully utilized by the more efficient ad_67.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_312"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_838",
+          "scope_839"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_67",
+              "scope": {
+                "scope_id": "scope_838"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "as_of": "2026-12-17"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_312",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_838"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_838"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_839"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "video segment 00:02–00:04",
+        "proposed_change": "Keep as is; this segment shows high retention (83.08%+) and strong CTA engagement.",
+        "reference": "00:02–00:04",
+        "reason": "High retention and CTA clicks indicate this segment effectively drives the desired outcome.",
+        "source_id": "video-segment_176"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_67",
+          "ad_68"
+        ],
+        "varied": [
+          "creative_content",
+          "region"
+        ],
+        "held_fixed": [
+          "campaign_id"
+        ],
+        "finding": "ad_67 (Greater London) shows a significantly lower cost_per_outcome (4.75 USD) compared to ad_68 (West Midlands, 7.13 USD).",
+        "decision_rule": "Allocate full budget to the highest performing scope (scope_838) to maximize fulfilled orders."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_269",
+        "detail": "Confirms max_spend_usd of 145 for scope_838."
+      },
+      {
+        "source_id": "outcome-report_3369",
+        "detail": "Confirms primary cost_per_outcome of 4.75 for ad_67."
+      },
+      {
+        "source_id": "secondary-report_1671",
+        "detail": "Confirms secondary stock_related_cancellation_rate of 5.56% for ad_67, meeting the 8% limit."
+      }
+    ],
+    "rationale": "The budget of $145 is fully allocated to ad_67 in scope_838. This placement has the lowest cost_per_outcome (4.75 USD) and comfortably meets the secondary stock_related_cancellation_rate limit (5.56% vs 8% limit). ad_68 was considered but rejected due to its higher cost_per_outcome (7.13 USD) and the budget constraint, which is fully utilized by the more efficient ad_67."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10305,
+    "candidates_token_count": 1119,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 31.12,
+  "finished_at": "2026-12-13T08:18:00.688702+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

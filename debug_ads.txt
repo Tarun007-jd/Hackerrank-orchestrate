@@ -1,0 +1,6 @@
+scope_110 deliveries with ad_id:
+  delivery_01 -> ad_ad_13
+  delivery_02 -> ad_ad_12
+scope_29 deliveries with ad_id:
+  delivery_03 -> ad_ad_13
+  delivery_04 -> ad_ad_12

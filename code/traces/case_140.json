@@ -1,0 +1,290 @@
+{
+  "case_id": "case_140",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:57:28.428558+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1944,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 1234,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1133"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1132",
+              "scope_1134"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_113",
+                  "scope": {
+                    "scope_id": "scope_1133"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_113",
+              "ad_114",
+              "ad_115",
+              "ad_116",
+              "ad_179",
+              "ad_180",
+              "ad_198",
+              "ad_199"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 10396,
+      "candidates_token_count": 957,
+      "thoughts_token_count": 0,
+      "latency_ms": 3922,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1133\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_1133\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_1133\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.91,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 6.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Increase emphasis on the 'publish' action in the CTA.\",\n      \"reference\": \"00:01–00:05\",\n      \"reason\": \"Retention drops significantly after the first second; clearer CTA placement could mitigate this.\",\n      \"source_id\": \"video-segment_268\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_1133\"\n      ],\n      \"finding\": \"ad_113 currently shows a lower cost per outcome ($4.52) compared to ad_114 ($5.91) while remaining within the secondary failure rate limit.\",\n      \"decision_rule\": \"Prioritize the ad with the lowest cost per outcome that meets the secondary verification failure rate threshold.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2035\",\n      \"detail\": \"Reference delivery used for initial campaign performance review.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4270\",\n      \"detail\": \"Confirmed outcome report for ad_113 in scope_1133.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2092\",\n      \"detail\": \"Confirmed secondary verification report for ad_113.\"\n    }\n  ],\n  \"rationale\": \"The budget of $145.0 is fully allocated to ad_113 in scope_1133. This placement has the lowest confirmed cost per outcome ($4.52) and successfully meets the secondary verification failure rate limit (7.32% <= 10%). ad_114 is eligible but less efficient ($5.91). No other scopes are eligible for funding.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_140"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1133"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1132",
+          "scope_1134"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_113",
+              "scope": {
+                "scope_id": "scope_1133"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "as_of": "2026-02-08"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_140",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1133"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1133"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1133"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_113",
+        "element": "CTA label",
+        "proposed_change": "Increase emphasis on the 'publish' action in the CTA.",
+        "reference": "00:01–00:05",
+        "reason": "Retention drops significantly after the first second; clearer CTA placement could mitigate this.",
+        "source_id": "video-segment_268"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_113",
+          "ad_114"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "scope_1133"
+        ],
+        "finding": "ad_113 currently shows a lower cost per outcome ($4.52) compared to ad_114 ($5.91) while remaining within the secondary failure rate limit.",
+        "decision_rule": "Prioritize the ad with the lowest cost per outcome that meets the secondary verification failure rate threshold."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2035",
+        "detail": "Reference delivery used for initial campaign performance review."
+      },
+      {
+        "source_id": "outcome-report_4270",
+        "detail": "Confirmed outcome report for ad_113 in scope_1133."
+      },
+      {
+        "source_id": "secondary-report_2092",
+        "detail": "Confirmed secondary verification report for ad_113."
+      }
+    ],
+    "rationale": "The budget of $145.0 is fully allocated to ad_113 in scope_1133. This placement has the lowest confirmed cost per outcome ($4.52) and successfully meets the secondary verification failure rate limit (7.32% <= 10%). ad_114 is eligible but less efficient ($5.91). No other scopes are eligible for funding."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12340,
+    "candidates_token_count": 1079,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.64,
+  "finished_at": "2026-12-13T07:57:51.063288+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

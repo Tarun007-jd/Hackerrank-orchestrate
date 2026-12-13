@@ -1,0 +1,341 @@
+{
+  "case_id": "case_121",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:55:20.273737+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2010,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 1140,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_319",
+              "scope_320"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_92",
+                  "scope": {
+                    "scope_id": "scope_319"
+                  },
+                  "allocation_usd": 52.0
+                },
+                {
+                  "ad_variant_id": "ad_93",
+                  "scope": {
+                    "scope_id": "scope_320"
+                  },
+                  "allocation_usd": 70.0
+                }
+              ],
+              "unallocated_budget_usd": 62.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_173",
+              "ad_218",
+              "ad_219",
+              "ad_92",
+              "ad_93",
+              "ad_94",
+              "ad_95",
+              "ad_96"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8009,
+      "candidates_token_count": 1420,
+      "thoughts_token_count": 0,
+      "latency_ms": 3860,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_319\"\n      },\n      \"allocation_usd\": 52.0\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_320\"\n      },\n      \"allocation_usd\": 70.0\n    },\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_319\"\n      },\n      \"allocation_usd\": 27.0\n    },\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope\": {\n        \"scope_id\": \"scope_319\"\n      },\n      \"allocation_usd\": 27.0\n    }\n  ],\n  \"unallocated_budget_usd\": 8.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_319\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.54,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_319\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 13.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_320\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 8.16,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Update to 'Check Size Availability'\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\",\n      \"reason\": \"Explicitly align the CTA with the size-cue test objective to improve conversion intent.\",\n      \"source_id\": \"ad_173\"\n    },\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Add 'Check sizes' prefix\",\n      \"reference\": \"Get the gear not afraid to put in the work\",\n      \"reason\": \"Directly address the size-cue requirement in the primary headline for immediate user awareness.\",\n      \"source_id\": \"ad_218\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_173\",\n        \"ad_218\"\n      ],\n      \"varied\": [\n        \"headline\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"visual_asset\",\n        \"scope\"\n      ],\n      \"finding\": \"Testing two variants of size-cue messaging in California to determine which drives higher retention.\",\n      \"decision_rule\": \"Switch to the variant with the lower cost_per_outcome, provided the return rate remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_58\",\n      \"detail\": \"Confirmed rollout cap for ad_92 in scope_319.\"\n    },\n    {\n      \"source_id\": \"secondary-report_867\",\n      \"detail\": \"Confirmed return rate for ad_92 in scope_319.\"\n    },\n    {\n      \"source_id\": \"secondary-report_868\",\n      \"detail\": \"Confirmed return rate for ad_93 in scope_320.\"\n    }\n  ],\n  \"rationale\": \"The plan prioritizes the rollout of proven, compliant ads (ad_92 in scope_319, ad_93 in scope_320) up to their caps. Ad_93 in scope_319 is excluded due to failing the secondary return rate limit. The remaining budget is used to fund a $60 test ($27 per arm + $6 setup fee) in California, comparing ad_173 and ad_218 to address the size-cue requirement. $8 remains unallocated as a buffer for potential overages or future testing.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_121"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_319",
+          "scope_320"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_92",
+              "scope": {
+                "scope_id": "scope_319"
+              },
+              "allocation_usd": 52.0
+            },
+            {
+              "ad_variant_id": "ad_93",
+              "scope": {
+                "scope_id": "scope_320"
+              },
+              "allocation_usd": 70.0
+            }
+          ],
+          "unallocated_budget_usd": 62.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "as_of": "2026-09-23"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_121",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_319"
+        },
+        "allocation_usd": 52.0
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_320"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 62.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_319"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_319"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_320"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 8.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_173",
+        "element": "CTA label",
+        "proposed_change": "Update to 'Check Size Availability'",
+        "reference": "Check available Air Monarch IV sizes before ordering.",
+        "reason": "Explicitly align the CTA with the size-cue test objective to improve conversion intent.",
+        "source_id": "ad_173"
+      },
+      {
+        "ad_variant_id": "ad_218",
+        "element": "headline",
+        "proposed_change": "Add 'Check sizes' prefix",
+        "reference": "Get the gear not afraid to put in the work",
+        "reason": "Directly address the size-cue requirement in the primary headline for immediate user awareness.",
+        "source_id": "ad_218"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_173",
+          "ad_218"
+        ],
+        "varied": [
+          "headline",
+          "CTA"
+        ],
+        "held_fixed": [
+          "visual_asset",
+          "scope"
+        ],
+        "finding": "Testing two variants of size-cue messaging in California to determine which drives higher retention.",
+        "decision_rule": "Switch to the variant with the lower cost_per_outcome, provided the return rate remains <= 10%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_58",
+        "detail": "Confirmed rollout cap for ad_92 in scope_319."
+      },
+      {
+        "source_id": "secondary-report_867",
+        "detail": "Confirmed return rate for ad_92 in scope_319."
+      },
+      {
+        "source_id": "secondary-report_868",
+        "detail": "Confirmed return rate for ad_93 in scope_320."
+      }
+    ],
+    "rationale": "The plan prioritizes the rollout of proven, compliant ads (ad_92 in scope_319, ad_93 in scope_320) up to their caps. Ad_93 in scope_319 is excluded due to failing the secondary return rate limit. The remaining budget is used to fund a $60 test ($27 per arm + $6 setup fee) in California, comparing ad_173 and ad_218 to address the size-cue requirement. $8 remains unallocated as a buffer for potential overages or future testing."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [
+      "dropped unfundable pair ad_173/scope_319",
+      "dropped unfundable pair ad_218/scope_319"
+    ],
+    "allocated_usd": 122.0,
+    "unallocated_budget_usd": 62.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10019,
+    "candidates_token_count": 1537,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.22,
+  "finished_at": "2026-12-13T07:55:46.477693+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,332 @@
+{
+  "case_id": "case_334",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:20:17.195002+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1937,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 1406,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_850",
+              "scope_851"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_23",
+                  "scope": {
+                    "scope_id": "scope_850"
+                  },
+                  "allocation_usd": 67.0
+                },
+                {
+                  "ad_variant_id": "ad_23",
+                  "scope": {
+                    "scope_id": "scope_851"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 33.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 14411,
+      "candidates_token_count": 1270,
+      "thoughts_token_count": 0,
+      "latency_ms": 4593,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_850\"\n      },\n      \"allocation_usd\": 67.0\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_851\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 33.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_850\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.76,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 4.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_850\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_851\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 18.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep as Learn More\",\n      \"reference\": \"00:00–00:04\",\n      \"reason\": \"Ad 23 is the top performer for cost_per_outcome in both eligible scopes while maintaining a safe rejected claim rate.\",\n      \"source_id\": \"ad_23\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_850\"\n      ],\n      \"finding\": \"Ad 23 (6.15 USD) significantly outperformed Ad 21 (10.76 USD) in cost_per_outcome within scope_850.\",\n      \"decision_rule\": \"Fund the creative with the lowest cost_per_outcome that meets the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3401\",\n      \"detail\": \"Confirmed primary outcome for ad_23 in scope_850.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1686\",\n      \"detail\": \"Confirmed secondary metric for ad_23 in scope_850.\"\n    },\n    {\n      \"source_id\": \"ad-limit_280\",\n      \"detail\": \"Capacity cap for ad_21 in scope_850.\"\n    },\n    {\n      \"source_id\": \"ad-limit_281\",\n      \"detail\": \"Capacity cap for ad_23 in scope_850.\"\n    }\n  ],\n  \"rationale\": \"Ad 23 is the most efficient creative, delivering a cost_per_outcome of 6.15 USD in scope_850 and 18.30 USD in scope_851, both well within the secondary limit of 8.0%. Ad 21 was tested but is less efficient (10.76 USD). I have allocated the maximum available capacity for ad_23 in both eligible scopes (67 USD for scope_850 and 35 USD for scope_851). The remaining 33 USD is unallocated as no other eligible, high-performing placements are available within the current caps.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_334"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_850",
+          "scope_851"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_23",
+              "scope": {
+                "scope_id": "scope_850"
+              },
+              "allocation_usd": 67.0
+            },
+            {
+              "ad_variant_id": "ad_23",
+              "scope": {
+                "scope_id": "scope_851"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 33.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-10",
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_334",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "allocation_usd": 67.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_851"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 33.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_851"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "CTA label",
+        "proposed_change": "Keep as Learn More",
+        "reference": "00:00–00:04",
+        "reason": "Ad 23 is the top performer for cost_per_outcome in both eligible scopes while maintaining a safe rejected claim rate.",
+        "source_id": "ad_23"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_21",
+          "ad_23"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_850"
+        ],
+        "finding": "Ad 23 (6.15 USD) significantly outperformed Ad 21 (10.76 USD) in cost_per_outcome within scope_850.",
+        "decision_rule": "Fund the creative with the lowest cost_per_outcome that meets the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3401",
+        "detail": "Confirmed primary outcome for ad_23 in scope_850."
+      },
+      {
+        "source_id": "secondary-report_1686",
+        "detail": "Confirmed secondary metric for ad_23 in scope_850."
+      },
+      {
+        "source_id": "ad-limit_280",
+        "detail": "Capacity cap for ad_21 in scope_850."
+      },
+      {
+        "source_id": "ad-limit_281",
+        "detail": "Capacity cap for ad_23 in scope_850."
+      }
+    ],
+    "rationale": "Ad 23 is the most efficient creative, delivering a cost_per_outcome of 6.15 USD in scope_850 and 18.30 USD in scope_851, both well within the secondary limit of 8.0%. Ad 21 was tested but is less efficient (10.76 USD). I have allocated the maximum available capacity for ad_23 in both eligible scopes (67 USD for scope_850 and 35 USD for scope_851). The remaining 33 USD is unallocated as no other eligible, high-performing placements are available within the current caps."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 102.0,
+    "unallocated_budget_usd": 33.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16348,
+    "candidates_token_count": 1386,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.02,
+  "finished_at": "2026-12-13T08:20:43.197794+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

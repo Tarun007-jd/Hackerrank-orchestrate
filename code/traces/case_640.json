@@ -1,0 +1,320 @@
+{
+  "case_id": "case_640",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:09:43.471283+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1965,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 13844,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1458"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1459"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_189",
+                  "scope": {
+                    "scope_id": "scope_1458"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 11455,
+      "candidates_token_count": 1496,
+      "thoughts_token_count": 0,
+      "latency_ms": 4000,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_189\",\n      \"scope\": {\n        \"scope_id\": \"scope_1458\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_189\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.61\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1458\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 9.09\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.21\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1458\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 9.09\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_189\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the Telugu caption opening with 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను...' because it successfully drove a lower cost per outcome ($3.61) compared to the English control ($7.21).\",\n      \"reference\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను...\",\n      \"reason\": \"Localized Telugu ad copy dramatically improves conversion efficiency among Telugu preferred shoppers in Hyderabad.\",\n      \"source_id\": \"ad_189\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"comparison_id\": \"ab-test_640\",\n      \"decision_rule\": \"Select the arm with lower cost per outcome while meeting the secondary failure rate limit of <= 10.0%.\",\n      \"finding\": \"Arm B (Telugu translation, ad_189) achieved a confirmed cost per outcome of $3.61 with a delivery failure rate of 9.09% (passing the <=10% limit), whereas Arm C/Control (English, ad_85) resulted in a higher cost per outcome of $7.21 with the same failure rate of 9.09%. Translation to Telugu yielded twice the qualifying outcomes (196 vs 98) for the same spend.\",\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"destination\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"status\": \"analyzed\",\n      \"varied\": [\n        \"This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”.\",\n        \"This is the Flipkart treatment in Hyderabad. The caption opens with “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను…” The button reads “Shop Now…\"\n      ]\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Documents the A/B test comparing the Telugu treatment and English control in Hyderabad (scope_1458).\",\n      \"source_id\": \"ab-test_640\"\n    },\n    {\n      \"detail\": \"Confirms the performance metrics for ad_189 under scope_1458 (cost_per_outcome $3.61, 196 qualifying outcomes).\",\n      \"source_id\": \"outcome-report_5190\"\n    },\n    {\n      \"detail\": \"Confirms the secondary delivery failure rate of 9.09% for ad_189, meeting the 10% limit.\",\n      \"source_id\": \"secondary-report_2488\"\n    },\n    {\n      \"detail\": \"Confirms performance metrics for control ad_85 under scope_1458 (cost_per_outcome $7.21, 98 qualifying outcomes).\",\n      \"source_id\": \"outcome-report_5188\"\n    },\n    {\n      \"detail\": \"Confirms the secondary delivery failure rate of 9.09% for ad_85, meeting the 10% limit.\",\n      \"source_id\": \"secondary-report_2487\"\n    }\n  ],\n  \"rationale\": \"The A/B test clearly proves that localizing the ad copy into Telugu (ad_189 in scope_1458) significantly outperforms the English control (ad_85), reducing the cost per qualifying outcome from $7.21 to $3.61 while maintaining a compliant delivery failure rate of 9.09% (well below the 10% limit). Consequently, the remaining campaign budget of $120.00 is allocated entirely to ad_189 within scope_1458, respecting its maximum spend cap and maximizing first-order app outcomes for Flipkart in Hyderabad. No budget remains unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_640"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1458"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1459"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_189",
+              "scope": {
+                "scope_id": "scope_1458"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-20",
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_640",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_189",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_189",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_189",
+        "element": "ad_copy",
+        "proposed_change": "Keep the Telugu caption opening with 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను...' because it successfully drove a lower cost per outcome ($3.61) compared to the English control ($7.21).",
+        "reference": "ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను...",
+        "reason": "Localized Telugu ad copy dramatically improves conversion efficiency among Telugu preferred shoppers in Hyderabad.",
+        "source_id": "ad_189"
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "comparison_id": "ab-test_640",
+        "decision_rule": "Select the arm with lower cost per outcome while meeting the secondary failure rate limit of <= 10.0%.",
+        "finding": "Arm B (Telugu translation, ad_189) achieved a confirmed cost per outcome of $3.61 with a delivery failure rate of 9.09% (passing the <=10% limit), whereas Arm C/Control (English, ad_85) resulted in a higher cost per outcome of $7.21 with the same failure rate of 9.09%. Translation to Telugu yielded twice the qualifying outcomes (196 vs 98) for the same spend.",
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "destination",
+          "CTA label",
+          "total arm spend"
+        ],
+        "status": "analyzed",
+        "varied": [
+          "This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”.",
+          "This is the Flipkart treatment in Hyderabad. The caption opens with “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను…” The button reads “Shop Now…"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Documents the A/B test comparing the Telugu treatment and English control in Hyderabad (scope_1458).",
+        "source_id": "ab-test_640"
+      },
+      {
+        "detail": "Confirms the performance metrics for ad_189 under scope_1458 (cost_per_outcome $3.61, 196 qualifying outcomes).",
+        "source_id": "outcome-report_5190"
+      },
+      {
+        "detail": "Confirms the secondary delivery failure rate of 9.09% for ad_189, meeting the 10% limit.",
+        "source_id": "secondary-report_2488"
+      },
+      {
+        "detail": "Confirms performance metrics for control ad_85 under scope_1458 (cost_per_outcome $7.21, 98 qualifying outcomes).",
+        "source_id": "outcome-report_5188"
+      },
+      {
+        "detail": "Confirms the secondary delivery failure rate of 9.09% for ad_85, meeting the 10% limit.",
+        "source_id": "secondary-report_2487"
+      }
+    ],
+    "rationale": "The A/B test clearly proves that localizing the ad copy into Telugu (ad_189 in scope_1458) significantly outperforms the English control (ad_85), reducing the cost per qualifying outcome from $7.21 to $3.61 while maintaining a compliant delivery failure rate of 9.09% (well below the 10% limit). Consequently, the remaining campaign budget of $120.00 is allocated entirely to ad_189 within scope_1458, respecting its maximum spend cap and maximizing first-order app outcomes for Flipkart in Hyderabad. No budget remains unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13420,
+    "candidates_token_count": 1651,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 40.14,
+  "finished_at": "2026-12-13T09:10:23.613310+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,309 @@
+{
+  "case_id": "case_519",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:34:35.429447+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1917,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1953,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_984",
+              "scope_985",
+              "scope_986"
+            ],
+            "ineligible_scope_ids": [
+              "scope_987"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_24",
+                  "scope": {
+                    "scope_id": "scope_984"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6953,
+      "candidates_token_count": 1039,
+      "thoughts_token_count": 0,
+      "latency_ms": 7109,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_984\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_985\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.18,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_986\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.49,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.77,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep current headline as it is driving the most efficient outcomes.\",\n      \"reference\": \"A faster way to tame API sprawl.\",\n      \"reason\": \"Ad 24 in scope 984 has the lowest cost per outcome (2.73 USD) while maintaining a healthy delivery rate.\",\n      \"source_id\": \"ad_24\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"scope_984\",\n        \"scope_985\"\n      ],\n      \"varied\": [\n        \"device\"\n      ],\n      \"held_fixed\": [\n        \"ad_24\"\n      ],\n      \"finding\": \"Mobile (scope_984) is significantly more efficient than desktop (scope_985) for ad_24.\",\n      \"decision_rule\": \"Prioritize mobile placements for the primary guide download objective.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_24|scope_984\",\n      \"detail\": \"Confirmed primary cost of 2.73 USD and secondary rate of 6.35%.\"\n    },\n    {\n      \"source_id\": \"scope_984\",\n      \"detail\": \"Eligible scope for US mobile users.\"\n    }\n  ],\n  \"rationale\": \"Ad 24 in scope 984 (US mobile) provides the most efficient cost per outcome (2.73 USD) while remaining well within the 8% secondary limit for failed guide delivery. The entire 140.00 USD budget is allocated here to maximize the number of unique confirmed intended guide downloads.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_519"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_984",
+          "scope_985",
+          "scope_986"
+        ],
+        "ineligible_scope_ids": [
+          "scope_987"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_24",
+              "scope": {
+                "scope_id": "scope_984"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "as_of": "2026-02-21"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_519",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_984"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_984"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_985"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_986"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "headline",
+        "proposed_change": "Keep current headline as it is driving the most efficient outcomes.",
+        "reference": "A faster way to tame API sprawl.",
+        "reason": "Ad 24 in scope 984 has the lowest cost per outcome (2.73 USD) while maintaining a healthy delivery rate.",
+        "source_id": "ad_24"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "scope_984",
+          "scope_985"
+        ],
+        "varied": [
+          "device"
+        ],
+        "held_fixed": [
+          "ad_24"
+        ],
+        "finding": "Mobile (scope_984) is significantly more efficient than desktop (scope_985) for ad_24.",
+        "decision_rule": "Prioritize mobile placements for the primary guide download objective."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_24|scope_984",
+        "detail": "Confirmed primary cost of 2.73 USD and secondary rate of 6.35%."
+      },
+      {
+        "source_id": "scope_984",
+        "detail": "Eligible scope for US mobile users."
+      }
+    ],
+    "rationale": "Ad 24 in scope 984 (US mobile) provides the most efficient cost per outcome (2.73 USD) while remaining well within the 8% secondary limit for failed guide delivery. The entire 140.00 USD budget is allocated here to maximize the number of unique confirmed intended guide downloads."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8870,
+    "candidates_token_count": 1157,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 29.66,
+  "finished_at": "2026-12-13T08:35:05.082232+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

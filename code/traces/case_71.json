@@ -1,0 +1,329 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:33:25.908880+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2030,
+      "candidates_token_count": 129,
+      "thoughts_token_count": 0,
+      "latency_ms": 1766,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1094"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1095"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_201",
+                  "scope": {
+                    "scope_id": "scope_1094"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_117",
+              "ad_118",
+              "ad_119",
+              "ad_120",
+              "ad_121",
+              "ad_122",
+              "ad_181",
+              "ad_200",
+              "ad_201"
+            ],
+            "indexed": 9,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 12869,
+      "candidates_token_count": 1625,
+      "thoughts_token_count": 0,
+      "latency_ms": 4453,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1094\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_200\",\n      \"scope\": {\n        \"scope_id\": \"scope_1094\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 13.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"scope\": {\n        \"scope_id\": \"scope_1094\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Adjust the opening framing to emphasize outdoor running footage with the training caption rather than a fit-only side profile.\",\n      \"reference\": \"00:31–00:33\",\n      \"reason\": \"The completed trial established that variant ad_201 achieved a lower cost per outcome ($9.94) compared to ad_200 ($13.45) while meeting the return rate limit. Focusing the edit on the forward-facing outdoor running segment satisfies the inventory note and maintains high engagement.\",\n      \"source_id\": \"video-segment_558\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_71\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm 01 (ad_200) achieved a cost per outcome of $13.45 with a return rate of 6.67%. Arm 02 (ad_201) achieved a lower cost per outcome of $9.94 with a return rate of 6.35%. Both arms met the secondary return rate limit of <= 10.0%.\",\n      \"decision_rule\": \"Select the variant with the superior primary cost per outcome among those meeting the secondary limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Rollout-Ready Creative (ad_201)\",\n        \"Single Creative Edit Variant\"\n      ],\n      \"varied\": [\n        \"Opening phone shot / framing timestamp window\"\n      ],\n      \"held_fixed\": [\n        \"Audience, placement, offer, destination, CTA, and approved cue\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test whether adjusting the opening sequence framing further optimizes the cost per retained Soundgear Clips order while keeping return rates below 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1094\",\n      \"detail\": \"Eligible California open-ear placement scope for JBL Soundgear Clips.\"\n    },\n    {\n      \"source_id\": \"ab-test_71\",\n      \"detail\": \"Completed A/B test comparing ad_200 and ad_201.\"\n    },\n    {\n      \"source_id\": \"ad-limit_819\",\n      \"detail\": \"Trafficking handoff and inventory note for ad_200 requiring forward-facing outdoor running footage.\"\n    },\n    {\n      \"source_id\": \"ad-limit_820\",\n      \"detail\": \"Trafficking handoff and inventory note for ad_201 requiring forward-facing outdoor running footage.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5234\",\n      \"detail\": \"Outcome report for ad_200 showing 51 qualifying outcomes at $13.45 per outcome.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5235\",\n      \"detail\": \"Outcome report for ad_201 showing 69 qualifying outcomes at $9.94 per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2044\",\n      \"detail\": \"Secondary return rate report for ad_200 showing 6.67% return rate.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2045\",\n      \"detail\": \"Secondary return rate report for ad_201 showing 6.35% return rate.\"\n    },\n    {\n      \"source_id\": \"video-segment_558\",\n      \"detail\": \"Video segment playback window for ad_201 from 00:31 to 00:33.\"\n    }\n  ],\n  \"rationale\": \"The allocation fully utilizes the $150.00 budget on the top-performing eligible placement ad_201 in scope_1094, which achieved a confirmed cost per outcome of $9.94 and a return rate of 6.35% (well below the 10.0% limit). Ad_200 is reported for decision metrics but receives zero allocation due to its higher cost per outcome ($13.45). The completed trial established that variant ad_201 outperforms ad_200. A follow-up A/B test is proposed on the rollout-ready creative, keeping audience, placement, offer, destination, and CTA fixed.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_71"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1094"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1095"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_201",
+              "scope": {
+                "scope_id": "scope_1094"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "as_of": "2026-07-16"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "indexed": 9,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_71",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "opening phone shot",
+        "proposed_change": "Adjust the opening framing to emphasize outdoor running footage with the training caption rather than a fit-only side profile.",
+        "reference": "00:31–00:33",
+        "reason": "The completed trial established that variant ad_201 achieved a lower cost per outcome ($9.94) compared to ad_200 ($13.45) while meeting the return rate limit. Focusing the edit on the forward-facing outdoor running segment satisfies the inventory note and maintains high engagement.",
+        "source_id": "video-segment_558"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_71",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm 01 (ad_200) achieved a cost per outcome of $13.45 with a return rate of 6.67%. Arm 02 (ad_201) achieved a lower cost per outcome of $9.94 with a return rate of 6.35%. Both arms met the secondary return rate limit of <= 10.0%.",
+        "decision_rule": "Select the variant with the superior primary cost per outcome among those meeting the secondary limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Rollout-Ready Creative (ad_201)",
+          "Single Creative Edit Variant"
+        ],
+        "varied": [
+          "Opening phone shot / framing timestamp window"
+        ],
+        "held_fixed": [
+          "Audience, placement, offer, destination, CTA, and approved cue"
+        ],
+        "finding": null,
+        "decision_rule": "Test whether adjusting the opening sequence framing further optimizes the cost per retained Soundgear Clips order while keeping return rates below 10.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1094",
+        "detail": "Eligible California open-ear placement scope for JBL Soundgear Clips."
+      },
+      {
+        "source_id": "ab-test_71",
+        "detail": "Completed A/B test comparing ad_200 and ad_201."
+      },
+      {
+        "source_id": "ad-limit_819",
+        "detail": "Trafficking handoff and inventory note for ad_200 requiring forward-facing outdoor running footage."
+      },
+      {
+        "source_id": "ad-limit_820",
+        "detail": "Trafficking handoff and inventory note for ad_201 requiring forward-facing outdoor running footage."
+      },
+      {
+        "source_id": "outcome-report_5234",
+        "detail": "Outcome report for ad_200 showing 51 qualifying outcomes at $13.45 per outcome."
+      },
+      {
+        "source_id": "outcome-report_5235",
+        "detail": "Outcome report for ad_201 showing 69 qualifying outcomes at $9.94 per outcome."
+      },
+      {
+        "source_id": "secondary-report_2044",
+        "detail": "Secondary return rate report for ad_200 showing 6.67% return rate."
+      },
+      {
+        "source_id": "secondary-report_2045",
+        "detail": "Secondary return rate report for ad_201 showing 6.35% return rate."
+      },
+      {
+        "source_id": "video-segment_558",
+        "detail": "Video segment playback window for ad_201 from 00:31 to 00:33."
+      }
+    ],
+    "rationale": "The allocation fully utilizes the $150.00 budget on the top-performing eligible placement ad_201 in scope_1094, which achieved a confirmed cost per outcome of $9.94 and a return rate of 6.35% (well below the 10.0% limit). Ad_200 is reported for decision metrics but receives zero allocation due to its higher cost per outcome ($13.45). The completed trial established that variant ad_201 outperforms ad_200. A follow-up A/B test is proposed on the rollout-ready creative, keeping audience, placement, offer, destination, and CTA fixed."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 14899,
+    "candidates_token_count": 1754,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.61,
+  "finished_at": "2026-12-13T06:33:52.519285+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

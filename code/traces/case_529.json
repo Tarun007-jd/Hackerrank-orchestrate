@@ -1,0 +1,328 @@
+{
+  "case_id": "case_529",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:35:36.653579+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1952,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 1313,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_994",
+              "scope_995"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_93",
+                  "scope": {
+                    "scope_id": "scope_994"
+                  },
+                  "allocation_usd": 62.0
+                },
+                {
+                  "ad_variant_id": "ad_93",
+                  "scope": {
+                    "scope_id": "scope_995"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 28.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_173",
+              "ad_218",
+              "ad_219",
+              "ad_92",
+              "ad_93",
+              "ad_94",
+              "ad_95",
+              "ad_96"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8031,
+      "candidates_token_count": 1228,
+      "thoughts_token_count": 0,
+      "latency_ms": 14359,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 28.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_994\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_995\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep 'See available sizes' as it drives higher engagement compared to generic 'Shop Now' variants.\",\n      \"reference\": \"Get the gear not afraid to put in the work. Nike Air Monarch IV\",\n      \"reason\": \"The ad_93 creative shows superior performance in cost_per_outcome compared to ad_92, likely due to the specific CTA and headline alignment.\",\n      \"source_id\": \"ad_93\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_92\",\n        \"ad_93\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Visual asset\"\n      ],\n      \"finding\": \"ad_93 (See available sizes) outperformed ad_92 (Shop Now) in scope_994.\",\n      \"decision_rule\": \"Fund the variant with the lowest cost_per_outcome that meets the return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_413\",\n      \"detail\": \"Confirms max spend capacity for ad_93 in scope_994.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3839\",\n      \"detail\": \"Primary performance data for ad_93 in scope_994.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1897\",\n      \"detail\": \"Secondary return rate performance for ad_93 in scope_995.\"\n    }\n  ],\n  \"rationale\": \"The allocation prioritizes ad_93, which demonstrates the lowest cost_per_outcome ($3.19) in scope_994 while remaining well within the secondary return rate limit (7.5% <= 10%). We also fund ad_93 in scope_995 ($6.15 cost_per_outcome) as it meets the secondary limit (4.76% <= 10%). The remaining $28.00 is unallocated because all approved capacity for these high-performing campaign placements has been exhausted.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_529"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_994",
+          "scope_995"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_93",
+              "scope": {
+                "scope_id": "scope_994"
+              },
+              "allocation_usd": 62.0
+            },
+            {
+              "ad_variant_id": "ad_93",
+              "scope": {
+                "scope_id": "scope_995"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 28.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-09-24",
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_529",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_994"
+        },
+        "allocation_usd": 62.0
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_995"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 28.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_994"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_994"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_995"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_93",
+        "element": "CTA label",
+        "proposed_change": "Keep 'See available sizes' as it drives higher engagement compared to generic 'Shop Now' variants.",
+        "reference": "Get the gear not afraid to put in the work. Nike Air Monarch IV",
+        "reason": "The ad_93 creative shows superior performance in cost_per_outcome compared to ad_92, likely due to the specific CTA and headline alignment.",
+        "source_id": "ad_93"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_92",
+          "ad_93"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "Visual asset"
+        ],
+        "finding": "ad_93 (See available sizes) outperformed ad_92 (Shop Now) in scope_994.",
+        "decision_rule": "Fund the variant with the lowest cost_per_outcome that meets the return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_413",
+        "detail": "Confirms max spend capacity for ad_93 in scope_994."
+      },
+      {
+        "source_id": "outcome-report_3839",
+        "detail": "Primary performance data for ad_93 in scope_994."
+      },
+      {
+        "source_id": "secondary-report_1897",
+        "detail": "Secondary return rate performance for ad_93 in scope_995."
+      }
+    ],
+    "rationale": "The allocation prioritizes ad_93, which demonstrates the lowest cost_per_outcome ($3.19) in scope_994 while remaining well within the secondary return rate limit (7.5% <= 10%). We also fund ad_93 in scope_995 ($6.15 cost_per_outcome) as it meets the secondary limit (4.76% <= 10%). The remaining $28.00 is unallocated because all approved capacity for these high-performing campaign placements has been exhausted."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 97.0,
+    "unallocated_budget_usd": 28.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9983,
+    "candidates_token_count": 1345,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 35.81,
+  "finished_at": "2026-12-13T08:36:12.462746+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

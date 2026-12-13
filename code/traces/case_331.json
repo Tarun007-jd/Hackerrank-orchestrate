@@ -1,0 +1,304 @@
+{
+  "case_id": "case_331",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:19:51.492249+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1989,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 2500,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1243"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1244"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_85",
+                  "scope": {
+                    "scope_id": "scope_1243"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 11035,
+      "candidates_token_count": 1018,
+      "thoughts_token_count": 0,
+      "latency_ms": 4344,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1243\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1243\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1243\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.54,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.9,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Incorporate specific value-add benefits like 'Free Delivery' and 'Easy Returns' similar to the Meesho peer creative.\",\n      \"reference\": \"Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\",\n      \"reason\": \"The Meesho peer creative (ad_91) effectively uses a list of service benefits to drive engagement; adding these to our Flipkart creative can improve conversion for first-time shoppers.\",\n      \"source_id\": \"ad_91\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"varied\": [\n        \"visual_scene\"\n      ],\n      \"held_fixed\": [\n        \"headline\",\n        \"cta\"\n      ],\n      \"finding\": \"Current data shows ad_85 (cost_per_outcome 5.30) outperforming ad_86 (cost_per_outcome 6.54) in scope_1243.\",\n      \"decision_rule\": \"Allocate budget to the lowest cost_per_outcome ad that meets the secondary failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2184\",\n      \"detail\": \"Confirmed performance for ad_85 in scope_1243.\"\n    },\n    {\n      \"source_id\": \"ad_91\",\n      \"detail\": \"Peer benchmark creative used for engagement strategy inspiration.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2221\",\n      \"detail\": \"Confirmed secondary metric pass for ad_85.\"\n    }\n  ],\n  \"rationale\": \"The budget of $120 is fully allocated to ad_85, which currently provides the lowest cost_per_outcome ($5.30) among eligible campaign ads in scope_1243 while maintaining a delivery failure rate of 6.25%, well within the 10% limit. Meesho's engagement strategy (as seen in ad_91) provides a strong benchmark for creative improvements, specifically the inclusion of clear service benefits like free delivery and easy returns, which are recommended for future iterations.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_331"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1243"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1244"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_85",
+              "scope": {
+                "scope_id": "scope_1243"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "as_of": "2026-11-21"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_331",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "headline",
+        "proposed_change": "Incorporate specific value-add benefits like 'Free Delivery' and 'Easy Returns' similar to the Meesho peer creative.",
+        "reference": "Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns",
+        "reason": "The Meesho peer creative (ad_91) effectively uses a list of service benefits to drive engagement; adding these to our Flipkart creative can improve conversion for first-time shoppers.",
+        "source_id": "ad_91"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_86"
+        ],
+        "varied": [
+          "visual_scene"
+        ],
+        "held_fixed": [
+          "headline",
+          "cta"
+        ],
+        "finding": "Current data shows ad_85 (cost_per_outcome 5.30) outperforming ad_86 (cost_per_outcome 6.54) in scope_1243.",
+        "decision_rule": "Allocate budget to the lowest cost_per_outcome ad that meets the secondary failure rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2184",
+        "detail": "Confirmed performance for ad_85 in scope_1243."
+      },
+      {
+        "source_id": "ad_91",
+        "detail": "Peer benchmark creative used for engagement strategy inspiration."
+      },
+      {
+        "source_id": "secondary-report_2221",
+        "detail": "Confirmed secondary metric pass for ad_85."
+      }
+    ],
+    "rationale": "The budget of $120 is fully allocated to ad_85, which currently provides the lowest cost_per_outcome ($5.30) among eligible campaign ads in scope_1243 while maintaining a delivery failure rate of 6.25%, well within the 10% limit. Meesho's engagement strategy (as seen in ad_91) provides a strong benchmark for creative improvements, specifically the inclusion of clear service benefits like free delivery and easy returns, which are recommended for future iterations."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13024,
+    "candidates_token_count": 1173,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.7,
+  "finished_at": "2026-12-13T08:20:17.188049+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

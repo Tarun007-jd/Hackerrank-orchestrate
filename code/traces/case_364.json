@@ -1,0 +1,293 @@
+{
+  "case_id": "case_364",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:00:01.409827+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1924,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 2046,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1258"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1257",
+              "scope_1259"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_123",
+                  "scope": {
+                    "scope_id": "scope_1258"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 6563,
+      "candidates_token_count": 1182,
+      "thoughts_token_count": 0,
+      "latency_ms": 2859,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1258\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1258\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 10023.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1258\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 7671.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"opening phone shot / opening visual\",\n      \"proposed_change\": \"Maintain the young man wearing blue Bose Sport Open Earbuds and blue jacket in the opening frames.\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"Delivers strong net contribution and meets return rate thresholds under scope_1258.\",\n      \"source_id\": \"ad_123\"\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Refine headline to emphasize open-ear comfort and proven sport audio appeal.\",\n      \"reference\": \"COASTAL LIMITED-EDITION COLLECTION\",\n      \"reason\": \"Underperformed ad_123 in net value return under scope_1258.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"creative asset\",\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_1258\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_123 achieved a higher net value ($10,023.72 vs $7,671.72) and a lower return rate (4.55% vs 6.35%) than ad_124 in scope_1258.\",\n      \"decision_rule\": \"Allocate full budget to the ad variant maximizing net value while staying below the 8.0% return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2207\",\n      \"detail\": \"Reference extract used to review past delivery and historical performance benchmarks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4631\",\n      \"detail\": \"Confirms qualifying paid and fulfilled net value orders for ad_123 under scope_1258.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2236\",\n      \"detail\": \"Confirms return rate of 4.55% for ad_123 under scope_1258, satisfying the secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_1258\",\n      \"detail\": \"Eligible scope in New York with a max spend cap of USD 155.0.\"\n    }\n  ],\n  \"rationale\": \"The allocation of the full USD 155.0 budget to ad_123 in scope_1258 maximizes net value ($10,023.72) while securely meeting the secondary return rate limit of 4.55% (well below the 8.0% ceiling). All caps and campaign eligibility rules are strictly respected, leaving zero unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_364"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1258"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1257",
+          "scope_1259"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_123",
+              "scope": {
+                "scope_id": "scope_1258"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-21",
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_364",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1258"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1258"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 10023.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1258"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 7671.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "opening phone shot / opening visual",
+        "proposed_change": "Maintain the young man wearing blue Bose Sport Open Earbuds and blue jacket in the opening frames.",
+        "reference": "00:00–00:05",
+        "reason": "Delivers strong net contribution and meets return rate thresholds under scope_1258.",
+        "source_id": "ad_123"
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "element": "headline",
+        "proposed_change": "Refine headline to emphasize open-ear comfort and proven sport audio appeal.",
+        "reference": "COASTAL LIMITED-EDITION COLLECTION",
+        "reason": "Underperformed ad_123 in net value return under scope_1258.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_123",
+          "ad_124"
+        ],
+        "varied": [
+          "creative asset",
+          "headline"
+        ],
+        "held_fixed": [
+          "scope_1258",
+          "budget"
+        ],
+        "finding": "ad_123 achieved a higher net value ($10,023.72 vs $7,671.72) and a lower return rate (4.55% vs 6.35%) than ad_124 in scope_1258.",
+        "decision_rule": "Allocate full budget to the ad variant maximizing net value while staying below the 8.0% return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2207",
+        "detail": "Reference extract used to review past delivery and historical performance benchmarks."
+      },
+      {
+        "source_id": "outcome-report_4631",
+        "detail": "Confirms qualifying paid and fulfilled net value orders for ad_123 under scope_1258."
+      },
+      {
+        "source_id": "secondary-report_2236",
+        "detail": "Confirms return rate of 4.55% for ad_123 under scope_1258, satisfying the secondary limit."
+      },
+      {
+        "source_id": "scope_1258",
+        "detail": "Eligible scope in New York with a max spend cap of USD 155.0."
+      }
+    ],
+    "rationale": "The allocation of the full USD 155.0 budget to ad_123 in scope_1258 maximizes net value ($10,023.72) while securely meeting the secondary return rate limit of 4.55% (well below the 8.0% ceiling). All caps and campaign eligibility rules are strictly respected, leaving zero unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8487,
+    "candidates_token_count": 1280,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 11.45,
+  "finished_at": "2026-12-13T08:00:12.862129+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

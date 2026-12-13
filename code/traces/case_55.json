@@ -1,0 +1,298 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:31:27.506281+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1943,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 1875,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_338"
+            ],
+            "ineligible_scope_ids": [
+              "scope_339"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_47",
+                  "scope": {
+                    "scope_id": "scope_338"
+                  },
+                  "allocation_usd": 60.0
+                }
+              ],
+              "unallocated_budget_usd": 60.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_157",
+              "ad_158",
+              "ad_46",
+              "ad_47",
+              "ad_48",
+              "ad_49"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5394,
+      "candidates_token_count": 1334,
+      "thoughts_token_count": 0,
+      "latency_ms": 4234,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Recommend a follow-up creative test for ad_46 since the current cohort has a settled count of zero qualifying outcomes, and update the copy to focus on deployment cost and capacity considerations like ad_47.\",\n      \"reference\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\n      \"reason\": \"Account note specifies recommending a follow-up creative test for ad_46 only if the current cohort has a settled count of zero qualifying outcomes (qualifying_outcomes = 0).\",\n      \"source_id\": \"ad_46\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"scope_338\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_46 achieved 0 qualifying outcomes resulting in an unconfirmed cost per outcome, whereas ad_47 successfully delivered 60 qualifying outcomes at a strong cost per outcome of $5.28 while meeting the secondary failure rate limit.\",\n      \"decision_rule\": \"Allocate remaining spend to proven performing creative variants like ad_47 up to its cap and set up a follow-up creative test for underperforming variants like ad_46.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_828\",\n      \"detail\": \"Tracks delivery for ad_46 in scope_338.\"\n    },\n    {\n      \"source_id\": \"delivery_829\",\n      \"detail\": \"Tracks delivery for ad_47 in scope_338.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1661\",\n      \"detail\": \"Reports qualifying outcomes for ad_46 in scope_338 showing zero qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1659\",\n      \"detail\": \"Reports qualifying outcomes for ad_47 in scope_338 showing 60 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_897\",\n      \"detail\": \"Confirms secondary failed guide delivery rate for ad_46 in scope_338.\"\n    },\n    {\n      \"source_id\": \"secondary-report_898\",\n      \"detail\": \"Confirms secondary failed guide delivery rate for ad_47 in scope_338.\"\n    },\n    {\n      \"source_id\": \"ad-limit_72\",\n      \"detail\": \"Establishes max spend ceiling of $60 for ad_47 in scope_338.\"\n    }\n  ],\n  \"rationale\": \"The campaign targets unique confirmed AI factory guide downloads with a total budget of $120.00 and a secondary limit on failed guide delivery rate of <= 8.0%. Ad_47 performed exceptionally well in scope_338 with 60 qualifying outcomes at $5.28 per outcome and a failed guide delivery rate of 5.31%, fully meeting the secondary limit and respecting its $60.00 ad spend cap. Conversely, ad_46 yielded zero qualifying outcomes under scope_338. In accordance with account instructions, because ad_46 has a settled count of zero qualifying outcomes, we recommend a follow-up creative test for ad_46. We allocate $60.00 to ad_47 and keep the remaining $60.00 unallocated to respect the budget and ad caps.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_55"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_338"
+        ],
+        "ineligible_scope_ids": [
+          "scope_339"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_47",
+              "scope": {
+                "scope_id": "scope_338"
+              },
+              "allocation_usd": 60.0
+            }
+          ],
+          "unallocated_budget_usd": 60.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-19",
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_55",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "ad_copy",
+        "proposed_change": "Recommend a follow-up creative test for ad_46 since the current cohort has a settled count of zero qualifying outcomes, and update the copy to focus on deployment cost and capacity considerations like ad_47.",
+        "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+        "reason": "Account note specifies recommending a follow-up creative test for ad_46 only if the current cohort has a settled count of zero qualifying outcomes (qualifying_outcomes = 0).",
+        "source_id": "ad_46"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_46",
+          "ad_47"
+        ],
+        "varied": [
+          "ad_copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "scope_338",
+          "budget"
+        ],
+        "finding": "ad_46 achieved 0 qualifying outcomes resulting in an unconfirmed cost per outcome, whereas ad_47 successfully delivered 60 qualifying outcomes at a strong cost per outcome of $5.28 while meeting the secondary failure rate limit.",
+        "decision_rule": "Allocate remaining spend to proven performing creative variants like ad_47 up to its cap and set up a follow-up creative test for underperforming variants like ad_46."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_828",
+        "detail": "Tracks delivery for ad_46 in scope_338."
+      },
+      {
+        "source_id": "delivery_829",
+        "detail": "Tracks delivery for ad_47 in scope_338."
+      },
+      {
+        "source_id": "outcome-report_1661",
+        "detail": "Reports qualifying outcomes for ad_46 in scope_338 showing zero qualifying outcomes."
+      },
+      {
+        "source_id": "outcome-report_1659",
+        "detail": "Reports qualifying outcomes for ad_47 in scope_338 showing 60 qualifying outcomes."
+      },
+      {
+        "source_id": "secondary-report_897",
+        "detail": "Confirms secondary failed guide delivery rate for ad_46 in scope_338."
+      },
+      {
+        "source_id": "secondary-report_898",
+        "detail": "Confirms secondary failed guide delivery rate for ad_47 in scope_338."
+      },
+      {
+        "source_id": "ad-limit_72",
+        "detail": "Establishes max spend ceiling of $60 for ad_47 in scope_338."
+      }
+    ],
+    "rationale": "The campaign targets unique confirmed AI factory guide downloads with a total budget of $120.00 and a secondary limit on failed guide delivery rate of <= 8.0%. Ad_47 performed exceptionally well in scope_338 with 60 qualifying outcomes at $5.28 per outcome and a failed guide delivery rate of 5.31%, fully meeting the secondary limit and respecting its $60.00 ad spend cap. Conversely, ad_46 yielded zero qualifying outcomes under scope_338. In accordance with account instructions, because ad_46 has a settled count of zero qualifying outcomes, we recommend a follow-up creative test for ad_46. We allocate $60.00 to ad_47 and keep the remaining $60.00 unallocated to respect the budget and ad caps."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 60.0,
+    "unallocated_budget_usd": 60.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7337,
+    "candidates_token_count": 1435,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.33,
+  "finished_at": "2026-12-13T06:31:48.821098+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

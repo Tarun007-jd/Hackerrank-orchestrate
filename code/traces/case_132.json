@@ -1,0 +1,285 @@
+{
+  "case_id": "case_132",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:56:39.489986+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1929,
+      "candidates_token_count": 108,
+      "thoughts_token_count": 0,
+      "latency_ms": 625,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1127"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1128"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_09",
+                  "scope": {
+                    "scope_id": "scope_1127"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_06",
+              "ad_07",
+              "ad_08",
+              "ad_09",
+              "ad_10",
+              "ad_11",
+              "ad_145"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8039,
+      "candidates_token_count": 961,
+      "thoughts_token_count": 0,
+      "latency_ms": 3078,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1127\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1127\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 170.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1127\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 170.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 2.94,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the heart rate sensing headline, but prepend a holiday pickup availability callout to lead the ad.\",\n      \"reference\": \"The most accurate heart rate sensing in a wearable.\",\n      \"reason\": \"The client specifically asked if holiday pickup availability should lead the ad; this is the most effective way to drive urgency while maintaining the required Apple Watch close-up visual.\",\n      \"source_id\": \"ad_09\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"varied\": [\n        \"product_focus\"\n      ],\n      \"held_fixed\": [\n        \"scope_1127\"\n      ],\n      \"finding\": \"Both ads perform equally on primary outcomes (170), but ad_11 has a lower late fulfillment rate (2.94% vs 4.17%).\",\n      \"decision_rule\": \"Prioritize ad_09 for the Apple Watch requirement while monitoring fulfillment rates.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4255\",\n      \"detail\": \"Confirmed 170 outcomes for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2086\",\n      \"detail\": \"Confirmed 4.17% late gift fulfillment rate for ad_09.\"\n    },\n    {\n      \"source_id\": \"ad_09\",\n      \"detail\": \"Contains required Apple Watch close-up visual.\"\n    }\n  ],\n  \"rationale\": \"Ad_09 is selected because it features the required Apple Watch close-up visual, meeting the placement approval criteria. While ad_11 has a better secondary metric, ad_09 is the only eligible campaign ad that satisfies the creative requirement for an Apple Watch close-up. The full $125 budget is allocated to ad_09 to maximize outcomes within the scope_1127 cap.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_132"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1127"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1128"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_09",
+              "scope": {
+                "scope_id": "scope_1127"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-18",
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_132",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "headline",
+        "proposed_change": "Keep the heart rate sensing headline, but prepend a holiday pickup availability callout to lead the ad.",
+        "reference": "The most accurate heart rate sensing in a wearable.",
+        "reason": "The client specifically asked if holiday pickup availability should lead the ad; this is the most effective way to drive urgency while maintaining the required Apple Watch close-up visual.",
+        "source_id": "ad_09"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_09",
+          "ad_11"
+        ],
+        "varied": [
+          "product_focus"
+        ],
+        "held_fixed": [
+          "scope_1127"
+        ],
+        "finding": "Both ads perform equally on primary outcomes (170), but ad_11 has a lower late fulfillment rate (2.94% vs 4.17%).",
+        "decision_rule": "Prioritize ad_09 for the Apple Watch requirement while monitoring fulfillment rates."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4255",
+        "detail": "Confirmed 170 outcomes for ad_09."
+      },
+      {
+        "source_id": "secondary-report_2086",
+        "detail": "Confirmed 4.17% late gift fulfillment rate for ad_09."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Contains required Apple Watch close-up visual."
+      }
+    ],
+    "rationale": "Ad_09 is selected because it features the required Apple Watch close-up visual, meeting the placement approval criteria. While ad_11 has a better secondary metric, ad_09 is the only eligible campaign ad that satisfies the creative requirement for an Apple Watch close-up. The full $125 budget is allocated to ad_09 to maximize outcomes within the scope_1127 cap."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9968,
+    "candidates_token_count": 1069,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.53,
+  "finished_at": "2026-12-13T07:57:03.012556+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

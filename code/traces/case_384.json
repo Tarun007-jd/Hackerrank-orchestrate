@@ -1,0 +1,296 @@
+{
+  "case_id": "case_384",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:02:18.853239+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1965,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 828,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1271"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1272"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_92",
+                  "scope": {
+                    "scope_id": "scope_1271"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_173",
+              "ad_218",
+              "ad_219",
+              "ad_92",
+              "ad_93",
+              "ad_94",
+              "ad_95",
+              "ad_96"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 7656,
+      "candidates_token_count": 1092,
+      "thoughts_token_count": 0,
+      "latency_ms": 3093,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1271\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.72,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"headline and promotional claim\",\n      \"proposed_change\": \"Introduce a clear percentage-off promotion similar to the New Balance benchmark to test higher engagement and conversion lift.\",\n      \"reference\": \"Up to 40% off select styles\",\n      \"reason\": \"Peer ad ad_95 (New Balance) demonstrates high engagement using a direct promotional discount headline, which can be adapted for Air Monarch IV creative tests.\",\n      \"source_id\": \"ad_95\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_92\",\n        \"ad_93\"\n      ],\n      \"varied\": [\n        \"creative copy and headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_1271\",\n        \"budget\",\n        \"platform\"\n      ],\n      \"finding\": \"ad_92 delivered a lower cost per retained Air Monarch IV order ($4.72 vs $6.43) with a safer return rate (6.25% vs 7.35%) in scope_1271.\",\n      \"decision_rule\": \"Allocate available budget to ad_92 because it achieved a lower cost per outcome while fully satisfying the secondary return rate limit of <= 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2222\",\n      \"detail\": \"Confirms delivery and spend for campaign ad ad_92 in scope_1271.\"\n    },\n    {\n      \"source_id\": \"delivery_2225\",\n      \"detail\": \"Reference extract for the New Balance peer campaign in scope_1270.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4670\",\n      \"detail\": \"Records qualifying outcomes and cost per outcome for ad_92.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2251\",\n      \"detail\": \"Confirms the return rate for ad_92 meets the secondary limit.\"\n    },\n    {\n      \"source_id\": \"ad_95\",\n      \"detail\": \"Provides the New Balance peer benchmark ad copy and promotional headline inspiration.\"\n    }\n  ],\n  \"rationale\": \"The entire $125.00 budget is allocated to ad_92 within eligible scope_1271 because it achieved the lowest confirmed cost per retained Air Monarch IV order ($4.72) while maintaining a return rate of 6.25%, comfortably below the 10.0% secondary limit. ad_93 is kept at zero due to its higher cost per outcome ($6.43). No budget remains unallocated as the single eligible scope cap of $125.00 is fully utilized by the top-performing variant.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_384"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1271"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1272"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_92",
+              "scope": {
+                "scope_id": "scope_1271"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-09-27",
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_384",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "headline and promotional claim",
+        "proposed_change": "Introduce a clear percentage-off promotion similar to the New Balance benchmark to test higher engagement and conversion lift.",
+        "reference": "Up to 40% off select styles",
+        "reason": "Peer ad ad_95 (New Balance) demonstrates high engagement using a direct promotional discount headline, which can be adapted for Air Monarch IV creative tests.",
+        "source_id": "ad_95"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_92",
+          "ad_93"
+        ],
+        "varied": [
+          "creative copy and headline"
+        ],
+        "held_fixed": [
+          "scope_1271",
+          "budget",
+          "platform"
+        ],
+        "finding": "ad_92 delivered a lower cost per retained Air Monarch IV order ($4.72 vs $6.43) with a safer return rate (6.25% vs 7.35%) in scope_1271.",
+        "decision_rule": "Allocate available budget to ad_92 because it achieved a lower cost per outcome while fully satisfying the secondary return rate limit of <= 10.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2222",
+        "detail": "Confirms delivery and spend for campaign ad ad_92 in scope_1271."
+      },
+      {
+        "source_id": "delivery_2225",
+        "detail": "Reference extract for the New Balance peer campaign in scope_1270."
+      },
+      {
+        "source_id": "outcome-report_4670",
+        "detail": "Records qualifying outcomes and cost per outcome for ad_92."
+      },
+      {
+        "source_id": "secondary-report_2251",
+        "detail": "Confirms the return rate for ad_92 meets the secondary limit."
+      },
+      {
+        "source_id": "ad_95",
+        "detail": "Provides the New Balance peer benchmark ad copy and promotional headline inspiration."
+      }
+    ],
+    "rationale": "The entire $125.00 budget is allocated to ad_92 within eligible scope_1271 because it achieved the lowest confirmed cost per retained Air Monarch IV order ($4.72) while maintaining a return rate of 6.25%, comfortably below the 10.0% secondary limit. ad_93 is kept at zero due to its higher cost per outcome ($6.43). No budget remains unallocated as the single eligible scope cap of $125.00 is fully utilized by the top-performing variant."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9621,
+    "candidates_token_count": 1209,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.56,
+  "finished_at": "2026-12-13T08:02:43.398482+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

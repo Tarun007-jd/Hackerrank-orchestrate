@@ -1,0 +1,279 @@
+{
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:01:08.001690+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1915,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 2922,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1151"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1152"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_67",
+                  "scope": {
+                    "scope_id": "scope_1151"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_166",
+              "ad_67",
+              "ad_68",
+              "ad_69",
+              "ad_70"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8641,
+      "candidates_token_count": 968,
+      "thoughts_token_count": 0,
+      "latency_ms": 5047,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1151\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1151\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1151\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"video sequence\",\n      \"proposed_change\": \"Ensure the retailer availability check remains the opening segment (00:00–00:02) before the festive montage (00:02–00:04).\",\n      \"reference\": \"00:00–00:04\",\n      \"reason\": \"Placement approval requires the weekend retailer availability multipack video. Ad 68 already features this structure and meets the secondary limit.\",\n      \"source_id\": \"ad_68\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_67\",\n        \"ad_68\"\n      ],\n      \"varied\": [\n        \"creative content\"\n      ],\n      \"held_fixed\": [\n        \"scope_1151\"\n      ],\n      \"finding\": \"Both ads show identical primary performance (4.6 USD cost_per_outcome), but ad_68 specifically aligns with the required retailer availability messaging.\",\n      \"decision_rule\": \"Prioritize creative alignment with campaign requirements for retailer availability while maintaining secondary limit compliance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_68\",\n      \"detail\": \"Ad 68 contains the required retailer availability copy and video structure.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2114\",\n      \"detail\": \"Confirms ad_68 meets the stock_related_cancellation_rate limit of 6% <= 8%.\"\n    },\n    {\n      \"source_id\": \"scope_1151\",\n      \"detail\": \"Eligible scope for Greater London mobile users.\"\n    }\n  ],\n  \"rationale\": \"Ad 68 is selected because it explicitly includes the required retailer availability messaging in its copy and video structure, fulfilling the campaign's specific placement approval criteria. It maintains a stock_related_cancellation_rate of 6%, well within the 8% limit. The full budget of 145 USD is allocated to this ad to maximize reach within the eligible scope before the holiday deadline.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_171"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1151"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1152"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_67",
+              "scope": {
+                "scope_id": "scope_1151"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-18",
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_171",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "video sequence",
+        "proposed_change": "Ensure the retailer availability check remains the opening segment (00:00–00:02) before the festive montage (00:02–00:04).",
+        "reference": "00:00–00:04",
+        "reason": "Placement approval requires the weekend retailer availability multipack video. Ad 68 already features this structure and meets the secondary limit.",
+        "source_id": "ad_68"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_67",
+          "ad_68"
+        ],
+        "varied": [
+          "creative content"
+        ],
+        "held_fixed": [
+          "scope_1151"
+        ],
+        "finding": "Both ads show identical primary performance (4.6 USD cost_per_outcome), but ad_68 specifically aligns with the required retailer availability messaging.",
+        "decision_rule": "Prioritize creative alignment with campaign requirements for retailer availability while maintaining secondary limit compliance."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_68",
+        "detail": "Ad 68 contains the required retailer availability copy and video structure."
+      },
+      {
+        "source_id": "secondary-report_2114",
+        "detail": "Confirms ad_68 meets the stock_related_cancellation_rate limit of 6% <= 8%."
+      },
+      {
+        "source_id": "scope_1151",
+        "detail": "Eligible scope for Greater London mobile users."
+      }
+    ],
+    "rationale": "Ad 68 is selected because it explicitly includes the required retailer availability messaging in its copy and video structure, fulfilling the campaign's specific placement approval criteria. It maintains a stock_related_cancellation_rate of 6%, well within the 8% limit. The full budget of 145 USD is allocated to this ad to maximize reach within the eligible scope before the holiday deadline."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10556,
+    "candidates_token_count": 1062,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.47,
+  "finished_at": "2026-12-13T08:01:35.463162+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

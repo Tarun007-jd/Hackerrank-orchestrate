@@ -1,0 +1,292 @@
+{
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:24:03.396099+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1921,
+      "candidates_token_count": 109,
+      "thoughts_token_count": 0,
+      "latency_ms": 6281,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_179"
+            ],
+            "ineligible_scope_ids": [
+              "scope_180"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_163",
+                  "scope": {
+                    "scope_id": "scope_179"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_162",
+              "ad_163",
+              "ad_58",
+              "ad_59",
+              "ad_60",
+              "ad_61",
+              "ad_62"
+            ],
+            "indexed": 0,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 4842,
+      "candidates_token_count": 1052,
+      "thoughts_token_count": 0,
+      "latency_ms": 3187,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_163\",\n      \"scope\": {\n        \"scope_id\": \"scope_179\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_163\",\n      \"scope\": {\n        \"scope_id\": \"scope_179\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_179\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 11.24,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_163\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep the “Learn More” CTA as it significantly outperformed the “Schedule a test post” variant.\",\n      \"reference\": \"CTA label\",\n      \"reason\": \"A/B test ab-test_438 demonstrated that changing the CTA from “Schedule a test post” to “Learn More” reduced cost_per_outcome from 8.30 to 3.83.\",\n      \"source_id\": \"ad_163\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_438\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Changing the CTA to “Learn More” (Arm B) resulted in a cost_per_outcome of 3.83 compared to 8.30 for the control (Arm A).\",\n      \"decision_rule\": \"Select the variant with the lowest cost_per_outcome that meets the secondary failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_438\",\n      \"detail\": \"A/B test confirming the efficacy of the 'Learn More' CTA.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1262\",\n      \"detail\": \"Primary outcome data for ad_163.\"\n    },\n    {\n      \"source_id\": \"secondary-report_695\",\n      \"detail\": \"Secondary metric data for ad_163 confirming it meets the 12% failure rate limit.\"\n    }\n  ],\n  \"rationale\": \"The allocation is focused entirely on ad_163 within scope_179, as it is the highest-performing variant identified in the ab-test_438 comparison. It successfully meets the secondary limit of 12% with a confirmed failure rate of 10.81%. The budget of $135.0 is fully utilized to maximize outcomes within the eligible scope. No other eligible ads were funded as they either underperformed or were not part of the winning test arm.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_438"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_179"
+        ],
+        "ineligible_scope_ids": [
+          "scope_180"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_163",
+              "scope": {
+                "scope_id": "scope_179"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-04-10",
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "indexed": 0,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_438",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_163",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_163",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_163",
+        "element": "CTA label",
+        "proposed_change": "Keep the “Learn More” CTA as it significantly outperformed the “Schedule a test post” variant.",
+        "reference": "CTA label",
+        "reason": "A/B test ab-test_438 demonstrated that changing the CTA from “Schedule a test post” to “Learn More” reduced cost_per_outcome from 8.30 to 3.83.",
+        "source_id": "ad_163"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Changing the CTA to “Learn More” (Arm B) resulted in a cost_per_outcome of 3.83 compared to 8.30 for the control (Arm A).",
+        "decision_rule": "Select the variant with the lowest cost_per_outcome that meets the secondary failure rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_438",
+        "detail": "A/B test confirming the efficacy of the 'Learn More' CTA."
+      },
+      {
+        "source_id": "outcome-report_1262",
+        "detail": "Primary outcome data for ad_163."
+      },
+      {
+        "source_id": "secondary-report_695",
+        "detail": "Secondary metric data for ad_163 confirming it meets the 12% failure rate limit."
+      }
+    ],
+    "rationale": "The allocation is focused entirely on ad_163 within scope_179, as it is the highest-performing variant identified in the ab-test_438 comparison. It successfully meets the secondary limit of 12% with a confirmed failure rate of 10.81%. The budget of $135.0 is fully utilized to maximize outcomes within the eligible scope. No other eligible ads were funded as they either underperformed or were not part of the winning test arm."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6763,
+    "candidates_token_count": 1161,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.97,
+  "finished_at": "2026-12-13T08:24:29.358063+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

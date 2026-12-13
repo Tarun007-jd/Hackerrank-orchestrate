@@ -1,0 +1,289 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:53:11.318708+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1945,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 1219,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1113"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1114"
+            ],
+            "deliveries": 5,
+            "ad_scope_metrics": 5,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 2,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_101",
+                  "scope": {
+                    "scope_id": "scope_1113"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_101",
+              "ad_102",
+              "ad_103",
+              "ad_104",
+              "ad_105",
+              "ad_106",
+              "ad_175",
+              "ad_176"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7432,
+      "candidates_token_count": 1057,
+      "thoughts_token_count": 0,
+      "latency_ms": 4235,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_1113\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_1113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_1113\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"cocoa-topped cup image\",\n      \"proposed_change\": \"Maintain the single served cocoa-topped cup visual as it aligns with store ops requirements for Da Hong Pao with Cap.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\",\n      \"reason\": \"The current creative meets all safety and content guidelines for the participating shops while maintaining a healthy cancellation rate.\",\n      \"source_id\": \"ad_101\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"creative_visual_detail\"\n      ],\n      \"held_fixed\": [\n        \"scope_1113\",\n        \"ad_copy\"\n      ],\n      \"finding\": \"Both ads currently perform at a 4.4 USD cost per outcome. Ad 101 has a lower cancellation rate (5.17%) compared to Ad 102 (5.88%).\",\n      \"decision_rule\": \"Prioritize the creative with the lower cancellation rate to ensure long-term stability in pickup fulfillment.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_653\",\n      \"detail\": \"Confirms the requirement to show only the Da Hong Pao with Cap in a single served cocoa-topped cup.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2069\",\n      \"detail\": \"Confirms Ad 101 cancellation rate of 5.17%, which is well within the 8% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4215\",\n      \"detail\": \"Confirms Ad 101 primary performance of 4.4 USD per outcome.\"\n    }\n  ],\n  \"rationale\": \"Ad 101 is selected for the full allocation of 135 USD because it demonstrates a lower paid pickup cancellation rate (5.17%) compared to Ad 102 (5.88%), while both maintain the same primary cost-per-outcome of 4.4 USD. This selection adheres to the store ops requirement to feature only the Da Hong Pao with Cap in a single served cocoa-topped cup, ensuring compliance with the latest pickup availability guidelines.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_101"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1113"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1114"
+        ],
+        "deliveries": 5,
+        "ad_scope_metrics": 5,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 2,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_101",
+              "scope": {
+                "scope_id": "scope_1113"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-07-24",
+        "ad_ids": [
+          "ad_101",
+          "ad_102",
+          "ad_103",
+          "ad_104",
+          "ad_105",
+          "ad_106",
+          "ad_175",
+          "ad_176"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_101",
+          "ad_102",
+          "ad_103",
+          "ad_104",
+          "ad_105",
+          "ad_106",
+          "ad_175",
+          "ad_176"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_101",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "cocoa-topped cup image",
+        "proposed_change": "Maintain the single served cocoa-topped cup visual as it aligns with store ops requirements for Da Hong Pao with Cap.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+        "reason": "The current creative meets all safety and content guidelines for the participating shops while maintaining a healthy cancellation rate.",
+        "source_id": "ad_101"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_101",
+          "ad_102"
+        ],
+        "varied": [
+          "creative_visual_detail"
+        ],
+        "held_fixed": [
+          "scope_1113",
+          "ad_copy"
+        ],
+        "finding": "Both ads currently perform at a 4.4 USD cost per outcome. Ad 101 has a lower cancellation rate (5.17%) compared to Ad 102 (5.88%).",
+        "decision_rule": "Prioritize the creative with the lower cancellation rate to ensure long-term stability in pickup fulfillment."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_653",
+        "detail": "Confirms the requirement to show only the Da Hong Pao with Cap in a single served cocoa-topped cup."
+      },
+      {
+        "source_id": "secondary-report_2069",
+        "detail": "Confirms Ad 101 cancellation rate of 5.17%, which is well within the 8% limit."
+      },
+      {
+        "source_id": "outcome-report_4215",
+        "detail": "Confirms Ad 101 primary performance of 4.4 USD per outcome."
+      }
+    ],
+    "rationale": "Ad 101 is selected for the full allocation of 135 USD because it demonstrates a lower paid pickup cancellation rate (5.17%) compared to Ad 102 (5.88%), while both maintain the same primary cost-per-outcome of 4.4 USD. This selection adheres to the store ops requirement to feature only the Da Hong Pao with Cap in a single served cocoa-topped cup, ensuring compliance with the latest pickup availability guidelines."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9377,
+    "candidates_token_count": 1179,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.7,
+  "finished_at": "2026-12-13T07:53:38.011675+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

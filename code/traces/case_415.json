@@ -1,0 +1,298 @@
+{
+  "case_id": "case_415",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:06:14.504628+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1901,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 594,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_185"
+            ],
+            "ineligible_scope_ids": [
+              "scope_186"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_166",
+                  "scope": {
+                    "scope_id": "scope_185"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_166",
+              "ad_67",
+              "ad_68",
+              "ad_69",
+              "ad_70"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 9030,
+      "candidates_token_count": 1452,
+      "thoughts_token_count": 0,
+      "latency_ms": 4187,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"scope\": {\n        \"scope_id\": \"scope_185\"\n      },\n      \"allocation_usd\": 145.00\n    }\n  ],\n  \"unallocated_budget_usd\": 0.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"scope\": {\n        \"scope_id\": \"scope_185\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.24,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 6.6,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_185\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.96,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 7.29,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_166\",\n      \"element\": \"caption opening line\",\n      \"proposed_change\": \"Keep the winning caption edit ('Check participating retailers for the featured multipack before the holidays.') which successfully improved cost per outcome from $6.96 to $4.24 in Greater London.\",\n      \"reference\": \"Check participating retailers for the featured multipack before the holidays.\",\n      \"reason\": \"Arm B (ad_166) demonstrated superior cost efficiency (USD 4.24 per outcome vs USD 6.96 for control ad_67) while maintaining a safe secondary stock-related cancellation rate of 6.6% (below the 8.0% limit).\",\n      \"source_id\": \"ad_166\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_415\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"This is the Red Bull control in Greater London. The caption opens with \\u201cGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\\u201d The button reads \\u201cLe…\",\n        \"This is the Red Bull treatment in Greater London. The caption opens with \\u201cCheck participating retailers for the featured multipack before the holidays.\\u201d The button reads \\u201cLearn more\\u201d. Added an openin…\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_166) achieved a lower cost per outcome ($4.24 vs $6.96) and 138 qualifying outcomes compared to Arm A's 84 outcomes, while keeping stock-related cancellation rates safely below the 8.0% secondary limit (6.6% vs 7.29%).\",\n      \"decision_rule\": \"Apply the winning creative edit to maximize fulfilled featured multipack orders within budget constraints.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_415\",\n      \"detail\": \"A/B test report comparing control ad_67 and treatment ad_166 in Greater London.\"\n    },\n    {\n      \"source_id\": \"delivery_612\",\n      \"detail\": \"Delivery record for ad_166 in Greater London showing USD 584.94 spend and 138 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"delivery_611\",\n      \"detail\": \"Delivery record for control ad_67 in Greater London showing USD 584.94 spend and 84 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_704\",\n      \"detail\": \"Secondary metric report confirming ad_166 stock-related cancellation rate of 6.6%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_703\",\n      \"detail\": \"Secondary metric report confirming ad_67 stock-related cancellation rate of 7.29%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1280\",\n      \"detail\": \"Outcome report for ad_166 confirming 138 fulfilled featured multipack orders.\"\n    }\n  ],\n  \"rationale\": \"The A/B test report clearly demonstrates that the proposed creative edit (ad_166 / Arm B) successfully reduces cost per outcome to $4.24 (compared to $6.96 for control ad_67) in Greater London (scope_185) while maintaining a safe stock-related cancellation rate of 6.6% (well below the 8.0% secondary limit). Therefore, the full remaining budget of $145.00 is allocated to ad_166. No budget is left unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_415"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_185"
+        ],
+        "ineligible_scope_ids": [
+          "scope_186"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_166",
+              "scope": {
+                "scope_id": "scope_185"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-19",
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_415",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_166",
+        "element": "caption opening line",
+        "proposed_change": "Keep the winning caption edit ('Check participating retailers for the featured multipack before the holidays.') which successfully improved cost per outcome from $6.96 to $4.24 in Greater London.",
+        "reference": "Check participating retailers for the featured multipack before the holidays.",
+        "reason": "Arm B (ad_166) demonstrated superior cost efficiency (USD 4.24 per outcome vs USD 6.96 for control ad_67) while maintaining a safe secondary stock-related cancellation rate of 6.6% (below the 8.0% limit).",
+        "source_id": "ad_166"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Red Bull control in Greater London. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Le…",
+          "This is the Red Bull treatment in Greater London. The caption opens with “Check participating retailers for the featured multipack before the holidays.” The button reads “Learn more”. Added an openin…"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_166) achieved a lower cost per outcome ($4.24 vs $6.96) and 138 qualifying outcomes compared to Arm A's 84 outcomes, while keeping stock-related cancellation rates safely below the 8.0% secondary limit (6.6% vs 7.29%).",
+        "decision_rule": "Apply the winning creative edit to maximize fulfilled featured multipack orders within budget constraints."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_415",
+        "detail": "A/B test report comparing control ad_67 and treatment ad_166 in Greater London."
+      },
+      {
+        "source_id": "delivery_612",
+        "detail": "Delivery record for ad_166 in Greater London showing USD 584.94 spend and 138 qualifying outcomes."
+      },
+      {
+        "source_id": "delivery_611",
+        "detail": "Delivery record for control ad_67 in Greater London showing USD 584.94 spend and 84 qualifying outcomes."
+      },
+      {
+        "source_id": "secondary-report_704",
+        "detail": "Secondary metric report confirming ad_166 stock-related cancellation rate of 6.6%, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "secondary-report_703",
+        "detail": "Secondary metric report confirming ad_67 stock-related cancellation rate of 7.29%, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "outcome-report_1280",
+        "detail": "Outcome report for ad_166 confirming 138 fulfilled featured multipack orders."
+      }
+    ],
+    "rationale": "The A/B test report clearly demonstrates that the proposed creative edit (ad_166 / Arm B) successfully reduces cost per outcome to $4.24 (compared to $6.96 for control ad_67) in Greater London (scope_185) while maintaining a safe stock-related cancellation rate of 6.6% (well below the 8.0% secondary limit). Therefore, the full remaining budget of $145.00 is allocated to ad_166. No budget is left unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10931,
+    "candidates_token_count": 1546,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.16,
+  "finished_at": "2026-12-13T08:06:40.656957+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

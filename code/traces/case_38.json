@@ -1,0 +1,282 @@
+{
+  "case_id": "case_38",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:29:27.917021+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1903,
+      "candidates_token_count": 93,
+      "thoughts_token_count": 0,
+      "latency_ms": 906,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_329"
+            ],
+            "ineligible_scope_ids": [
+              "scope_330"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_67",
+                  "scope": {
+                    "scope_id": "scope_329"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_166",
+              "ad_67",
+              "ad_68",
+              "ad_69",
+              "ad_70"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8536,
+      "candidates_token_count": 971,
+      "thoughts_token_count": 0,
+      "latency_ms": 3063,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_329\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.31,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 6.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep headline and festive opening animation as they deliver strong primary performance under the cancellation limit.\",\n      \"reference\": \"00:00–00:02\",\n      \"reason\": \"Maintains high engagement and efficient cost per fulfilled featured multipack order.\",\n      \"source_id\": \"video-segment_175\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_67\",\n        \"ad_68\"\n      ],\n      \"varied\": [\n        \"creative_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_329\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_67 achieved a lower cost per outcome ($2.62 vs $3.31) while meeting the secondary cancellation limit of 8%.\",\n      \"decision_rule\": \"Allocate the budget to ad_67 to maximize fulfilled orders within the cost and cancellation constraints.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_814\",\n      \"detail\": \"Delivery record for ad_67 on scope_329.\"\n    },\n    {\n      \"source_id\": \"delivery_815\",\n      \"detail\": \"Delivery record for ad_68 on scope_329.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1628\",\n      \"detail\": \"Outcome report confirming primary cost per outcome for ad_67.\"\n    },\n    {\n      \"source_id\": \"secondary-report_883\",\n      \"detail\": \"Secondary report confirming stock-related cancellation rate for ad_67.\"\n    }\n  ],\n  \"rationale\": \"The full $145.00 budget is allocated to ad_67 in scope_329 because it achieved the superior primary cost per outcome ($2.62 vs $3.31 for ad_68) while successfully satisfying the secondary stock-related cancellation rate limit of 8.0%. No budget is left unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_38"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_329"
+        ],
+        "ineligible_scope_ids": [
+          "scope_330"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_67",
+              "scope": {
+                "scope_id": "scope_329"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-20",
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_38",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "headline",
+        "proposed_change": "Keep headline and festive opening animation as they deliver strong primary performance under the cancellation limit.",
+        "reference": "00:00–00:02",
+        "reason": "Maintains high engagement and efficient cost per fulfilled featured multipack order.",
+        "source_id": "video-segment_175"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_67",
+          "ad_68"
+        ],
+        "varied": [
+          "creative_copy"
+        ],
+        "held_fixed": [
+          "scope_329",
+          "budget"
+        ],
+        "finding": "ad_67 achieved a lower cost per outcome ($2.62 vs $3.31) while meeting the secondary cancellation limit of 8%.",
+        "decision_rule": "Allocate the budget to ad_67 to maximize fulfilled orders within the cost and cancellation constraints."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_814",
+        "detail": "Delivery record for ad_67 on scope_329."
+      },
+      {
+        "source_id": "delivery_815",
+        "detail": "Delivery record for ad_68 on scope_329."
+      },
+      {
+        "source_id": "outcome-report_1628",
+        "detail": "Outcome report confirming primary cost per outcome for ad_67."
+      },
+      {
+        "source_id": "secondary-report_883",
+        "detail": "Secondary report confirming stock-related cancellation rate for ad_67."
+      }
+    ],
+    "rationale": "The full $145.00 budget is allocated to ad_67 in scope_329 because it achieved the superior primary cost per outcome ($2.62 vs $3.31 for ad_68) while successfully satisfying the secondary stock-related cancellation rate limit of 8.0%. No budget is left unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10439,
+    "candidates_token_count": 1064,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.72,
+  "finished_at": "2026-12-13T06:29:50.622318+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

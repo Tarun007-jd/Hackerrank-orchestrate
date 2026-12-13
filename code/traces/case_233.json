@@ -1,0 +1,335 @@
+{
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:08:24.404299+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2007,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 2609,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_301",
+              "scope_302"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_28",
+                  "scope": {
+                    "scope_id": "scope_301"
+                  },
+                  "allocation_usd": 96.0
+                },
+                {
+                  "ad_variant_id": "ad_29",
+                  "scope": {
+                    "scope_id": "scope_302"
+                  },
+                  "allocation_usd": 75.0
+                }
+              ],
+              "unallocated_budget_usd": 44.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_151",
+              "ad_152",
+              "ad_196",
+              "ad_197",
+              "ad_28",
+              "ad_29",
+              "ad_30",
+              "ad_31"
+            ],
+            "indexed": 8,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7807,
+      "candidates_token_count": 1296,
+      "thoughts_token_count": 0,
+      "latency_ms": 3141,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_301\"\n      },\n      \"allocation_usd\": 96.0\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_302\"\n      },\n      \"allocation_usd\": 75.0\n    },\n    {\n      \"ad_variant_id\": \"ad_30\",\n      \"scope\": {\n        \"scope_id\": \"scope_301\"\n      },\n      \"allocation_usd\": 44.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.58,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_301\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.82,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 13.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_302\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.43,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_30\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Update headline to explicitly address households with fewer than four lines to test if early qualification messaging improves conversion.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"The current video creative has high retention but needs to test messaging that qualifies households earlier to address the client's specific interest.\",\n      \"source_id\": \"video-segment_77\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_30_test\",\n        \"ad_30_control\"\n      ],\n      \"varied\": [\n        \"headline_messaging\"\n      ],\n      \"held_fixed\": [\n        \"video_content\",\n        \"scope_301\"\n      ],\n      \"finding\": \"Proposed test to determine if messaging about flexible line requirements improves cost_per_outcome.\",\n      \"decision_rule\": \"Switch to the new messaging if cost_per_outcome is lower and number_transfer_failure_rate remains <= 10%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_31\",\n      \"detail\": \"Confirmed rollout cap for ad_28 in scope_301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_840\",\n      \"detail\": \"Confirmed secondary metric for ad_28 in scope_301.\"\n    },\n    {\n      \"source_id\": \"secondary-report_841\",\n      \"detail\": \"Confirmed secondary metric for ad_29 in scope_302.\"\n    },\n    {\n      \"source_id\": \"video-segment_77\",\n      \"detail\": \"Baseline retention data for ad_30.\"\n    }\n  ],\n  \"rationale\": \"Allocated $96 to ad_28 (scope_301) and $75 to ad_29 (scope_302) based on confirmed rollout performance and secondary limit compliance. The remaining $44 is allocated to ad_30 in scope_301 to conduct the requested test in Dallas–Fort Worth, meeting the $32 minimum media requirement for a valid comparison. Ad_29 in scope_301 was excluded due to failing the secondary limit.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_233"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_301",
+          "scope_302"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_28",
+              "scope": {
+                "scope_id": "scope_301"
+              },
+              "allocation_usd": 96.0
+            },
+            {
+              "ad_variant_id": "ad_29",
+              "scope": {
+                "scope_id": "scope_302"
+              },
+              "allocation_usd": 75.0
+            }
+          ],
+          "unallocated_budget_usd": 44.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-03-11",
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "indexed": 8,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_233",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "allocation_usd": 96.0
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 44.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_30",
+        "element": "headline",
+        "proposed_change": "Update headline to explicitly address households with fewer than four lines to test if early qualification messaging improves conversion.",
+        "reference": "00:00–00:01",
+        "reason": "The current video creative has high retention but needs to test messaging that qualifies households earlier to address the client's specific interest.",
+        "source_id": "video-segment_77"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_30_test",
+          "ad_30_control"
+        ],
+        "varied": [
+          "headline_messaging"
+        ],
+        "held_fixed": [
+          "video_content",
+          "scope_301"
+        ],
+        "finding": "Proposed test to determine if messaging about flexible line requirements improves cost_per_outcome.",
+        "decision_rule": "Switch to the new messaging if cost_per_outcome is lower and number_transfer_failure_rate remains <= 10%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_31",
+        "detail": "Confirmed rollout cap for ad_28 in scope_301."
+      },
+      {
+        "source_id": "secondary-report_840",
+        "detail": "Confirmed secondary metric for ad_28 in scope_301."
+      },
+      {
+        "source_id": "secondary-report_841",
+        "detail": "Confirmed secondary metric for ad_29 in scope_302."
+      },
+      {
+        "source_id": "video-segment_77",
+        "detail": "Baseline retention data for ad_30."
+      }
+    ],
+    "rationale": "Allocated $96 to ad_28 (scope_301) and $75 to ad_29 (scope_302) based on confirmed rollout performance and secondary limit compliance. The remaining $44 is allocated to ad_30 in scope_301 to conduct the requested test in Dallas–Fort Worth, meeting the $32 minimum media requirement for a valid comparison. Ad_29 in scope_301 was excluded due to failing the secondary limit."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [
+      "dropped unfundable pair ad_30/scope_301"
+    ],
+    "allocated_usd": 171.0,
+    "unallocated_budget_usd": 44.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9814,
+    "candidates_token_count": 1414,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 7.45,
+  "finished_at": "2026-12-13T08:08:31.852940+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

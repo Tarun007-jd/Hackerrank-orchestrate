@@ -1,0 +1,343 @@
+{
+  "case_id": "case_628",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:07:50.812086+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1949,
+      "candidates_token_count": 110,
+      "thoughts_token_count": 0,
+      "latency_ms": 750,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1449",
+              "scope_1450"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_81",
+                  "scope": {
+                    "scope_id": "scope_1449"
+                  },
+                  "allocation_usd": 60.0
+                },
+                {
+                  "ad_variant_id": "ad_82",
+                  "scope": {
+                    "scope_id": "scope_1450"
+                  },
+                  "allocation_usd": 90.0
+                }
+              ],
+              "unallocated_budget_usd": 10.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_170",
+              "ad_220",
+              "ad_221",
+              "ad_81",
+              "ad_82",
+              "ad_83",
+              "ad_84"
+            ],
+            "indexed": 7,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 10473,
+      "candidates_token_count": 1510,
+      "thoughts_token_count": 0,
+      "latency_ms": 4688,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1449\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_1450\"\n      },\n      \"allocation_usd\": 90.0\n    }\n  ],\n  \"unallocated_budget_usd\": 10.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_1449\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.91,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_84\",\n      \"scope\": {\n        \"scope_id\": \"scope_1449\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 14.95,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_1450\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Ensure the ZIP availability check copy precedes the basket example to qualify shoppers earlier.\",\n      \"reference\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\n      \"reason\": \"Addresses the proposed test question 'should the ZIP availability check appear before the basket example?' to improve audience qualification.\",\n      \"source_id\": \"ad_81\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ZIP availability check before basket example\",\n        \"Basket example before ZIP availability check\"\n      ],\n      \"varied\": [\n        \"ad_copy sequence\"\n      ],\n      \"held_fixed\": [\n        \"media asset\",\n        \"CTA\",\n        \"landing experience\"\n      ],\n      \"finding\": \"The test is currently awaiting approval and does not yet have settled outcome data; therefore it should not alter today's spend allocation.\",\n      \"decision_rule\": \"If the ZIP availability check appearing first successfully reduces substitution rates and improves fulfilled first grocery order cost efficiency, roll out the updated copy across active placements.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_618\",\n      \"detail\": \"Sets the maximum spend clearance of USD 60 for ad_81 in scope_1449.\"\n    },\n    {\n      \"source_id\": \"ad-limit_619\",\n      \"detail\": \"Sets the maximum spend clearance of USD 90 for ad_82 in scope_1450.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5160\",\n      \"detail\": \"Confirms primary cost_per_outcome of USD 3.91 for ad_81 in scope_1449.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5162\",\n      \"detail\": \"Confirms primary cost_per_outcome of USD 5.62 for ad_82 in scope_1450.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2473\",\n      \"detail\": \"Confirms substitution_rate of 6.67% for ad_81 meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2474\",\n      \"detail\": \"Confirms substitution_rate of 7.89% for ad_82 meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2475\",\n      \"detail\": \"Reports substitution_rate of 14.95% for ad_84, failing the <= 10.0% secondary limit.\"\n    }\n  ],\n  \"rationale\": \"The allocation splits the $160 budget across the two approved markets (scope_1449 and scope_1450) by funding the confirmed, secondary-limit-compliant placements ad_81 ($60.00 cap) and ad_82 ($90.00 cap). Ad_84 is excluded because its substitution rate of 14.95% violates the secondary limit of <= 10.0%. The remaining $10.00 remains unallocated due to market spend caps and budget constraints. The proposed creative comparison regarding the ZIP availability check order is awaiting approval and lacks settled data, so it does not affect today's spend allocation.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_628"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1449",
+          "scope_1450"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_81",
+              "scope": {
+                "scope_id": "scope_1449"
+              },
+              "allocation_usd": 60.0
+            },
+            {
+              "ad_variant_id": "ad_82",
+              "scope": {
+                "scope_id": "scope_1450"
+              },
+              "allocation_usd": 90.0
+            }
+          ],
+          "unallocated_budget_usd": 10.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-07-01",
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "indexed": 7,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_628",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1449"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1450"
+        },
+        "allocation_usd": 90.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1449"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_84",
+        "scope": {
+          "scope_id": "scope_1449"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 14.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1450"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "ad_copy",
+        "proposed_change": "Ensure the ZIP availability check copy precedes the basket example to qualify shoppers earlier.",
+        "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+        "reason": "Addresses the proposed test question 'should the ZIP availability check appear before the basket example?' to improve audience qualification.",
+        "source_id": "ad_81"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ZIP availability check before basket example",
+          "Basket example before ZIP availability check"
+        ],
+        "varied": [
+          "ad_copy sequence"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "landing experience"
+        ],
+        "finding": "The test is currently awaiting approval and does not yet have settled outcome data; therefore it should not alter today's spend allocation.",
+        "decision_rule": "If the ZIP availability check appearing first successfully reduces substitution rates and improves fulfilled first grocery order cost efficiency, roll out the updated copy across active placements."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_618",
+        "detail": "Sets the maximum spend clearance of USD 60 for ad_81 in scope_1449."
+      },
+      {
+        "source_id": "ad-limit_619",
+        "detail": "Sets the maximum spend clearance of USD 90 for ad_82 in scope_1450."
+      },
+      {
+        "source_id": "outcome-report_5160",
+        "detail": "Confirms primary cost_per_outcome of USD 3.91 for ad_81 in scope_1449."
+      },
+      {
+        "source_id": "outcome-report_5162",
+        "detail": "Confirms primary cost_per_outcome of USD 5.62 for ad_82 in scope_1450."
+      },
+      {
+        "source_id": "secondary-report_2473",
+        "detail": "Confirms substitution_rate of 6.67% for ad_81 meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "secondary-report_2474",
+        "detail": "Confirms substitution_rate of 7.89% for ad_82 meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "secondary-report_2475",
+        "detail": "Reports substitution_rate of 14.95% for ad_84, failing the <= 10.0% secondary limit."
+      }
+    ],
+    "rationale": "The allocation splits the $160 budget across the two approved markets (scope_1449 and scope_1450) by funding the confirmed, secondary-limit-compliant placements ad_81 ($60.00 cap) and ad_82 ($90.00 cap). Ad_84 is excluded because its substitution rate of 14.95% violates the secondary limit of <= 10.0%. The remaining $10.00 remains unallocated due to market spend caps and budget constraints. The proposed creative comparison regarding the ZIP availability check order is awaiting approval and lacks settled data, so it does not affect today's spend allocation."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 10.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12422,
+    "candidates_token_count": 1620,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 62.34,
+  "finished_at": "2026-12-13T09:08:53.152079+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

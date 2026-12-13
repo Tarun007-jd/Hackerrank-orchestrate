@@ -1,0 +1,296 @@
+{
+  "case_id": "case_60",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:32:08.621036+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1916,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 1141,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_342",
+              "scope_343"
+            ],
+            "ineligible_scope_ids": [
+              "scope_344"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_71",
+                  "scope": {
+                    "scope_id": "scope_343"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5880,
+      "candidates_token_count": 1199,
+      "thoughts_token_count": 0,
+      "latency_ms": 3390,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_343\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_342\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 6.22\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": false,\n        \"name\": \"invalid_campaign_code_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 11\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_343\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 9.34\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"invalid_campaign_code_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Refine copy to specifically highlight regional store directions in Nashik to improve conversion efficiency while maintaining compliant validation codes.\",\n      \"reference\": \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\",\n      \"reason\": \"Ad ad_71 successfully meets the secondary limit of <=10% invalid campaign code rate in scope_343, whereas ad_72 in scope_342 fails with an 11% rate.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_71 on scope_343\",\n        \"ad_72 on scope_342\"\n      ],\n      \"varied\": [\n        \"creative headline and regional copy\",\n        \"geographic scope (Nashik vs Parbhani)\"\n      ],\n      \"held_fixed\": [\n        \"budget allocation\",\n        \"campaign objective\"\n      ],\n      \"finding\": \"ad_71 met the secondary limit with an invalid campaign code rate of 8% (cost per outcome $9.34), while ad_72 exceeded the secondary limit at 11% invalid campaign code rate (cost per outcome $6.22).\",\n      \"decision_rule\": \"Fund placements that strictly meet the secondary limit of invalid_campaign_code_rate <= 10.0% while optimizing cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_343\",\n      \"detail\": \"Eligible scope in Nashik with a max spend cap of USD 150.\"\n    },\n    {\n      \"source_id\": \"scope_342\",\n      \"detail\": \"Eligible scope in Parbhani where ad_72 failed the secondary limit.\"\n    },\n    {\n      \"source_id\": \"delivery_835\",\n      \"detail\": \"Delivery record for ad_71 in scope_343 showing confirmed metrics.\"\n    },\n    {\n      \"source_id\": \"delivery_834\",\n      \"detail\": \"Delivery record for ad_72 in scope_342 showing secondary limit failure.\"\n    },\n    {\n      \"source_id\": \"secondary-report_904\",\n      \"detail\": \"Confirmed secondary report for ad_71 showing an 8% invalid campaign code rate.\"\n    },\n    {\n      \"source_id\": \"secondary-report_903\",\n      \"detail\": \"Confirmed secondary report for ad_72 showing an 11% invalid campaign code rate.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $150.0 is allocated entirely to ad_71 on scope_343. Ad_71 is the only eligible campaign placement that satisfies the client's secondary limit requirement (invalid_campaign_code_rate of 8% <= 10.0%). Ad_72 on scope_342 is excluded because its invalid campaign code rate of 11% violates the secondary limit. All budget is fully deployed without any unallocated remainder, perfectly matching the $150 cap.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_60"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_342",
+          "scope_343"
+        ],
+        "ineligible_scope_ids": [
+          "scope_344"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_71",
+              "scope": {
+                "scope_id": "scope_343"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "as_of": "2026-05-23"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_60",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_343"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_342"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_343"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "headline",
+        "proposed_change": "Refine copy to specifically highlight regional store directions in Nashik to improve conversion efficiency while maintaining compliant validation codes.",
+        "reference": "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+        "reason": "Ad ad_71 successfully meets the secondary limit of <=10% invalid campaign code rate in scope_343, whereas ad_72 in scope_342 fails with an 11% rate.",
+        "source_id": "ad_71"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_71 on scope_343",
+          "ad_72 on scope_342"
+        ],
+        "varied": [
+          "creative headline and regional copy",
+          "geographic scope (Nashik vs Parbhani)"
+        ],
+        "held_fixed": [
+          "budget allocation",
+          "campaign objective"
+        ],
+        "finding": "ad_71 met the secondary limit with an invalid campaign code rate of 8% (cost per outcome $9.34), while ad_72 exceeded the secondary limit at 11% invalid campaign code rate (cost per outcome $6.22).",
+        "decision_rule": "Fund placements that strictly meet the secondary limit of invalid_campaign_code_rate <= 10.0% while optimizing cost per outcome."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_343",
+        "detail": "Eligible scope in Nashik with a max spend cap of USD 150."
+      },
+      {
+        "source_id": "scope_342",
+        "detail": "Eligible scope in Parbhani where ad_72 failed the secondary limit."
+      },
+      {
+        "source_id": "delivery_835",
+        "detail": "Delivery record for ad_71 in scope_343 showing confirmed metrics."
+      },
+      {
+        "source_id": "delivery_834",
+        "detail": "Delivery record for ad_72 in scope_342 showing secondary limit failure."
+      },
+      {
+        "source_id": "secondary-report_904",
+        "detail": "Confirmed secondary report for ad_71 showing an 8% invalid campaign code rate."
+      },
+      {
+        "source_id": "secondary-report_903",
+        "detail": "Confirmed secondary report for ad_72 showing an 11% invalid campaign code rate."
+      }
+    ],
+    "rationale": "The total budget of $150.0 is allocated entirely to ad_71 on scope_343. Ad_71 is the only eligible campaign placement that satisfies the client's secondary limit requirement (invalid_campaign_code_rate of 8% <= 10.0%). Ad_72 on scope_342 is excluded because its invalid campaign code rate of 11% violates the secondary limit. All budget is fully deployed without any unallocated remainder, perfectly matching the $150 cap."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7796,
+    "candidates_token_count": 1300,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.26,
+  "finished_at": "2026-12-13T06:32:29.891972+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

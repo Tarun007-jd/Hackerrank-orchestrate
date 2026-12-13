@@ -1,0 +1,300 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:02:52.489768+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1958,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 687,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_527"
+            ],
+            "ineligible_scope_ids": [
+              "scope_528"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_54",
+                  "scope": {
+                    "scope_id": "scope_527"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5053,
+      "candidates_token_count": 1333,
+      "thoughts_token_count": 0,
+      "latency_ms": 3360,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_527\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.17\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_527\"\n      },\n      \"secondary\": {\n        \"limit\": 75,\n        \"meets_limit\": true,\n        \"name\": \"target_company_share_of_booked_demos\",\n        \"operator\": \">=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 75\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.29\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_527\"\n      },\n      \"secondary\": {\n        \"limit\": 75,\n        \"meets_limit\": false,\n        \"name\": \"target_company_share_of_booked_demos\",\n        \"operator\": \">=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 72\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the current copy focused on team ownership of AI spend.\",\n      \"reference\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\n      \"reason\": \"Ad 54 successfully meets the secondary limit of 75% target company share while maintaining a confirmed cost per outcome.\",\n      \"source_id\": \"ad_54\"\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Incorporate tighter targeting cues to lift the secondary booking rate above the 75% threshold.\",\n      \"reference\": \"AI spend changed. Know why.\",\n      \"reason\": \"Ad 55 achieved a lower primary cost per outcome ($3.29) but failed the secondary limit at 72%.\",\n      \"source_id\": \"ad_55\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"varied\": [\n        \"creative copy and interface visuals\"\n      ],\n      \"held_fixed\": [\n        \"Northeast LinkedIn desktop audience scope (scope_527)\"\n      ],\n      \"finding\": \"Ad 54 meets the client's secondary limit (75% share >= 75%) with a cost per outcome of $4.17. Ad 55 achieves a lower cost per outcome ($3.29) but fails the secondary limit (72%).\",\n      \"decision_rule\": \"Fund the eligible ad meeting both the primary efficiency objective and the secondary company share limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Campaign brief establishing the objective, campaign ID, and total budget.\",\n      \"source_id\": \"campaign_12\"\n    },\n    {\n      \"detail\": \"Scope 527 delivery report for ad_54 showing confirmed primary value 4.17 USD and secondary value 75 percent meeting the limit.\",\n      \"source_id\": \"delivery_1116\"\n    },\n    {\n      \"detail\": \"Scope 527 delivery report for ad_55 showing confirmed primary value 3.29 USD and secondary value 72 percent failing the limit.\",\n      \"source_id\": \"delivery_1117\"\n    },\n    {\n      \"detail\": \"Outcome report for ad_54 in scope 527 confirming 45 qualifying outcomes.\",\n      \"source_id\": \"outcome-report_2327\"\n    },\n    {\n      \"detail\": \"Secondary report for ad_54 in scope 527 confirming 75% target company share.\",\n      \"source_id\": \"secondary-report_2509\"\n    },\n    {\n      \"detail\": \"Secondary report for ad_55 in scope 527 confirming 72% target company share.\",\n      \"source_id\": \"secondary-report_2510\"\n    }\n  ],\n  \"rationale\": \"Ad 54 is the only eligible campaign ad in scope_527 that meets the client's mandatory secondary limit of at least 75% target company share of booked demos (achieving exactly 75% with a primary cost per outcome of $4.17). Although ad_55 achieved a lower primary cost per outcome ($3.29), it failed the secondary limit with only 72%. Therefore, the full $130.00 budget is allocated to ad_54 in scope_527, fully respecting the scope max spend cap and satisfying all compliance rules.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_389"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_527"
+        ],
+        "ineligible_scope_ids": [
+          "scope_528"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_54",
+              "scope": {
+                "scope_id": "scope_527"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "as_of": "2026-01-15"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_389",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 75.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 72.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "headline",
+        "proposed_change": "Maintain the current copy focused on team ownership of AI spend.",
+        "reference": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+        "reason": "Ad 54 successfully meets the secondary limit of 75% target company share while maintaining a confirmed cost per outcome.",
+        "source_id": "ad_54"
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "element": "headline",
+        "proposed_change": "Incorporate tighter targeting cues to lift the secondary booking rate above the 75% threshold.",
+        "reference": "AI spend changed. Know why.",
+        "reason": "Ad 55 achieved a lower primary cost per outcome ($3.29) but failed the secondary limit at 72%.",
+        "source_id": "ad_55"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_54",
+          "ad_55"
+        ],
+        "varied": [
+          "creative copy and interface visuals"
+        ],
+        "held_fixed": [
+          "Northeast LinkedIn desktop audience scope (scope_527)"
+        ],
+        "finding": "Ad 54 meets the client's secondary limit (75% share >= 75%) with a cost per outcome of $4.17. Ad 55 achieves a lower cost per outcome ($3.29) but fails the secondary limit (72%).",
+        "decision_rule": "Fund the eligible ad meeting both the primary efficiency objective and the secondary company share limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Campaign brief establishing the objective, campaign ID, and total budget.",
+        "source_id": "campaign_12"
+      },
+      {
+        "detail": "Scope 527 delivery report for ad_54 showing confirmed primary value 4.17 USD and secondary value 75 percent meeting the limit.",
+        "source_id": "delivery_1116"
+      },
+      {
+        "detail": "Scope 527 delivery report for ad_55 showing confirmed primary value 3.29 USD and secondary value 72 percent failing the limit.",
+        "source_id": "delivery_1117"
+      },
+      {
+        "detail": "Outcome report for ad_54 in scope 527 confirming 45 qualifying outcomes.",
+        "source_id": "outcome-report_2327"
+      },
+      {
+        "detail": "Secondary report for ad_54 in scope 527 confirming 75% target company share.",
+        "source_id": "secondary-report_2509"
+      },
+      {
+        "detail": "Secondary report for ad_55 in scope 527 confirming 72% target company share.",
+        "source_id": "secondary-report_2510"
+      }
+    ],
+    "rationale": "Ad 54 is the only eligible campaign ad in scope_527 that meets the client's mandatory secondary limit of at least 75% target company share of booked demos (achieving exactly 75% with a primary cost per outcome of $4.17). Although ad_55 achieved a lower primary cost per outcome ($3.29), it failed the secondary limit with only 72%. Therefore, the full $130.00 budget is allocated to ad_54 in scope_527, fully respecting the scope max spend cap and satisfying all compliance rules."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7011,
+    "candidates_token_count": 1435,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.52,
+  "finished_at": "2026-12-13T08:03:18.004849+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

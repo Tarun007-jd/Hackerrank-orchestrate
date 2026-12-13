@@ -1,0 +1,291 @@
+{
+  "case_id": "case_559",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:41:51.855596+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1917,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 829,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_622"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_51",
+                  "scope": {
+                    "scope_id": "scope_622"
+                  },
+                  "allocation_usd": 62.0
+                }
+              ],
+              "unallocated_budget_usd": 63.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_159",
+              "ad_50",
+              "ad_51",
+              "ad_52",
+              "ad_53"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 8227,
+      "candidates_token_count": 1213,
+      "thoughts_token_count": 0,
+      "latency_ms": 3938,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_622\"\n      },\n      \"allocation_usd\": 62.00\n    }\n  ],\n  \"unallocated_budget_usd\": 63.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_622\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 6.06,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_622\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 222.94,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 5.68,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Highlight the Red Roof Country Home features immediately to capture attention and improve early retention.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"Early retention drops to 55.21%–58.61% in the opening segment before recovering strongly in 00:03–00:05.\",\n      \"source_id\": \"video-segment_139\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"varied\": [\n        \"creative variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_622\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Require at least 11 confirmed qualifying outcomes and confirmed positive net value before funding an ad variant.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_121\",\n      \"detail\": \"Establishes max spend ceiling of USD 62 for ad_51 under scope_622.\"\n    },\n    {\n      \"source_id\": \"scope_622\",\n      \"detail\": \"Eligible scope for US Northeast tablet audience with max spend USD 125.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2650\",\n      \"detail\": \"Confirms ad_51 achieved 13 qualifying outcomes and USD 222.94 net value.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1332\",\n      \"detail\": \"Confirms ad_51 late gift delivery rate of 5.68%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2651\",\n      \"detail\": \"Shows ad_50 has 0 qualifying outcomes and pending primary status with outcome settling after decision deadline.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1331\",\n      \"detail\": \"Shows ad_50 late gift delivery rate of 6.06%, meeting the secondary limit.\"\n    },\n    {\n      \"source_id\": \"video-segment_139\",\n      \"detail\": \"Identifies early drop in viewer retention during the opening 00:00–00:03 of ad_51.\"\n    }\n  ],\n  \"rationale\": \"We allocate $62.00 to ad_51 under scope_622, fully utilizing its approved ad max spend cap and meeting all client criteria including confirmed positive net contribution and at least 11 confirmed outcomes (13 outcomes, $222.94 net value, 5.68% late delivery rate). Ad_50 has 0 confirmed qualifying outcomes and settles after the decision deadline, failing the requirement for proven outcomes before funding. The remaining $63.00 of the $125.00 budget stays unallocated due to ad spending caps and the client's strict evidentiary requirement for proven options.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_559"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_622"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_51",
+              "scope": {
+                "scope_id": "scope_622"
+              },
+              "allocation_usd": 62.0
+            }
+          ],
+          "unallocated_budget_usd": 63.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_559",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_622"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_622"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_622"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 222.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_51",
+        "element": "opening phone shot",
+        "proposed_change": "Highlight the Red Roof Country Home features immediately to capture attention and improve early retention.",
+        "reference": "00:00–00:03",
+        "reason": "Early retention drops to 55.21%–58.61% in the opening segment before recovering strongly in 00:03–00:05.",
+        "source_id": "video-segment_139"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_50",
+          "ad_51"
+        ],
+        "varied": [
+          "creative variant"
+        ],
+        "held_fixed": [
+          "scope_622"
+        ],
+        "finding": null,
+        "decision_rule": "Require at least 11 confirmed qualifying outcomes and confirmed positive net value before funding an ad variant."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_121",
+        "detail": "Establishes max spend ceiling of USD 62 for ad_51 under scope_622."
+      },
+      {
+        "source_id": "scope_622",
+        "detail": "Eligible scope for US Northeast tablet audience with max spend USD 125."
+      },
+      {
+        "source_id": "outcome-report_2650",
+        "detail": "Confirms ad_51 achieved 13 qualifying outcomes and USD 222.94 net value."
+      },
+      {
+        "source_id": "secondary-report_1332",
+        "detail": "Confirms ad_51 late gift delivery rate of 5.68%, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "outcome-report_2651",
+        "detail": "Shows ad_50 has 0 qualifying outcomes and pending primary status with outcome settling after decision deadline."
+      },
+      {
+        "source_id": "secondary-report_1331",
+        "detail": "Shows ad_50 late gift delivery rate of 6.06%, meeting the secondary limit."
+      },
+      {
+        "source_id": "video-segment_139",
+        "detail": "Identifies early drop in viewer retention during the opening 00:00–00:03 of ad_51."
+      }
+    ],
+    "rationale": "We allocate $62.00 to ad_51 under scope_622, fully utilizing its approved ad max spend cap and meeting all client criteria including confirmed positive net contribution and at least 11 confirmed outcomes (13 outcomes, $222.94 net value, 5.68% late delivery rate). Ad_50 has 0 confirmed qualifying outcomes and settles after the decision deadline, failing the requirement for proven outcomes before funding. The remaining $63.00 of the $125.00 budget stays unallocated due to ad spending caps and the client's strict evidentiary requirement for proven options."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 62.0,
+    "unallocated_budget_usd": 63.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10144,
+    "candidates_token_count": 1307,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.24,
+  "finished_at": "2026-12-13T08:42:18.095097+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

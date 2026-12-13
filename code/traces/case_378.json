@@ -1,0 +1,307 @@
+{
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:01:31.039498+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1937,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 875,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_215"
+            ],
+            "ineligible_scope_ids": [
+              "scope_216"
+            ],
+            "deliveries": 5,
+            "ad_scope_metrics": 5,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 2,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_175",
+                  "scope": {
+                    "scope_id": "scope_215"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_101",
+              "ad_102",
+              "ad_103",
+              "ad_104",
+              "ad_105",
+              "ad_106",
+              "ad_175",
+              "ad_176"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 7534,
+      "candidates_token_count": 1428,
+      "thoughts_token_count": 0,
+      "latency_ms": 3969,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_175\",\n      \"scope\": {\n        \"scope_id\": \"scope_215\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_215\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.6,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_175\",\n      \"scope\": {\n        \"scope_id\": \"scope_215\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.93,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_175\",\n      \"element\": \"ad caption opening line\",\n      \"proposed_change\": \"Keep the opening line instructing customers to check which drinks their shop has available before pickup.\",\n      \"reference\": \"Picking up one tiramisu tea? Check which drinks your shop has available.\",\n      \"reason\": \"Adding this specific opening caption line improved the cost per fulfilled featured-drink order from USD 8.17 (ad_102 control) to USD 3.93 (ad_175 treatment) while keeping the cancellation rate well within the 8.0% secondary limit.\",\n      \"source_id\": \"ad_175\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_378\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"This is the CHAGEE control in Los Angeles. The caption opens with \\u201cWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE\\u2026\\u201d The ad has no CTA label. Arm \\u2026\",\n        \"This is the CHAGEE treatment in Los Angeles. The caption opens with \\u201cPicking up one tiramisu tea? Check which drinks your shop has available.\\u201d The ad has no CTA label. Added an opening line to the ex\\u2026\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_175 with the availability check caption) achieved a cost per outcome of USD 3.93 with a 7.41% cancellation rate (162 qualifying outcomes), significantly outperforming Arm A (ad_102 control) which had a cost per outcome of USD 8.17 with a 6.6% cancellation rate (78 qualifying outcomes).\",\n      \"decision_rule\": \"Allocate the remaining budget to ad_175 since it successfully lowered the cost per fulfilled order while meeting the secondary cancellation rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_378\",\n      \"detail\": \"Documents the A/B test comparing control ad_102 and treatment ad_175 in Los Angeles (scope_215).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1370\",\n      \"detail\": \"Provides outcome metrics for ad_102 (control).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1372\",\n      \"detail\": \"Provides outcome metrics for ad_175 (treatment).\"\n    },\n    {\n      \"source_id\": \"secondary-report_752\",\n      \"detail\": \"Provides paid pickup cancellation rate for ad_102.\"\n    },\n    {\n      \"source_id\": \"secondary-report_753\",\n      \"detail\": \"Provides paid pickup cancellation rate for ad_175.\"\n    },\n    {\n      \"source_id\": \"scope_215\",\n      \"detail\": \"Defines the eligible campaign scope in Los Angeles with a max spend cap of USD 135.\"\n    }\n  ],\n  \"rationale\": \"The total budget of USD 135.0 is fully allocated to ad_175 in scope_215. ad_175 demonstrated superior performance in the analyzed A/B test (ab-test_378), achieving a confirmed cost per outcome of USD 3.93 compared to the control ad_102 cost of USD 8.17. Its secondary metric (paid pickup cancellation rate of 7.41%) meets the client's limit of <= 8.0%. No budget is left unallocated as the single eligible scope cap matches the total available budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_378"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_215"
+        ],
+        "ineligible_scope_ids": [
+          "scope_216"
+        ],
+        "deliveries": 5,
+        "ad_scope_metrics": 5,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 2,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_175",
+              "scope": {
+                "scope_id": "scope_215"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-07-25",
+        "ad_ids": [
+          "ad_101",
+          "ad_102",
+          "ad_103",
+          "ad_104",
+          "ad_105",
+          "ad_106",
+          "ad_175",
+          "ad_176"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_101",
+          "ad_102",
+          "ad_103",
+          "ad_104",
+          "ad_105",
+          "ad_106",
+          "ad_175",
+          "ad_176"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_378",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_175",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_175",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_175",
+        "element": "ad caption opening line",
+        "proposed_change": "Keep the opening line instructing customers to check which drinks their shop has available before pickup.",
+        "reference": "Picking up one tiramisu tea? Check which drinks your shop has available.",
+        "reason": "Adding this specific opening caption line improved the cost per fulfilled featured-drink order from USD 8.17 (ad_102 control) to USD 3.93 (ad_175 treatment) while keeping the cancellation rate well within the 8.0% secondary limit.",
+        "source_id": "ad_175"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_378",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm …",
+          "This is the CHAGEE treatment in Los Angeles. The caption opens with “Picking up one tiramisu tea? Check which drinks your shop has available.” The ad has no CTA label. Added an opening line to the ex…"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_175 with the availability check caption) achieved a cost per outcome of USD 3.93 with a 7.41% cancellation rate (162 qualifying outcomes), significantly outperforming Arm A (ad_102 control) which had a cost per outcome of USD 8.17 with a 6.6% cancellation rate (78 qualifying outcomes).",
+        "decision_rule": "Allocate the remaining budget to ad_175 since it successfully lowered the cost per fulfilled order while meeting the secondary cancellation rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_378",
+        "detail": "Documents the A/B test comparing control ad_102 and treatment ad_175 in Los Angeles (scope_215)."
+      },
+      {
+        "source_id": "outcome-report_1370",
+        "detail": "Provides outcome metrics for ad_102 (control)."
+      },
+      {
+        "source_id": "outcome-report_1372",
+        "detail": "Provides outcome metrics for ad_175 (treatment)."
+      },
+      {
+        "source_id": "secondary-report_752",
+        "detail": "Provides paid pickup cancellation rate for ad_102."
+      },
+      {
+        "source_id": "secondary-report_753",
+        "detail": "Provides paid pickup cancellation rate for ad_175."
+      },
+      {
+        "source_id": "scope_215",
+        "detail": "Defines the eligible campaign scope in Los Angeles with a max spend cap of USD 135."
+      }
+    ],
+    "rationale": "The total budget of USD 135.0 is fully allocated to ad_175 in scope_215. ad_175 demonstrated superior performance in the analyzed A/B test (ab-test_378), achieving a confirmed cost per outcome of USD 3.93 compared to the control ad_102 cost of USD 8.17. Its secondary metric (paid pickup cancellation rate of 7.41%) meets the client's limit of <= 8.0%. No budget is left unallocated as the single eligible scope cap matches the total available budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9471,
+    "candidates_token_count": 1550,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.03,
+  "finished_at": "2026-12-13T08:01:57.055626+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,291 @@
+{
+  "case_id": "case_622",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:06:05.027001+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1902,
+      "candidates_token_count": 95,
+      "thoughts_token_count": 0,
+      "latency_ms": 781,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1070",
+              "scope_1071"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_97",
+                  "scope": {
+                    "scope_id": "scope_1070"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_100",
+              "ad_174",
+              "ad_97",
+              "ad_98",
+              "ad_99"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 4649,
+      "candidates_token_count": 1193,
+      "thoughts_token_count": 0,
+      "latency_ms": 3344,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1070\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1070\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1071\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 6.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain clear early-access messaging targeting Colorado mobile shoppers.\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"Ad_97 achieved a strong cost_per_outcome of $5.21 and well within the secondary uninstall rate limit.\",\n      \"source_id\": \"ad_97\"\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the studio visual and app benefit callout for Texas audiences if budget permits.\",\n      \"reference\": \"It's Better On The App\",\n      \"reason\": \"Ad_98 performed well with a cost_per_outcome of $7.30, but budget caps restrict allocation here.\",\n      \"source_id\": \"ad_98\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"varied\": [\n        \"creative_copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"channel\",\n        \"objective\"\n      ],\n      \"finding\": \"Ad_97 (Colorado, $5.21 CPA) outperforms ad_98 (Texas, $7.30 CPA) for fulfilled first app orders.\",\n      \"decision_rule\": \"Allocate available budget to the most cost-effective eligible ad and scope combination adhering to caps.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_476\",\n      \"detail\": \"Sets the max spend cap of $130.0 for ad_97 in scope_1070.\"\n    },\n    {\n      \"source_id\": \"ad-limit_478\",\n      \"detail\": \"Sets the max spend cap of $65.0 for ad_98 in scope_1071.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2014\",\n      \"detail\": \"Confirms ad_97 seven_day_uninstall_rate is 6.12%, meeting the <= 10% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4089\",\n      \"detail\": \"Confirms ad_97 achieved a primary cost_per_outcome of $5.21.\"\n    }\n  ],\n  \"rationale\": \"The total campaign budget is $130.0. Ad_97 under scope_1070 has an approved ad max spend and scope max spend cap of $130.0, achieving a superior cost_per_outcome of $5.21 and a confirmed seven-day uninstall rate of 6.12% (meeting the limit of <= 10.0%). Allocating the full $130.0 budget to ad_97 maximizes efficient fulfilled first app orders within all specified constraints and caps.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_622"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1070",
+          "scope_1071"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_97",
+              "scope": {
+                "scope_id": "scope_1070"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "as_of": "2026-10-15"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_622",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1071"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "headline",
+        "proposed_change": "Maintain clear early-access messaging targeting Colorado mobile shoppers.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "Ad_97 achieved a strong cost_per_outcome of $5.21 and well within the secondary uninstall rate limit.",
+        "source_id": "ad_97"
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "element": "headline",
+        "proposed_change": "Keep the studio visual and app benefit callout for Texas audiences if budget permits.",
+        "reference": "It's Better On The App",
+        "reason": "Ad_98 performed well with a cost_per_outcome of $7.30, but budget caps restrict allocation here.",
+        "source_id": "ad_98"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_97",
+          "ad_98"
+        ],
+        "varied": [
+          "creative_copy",
+          "region"
+        ],
+        "held_fixed": [
+          "channel",
+          "objective"
+        ],
+        "finding": "Ad_97 (Colorado, $5.21 CPA) outperforms ad_98 (Texas, $7.30 CPA) for fulfilled first app orders.",
+        "decision_rule": "Allocate available budget to the most cost-effective eligible ad and scope combination adhering to caps."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_476",
+        "detail": "Sets the max spend cap of $130.0 for ad_97 in scope_1070."
+      },
+      {
+        "source_id": "ad-limit_478",
+        "detail": "Sets the max spend cap of $65.0 for ad_98 in scope_1071."
+      },
+      {
+        "source_id": "secondary-report_2014",
+        "detail": "Confirms ad_97 seven_day_uninstall_rate is 6.12%, meeting the <= 10% limit."
+      },
+      {
+        "source_id": "outcome-report_4089",
+        "detail": "Confirms ad_97 achieved a primary cost_per_outcome of $5.21."
+      }
+    ],
+    "rationale": "The total campaign budget is $130.0. Ad_97 under scope_1070 has an approved ad max spend and scope max spend cap of $130.0, achieving a superior cost_per_outcome of $5.21 and a confirmed seven-day uninstall rate of 6.12% (meeting the limit of <= 10.0%). Allocating the full $130.0 budget to ad_97 maximizes efficient fulfilled first app orders within all specified constraints and caps."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6551,
+    "candidates_token_count": 1288,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 37.98,
+  "finished_at": "2026-12-13T09:06:43.004725+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

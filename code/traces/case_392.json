@@ -1,0 +1,320 @@
+{
+  "case_id": "case_392",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:03:18.009367+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2033,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1047,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1421",
+              "scope_1422"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_24",
+                  "scope": {
+                    "scope_id": "scope_1421"
+                  },
+                  "allocation_usd": 80.0
+                },
+                {
+                  "ad_variant_id": "ad_25",
+                  "scope": {
+                    "scope_id": "scope_1422"
+                  },
+                  "allocation_usd": 60.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 6400,
+      "candidates_token_count": 1306,
+      "thoughts_token_count": 0,
+      "latency_ms": 4125,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_1421\"\n      },\n      \"allocation_usd\": 80.0\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_1422\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_1421\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.69,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 4.6,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_1422\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.68,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"guide graphic\",\n      \"proposed_change\": \"Incorporate finance-specific examples into the visual guide cover and ad copy to make the right guide easier to recognize for financial-services audiences.\",\n      \"reference\": \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\n      \"reason\": \"Addresses whether finance-specific examples make the right guide easier to recognize and improves engagement for specialized audience segments.\",\n      \"source_id\": \"ad_25\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_25 (standard FinServ guide graphic)\",\n        \"ad_26 (extended finance-specific examples guide graphic)\"\n      ],\n      \"varied\": [\n        \"creative guide graphic and ad copy featuring finance-specific examples\"\n      ],\n      \"held_fixed\": [\n        \"channel\",\n        \"audience\",\n        \"geographic scope\",\n        \"CTA\"\n      ],\n      \"finding\": \"Test is awaiting approval to determine if finance-specific examples make the right guide easier to recognize.\",\n      \"decision_rule\": \"If the variant with finance-specific examples reduces cost per unique confirmed guide download while meeting the secondary failed guide delivery rate limit <= 8.0%, adopt it for future FinServ rollout.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_566\",\n      \"detail\": \"Provides signed spend clearance and max spend of $80.0 for ad_24 on scope_1421.\"\n    },\n    {\n      \"source_id\": \"ad-limit_567\",\n      \"detail\": \"Provides signed spend clearance and max spend of $60.0 for ad_25 on scope_1422.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2437\",\n      \"detail\": \"Confirms failed_guide_delivery_rate of 4.6% for ad_24, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2438\",\n      \"detail\": \"Confirms failed_guide_delivery_rate of 5.68% for ad_25, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5088\",\n      \"detail\": \"Confirms primary cost_per_outcome of $5.69 for ad_24.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5090\",\n      \"detail\": \"Confirms primary cost_per_outcome of $8.14 for ad_25.\"\n    }\n  ],\n  \"rationale\": \"The client's remaining budget of $140.0 is fully allocated across the two eligible active placements, ad_24 ($80.0 on scope_1421) and ad_25 ($60.0 on scope_1422), exactly matching their respective active spend caps and the total budget. Both placements meet the primary objective (cost_per_outcome) and comfortably satisfy the secondary limit (failed_guide_delivery_rate <= 8.0%). No budget remains unallocated. A proposed comparison is included to test whether finance-specific examples in the guide graphic improve recognition and performance for future rollout.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_392"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1421",
+          "scope_1422"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_24",
+              "scope": {
+                "scope_id": "scope_1421"
+              },
+              "allocation_usd": 80.0
+            },
+            {
+              "ad_variant_id": "ad_25",
+              "scope": {
+                "scope_id": "scope_1422"
+              },
+              "allocation_usd": 60.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-02-18",
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_392",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1421"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1422"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1421"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1422"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_25",
+        "element": "guide graphic",
+        "proposed_change": "Incorporate finance-specific examples into the visual guide cover and ad copy to make the right guide easier to recognize for financial-services audiences.",
+        "reference": "Platform Engineering for Financial Services: From API Sprawl to Governed by Default",
+        "reason": "Addresses whether finance-specific examples make the right guide easier to recognize and improves engagement for specialized audience segments.",
+        "source_id": "ad_25"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_25 (standard FinServ guide graphic)",
+          "ad_26 (extended finance-specific examples guide graphic)"
+        ],
+        "varied": [
+          "creative guide graphic and ad copy featuring finance-specific examples"
+        ],
+        "held_fixed": [
+          "channel",
+          "audience",
+          "geographic scope",
+          "CTA"
+        ],
+        "finding": "Test is awaiting approval to determine if finance-specific examples make the right guide easier to recognize.",
+        "decision_rule": "If the variant with finance-specific examples reduces cost per unique confirmed guide download while meeting the secondary failed guide delivery rate limit <= 8.0%, adopt it for future FinServ rollout."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_566",
+        "detail": "Provides signed spend clearance and max spend of $80.0 for ad_24 on scope_1421."
+      },
+      {
+        "source_id": "ad-limit_567",
+        "detail": "Provides signed spend clearance and max spend of $60.0 for ad_25 on scope_1422."
+      },
+      {
+        "source_id": "secondary-report_2437",
+        "detail": "Confirms failed_guide_delivery_rate of 4.6% for ad_24, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "secondary-report_2438",
+        "detail": "Confirms failed_guide_delivery_rate of 5.68% for ad_25, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "outcome-report_5088",
+        "detail": "Confirms primary cost_per_outcome of $5.69 for ad_24."
+      },
+      {
+        "source_id": "outcome-report_5090",
+        "detail": "Confirms primary cost_per_outcome of $8.14 for ad_25."
+      }
+    ],
+    "rationale": "The client's remaining budget of $140.0 is fully allocated across the two eligible active placements, ad_24 ($80.0 on scope_1421) and ad_25 ($60.0 on scope_1422), exactly matching their respective active spend caps and the total budget. Both placements meet the primary objective (cost_per_outcome) and comfortably satisfy the secondary limit (failed_guide_delivery_rate <= 8.0%). No budget remains unallocated. A proposed comparison is included to test whether finance-specific examples in the guide graphic improve recognition and performance for future rollout."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8433,
+    "candidates_token_count": 1424,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.47,
+  "finished_at": "2026-12-13T08:03:44.481224+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

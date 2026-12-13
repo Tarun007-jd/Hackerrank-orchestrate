@@ -1,0 +1,286 @@
+{
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:19:13.123671+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1936,
+      "candidates_token_count": 109,
+      "thoughts_token_count": 0,
+      "latency_ms": 1000,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1240"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1241"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_58",
+                  "scope": {
+                    "scope_id": "scope_1240"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_162",
+              "ad_163",
+              "ad_58",
+              "ad_59",
+              "ad_60",
+              "ad_61",
+              "ad_62"
+            ],
+            "indexed": 0,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 4533,
+      "candidates_token_count": 949,
+      "thoughts_token_count": 0,
+      "latency_ms": 13203,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1240\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1240\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.81,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.68,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1240\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.81,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 8.2,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the current copy as it includes the required 'scheduled-post preview' wording and 'Scheduling checklist'.\",\n      \"reference\": \"Open on the scheduled post preview\\nScheduling checklist\",\n      \"reason\": \"The placement approval requires the creative to explicitly mention the scheduled-post preview and include the checklist to ensure users verify both channels.\",\n      \"source_id\": \"ad_61\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"cta\",\n        \"scope\"\n      ],\n      \"finding\": \"Ad 61 (8.2% failure rate) outperformed Ad 58 (9.68% failure rate) in reliability while maintaining the same primary cost.\",\n      \"decision_rule\": \"Select the ad with the lower failure rate to ensure better cross-channel publication reliability.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_61\",\n      \"detail\": \"Selected ad due to superior secondary metric performance (8.2% failure rate).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2219\",\n      \"detail\": \"Confirmed secondary metric for ad_61.\"\n    },\n    {\n      \"source_id\": \"scope_1240\",\n      \"detail\": \"Eligible scope for US Eastern region.\"\n    }\n  ],\n  \"rationale\": \"Ad 61 is selected because it meets the secondary limit (8.2% <= 12%) and includes the required 'scheduled-post preview' and 'Scheduling checklist' copy, which are mandatory for placement approval. Ad 61 outperformed Ad 58 in reliability. The full budget of $135.0 is allocated to this ad within the eligible scope_1240.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_326"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1240"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1241"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_58",
+              "scope": {
+                "scope_id": "scope_1240"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "as_of": "2026-04-09"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "indexed": 0,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_326",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "ad_copy",
+        "proposed_change": "Keep the current copy as it includes the required 'scheduled-post preview' wording and 'Scheduling checklist'.",
+        "reference": "Open on the scheduled post preview\nScheduling checklist",
+        "reason": "The placement approval requires the creative to explicitly mention the scheduled-post preview and include the checklist to ensure users verify both channels.",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_61"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "cta",
+          "scope"
+        ],
+        "finding": "Ad 61 (8.2% failure rate) outperformed Ad 58 (9.68% failure rate) in reliability while maintaining the same primary cost.",
+        "decision_rule": "Select the ad with the lower failure rate to ensure better cross-channel publication reliability."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_61",
+        "detail": "Selected ad due to superior secondary metric performance (8.2% failure rate)."
+      },
+      {
+        "source_id": "secondary-report_2219",
+        "detail": "Confirmed secondary metric for ad_61."
+      },
+      {
+        "source_id": "scope_1240",
+        "detail": "Eligible scope for US Eastern region."
+      }
+    ],
+    "rationale": "Ad 61 is selected because it meets the secondary limit (8.2% <= 12%) and includes the required 'scheduled-post preview' and 'Scheduling checklist' copy, which are mandatory for placement approval. Ad 61 outperformed Ad 58 in reliability. The full budget of $135.0 is allocated to this ad within the eligible scope_1240."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6469,
+    "candidates_token_count": 1058,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 29.95,
+  "finished_at": "2026-12-13T08:19:43.081302+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

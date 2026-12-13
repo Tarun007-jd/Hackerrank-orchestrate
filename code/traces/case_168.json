@@ -1,0 +1,289 @@
+{
+  "case_id": "case_168",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:00:42.627576+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1969,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 922,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_404"
+            ],
+            "ineligible_scope_ids": [
+              "scope_405"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_29",
+                  "scope": {
+                    "scope_id": "scope_404"
+                  },
+                  "allocation_usd": 72.0
+                }
+              ],
+              "unallocated_budget_usd": 73.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_151",
+              "ad_152",
+              "ad_196",
+              "ad_197",
+              "ad_28",
+              "ad_29",
+              "ad_30",
+              "ad_31"
+            ],
+            "indexed": 8,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7487,
+      "candidates_token_count": 982,
+      "thoughts_token_count": 0,
+      "latency_ms": 3328,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_404\"\n      },\n      \"allocation_usd\": 72.0\n    }\n  ],\n  \"unallocated_budget_usd\": 73.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_404\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.87,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_404\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Update headline to emphasize the '4 lines' requirement more clearly to reduce non-qualifying clicks.\",\n      \"reference\": \"AT&T unlimited starting at $25/mo per line for 4 lines\",\n      \"reason\": \"The current cohort for ad_28 has zero qualifying outcomes, necessitating a creative revision to improve conversion quality.\",\n      \"source_id\": \"ad_28\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"creative_format\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"offer\"\n      ],\n      \"finding\": \"ad_29 is currently performing with a confirmed cost_per_outcome of 9.32 USD, while ad_28 has zero qualifying outcomes.\",\n      \"decision_rule\": \"Continue funding the high-performing ad_29 while testing revisions for ad_28.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1895\",\n      \"detail\": \"Confirms zero qualifying outcomes for ad_28 in scope_404.\"\n    },\n    {\n      \"source_id\": \"ad-limit_87\",\n      \"detail\": \"Confirms the 72 USD cap for ad_29 in scope_404.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1893\",\n      \"detail\": \"Confirms 60 qualifying outcomes for ad_29 at 9.32 USD cost_per_outcome.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full 72 USD capacity to ad_29, which is the only ad with confirmed qualifying outcomes and a strong cost_per_outcome of 9.32 USD. ad_28 is excluded from current funding because its cohort has zero settled outcomes, meeting the condition for a creative revision test. The remaining 73 USD is left unallocated to maintain budget discipline while the creative test for ad_28 is prepared.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_168"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_404"
+        ],
+        "ineligible_scope_ids": [
+          "scope_405"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_29",
+              "scope": {
+                "scope_id": "scope_404"
+              },
+              "allocation_usd": 72.0
+            }
+          ],
+          "unallocated_budget_usd": 73.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-03-11",
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "indexed": 8,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_168",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_404"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_404"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_404"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_28",
+        "element": "headline",
+        "proposed_change": "Update headline to emphasize the '4 lines' requirement more clearly to reduce non-qualifying clicks.",
+        "reference": "AT&T unlimited starting at $25/mo per line for 4 lines",
+        "reason": "The current cohort for ad_28 has zero qualifying outcomes, necessitating a creative revision to improve conversion quality.",
+        "source_id": "ad_28"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_29"
+        ],
+        "varied": [
+          "creative_format"
+        ],
+        "held_fixed": [
+          "audience",
+          "offer"
+        ],
+        "finding": "ad_29 is currently performing with a confirmed cost_per_outcome of 9.32 USD, while ad_28 has zero qualifying outcomes.",
+        "decision_rule": "Continue funding the high-performing ad_29 while testing revisions for ad_28."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1895",
+        "detail": "Confirms zero qualifying outcomes for ad_28 in scope_404."
+      },
+      {
+        "source_id": "ad-limit_87",
+        "detail": "Confirms the 72 USD cap for ad_29 in scope_404."
+      },
+      {
+        "source_id": "outcome-report_1893",
+        "detail": "Confirms 60 qualifying outcomes for ad_29 at 9.32 USD cost_per_outcome."
+      }
+    ],
+    "rationale": "The plan allocates the full 72 USD capacity to ad_29, which is the only ad with confirmed qualifying outcomes and a strong cost_per_outcome of 9.32 USD. ad_28 is excluded from current funding because its cohort has zero settled outcomes, meeting the condition for a creative revision test. The remaining 73 USD is left unallocated to maintain budget discipline while the creative test for ad_28 is prepared."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 72.0,
+    "unallocated_budget_usd": 73.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9456,
+    "candidates_token_count": 1100,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.38,
+  "finished_at": "2026-12-13T08:01:07.993765+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

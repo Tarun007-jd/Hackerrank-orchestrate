@@ -1,0 +1,276 @@
+{
+  "case_id": "case_413",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:05:52.841897+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1944,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 671,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1284"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1283",
+              "scope_1285"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_127",
+                  "scope": {
+                    "scope_id": "scope_1284"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 7239,
+      "candidates_token_count": 1174,
+      "thoughts_token_count": 0,
+      "latency_ms": 3125,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.66,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_1284\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Maintain clear callout for Salted Caramel and Affogato Creme Bars to support fulfillment retention.\",\n      \"reference\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.\",\n      \"reason\": \"Ad 127 achieved the lowest confirmed cost per retained order ($4.66) while staying well under the 10% substitution limit.\",\n      \"source_id\": \"ad_127\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"varied\": [\n        \"creative_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_1284\",\n        \"budget\"\n      ],\n      \"finding\": \"Ad 127 delivered a superior cost per retained order of $4.66 with an 8.11% substitution rate, outperforming ad_128 ($5.70 per outcome, 7.81% substitution rate). Both met the secondary limit of <= 10%. Delivery 2244 confirmed prior unfulfilled baseline performance in scope_1283.\",\n      \"decision_rule\": \"Allocate budget to the eligible campaign ad variant with the lowest confirmed cost per qualifying outcome while satisfying the substitution rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2244\",\n      \"detail\": \"Reference extract used to review past delivery and campaign performance in scope_1283.\"\n    },\n    {\n      \"source_id\": \"delivery_2241\",\n      \"detail\": \"Confirmed delivery record for ad_127 in scope_1284.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4709\",\n      \"detail\": \"Confirmed primary outcome report showing $4.66 cost per retained order for ad_127 in scope_1284.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2269\",\n      \"detail\": \"Confirmed secondary report showing an 8.11% substitution rate for ad_127 in scope_1284.\"\n    },\n    {\n      \"source_id\": \"scope_1284\",\n      \"detail\": \"Eligible scope in the Northeast region with a $160.00 max spend cap.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $160.00 budget to ad_127 in scope_1284 because it achieved the lowest confirmed cost per retained order ($4.66) and successfully met the secondary substitution rate limit of 8.11% (well below the 10.0% ceiling). Ad_128 was evaluated but showed a higher cost per outcome ($5.70). All budget caps and decision rules are fully respected.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_413"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1284"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1283",
+          "scope_1285"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_127",
+              "scope": {
+                "scope_id": "scope_1284"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "as_of": "2026-05-09"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_413",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_127",
+        "element": "ad copy",
+        "proposed_change": "Maintain clear callout for Salted Caramel and Affogato Creme Bars to support fulfillment retention.",
+        "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.",
+        "reason": "Ad 127 achieved the lowest confirmed cost per retained order ($4.66) while staying well under the 10% substitution limit.",
+        "source_id": "ad_127"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2244",
+        "detail": "Reference extract used to review past delivery and campaign performance in scope_1283."
+      },
+      {
+        "source_id": "delivery_2241",
+        "detail": "Confirmed delivery record for ad_127 in scope_1284."
+      },
+      {
+        "source_id": "outcome-report_4709",
+        "detail": "Confirmed primary outcome report showing $4.66 cost per retained order for ad_127 in scope_1284."
+      },
+      {
+        "source_id": "secondary-report_2269",
+        "detail": "Confirmed secondary report showing an 8.11% substitution rate for ad_127 in scope_1284."
+      },
+      {
+        "source_id": "scope_1284",
+        "detail": "Eligible scope in the Northeast region with a $160.00 max spend cap."
+      }
+    ],
+    "rationale": "The plan allocates the full $160.00 budget to ad_127 in scope_1284 because it achieved the lowest confirmed cost per retained order ($4.66) and successfully met the secondary substitution rate limit of 8.11% (well below the 10.0% ceiling). Ad_128 was evaluated but showed a higher cost per outcome ($5.70). All budget caps and decision rules are fully respected."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9183,
+    "candidates_token_count": 1288,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.28,
+  "finished_at": "2026-12-13T08:06:18.124574+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

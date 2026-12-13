@@ -1,0 +1,294 @@
+{
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:06:34.318759+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1945,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 1250,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_137"
+            ],
+            "ineligible_scope_ids": [
+              "scope_138",
+              "scope_139"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_13",
+                  "scope": {
+                    "scope_id": "scope_137"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 15125,
+      "candidates_token_count": 1017,
+      "thoughts_token_count": 0,
+      "latency_ms": 2969,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_137\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_137\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"scope\": {\n        \"scope_id\": \"scope_137\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening shot\",\n      \"proposed_change\": \"Keep the current opening segment (00:00–00:03) as it maintains high engagement and supports the primary objective.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"The retention data shows consistent performance in the opening segment, which is critical for driving app installs.\",\n      \"source_id\": \"video-segment_01\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_219\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"Arm 02 (with the new caption) achieved a significantly lower cost_per_outcome of 4.58 compared to Arm 01 at 8.46.\",\n      \"decision_rule\": \"Prioritize the variant with the lower cost_per_outcome while maintaining secondary metric compliance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_219\",\n      \"detail\": \"Comparison of caption variations showing performance lift.\"\n    },\n    {\n      \"source_id\": \"video-segment_01\",\n      \"detail\": \"Retention data for the opening segment of the Starbucks pickup ad.\"\n    },\n    {\n      \"source_id\": \"secondary-report_629\",\n      \"detail\": \"Confirmed secondary metric performance for ad_13.\"\n    }\n  ],\n  \"rationale\": \"The analysis of the A/B test (ab-test_219) confirms that the new caption variation (Arm 02) significantly improves cost efficiency. However, ad_13 is the only eligible campaign ad with confirmed performance data in the target scope (scope_137) that fits the budget. The full budget of $130 is allocated to ad_13 to maximize outcomes within the scope limit. No unallocated budget remains.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_219"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_137"
+        ],
+        "ineligible_scope_ids": [
+          "scope_138",
+          "scope_139"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_13",
+              "scope": {
+                "scope_id": "scope_137"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-05",
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_219",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "opening shot",
+        "proposed_change": "Keep the current opening segment (00:00–00:03) as it maintains high engagement and supports the primary objective.",
+        "reference": "00:00–00:03",
+        "reason": "The retention data shows consistent performance in the opening segment, which is critical for driving app installs.",
+        "source_id": "video-segment_01"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_219",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "Arm 02 (with the new caption) achieved a significantly lower cost_per_outcome of 4.58 compared to Arm 01 at 8.46.",
+        "decision_rule": "Prioritize the variant with the lower cost_per_outcome while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_219",
+        "detail": "Comparison of caption variations showing performance lift."
+      },
+      {
+        "source_id": "video-segment_01",
+        "detail": "Retention data for the opening segment of the Starbucks pickup ad."
+      },
+      {
+        "source_id": "secondary-report_629",
+        "detail": "Confirmed secondary metric performance for ad_13."
+      }
+    ],
+    "rationale": "The analysis of the A/B test (ab-test_219) confirms that the new caption variation (Arm 02) significantly improves cost efficiency. However, ad_13 is the only eligible campaign ad with confirmed performance data in the target scope (scope_137) that fits the budget. The full budget of $130 is allocated to ad_13 to maximize outcomes within the scope limit. No unallocated budget remains."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 17070,
+    "candidates_token_count": 1141,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.09,
+  "finished_at": "2026-12-13T08:06:55.408878+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,281 @@
+{
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:21:16.829580+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2001,
+      "candidates_token_count": 110,
+      "thoughts_token_count": 0,
+      "latency_ms": 1078,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_500"
+            ],
+            "ineligible_scope_ids": [
+              "scope_501"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_81",
+                  "scope": {
+                    "scope_id": "scope_500"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_170",
+              "ad_220",
+              "ad_221",
+              "ad_81",
+              "ad_82",
+              "ad_83",
+              "ad_84"
+            ],
+            "indexed": 7,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 11682,
+      "candidates_token_count": 914,
+      "thoughts_token_count": 0,
+      "latency_ms": 4000,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_500\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_500\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -683.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_500\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -683.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 7.23,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"element\": \"spoken_audio\",\n      \"proposed_change\": \"Keep the current audio focus on health-conscious lifestyle benefits.\",\n      \"reference\": \"00:04–00:11\",\n      \"reason\": \"The ad demonstrates a superior substitution rate (7.23%) compared to ad_81 (8.0%), suggesting the current creative resonates well with the target audience.\",\n      \"source_id\": \"ad_82\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_81\",\n        \"ad_82\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_500\"\n      ],\n      \"finding\": \"Ad 82 shows a lower substitution rate (7.23%) than Ad 81 (8.0%), indicating better performance against the secondary limit.\",\n      \"decision_rule\": \"Select the ad with the lowest substitution rate that meets the primary objective criteria.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_757\",\n      \"detail\": \"Confirmed finance terms for ad_82 with $9.40 contribution per order.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1145\",\n      \"detail\": \"Confirmed substitution rate of 7.23% for ad_82.\"\n    }\n  ],\n  \"rationale\": \"Ad 82 was selected because it provides a higher contribution per qualifying order ($9.40) compared to Ad 81 ($6.10) and maintains a lower, safer substitution rate (7.23% vs 8.0%). Both ads meet the secondary limit of <= 10%. The full $160 budget is allocated to Ad 82 to maximize the net value contribution for the Atlanta scope.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_343"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_500"
+        ],
+        "ineligible_scope_ids": [
+          "scope_501"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_81",
+              "scope": {
+                "scope_id": "scope_500"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "as_of": "2026-07-03"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "indexed": 7,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_343",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -683.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -683.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_82",
+        "element": "spoken_audio",
+        "proposed_change": "Keep the current audio focus on health-conscious lifestyle benefits.",
+        "reference": "00:04–00:11",
+        "reason": "The ad demonstrates a superior substitution rate (7.23%) compared to ad_81 (8.0%), suggesting the current creative resonates well with the target audience.",
+        "source_id": "ad_82"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_81",
+          "ad_82"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_500"
+        ],
+        "finding": "Ad 82 shows a lower substitution rate (7.23%) than Ad 81 (8.0%), indicating better performance against the secondary limit.",
+        "decision_rule": "Select the ad with the lowest substitution rate that meets the primary objective criteria."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_757",
+        "detail": "Confirmed finance terms for ad_82 with $9.40 contribution per order."
+      },
+      {
+        "source_id": "secondary-report_1145",
+        "detail": "Confirmed substitution rate of 7.23% for ad_82."
+      }
+    ],
+    "rationale": "Ad 82 was selected because it provides a higher contribution per qualifying order ($9.40) compared to Ad 81 ($6.10) and maintains a lower, safer substitution rate (7.23% vs 8.0%). Both ads meet the secondary limit of <= 10%. The full $160 budget is allocated to Ad 82 to maximize the net value contribution for the Atlanta scope."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13683,
+    "candidates_token_count": 1024,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.88,
+  "finished_at": "2026-12-13T08:21:42.702406+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

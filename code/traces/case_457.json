@@ -1,0 +1,283 @@
+{
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:26:29.516939+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1953,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1000,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_189"
+            ],
+            "ineligible_scope_ids": [
+              "scope_190"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_167",
+                  "scope": {
+                    "scope_id": "scope_189"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6736,
+      "candidates_token_count": 1089,
+      "thoughts_token_count": 0,
+      "latency_ms": 3078,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope\": {\n        \"scope_id\": \"scope_189\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope\": {\n        \"scope_id\": \"scope_189\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.35,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_189\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.34,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 9.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"element\": \"storefront image\",\n      \"proposed_change\": \"Crop the image to display only the top 76% of its height as per the signed artwork clearance.\",\n      \"reference\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\",\n      \"reason\": \"The current full image is not cleared for the next Nashik booking; only the top 76% is approved.\",\n      \"source_id\": \"ad-limit_706\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_457\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"Arm 02 (with the added Nashik caption) achieved a lower cost_per_outcome (4.35 USD) compared to Arm 01 (7.34 USD), while maintaining a valid invalid_campaign_code_rate (8.41% vs 9.17%).\",\n      \"decision_rule\": \"Select the variant with the lower cost_per_outcome that meets the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_457\",\n      \"detail\": \"Comparison of Nashik caption variants showing superior performance for ad_167.\"\n    },\n    {\n      \"source_id\": \"ad-limit_706\",\n      \"detail\": \"Artwork clearance requirement for Nashik storefront image (top 76% only).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1292\",\n      \"detail\": \"Confirmed qualifying outcomes for ad_167.\"\n    }\n  ],\n  \"rationale\": \"Ad_167 is selected because it demonstrated a significantly lower cost_per_outcome (4.35 USD) compared to ad_71 (7.34 USD) while remaining well within the secondary limit for invalid campaign codes. The budget of 150 USD is fully allocated to this high-performing ad. The creative must be updated to reflect the mandatory 76% height crop for the storefront image as specified in the artwork clearance.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_457"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_189"
+        ],
+        "ineligible_scope_ids": [
+          "scope_190"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_167",
+              "scope": {
+                "scope_id": "scope_189"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "as_of": "2026-05-22"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_457",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_167",
+        "element": "storefront image",
+        "proposed_change": "Crop the image to display only the top 76% of its height as per the signed artwork clearance.",
+        "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+        "reason": "The current full image is not cleared for the next Nashik booking; only the top 76% is approved.",
+        "source_id": "ad-limit_706"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_457",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Arm 02 (with the added Nashik caption) achieved a lower cost_per_outcome (4.35 USD) compared to Arm 01 (7.34 USD), while maintaining a valid invalid_campaign_code_rate (8.41% vs 9.17%).",
+        "decision_rule": "Select the variant with the lower cost_per_outcome that meets the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_457",
+        "detail": "Comparison of Nashik caption variants showing superior performance for ad_167."
+      },
+      {
+        "source_id": "ad-limit_706",
+        "detail": "Artwork clearance requirement for Nashik storefront image (top 76% only)."
+      },
+      {
+        "source_id": "outcome-report_1292",
+        "detail": "Confirmed qualifying outcomes for ad_167."
+      }
+    ],
+    "rationale": "Ad_167 is selected because it demonstrated a significantly lower cost_per_outcome (4.35 USD) compared to ad_71 (7.34 USD) while remaining well within the secondary limit for invalid campaign codes. The budget of 150 USD is fully allocated to this high-performing ad. The creative must be updated to reflect the mandatory 76% height crop for the storefront image as specified in the artwork clearance."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8689,
+    "candidates_token_count": 1191,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.41,
+  "finished_at": "2026-12-13T08:26:50.929099+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

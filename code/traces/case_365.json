@@ -1,0 +1,302 @@
+{
+  "case_id": "case_365",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:00:10.419766+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1918,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 984,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_877",
+              "scope_878"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_127",
+                  "scope": {
+                    "scope_id": "scope_877"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 6642,
+      "candidates_token_count": 1321,
+      "thoughts_token_count": 0,
+      "latency_ms": 3922,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_877\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_877\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 6.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_878\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.39,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.59,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Highlight local retailer stock availability more prominently to drive lower cost per retained order like ad_127.\",\n      \"reference\": \"NEW HERSHEY'S Creme Bars\",\n      \"reason\": \"ad_127 achieved a superior cost per outcome ($4.79 vs $6.39) by focusing on retailer stock availability.\",\n      \"source_id\": \"ad_128\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"varied\": [\n        \"creative_copy\",\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"campaign_budget\"\n      ],\n      \"finding\": \"ad_127 in the Northeast scope_877 delivered a lower cost per retained order ($4.79) compared to ad_128 in Midwest scope_878 ($6.39), while both safely met the secondary limit.\",\n      \"decision_rule\": \"Allocate budget to the lowest cost_per_outcome placement that fully satisfies the substitution rate limit and retailer capacity caps.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1662\",\n      \"detail\": \"Confirms delivery and outcome tracking for ad_127 in scope_877.\"\n    },\n    {\n      \"source_id\": \"delivery_1663\",\n      \"detail\": \"Confirms delivery and outcome tracking for ad_128 in scope_878.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3495\",\n      \"detail\": \"Establishes confirmed primary cost_per_outcome of $4.79 for ad_127.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3497\",\n      \"detail\": \"Establishes confirmed primary cost_per_outcome of $6.39 for ad_128.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1731\",\n      \"detail\": \"Confirms featured_bar_substitution_rate of 6.38% (meets limit <= 10%) for ad_127.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1732\",\n      \"detail\": \"Confirms featured_bar_substitution_rate of 7.59% (meets limit <= 10%) for ad_128.\"\n    },\n    {\n      \"source_id\": \"ad-limit_297\",\n      \"detail\": \"Sets max spend cap of USD 160 for ad_127 in scope_877.\"\n    },\n    {\n      \"source_id\": \"ad-limit_299\",\n      \"detail\": \"Sets max spend cap of USD 80 for ad_128 in scope_878.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $160.00 is fully allocated to ad_127 in scope_877 because it achieved the lowest confirmed cost per retained order ($4.79) while comfortably satisfying the secondary substitution rate limit of 6.38% (<= 10.0%). This placement honors the $160 scope spending cap and retailer stock availability constraints. ad_128 is not funded due to its higher cost per outcome ($6.39) and lower spending cap ($80.00). Unallocated budget is $0.00.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_365"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_877",
+          "scope_878"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_127",
+              "scope": {
+                "scope_id": "scope_877"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "as_of": "2026-05-06"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_365",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_877"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_877"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_878"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_128",
+        "element": "headline",
+        "proposed_change": "Highlight local retailer stock availability more prominently to drive lower cost per retained order like ad_127.",
+        "reference": "NEW HERSHEY'S Creme Bars",
+        "reason": "ad_127 achieved a superior cost per outcome ($4.79 vs $6.39) by focusing on retailer stock availability.",
+        "source_id": "ad_128"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_127",
+          "ad_128"
+        ],
+        "varied": [
+          "creative_copy",
+          "region"
+        ],
+        "held_fixed": [
+          "campaign_budget"
+        ],
+        "finding": "ad_127 in the Northeast scope_877 delivered a lower cost per retained order ($4.79) compared to ad_128 in Midwest scope_878 ($6.39), while both safely met the secondary limit.",
+        "decision_rule": "Allocate budget to the lowest cost_per_outcome placement that fully satisfies the substitution rate limit and retailer capacity caps."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1662",
+        "detail": "Confirms delivery and outcome tracking for ad_127 in scope_877."
+      },
+      {
+        "source_id": "delivery_1663",
+        "detail": "Confirms delivery and outcome tracking for ad_128 in scope_878."
+      },
+      {
+        "source_id": "outcome-report_3495",
+        "detail": "Establishes confirmed primary cost_per_outcome of $4.79 for ad_127."
+      },
+      {
+        "source_id": "outcome-report_3497",
+        "detail": "Establishes confirmed primary cost_per_outcome of $6.39 for ad_128."
+      },
+      {
+        "source_id": "secondary-report_1731",
+        "detail": "Confirms featured_bar_substitution_rate of 6.38% (meets limit <= 10%) for ad_127."
+      },
+      {
+        "source_id": "secondary-report_1732",
+        "detail": "Confirms featured_bar_substitution_rate of 7.59% (meets limit <= 10%) for ad_128."
+      },
+      {
+        "source_id": "ad-limit_297",
+        "detail": "Sets max spend cap of USD 160 for ad_127 in scope_877."
+      },
+      {
+        "source_id": "ad-limit_299",
+        "detail": "Sets max spend cap of USD 80 for ad_128 in scope_878."
+      }
+    ],
+    "rationale": "The total budget of $160.00 is fully allocated to ad_127 in scope_877 because it achieved the lowest confirmed cost per retained order ($4.79) while comfortably satisfying the secondary substitution rate limit of 6.38% (<= 10.0%). This placement honors the $160 scope spending cap and retailer stock availability constraints. ad_128 is not funded due to its higher cost per outcome ($6.39) and lower spending cap ($80.00). Unallocated budget is $0.00."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8560,
+    "candidates_token_count": 1435,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.98,
+  "finished_at": "2026-12-13T08:00:35.407239+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

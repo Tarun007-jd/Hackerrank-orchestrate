@@ -1,0 +1,285 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:58:17.025665+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1903,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1016,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_721",
+              "scope_722"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_47",
+                  "scope": {
+                    "scope_id": "scope_722"
+                  },
+                  "allocation_usd": 60.0
+                }
+              ],
+              "unallocated_budget_usd": 60.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_157",
+              "ad_158",
+              "ad_46",
+              "ad_47",
+              "ad_48",
+              "ad_49"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5111,
+      "candidates_token_count": 969,
+      "thoughts_token_count": 0,
+      "latency_ms": 2766,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_721\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_722\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Change CTA from 'Download' to 'Learn more' to align with higher-performing ad_46 creative style.\",\n      \"reference\": \"Download\",\n      \"reason\": \"Ad_46 uses 'Learn more' and achieves a significantly lower cost per outcome (5.52 vs 8.28).\",\n      \"source_id\": \"ad_47\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"varied\": [\n        \"CTA label\"\n      ],\n      \"held_fixed\": [\n        \"Targeting\",\n        \"Headline\"\n      ],\n      \"finding\": \"Ad_46 (Learn more) is currently outperforming Ad_47 (Download) in cost efficiency.\",\n      \"decision_rule\": \"Test CTA consistency across regions to see if cost per outcome gap closes.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_181\",\n      \"detail\": \"Ad_46 has zero remaining capacity in scope_721.\"\n    },\n    {\n      \"source_id\": \"ad-limit_183\",\n      \"detail\": \"Ad_47 has 60 USD remaining capacity in scope_722.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2973\",\n      \"detail\": \"Primary performance for ad_46.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2975\",\n      \"detail\": \"Primary performance for ad_47.\"\n    }\n  ],\n  \"rationale\": \"Ad_46 is ineligible for further funding due to zero remaining capacity in its scope (scope_721). Ad_47 has 60 USD of remaining capacity in scope_722 and meets the secondary limit of 8.0%. The remaining 60 USD of the total 120 USD budget is unallocated because no other eligible ads have remaining capacity.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_148"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_721",
+          "scope_722"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_47",
+              "scope": {
+                "scope_id": "scope_722"
+              },
+              "allocation_usd": 60.0
+            }
+          ],
+          "unallocated_budget_usd": 60.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-08-20",
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_148",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_722"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_721"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_722"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_47",
+        "element": "CTA label",
+        "proposed_change": "Change CTA from 'Download' to 'Learn more' to align with higher-performing ad_46 creative style.",
+        "reference": "Download",
+        "reason": "Ad_46 uses 'Learn more' and achieves a significantly lower cost per outcome (5.52 vs 8.28).",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_46",
+          "ad_47"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "Targeting",
+          "Headline"
+        ],
+        "finding": "Ad_46 (Learn more) is currently outperforming Ad_47 (Download) in cost efficiency.",
+        "decision_rule": "Test CTA consistency across regions to see if cost per outcome gap closes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_181",
+        "detail": "Ad_46 has zero remaining capacity in scope_721."
+      },
+      {
+        "source_id": "ad-limit_183",
+        "detail": "Ad_47 has 60 USD remaining capacity in scope_722."
+      },
+      {
+        "source_id": "outcome-report_2973",
+        "detail": "Primary performance for ad_46."
+      },
+      {
+        "source_id": "outcome-report_2975",
+        "detail": "Primary performance for ad_47."
+      }
+    ],
+    "rationale": "Ad_46 is ineligible for further funding due to zero remaining capacity in its scope (scope_721). Ad_47 has 60 USD of remaining capacity in scope_722 and meets the secondary limit of 8.0%. The remaining 60 USD of the total 120 USD budget is unallocated because no other eligible ads have remaining capacity."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 60.0,
+    "unallocated_budget_usd": 60.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7014,
+    "candidates_token_count": 1071,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.38,
+  "finished_at": "2026-12-13T07:58:41.408216+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

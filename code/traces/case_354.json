@@ -1,0 +1,271 @@
+{
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:22:35.479059+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1921,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 4062,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1252"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1251",
+              "scope_1253"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_54",
+                  "scope": {
+                    "scope_id": "scope_1252"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5439,
+      "candidates_token_count": 1009,
+      "thoughts_token_count": 0,
+      "latency_ms": 6344,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_1252\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_1252\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.93,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 18.42,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_1252\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.16,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 15.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep current copy; it is performing at a lower cost per outcome than ad_55.\",\n      \"reference\": \"Need to know which teams own your AI spend?\",\n      \"reason\": \"Ad 54 is currently the most efficient performer for the primary objective.\",\n      \"source_id\": \"ad_54\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_54\",\n        \"ad_55\"\n      ],\n      \"varied\": [\n        \"creative_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_1252\"\n      ],\n      \"finding\": \"Ad 54 achieved a lower cost per outcome ($4.93) compared to ad 55 ($6.16) while both remained under the 20% no-show limit.\",\n      \"decision_rule\": \"Prioritize the lowest cost per outcome among ads meeting the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2196\",\n      \"detail\": \"Confirmed performance data for ad_54 in scope_1252.\"\n    },\n    {\n      \"source_id\": \"delivery_2197\",\n      \"detail\": \"Confirmed performance data for ad_55 in scope_1252.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4614\",\n      \"detail\": \"Outcome report for ad_54 confirming cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2230\",\n      \"detail\": \"Secondary report for ad_54 confirming no-show rate.\"\n    }\n  ],\n  \"rationale\": \"Ad 54 is the most efficient performer in the eligible scope (scope_1252) with a cost per outcome of $4.93, which is significantly lower than ad 55 ($6.16). Both ads meet the secondary limit of <= 20% no-show rate. Given the $130 budget cap for this scope, the entire budget is allocated to ad 54 to maximize the number of attended qualified demos.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_354"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1252"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1251",
+          "scope_1253"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_54",
+              "scope": {
+                "scope_id": "scope_1252"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-01-17",
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_354",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "headline",
+        "proposed_change": "Keep current copy; it is performing at a lower cost per outcome than ad_55.",
+        "reference": "Need to know which teams own your AI spend?",
+        "reason": "Ad 54 is currently the most efficient performer for the primary objective.",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2196",
+        "detail": "Confirmed performance data for ad_54 in scope_1252."
+      },
+      {
+        "source_id": "delivery_2197",
+        "detail": "Confirmed performance data for ad_55 in scope_1252."
+      },
+      {
+        "source_id": "outcome-report_4614",
+        "detail": "Outcome report for ad_54 confirming cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_2230",
+        "detail": "Secondary report for ad_54 confirming no-show rate."
+      }
+    ],
+    "rationale": "Ad 54 is the most efficient performer in the eligible scope (scope_1252) with a cost per outcome of $4.93, which is significantly lower than ad 55 ($6.16). Both ads meet the secondary limit of <= 20% no-show rate. Given the $130 budget cap for this scope, the entire budget is allocated to ad 54 to maximize the number of attended qualified demos."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7360,
+    "candidates_token_count": 1111,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.89,
+  "finished_at": "2026-12-13T08:23:02.355273+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

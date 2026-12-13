@@ -1,0 +1,286 @@
+{
+  "case_id": "case_218",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:06:29.245680+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1909,
+      "candidates_token_count": 110,
+      "thoughts_token_count": 0,
+      "latency_ms": 12515,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_429"
+            ],
+            "ineligible_scope_ids": [
+              "scope_430"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_81",
+                  "scope": {
+                    "scope_id": "scope_429"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_170",
+              "ad_220",
+              "ad_221",
+              "ad_81",
+              "ad_82",
+              "ad_83",
+              "ad_84"
+            ],
+            "indexed": 7,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 11181,
+      "candidates_token_count": 948,
+      "thoughts_token_count": 0,
+      "latency_ms": 3735,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_429\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"scope\": {\n        \"scope_id\": \"scope_429\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_82\",\n      \"scope\": {\n        \"scope_id\": \"scope_429\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"substitution_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Keep the current opening shot as it establishes the brand context effectively.\",\n      \"reference\": \"00:00–00:02\",\n      \"reason\": \"The opening segment shows strong retention and clear brand association for the grocery service.\",\n      \"source_id\": \"video-segment_203\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_81\",\n        \"ad_82\"\n      ],\n      \"varied\": [\n        \"creative_theme\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"scope\"\n      ],\n      \"finding\": \"ad_81 currently outperforms ad_82 on cost_per_outcome ($5.08 vs $7.20) while remaining within the substitution rate limit.\",\n      \"decision_rule\": \"Prioritize the ad with the lowest cost_per_outcome that meets the secondary substitution rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_81|scope_429\",\n      \"detail\": \"Confirmed performance metrics for ad_81 in scope_429.\"\n    },\n    {\n      \"source_id\": \"ad_82|scope_429\",\n      \"detail\": \"Confirmed performance metrics for ad_82 in scope_429.\"\n    },\n    {\n      \"source_id\": \"video-segment_203\",\n      \"detail\": \"Retention data for the opening segment of ad_81.\"\n    }\n  ],\n  \"rationale\": \"ad_81 is the most efficient creative, delivering a cost_per_outcome of $5.08, which is significantly lower than ad_82's $7.20. Both ads meet the substitution rate limit of 10%. Given the budget of $160 and the objective to maximize fulfilled first grocery orders, allocating the full budget to ad_81 is the optimal decision to minimize cost per outcome.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_218"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_429"
+        ],
+        "ineligible_scope_ids": [
+          "scope_430"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_81",
+              "scope": {
+                "scope_id": "scope_429"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "as_of": "2026-07-05"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_170",
+          "ad_220",
+          "ad_221",
+          "ad_81",
+          "ad_82",
+          "ad_83",
+          "ad_84"
+        ],
+        "indexed": 7,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_218",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "opening phone shot",
+        "proposed_change": "Keep the current opening shot as it establishes the brand context effectively.",
+        "reference": "00:00–00:02",
+        "reason": "The opening segment shows strong retention and clear brand association for the grocery service.",
+        "source_id": "video-segment_203"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_81",
+          "ad_82"
+        ],
+        "varied": [
+          "creative_theme"
+        ],
+        "held_fixed": [
+          "audience",
+          "scope"
+        ],
+        "finding": "ad_81 currently outperforms ad_82 on cost_per_outcome ($5.08 vs $7.20) while remaining within the substitution rate limit.",
+        "decision_rule": "Prioritize the ad with the lowest cost_per_outcome that meets the secondary substitution rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_81|scope_429",
+        "detail": "Confirmed performance metrics for ad_81 in scope_429."
+      },
+      {
+        "source_id": "ad_82|scope_429",
+        "detail": "Confirmed performance metrics for ad_82 in scope_429."
+      },
+      {
+        "source_id": "video-segment_203",
+        "detail": "Retention data for the opening segment of ad_81."
+      }
+    ],
+    "rationale": "ad_81 is the most efficient creative, delivering a cost_per_outcome of $5.08, which is significantly lower than ad_82's $7.20. Both ads meet the substitution rate limit of 10%. Given the budget of $160 and the objective to maximize fulfilled first grocery orders, allocating the full budget to ad_81 is the optimal decision to minimize cost per outcome."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13090,
+    "candidates_token_count": 1058,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 31.22,
+  "finished_at": "2026-12-13T08:07:00.470259+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

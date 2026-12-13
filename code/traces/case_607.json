@@ -1,0 +1,277 @@
+{
+  "case_id": "case_607",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:03:47.400684+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1938,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 735,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1367"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1366",
+              "scope_1368"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_37",
+                  "scope": {
+                    "scope_id": "scope_1367"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_154",
+              "ad_155",
+              "ad_214",
+              "ad_215",
+              "ad_37",
+              "ad_38",
+              "ad_39",
+              "ad_40"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 6327,
+      "candidates_token_count": 1077,
+      "thoughts_token_count": 0,
+      "latency_ms": 3422,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_1367\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"scope\": {\n        \"scope_id\": \"scope_1367\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"scope\": {\n        \"scope_id\": \"scope_1367\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_estimate_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the clear headline focusing on iPhone 18 Pro trade-in value.\",\n      \"reference\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\",\n      \"reason\": \"Ad 37 delivers the most cost-effective first completed eligible trade-in estimate under scope_1367 while meeting the secondary limit.\",\n      \"source_id\": \"ad_37\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"delivery_2356\"\n      ],\n      \"varied\": [\n        \"scope_1366\"\n      ],\n      \"held_fixed\": [\n        \"ad_37\"\n      ],\n      \"finding\": \"Delivery extract delivery_2356 for ad_37 in scope_1366 yielded zero qualifying outcomes and unavailable metrics, indicating that scope_1366 is ineligible and not a usable benchmark.\",\n      \"decision_rule\": \"Rely only on eligible scopes and confirmed performance records.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2356\",\n      \"detail\": \"Reference extract for review showing zero qualifying outcomes and unavailable status under scope_1366.\"\n    },\n    {\n      \"source_id\": \"scope_1367\",\n      \"detail\": \"The sole eligible scope supporting ad_37 and ad_38 with confirmed performance and valid budget caps.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4941\",\n      \"detail\": \"Confirmed outcome report for ad_37 under scope_1367 showing primary cost per outcome of $5.47.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2365\",\n      \"detail\": \"Confirmed secondary report for ad_37 under scope_1367 showing invalid estimate rate of 5.41%, meeting the <= 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $155.00 budget to ad_37 under eligible scope_1367. Ad_37 achieves the lowest confirmed cost per completed eligible trade-in estimate ($5.47) while successfully meeting the secondary invalid estimate rate limit (5.41% vs. 8.0% limit). Reference extract delivery_2356 shows that scope_1366 is ineligible and unproductive. Ad_38 is outperformed by ad_37 on cost per outcome. There is zero unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_607"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1367"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1366",
+          "scope_1368"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_37",
+              "scope": {
+                "scope_id": "scope_1367"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "as_of": "2026-11-08"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_154",
+          "ad_155",
+          "ad_214",
+          "ad_215",
+          "ad_37",
+          "ad_38",
+          "ad_39",
+          "ad_40"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_607",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_37",
+        "element": "headline",
+        "proposed_change": "Maintain the clear headline focusing on iPhone 18 Pro trade-in value.",
+        "reference": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+        "reason": "Ad 37 delivers the most cost-effective first completed eligible trade-in estimate under scope_1367 while meeting the secondary limit.",
+        "source_id": "ad_37"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2356",
+        "detail": "Reference extract for review showing zero qualifying outcomes and unavailable status under scope_1366."
+      },
+      {
+        "source_id": "scope_1367",
+        "detail": "The sole eligible scope supporting ad_37 and ad_38 with confirmed performance and valid budget caps."
+      },
+      {
+        "source_id": "outcome-report_4941",
+        "detail": "Confirmed outcome report for ad_37 under scope_1367 showing primary cost per outcome of $5.47."
+      },
+      {
+        "source_id": "secondary-report_2365",
+        "detail": "Confirmed secondary report for ad_37 under scope_1367 showing invalid estimate rate of 5.41%, meeting the <= 8.0% limit."
+      }
+    ],
+    "rationale": "The plan allocates the full $155.00 budget to ad_37 under eligible scope_1367. Ad_37 achieves the lowest confirmed cost per completed eligible trade-in estimate ($5.47) while successfully meeting the secondary invalid estimate rate limit (5.41% vs. 8.0% limit). Reference extract delivery_2356 shows that scope_1366 is ineligible and unproductive. Ad_38 is outperformed by ad_37 on cost per outcome. There is zero unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8265,
+    "candidates_token_count": 1195,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.48,
+  "finished_at": "2026-12-13T09:04:12.887097+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

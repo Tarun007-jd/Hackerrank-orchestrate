@@ -1,0 +1,293 @@
+{
+  "case_id": "case_188",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:02:42.859394+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1919,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 1063,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1156"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1157"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_33",
+                  "scope": {
+                    "scope_id": "scope_1156"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_153",
+              "ad_32",
+              "ad_33",
+              "ad_34",
+              "ad_35",
+              "ad_36"
+            ],
+            "indexed": 6,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8370,
+      "candidates_token_count": 1112,
+      "thoughts_token_count": 0,
+      "latency_ms": 5141,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1156\"\n      },\n      \"allocation_usd\": 118.0\n    },\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1156\"\n      },\n      \"allocation_usd\": 32.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_1156\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_1156\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 7.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"still image\",\n      \"proposed_change\": \"Keep the single image of a hand holding the dark-red case with the visible camera cutout as per the signed render.\",\n      \"reference\": \"A woman dressed in a black blazer holding a dark red phone case.\",\n      \"reason\": \"This creative adheres to the specific design constraint for the paid unit, which requires a single image showing a real hand holding the case with a clear camera cutout.\",\n      \"source_id\": \"ad_34\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_33\",\n        \"ad_34\"\n      ],\n      \"varied\": [\n        \"creative_asset\"\n      ],\n      \"held_fixed\": [\n        \"scope_1156\"\n      ],\n      \"finding\": \"Both ads show identical primary performance (4.21 USD), but ad_34 demonstrates a lower return rate (7.55%) compared to ad_33 (8.0%).\",\n      \"decision_rule\": \"Prioritize ad_34 due to superior secondary metric performance while maintaining identical cost efficiency.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_662\",\n      \"detail\": \"Constraint for ad_34 requiring a single image of a hand holding the dark-red case.\"\n    },\n    {\n      \"source_id\": \"ad-limit_665\",\n      \"detail\": \"Constraint for ad_33 requiring a single image of a hand holding the dark-red case.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4342\",\n      \"detail\": \"Primary performance data for ad_34.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2120\",\n      \"detail\": \"Secondary performance data for ad_34.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $150 budget to the Mumbai scope (scope_1156). Ad_34 is prioritized with its maximum allowed spend of $118 because it exhibits a lower return rate (7.55%) than ad_33 (8.0%), while both share the same primary cost-per-outcome of $4.21. The remaining $32 is allocated to ad_33 to exhaust the budget. Both ads comply with the design requirement to show a single image of a hand holding the dark-red case.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_188"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1156"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1157"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_33",
+              "scope": {
+                "scope_id": "scope_1156"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "as_of": "2026-05-15"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "indexed": 6,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_188",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "allocation_usd": 118.0
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "allocation_usd": 32.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_34",
+        "element": "still image",
+        "proposed_change": "Keep the single image of a hand holding the dark-red case with the visible camera cutout as per the signed render.",
+        "reference": "A woman dressed in a black blazer holding a dark red phone case.",
+        "reason": "This creative adheres to the specific design constraint for the paid unit, which requires a single image showing a real hand holding the case with a clear camera cutout.",
+        "source_id": "ad_34"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_33",
+          "ad_34"
+        ],
+        "varied": [
+          "creative_asset"
+        ],
+        "held_fixed": [
+          "scope_1156"
+        ],
+        "finding": "Both ads show identical primary performance (4.21 USD), but ad_34 demonstrates a lower return rate (7.55%) compared to ad_33 (8.0%).",
+        "decision_rule": "Prioritize ad_34 due to superior secondary metric performance while maintaining identical cost efficiency."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_662",
+        "detail": "Constraint for ad_34 requiring a single image of a hand holding the dark-red case."
+      },
+      {
+        "source_id": "ad-limit_665",
+        "detail": "Constraint for ad_33 requiring a single image of a hand holding the dark-red case."
+      },
+      {
+        "source_id": "outcome-report_4342",
+        "detail": "Primary performance data for ad_34."
+      },
+      {
+        "source_id": "secondary-report_2120",
+        "detail": "Secondary performance data for ad_34."
+      }
+    ],
+    "rationale": "The plan allocates the full $150 budget to the Mumbai scope (scope_1156). Ad_34 is prioritized with its maximum allowed spend of $118 because it exhibits a lower return rate (7.55%) than ad_33 (8.0%), while both share the same primary cost-per-outcome of $4.21. The remaining $32 is allocated to ad_33 to exhaust the budget. Both ads comply with the design requirement to show a single image of a hand holding the dark-red case."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10289,
+    "candidates_token_count": 1213,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.8,
+  "finished_at": "2026-12-13T08:03:05.662045+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

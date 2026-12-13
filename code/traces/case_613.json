@@ -1,0 +1,299 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:04:38.194389+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1928,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 984,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_225"
+            ],
+            "ineligible_scope_ids": [
+              "scope_226"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_180",
+                  "scope": {
+                    "scope_id": "scope_225"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_113",
+              "ad_114",
+              "ad_115",
+              "ad_116",
+              "ad_179",
+              "ad_180",
+              "ad_198",
+              "ad_199"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 9302,
+      "candidates_token_count": 1203,
+      "thoughts_token_count": 0,
+      "latency_ms": 4390,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_180\",\n      \"scope\": {\n        \"scope_id\": \"scope_225\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_225\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 8.8,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_180\",\n      \"scope\": {\n        \"scope_id\": \"scope_225\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.48,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 9.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_180\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Retain the 'Learn More' CTA label as tested in arm_02, which successfully reduced cost per outcome compared to the unlabelled control.\",\n      \"reference\": \"ad_180\",\n      \"reason\": \"A/B test ab-test_613 demonstrated that adding the 'Learn More' CTA improved cost per outcome from $10.17 to $4.48 while keeping verification failure rates within the secondary limit.\",\n      \"source_id\": \"ab-test_613\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_613\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The CTA changed from no label to “Learn More”.\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm A (no CTA label, ad_113) achieved $10.17 cost per outcome with 8.80% verification failure. Arm B (CTA 'Learn More', ad_180) achieved $4.48 cost per outcome with 9.38% verification failure, successfully meeting the secondary limit <=10.0%.\",\n      \"decision_rule\": \"Fund the winning variant (ad_180) that optimizes cost per outcome while meeting the secondary failure rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_613\",\n      \"detail\": \"A/B test comparing ad_113 (control) and ad_180 (treatment with 'Learn More' CTA).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1402\",\n      \"detail\": \"Outcome report confirming 175 qualifying outcomes for ad_180 in scope_225.\"\n    },\n    {\n      \"source_id\": \"secondary-report_768\",\n      \"detail\": \"Secondary verification report confirming 9.38% failure rate for ad_180, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"scope_225\",\n      \"detail\": \"Eligible scope covering US Northeast mobile iOS users with a max spend cap of $145.0.\"\n    }\n  ],\n  \"rationale\": \"The entire $145.0 budget is allocated to ad_180 in scope_225 because it proved highly effective in A/B test ab-test_613, lowering the cost per verified first published working project to $4.48 compared to $10.17 for the control (ad_113). Its secondary post-publish verification failure rate of 9.38% comfortably satisfies the client's limit of <=10.0%. No unallocated budget remains.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_613"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_225"
+        ],
+        "ineligible_scope_ids": [
+          "scope_226"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_180",
+              "scope": {
+                "scope_id": "scope_225"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-02-07",
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_613",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_180",
+        "element": "CTA label",
+        "proposed_change": "Retain the 'Learn More' CTA label as tested in arm_02, which successfully reduced cost per outcome compared to the unlabelled control.",
+        "reference": "ad_180",
+        "reason": "A/B test ab-test_613 demonstrated that adding the 'Learn More' CTA improved cost per outcome from $10.17 to $4.48 while keeping verification failure rates within the secondary limit.",
+        "source_id": "ab-test_613"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_613",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The CTA changed from no label to “Learn More”."
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm A (no CTA label, ad_113) achieved $10.17 cost per outcome with 8.80% verification failure. Arm B (CTA 'Learn More', ad_180) achieved $4.48 cost per outcome with 9.38% verification failure, successfully meeting the secondary limit <=10.0%.",
+        "decision_rule": "Fund the winning variant (ad_180) that optimizes cost per outcome while meeting the secondary failure rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_613",
+        "detail": "A/B test comparing ad_113 (control) and ad_180 (treatment with 'Learn More' CTA)."
+      },
+      {
+        "source_id": "outcome-report_1402",
+        "detail": "Outcome report confirming 175 qualifying outcomes for ad_180 in scope_225."
+      },
+      {
+        "source_id": "secondary-report_768",
+        "detail": "Secondary verification report confirming 9.38% failure rate for ad_180, meeting the <=10% limit."
+      },
+      {
+        "source_id": "scope_225",
+        "detail": "Eligible scope covering US Northeast mobile iOS users with a max spend cap of $145.0."
+      }
+    ],
+    "rationale": "The entire $145.0 budget is allocated to ad_180 in scope_225 because it proved highly effective in A/B test ab-test_613, lowering the cost per verified first published working project to $4.48 compared to $10.17 for the control (ad_113). Its secondary post-publish verification failure rate of 9.38% comfortably satisfies the client's limit of <=10.0%. No unallocated budget remains."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11230,
+    "candidates_token_count": 1325,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.14,
+  "finished_at": "2026-12-13T09:05:05.342910+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

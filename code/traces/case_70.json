@@ -1,0 +1,286 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:33:20.951739+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1946,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 1125,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_351"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_92",
+                  "scope": {
+                    "scope_id": "scope_351"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_173",
+              "ad_218",
+              "ad_219",
+              "ad_92",
+              "ad_93",
+              "ad_94",
+              "ad_95",
+              "ad_96"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 7151,
+      "candidates_token_count": 1127,
+      "thoughts_token_count": 0,
+      "latency_ms": 3406,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_351\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.18\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_351\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.89\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.95\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_351\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"storefront image\",\n      \"proposed_change\": \"Keep the current lifestyle image highlighting the Nike Air Monarch IV on and off the field.\",\n      \"reference\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\",\n      \"reason\": \"Demonstrates strong conversion performance with a low cost per outcome ($4.18) and confirms 19 qualifying outcomes, exceeding the 8-outcome proof threshold.\",\n      \"source_id\": \"ad_92\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_92\",\n        \"ad_93\"\n      ],\n      \"varied\": [\n        \"creative_copy_and_cta\"\n      ],\n      \"held_fixed\": [\n        \"scope_351\"\n      ],\n      \"finding\": \"ad_92 achieved a lower cost_per_outcome ($4.18) than ad_93 ($7.95) while both satisfied the secondary return rate limit <= 10.0%.\",\n      \"decision_rule\": \"Fund the proven ad with the lowest cost per outcome once it exceeds 8 confirmed outcomes.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1703\",\n      \"detail\": \"Confirms 19 qualifying outcomes for ad_92 in scope_351.\"\n    },\n    {\n      \"source_id\": \"secondary-report_915\",\n      \"detail\": \"Confirms a 7.89% return rate for ad_92, meeting the secondary limit of <= 10.0%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1701\",\n      \"detail\": \"Confirms 10 qualifying outcomes for ad_93 in scope_351.\"\n    },\n    {\n      \"source_id\": \"secondary-report_916\",\n      \"detail\": \"Confirms a 7.69% return rate for ad_93, meeting the secondary limit of <= 10.0%.\"\n    }\n  ],\n  \"rationale\": \"The client requested a plan to commit the remaining $125 budget today for retained eligible Air Monarch IV orders. Ad_92 in scope_351 has 19 confirmed outcomes (exceeding the 8-outcome minimum requirement), a superior cost per outcome of $4.18, and a confirmed secondary return rate of 7.89% (meeting the <= 10.0% limit). Allocating the full $125 to ad_92 maximizes return efficiency within all budget caps and secondary limits, leaving $0 unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_70"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_351"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_92",
+              "scope": {
+                "scope_id": "scope_351"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "as_of": "2026-09-23"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_70",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "storefront image",
+        "proposed_change": "Keep the current lifestyle image highlighting the Nike Air Monarch IV on and off the field.",
+        "reference": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+        "reason": "Demonstrates strong conversion performance with a low cost per outcome ($4.18) and confirms 19 qualifying outcomes, exceeding the 8-outcome proof threshold.",
+        "source_id": "ad_92"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_92",
+          "ad_93"
+        ],
+        "varied": [
+          "creative_copy_and_cta"
+        ],
+        "held_fixed": [
+          "scope_351"
+        ],
+        "finding": "ad_92 achieved a lower cost_per_outcome ($4.18) than ad_93 ($7.95) while both satisfied the secondary return rate limit <= 10.0%.",
+        "decision_rule": "Fund the proven ad with the lowest cost per outcome once it exceeds 8 confirmed outcomes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1703",
+        "detail": "Confirms 19 qualifying outcomes for ad_92 in scope_351."
+      },
+      {
+        "source_id": "secondary-report_915",
+        "detail": "Confirms a 7.89% return rate for ad_92, meeting the secondary limit of <= 10.0%."
+      },
+      {
+        "source_id": "outcome-report_1701",
+        "detail": "Confirms 10 qualifying outcomes for ad_93 in scope_351."
+      },
+      {
+        "source_id": "secondary-report_916",
+        "detail": "Confirms a 7.69% return rate for ad_93, meeting the secondary limit of <= 10.0%."
+      }
+    ],
+    "rationale": "The client requested a plan to commit the remaining $125 budget today for retained eligible Air Monarch IV orders. Ad_92 in scope_351 has 19 confirmed outcomes (exceeding the 8-outcome minimum requirement), a superior cost per outcome of $4.18, and a confirmed secondary return rate of 7.89% (meeting the <= 10.0% limit). Allocating the full $125 to ad_92 maximizes return efficiency within all budget caps and secondary limits, leaving $0 unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9097,
+    "candidates_token_count": 1243,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.23,
+  "finished_at": "2026-12-13T06:33:47.194197+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

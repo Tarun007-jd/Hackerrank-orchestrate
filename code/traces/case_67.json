@@ -1,0 +1,290 @@
+{
+  "case_id": "case_67",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:32:55.588282+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1900,
+      "candidates_token_count": 97,
+      "thoughts_token_count": 0,
+      "latency_ms": 797,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_349"
+            ],
+            "ineligible_scope_ids": [
+              "scope_350"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_124",
+                  "scope": {
+                    "scope_id": "scope_349"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 5486,
+      "candidates_token_count": 1166,
+      "thoughts_token_count": 0,
+      "latency_ms": 2937,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 2401.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3745.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the headline COASTAL LIMITED-EDITION COLLECTION to reinforce urgency and exclusivity.\",\n      \"reference\": \"COASTAL LIMITED-EDITION COLLECTION\",\n      \"reason\": \"Successfully drove the highest confirmed net value ($3,745.92) while comfortably meeting the return rate limit.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"creative_asset\"\n      ],\n      \"held_fixed\": [\n        \"scope_349\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_124 outperformed ad_123 in net value ($3,745.92 vs $2,401.92) while keeping return rates well below the 8.0% limit.\",\n      \"decision_rule\": \"Allocate next budget increments to the highest net_value producing ad variant that successfully meets the secondary return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_843\",\n      \"detail\": \"Tracks ad_123 delivery under scope_349.\"\n    },\n    {\n      \"source_id\": \"delivery_844\",\n      \"detail\": \"Tracks ad_124 delivery under scope_349.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1695\",\n      \"detail\": \"Confirms net value outcome of $3,745.92 for ad_124 under scope_349.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1696\",\n      \"detail\": \"Confirms net value outcome of $2,401.92 for ad_123 under scope_349.\"\n    },\n    {\n      \"source_id\": \"secondary-report_912\",\n      \"detail\": \"Confirms return rate of 5.74% for ad_123.\"\n    },\n    {\n      \"source_id\": \"secondary-report_913\",\n      \"detail\": \"Confirms return rate of 6.32% for ad_124.\"\n    }\n  ],\n  \"rationale\": \"The client requested $155 to be allocated to maximize net contribution from retained eligible Coastal Collection orders while keeping return rates at or below 8.0%. Among eligible campaign ads in scope_349, ad_124 delivered the highest confirmed net value ($3,745.92) with a return rate of 6.32% (meeting the 8% limit). Therefore, the full $155 budget is allocated to ad_124 under scope_349, with zero unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_67"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_349"
+        ],
+        "ineligible_scope_ids": [
+          "scope_350"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_124",
+              "scope": {
+                "scope_id": "scope_349"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "as_of": "2026-06-19"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_67",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 2401.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 3745.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "headline",
+        "proposed_change": "Maintain the headline COASTAL LIMITED-EDITION COLLECTION to reinforce urgency and exclusivity.",
+        "reference": "COASTAL LIMITED-EDITION COLLECTION",
+        "reason": "Successfully drove the highest confirmed net value ($3,745.92) while comfortably meeting the return rate limit.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_123",
+          "ad_124"
+        ],
+        "varied": [
+          "creative_asset"
+        ],
+        "held_fixed": [
+          "scope_349",
+          "budget"
+        ],
+        "finding": "ad_124 outperformed ad_123 in net value ($3,745.92 vs $2,401.92) while keeping return rates well below the 8.0% limit.",
+        "decision_rule": "Allocate next budget increments to the highest net_value producing ad variant that successfully meets the secondary return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_843",
+        "detail": "Tracks ad_123 delivery under scope_349."
+      },
+      {
+        "source_id": "delivery_844",
+        "detail": "Tracks ad_124 delivery under scope_349."
+      },
+      {
+        "source_id": "outcome-report_1695",
+        "detail": "Confirms net value outcome of $3,745.92 for ad_124 under scope_349."
+      },
+      {
+        "source_id": "outcome-report_1696",
+        "detail": "Confirms net value outcome of $2,401.92 for ad_123 under scope_349."
+      },
+      {
+        "source_id": "secondary-report_912",
+        "detail": "Confirms return rate of 5.74% for ad_123."
+      },
+      {
+        "source_id": "secondary-report_913",
+        "detail": "Confirms return rate of 6.32% for ad_124."
+      }
+    ],
+    "rationale": "The client requested $155 to be allocated to maximize net contribution from retained eligible Coastal Collection orders while keeping return rates at or below 8.0%. Among eligible campaign ads in scope_349, ad_124 delivered the highest confirmed net value ($3,745.92) with a return rate of 6.32% (meeting the 8% limit). Therefore, the full $155 budget is allocated to ad_124 under scope_349, with zero unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7386,
+    "candidates_token_count": 1263,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.36,
+  "finished_at": "2026-12-13T06:33:20.946514+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

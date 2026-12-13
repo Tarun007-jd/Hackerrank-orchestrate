@@ -1,0 +1,285 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:27:45.408663+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1920,
+      "candidates_token_count": 108,
+      "thoughts_token_count": 0,
+      "latency_ms": 906,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_562"
+            ],
+            "ineligible_scope_ids": [
+              "scope_563"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_11",
+                  "scope": {
+                    "scope_id": "scope_562"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_06",
+              "ad_07",
+              "ad_08",
+              "ad_09",
+              "ad_10",
+              "ad_11",
+              "ad_145"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7930,
+      "candidates_token_count": 981,
+      "thoughts_token_count": 0,
+      "latency_ms": 4547,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_562\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_562\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 198.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 7.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_562\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 153.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 4.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the headline 'AirPods Max 2' as it clearly identifies the product, but consider adding a 'Holiday Pickup Ready' badge to the image to further improve conversion for the Twin Cities audience.\",\n      \"reference\": \"AirPods Max 2\",\n      \"reason\": \"The creative is currently meeting the secondary fulfillment rate limit while driving strong engagement; enhancing the visual with pickup information may further boost outcomes.\",\n      \"source_id\": \"ad_11\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_09\",\n        \"ad_11\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_562\"\n      ],\n      \"finding\": \"ad_09 has higher primary outcomes but fails the secondary fulfillment rate limit (7% > 6%). ad_11 meets the secondary limit (4% <= 6%) and is the only eligible, compliant creative.\",\n      \"decision_rule\": \"Prioritize creatives that meet the late_gift_fulfillment_rate limit of <= 6% to ensure reliable holiday delivery.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_1238\",\n      \"detail\": \"Confirms ad_09 failed the late gift fulfillment rate limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1239\",\n      \"detail\": \"Confirms ad_11 passed the late gift fulfillment rate limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2445\",\n      \"detail\": \"Provides confirmed primary outcome count for ad_11.\"\n    }\n  ],\n  \"rationale\": \"The budget of $125 is allocated entirely to ad_11 in scope_562. ad_09 was excluded because it failed the secondary fulfillment rate limit (7% > 6%). ad_11 is the only eligible creative that meets the secondary limit, making it the optimal choice to maximize fulfilled units while adhering to the client's strict fulfillment constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_466"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_562"
+        ],
+        "ineligible_scope_ids": [
+          "scope_563"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_11",
+              "scope": {
+                "scope_id": "scope_562"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ],
+        "as_of": "2026-12-20"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_466",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 198.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 153.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "headline",
+        "proposed_change": "Keep the headline 'AirPods Max 2' as it clearly identifies the product, but consider adding a 'Holiday Pickup Ready' badge to the image to further improve conversion for the Twin Cities audience.",
+        "reference": "AirPods Max 2",
+        "reason": "The creative is currently meeting the secondary fulfillment rate limit while driving strong engagement; enhancing the visual with pickup information may further boost outcomes.",
+        "source_id": "ad_11"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_09",
+          "ad_11"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_562"
+        ],
+        "finding": "ad_09 has higher primary outcomes but fails the secondary fulfillment rate limit (7% > 6%). ad_11 meets the secondary limit (4% <= 6%) and is the only eligible, compliant creative.",
+        "decision_rule": "Prioritize creatives that meet the late_gift_fulfillment_rate limit of <= 6% to ensure reliable holiday delivery."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_1238",
+        "detail": "Confirms ad_09 failed the late gift fulfillment rate limit."
+      },
+      {
+        "source_id": "secondary-report_1239",
+        "detail": "Confirms ad_11 passed the late gift fulfillment rate limit."
+      },
+      {
+        "source_id": "outcome-report_2445",
+        "detail": "Provides confirmed primary outcome count for ad_11."
+      }
+    ],
+    "rationale": "The budget of $125 is allocated entirely to ad_11 in scope_562. ad_09 was excluded because it failed the secondary fulfillment rate limit (7% > 6%). ad_11 is the only eligible creative that meets the secondary limit, making it the optimal choice to maximize fulfilled units while adhering to the client's strict fulfillment constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9850,
+    "candidates_token_count": 1089,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.28,
+  "finished_at": "2026-12-13T08:28:09.691738+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

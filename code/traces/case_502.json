@@ -1,0 +1,293 @@
+{
+  "case_id": "case_502",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-31",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:32:41.404195+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1942,
+      "candidates_token_count": 125,
+      "thoughts_token_count": 0,
+      "latency_ms": 5953,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1321"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1320",
+              "scope_1322"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_01",
+                  "scope": {
+                    "scope_id": "scope_1321"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_01",
+              "ad_02",
+              "ad_03",
+              "ad_04",
+              "ad_05",
+              "ad_143",
+              "ad_144",
+              "ad_212",
+              "ad_213"
+            ],
+            "indexed": 9,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6667,
+      "candidates_token_count": 968,
+      "thoughts_token_count": 0,
+      "latency_ms": 17031,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1321\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope\": {\n        \"scope_id\": \"scope_1321\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.34,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"scope\": {\n        \"scope_id\": \"scope_1321\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"kit_eligibility_rejection_rate\",\n        \"value\": 9.23,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep current headline as it is associated with the lowest cost_per_outcome.\",\n      \"reference\": \"Anchoring furniture keeps homes safer\",\n      \"reason\": \"Ad 01 is currently the most efficient performer in the eligible scope.\",\n      \"source_id\": \"ad_01\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_01\",\n        \"ad_05\"\n      ],\n      \"varied\": [\n        \"creative_visual\"\n      ],\n      \"held_fixed\": [\n        \"scope_1321\"\n      ],\n      \"finding\": \"Ad 01 (cost_per_outcome 5.34) outperforms Ad 05 (cost_per_outcome 7.12) in the eligible scope.\",\n      \"decision_rule\": \"Allocate full budget to the lowest cost_per_outcome ad that meets the secondary rejection rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2291\",\n      \"detail\": \"Confirmed delivery and outcome data for ad_01 in scope_1321.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2311\",\n      \"detail\": \"Confirmed secondary metric for ad_01 in scope_1321.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4812\",\n      \"detail\": \"Confirmed outcome report for ad_01 in scope_1321.\"\n    }\n  ],\n  \"rationale\": \"The budget is allocated entirely to ad_01 within scope_1321 because it demonstrates the lowest cost_per_outcome (5.34 USD) while successfully meeting the secondary kit_eligibility_rejection_rate limit (9.09% <= 12%). Ad_05 is also eligible but less efficient. Other scopes are ineligible per the dossier. The total budget of 120.00 USD is fully utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_502"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1321"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1320",
+          "scope_1322"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_01",
+              "scope": {
+                "scope_id": "scope_1321"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-01-31",
+        "ad_ids": [
+          "ad_01",
+          "ad_02",
+          "ad_03",
+          "ad_04",
+          "ad_05",
+          "ad_143",
+          "ad_144",
+          "ad_212",
+          "ad_213"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_01",
+          "ad_02",
+          "ad_03",
+          "ad_04",
+          "ad_05",
+          "ad_143",
+          "ad_144",
+          "ad_212",
+          "ad_213"
+        ],
+        "indexed": 9,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_502",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "headline",
+        "proposed_change": "Keep current headline as it is associated with the lowest cost_per_outcome.",
+        "reference": "Anchoring furniture keeps homes safer",
+        "reason": "Ad 01 is currently the most efficient performer in the eligible scope.",
+        "source_id": "ad_01"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_01",
+          "ad_05"
+        ],
+        "varied": [
+          "creative_visual"
+        ],
+        "held_fixed": [
+          "scope_1321"
+        ],
+        "finding": "Ad 01 (cost_per_outcome 5.34) outperforms Ad 05 (cost_per_outcome 7.12) in the eligible scope.",
+        "decision_rule": "Allocate full budget to the lowest cost_per_outcome ad that meets the secondary rejection rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2291",
+        "detail": "Confirmed delivery and outcome data for ad_01 in scope_1321."
+      },
+      {
+        "source_id": "secondary-report_2311",
+        "detail": "Confirmed secondary metric for ad_01 in scope_1321."
+      },
+      {
+        "source_id": "outcome-report_4812",
+        "detail": "Confirmed outcome report for ad_01 in scope_1321."
+      }
+    ],
+    "rationale": "The budget is allocated entirely to ad_01 within scope_1321 because it demonstrates the lowest cost_per_outcome (5.34 USD) while successfully meeting the secondary kit_eligibility_rejection_rate limit (9.09% <= 12%). Ad_05 is also eligible but less efficient. Other scopes are ineligible per the dossier. The total budget of 120.00 USD is fully utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8609,
+    "candidates_token_count": 1093,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.98,
+  "finished_at": "2026-12-13T08:33:08.396142+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,296 @@
+{
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:00:43.763193+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1932,
+      "candidates_token_count": 130,
+      "thoughts_token_count": 0,
+      "latency_ms": 1281,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_886"
+            ],
+            "ineligible_scope_ids": [
+              "scope_885",
+              "scope_887"
+            ],
+            "deliveries": 12,
+            "ad_scope_metrics": 12,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_118",
+                  "scope": {
+                    "scope_id": "scope_886"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_117",
+              "ad_118",
+              "ad_119",
+              "ad_120",
+              "ad_121",
+              "ad_122",
+              "ad_181",
+              "ad_200",
+              "ad_201"
+            ],
+            "indexed": 9,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 13280,
+      "candidates_token_count": 1083,
+      "thoughts_token_count": 0,
+      "latency_ms": 3031,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 14.84\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n  \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.11\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.69\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_886\"\n      },\n  \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"opening phone shot and runner sister training hook\",\n      \"proposed_change\": \"Maintain the engaging everyday training narrative and clear earbud fit demonstration in the opening seconds.\",\n      \"reference\": \"00:00–00:04\",\n      \"reason\": \"Delivers strong audience retention and high conversion efficiency for retained Soundgear Clips orders.\",\n      \"source_id\": \"video-segment_329\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_118\",\n        \"ad_117\"\n      ],\n      \"varied\": [\n        \"creative copy and narrative\"\n      ],\n      \"held_fixed\": [\n        \"scope_886\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_118 achieves a significantly lower cost per retained order ($4.69) compared to ad_117 ($14.84) in scope_886 while both comfortably meet the return rate limit.\",\n      \"decision_rule\": \"Allocate the next marketing dollars to the most efficient qualified creative and audience breakdown.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirmed outcome report and cost per retained order for ad_118 in scope_886.\",\n      \"source_id\": \"outcome-report_3517\"\n    },\n    {\n      \"detail\": \"Confirmed secondary return rate report for ad_118 in scope_886 meeting the 10% limit.\",\n      \"source_id\": \"secondary-report_1742\"\n    },\n    {\n      \"detail\": \"Confirmed outcome report and cost per retained order for ad_117 in scope_886.\",\n      \"source_id\": \"outcome-report_3515\"\n    },\n    {\n      \"detail\": \"Eligible scope definition for California web desktop traffic.\",\n      \"source_id\": \"scope_886\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost per retained Soundgear Clips order while keeping return rates at or below 10%. Within the sole eligible scope (scope_886: California desktop web), ad_118 demonstrates superior efficiency with a confirmed cost per outcome of $4.69 and a 6.0% return rate, substantially outperforming ad_117 ($14.84 per outcome). Therefore, the entire $150.00 budget is allocated to ad_118 on scope_886, fully exhausting the scope maximum and leaving zero unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_372"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_886"
+        ],
+        "ineligible_scope_ids": [
+          "scope_885",
+          "scope_887"
+        ],
+        "deliveries": 12,
+        "ad_scope_metrics": 12,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_118",
+              "scope": {
+                "scope_id": "scope_886"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "as_of": "2026-07-17"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "indexed": 9,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_372",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_118",
+        "element": "opening phone shot and runner sister training hook",
+        "proposed_change": "Maintain the engaging everyday training narrative and clear earbud fit demonstration in the opening seconds.",
+        "reference": "00:00–00:04",
+        "reason": "Delivers strong audience retention and high conversion efficiency for retained Soundgear Clips orders.",
+        "source_id": "video-segment_329"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_118",
+          "ad_117"
+        ],
+        "varied": [
+          "creative copy and narrative"
+        ],
+        "held_fixed": [
+          "scope_886",
+          "budget"
+        ],
+        "finding": "ad_118 achieves a significantly lower cost per retained order ($4.69) compared to ad_117 ($14.84) in scope_886 while both comfortably meet the return rate limit.",
+        "decision_rule": "Allocate the next marketing dollars to the most efficient qualified creative and audience breakdown."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Confirmed outcome report and cost per retained order for ad_118 in scope_886.",
+        "source_id": "outcome-report_3517"
+      },
+      {
+        "detail": "Confirmed secondary return rate report for ad_118 in scope_886 meeting the 10% limit.",
+        "source_id": "secondary-report_1742"
+      },
+      {
+        "detail": "Confirmed outcome report and cost per retained order for ad_117 in scope_886.",
+        "source_id": "outcome-report_3515"
+      },
+      {
+        "detail": "Eligible scope definition for California web desktop traffic.",
+        "source_id": "scope_886"
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost per retained Soundgear Clips order while keeping return rates at or below 10%. Within the sole eligible scope (scope_886: California desktop web), ad_118 demonstrates superior efficiency with a confirmed cost per outcome of $4.69 and a 6.0% return rate, substantially outperforming ad_117 ($14.84 per outcome). Therefore, the entire $150.00 budget is allocated to ad_118 on scope_886, fully exhausting the scope maximum and leaving zero unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 15212,
+    "candidates_token_count": 1213,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.11,
+  "finished_at": "2026-12-13T08:01:08.882526+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

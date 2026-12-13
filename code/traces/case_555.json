@@ -1,0 +1,288 @@
+{
+  "case_id": "case_555",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:41:26.967787+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1924,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1141,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_619"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_64",
+                  "scope": {
+                    "scope_id": "scope_619"
+                  },
+                  "allocation_usd": 70.0
+                }
+              ],
+              "unallocated_budget_usd": 70.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_164",
+              "ad_165",
+              "ad_63",
+              "ad_64",
+              "ad_65",
+              "ad_66"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 6347,
+      "candidates_token_count": 1207,
+      "thoughts_token_count": 0,
+      "latency_ms": 3454,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_619\"\n      },\n      \"allocation_usd\": 70.0\n    }\n  ],\n  \"unallocated_budget_usd\": 70.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"pending\",\n        \"unit\": \"USD\",\n        \"value\": null\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_619\"\n      },\n      \"secondary\": {\n        \"limit\": 5.0,\n        \"meets_limit\": true,\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 2.31\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 9.24\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_619\"\n      },\n      \"secondary\": {\n        \"limit\": 5.0,\n        \"meets_limit\": true,\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 2.0\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the winning lineup headline and social proof angle as it successfully converts with confirmed outcomes meeting the client limit.\",\n      \"reference\": \"THIS PLAYER WON $50,000 WITH ONE $3 LINEUP\",\n      \"reason\": \"Ad ad_64 has 12 confirmed qualifying outcomes, meeting the client's 10-outcome rule.\",\n      \"source_id\": \"ad_64\"\n    },\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Incorporate winner testimonials or social proof similar to ad_64 to secure proven outcomes.\",\n      \"reference\": \"INTRODUCING BATTLE ROYALE\",\n      \"reason\": \"Ad ad_63 has 0 qualifying outcomes and is unproven under the client's rule requiring at least 10 confirmed outcomes.\",\n      \"source_id\": \"ad_63\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"varied\": [\n        \"headline\",\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_619\",\n        \"budget\"\n      ],\n      \"finding\": \"Ad ad_64 achieved 12 confirmed outcomes with a cost per outcome of $9.24 and an eligibility rejection rate of 2.0%. Ad ad_63 generated 0 qualifying outcomes with a pending primary status.\",\n      \"decision_rule\": \"Fund the proven creative (ad_64) up to its cap and keep remaining budget unallocated until unproven options reach the 10-outcome requirement.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirmed outcome report and secondary metrics for ad_64 showing 12 outcomes at $9.24 CPA and 2.0% rejection rate.\",\n      \"source_id\": \"outcome-report_2638\"\n    },\n    {\n      \"detail\": \"Secondary metric report for ad_63 showing 2.31% rejection rate with 0 qualifying outcomes.\",\n      \"source_id\": \"secondary-report_1326\"\n    },\n    {\n      \"detail\": \"Ad spend ceiling and cap of $70 for ad_64 under scope_619.\",\n      \"source_id\": \"ad-limit_120\"\n    }\n  ],\n  \"rationale\": \"The client requires eligible attributed first app opens with a maximum budget of $140 and a rule requiring at least 10 confirmed outcomes before funding an unproven option. Ad ad_64 meets this standard with 12 confirmed outcomes, a strong CPA of $9.24, and a secondary rejection rate of 2.0% (well below the 5.0% limit). Its allocation is capped at $70 by ad-limit_120. Ad ad_63 has 0 confirmed outcomes and is unproven, so it receives $0. The remaining $70 of the $140 budget is left unallocated to respect the spending cap and client requirements.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_555"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_619"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_64",
+              "scope": {
+                "scope_id": "scope_619"
+              },
+              "allocation_usd": 70.0
+            }
+          ],
+          "unallocated_budget_usd": 70.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "as_of": "2026-09-15"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_555",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_619"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 70.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "scope": {
+          "scope_id": "scope_619"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_619"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_64",
+        "element": "headline",
+        "proposed_change": "Keep the winning lineup headline and social proof angle as it successfully converts with confirmed outcomes meeting the client limit.",
+        "reference": "THIS PLAYER WON $50,000 WITH ONE $3 LINEUP",
+        "reason": "Ad ad_64 has 12 confirmed qualifying outcomes, meeting the client's 10-outcome rule.",
+        "source_id": "ad_64"
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "element": "headline",
+        "proposed_change": "Incorporate winner testimonials or social proof similar to ad_64 to secure proven outcomes.",
+        "reference": "INTRODUCING BATTLE ROYALE",
+        "reason": "Ad ad_63 has 0 qualifying outcomes and is unproven under the client's rule requiring at least 10 confirmed outcomes.",
+        "source_id": "ad_63"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63",
+          "ad_64"
+        ],
+        "varied": [
+          "headline",
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "scope_619",
+          "budget"
+        ],
+        "finding": "Ad ad_64 achieved 12 confirmed outcomes with a cost per outcome of $9.24 and an eligibility rejection rate of 2.0%. Ad ad_63 generated 0 qualifying outcomes with a pending primary status.",
+        "decision_rule": "Fund the proven creative (ad_64) up to its cap and keep remaining budget unallocated until unproven options reach the 10-outcome requirement."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Confirmed outcome report and secondary metrics for ad_64 showing 12 outcomes at $9.24 CPA and 2.0% rejection rate.",
+        "source_id": "outcome-report_2638"
+      },
+      {
+        "detail": "Secondary metric report for ad_63 showing 2.31% rejection rate with 0 qualifying outcomes.",
+        "source_id": "secondary-report_1326"
+      },
+      {
+        "detail": "Ad spend ceiling and cap of $70 for ad_64 under scope_619.",
+        "source_id": "ad-limit_120"
+      }
+    ],
+    "rationale": "The client requires eligible attributed first app opens with a maximum budget of $140 and a rule requiring at least 10 confirmed outcomes before funding an unproven option. Ad ad_64 meets this standard with 12 confirmed outcomes, a strong CPA of $9.24, and a secondary rejection rate of 2.0% (well below the 5.0% limit). Its allocation is capped at $70 by ad-limit_120. Ad ad_63 has 0 confirmed outcomes and is unproven, so it receives $0. The remaining $70 of the $140 budget is left unallocated to respect the spending cap and client requirements."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 70.0,
+    "unallocated_budget_usd": 70.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8271,
+    "candidates_token_count": 1309,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.88,
+  "finished_at": "2026-12-13T08:41:51.849103+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

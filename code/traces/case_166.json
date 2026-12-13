@@ -1,0 +1,296 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:00:25.064925+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1928,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 828,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_223"
+            ],
+            "ineligible_scope_ids": [
+              "scope_224"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_179",
+                  "scope": {
+                    "scope_id": "scope_223"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_113",
+              "ad_114",
+              "ad_115",
+              "ad_116",
+              "ad_179",
+              "ad_180",
+              "ad_198",
+              "ad_199"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 9386,
+      "candidates_token_count": 1046,
+      "thoughts_token_count": 0,
+      "latency_ms": 2656,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_179\",\n      \"scope\": {\n        \"scope_id\": \"scope_223\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_223\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.61,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 8.8,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_179\",\n      \"scope\": {\n        \"scope_id\": \"scope_223\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.67,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 8.54,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_179\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Keep the opening line 'Run the required workflow before publishing your first project.' as it significantly improved performance compared to the control.\",\n      \"reference\": \"N/A\",\n      \"reason\": \"The A/B test (ab-test_166) confirmed that adding this specific instructional line reduced cost_per_outcome from $10.61 to $4.67.\",\n      \"source_id\": \"ab-test_166\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_166\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (with the added instructional line) achieved a cost_per_outcome of $4.67 vs $10.61 for Arm A, while maintaining a lower failure rate (8.54% vs 8.8%).\",\n      \"decision_rule\": \"Fund the variant that includes the instructional line.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_166\",\n      \"detail\": \"Confirmed that the instructional caption edit improves performance.\"\n    },\n    {\n      \"source_id\": \"ad_179\",\n      \"detail\": \"The winning ad variant containing the successful caption edit.\"\n    },\n    {\n      \"source_id\": \"scope_223\",\n      \"detail\": \"The only eligible scope for this campaign.\"\n    }\n  ],\n  \"rationale\": \"The budget is fully allocated to ad_179 within the only eligible scope (scope_223). Evidence from ab-test_166 demonstrates that the instructional caption edit in ad_179 significantly improves cost_per_outcome compared to the control (ad_113). The secondary metric (failure rate) for ad_179 is 8.54%, which is well within the 10% limit. No other ads were funded as they either did not participate in the winning test or were ineligible.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_166"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_223"
+        ],
+        "ineligible_scope_ids": [
+          "scope_224"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_179",
+              "scope": {
+                "scope_id": "scope_223"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-02-07",
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_166",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_179",
+        "element": "caption",
+        "proposed_change": "Keep the opening line 'Run the required workflow before publishing your first project.' as it significantly improved performance compared to the control.",
+        "reference": "N/A",
+        "reason": "The A/B test (ab-test_166) confirmed that adding this specific instructional line reduced cost_per_outcome from $10.61 to $4.67.",
+        "source_id": "ab-test_166"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (with the added instructional line) achieved a cost_per_outcome of $4.67 vs $10.61 for Arm A, while maintaining a lower failure rate (8.54% vs 8.8%).",
+        "decision_rule": "Fund the variant that includes the instructional line."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_166",
+        "detail": "Confirmed that the instructional caption edit improves performance."
+      },
+      {
+        "source_id": "ad_179",
+        "detail": "The winning ad variant containing the successful caption edit."
+      },
+      {
+        "source_id": "scope_223",
+        "detail": "The only eligible scope for this campaign."
+      }
+    ],
+    "rationale": "The budget is fully allocated to ad_179 within the only eligible scope (scope_223). Evidence from ab-test_166 demonstrates that the instructional caption edit in ad_179 significantly improves cost_per_outcome compared to the control (ad_113). The secondary metric (failure rate) for ad_179 is 8.54%, which is well within the 10% limit. No other ads were funded as they either did not participate in the winning test or were ineligible."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11314,
+    "candidates_token_count": 1168,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.08,
+  "finished_at": "2026-12-13T08:00:50.137332+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

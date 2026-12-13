@@ -1,0 +1,285 @@
+{
+  "case_id": "case_111",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:54:03.016508+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1929,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 1297,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_370"
+            ],
+            "ineligible_scope_ids": [
+              "scope_371"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_140",
+                  "scope": {
+                    "scope_id": "scope_370"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_139",
+              "ad_140",
+              "ad_141",
+              "ad_142",
+              "ad_187",
+              "ad_202",
+              "ad_203"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6592,
+      "candidates_token_count": 953,
+      "thoughts_token_count": 0,
+      "latency_ms": 4047,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_370\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_370\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 13.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_370\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline as it is performing well within the secondary limit.\",\n      \"reference\": \"A single change, scaled across the stack.\",\n      \"reason\": \"The ad is currently meeting the secondary verification failure rate limit of 12% (at 10%), making it the only eligible and compliant choice for the remaining budget.\",\n      \"source_id\": \"ad_140\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139\",\n        \"ad_140\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_370\"\n      ],\n      \"finding\": \"ad_139 failed the secondary limit (13% > 12%), while ad_140 passed (10% <= 12%).\",\n      \"decision_rule\": \"Prioritize ads that meet the secondary verification failure rate limit of 12%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_946\",\n      \"detail\": \"Confirms ad_139 failed the secondary limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_947\",\n      \"detail\": \"Confirms ad_140 passed the secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_370\",\n      \"detail\": \"Eligible scope for the campaign with a $130 cap.\"\n    }\n  ],\n  \"rationale\": \"The campaign requires optimizing for first verified assigned workflows while maintaining a workflow verification failure rate <= 12%. Ad_139 is ineligible for further funding due to a 13% failure rate. Ad_140 is the only eligible creative that meets the secondary limit (10%). Therefore, the full $130 budget is allocated to ad_140 within scope_370.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_111"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_370"
+        ],
+        "ineligible_scope_ids": [
+          "scope_371"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_140",
+              "scope": {
+                "scope_id": "scope_370"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-15",
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_111",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 13.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_140",
+        "element": "headline",
+        "proposed_change": "Keep the current headline as it is performing well within the secondary limit.",
+        "reference": "A single change, scaled across the stack.",
+        "reason": "The ad is currently meeting the secondary verification failure rate limit of 12% (at 10%), making it the only eligible and compliant choice for the remaining budget.",
+        "source_id": "ad_140"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139",
+          "ad_140"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_370"
+        ],
+        "finding": "ad_139 failed the secondary limit (13% > 12%), while ad_140 passed (10% <= 12%).",
+        "decision_rule": "Prioritize ads that meet the secondary verification failure rate limit of 12%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_946",
+        "detail": "Confirms ad_139 failed the secondary limit."
+      },
+      {
+        "source_id": "secondary-report_947",
+        "detail": "Confirms ad_140 passed the secondary limit."
+      },
+      {
+        "source_id": "scope_370",
+        "detail": "Eligible scope for the campaign with a $130 cap."
+      }
+    ],
+    "rationale": "The campaign requires optimizing for first verified assigned workflows while maintaining a workflow verification failure rate <= 12%. Ad_139 is ineligible for further funding due to a 13% failure rate. Ad_140 is the only eligible creative that meets the secondary limit (10%). Therefore, the full $130 budget is allocated to ad_140 within scope_370."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8521,
+    "candidates_token_count": 1067,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.34,
+  "finished_at": "2026-12-13T07:54:29.354170+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

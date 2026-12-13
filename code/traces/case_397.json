@@ -1,0 +1,307 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:04:06.253391+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2013,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 860,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1277"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1278"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_208",
+                  "scope": {
+                    "scope_id": "scope_1277"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8623,
+      "candidates_token_count": 1412,
+      "thoughts_token_count": 0,
+      "latency_ms": 3625,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1277\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.84\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1277\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"featured_bar_substitution_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.52\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 10.55\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1277\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"featured_bar_substitution_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.41\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"element\": \"opening Salted Caramel Creme wrapper shot\",\n      \"proposed_change\": \"Maintain the legible Salted Caramel Creme wrapper view in the opening second as required by the signed trafficking handoff.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"Meets retailer guidelines by ensuring an unmistakable product label is shown immediately.\",\n      \"source_id\": \"video-segment_609\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_397\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm 01 (ad_208) achieved a cost per outcome of $7.84 with a confirmed secondary substitution rate of 6.52% (spend $791.44, 101 qualifying outcomes). Arm 02 (ad_209) achieved a cost per outcome of $10.55 with a confirmed secondary substitution rate of 7.41% (spend $791.44, 75 qualifying outcomes). Both arms met the secondary limit <= 10.0%, but ad_208 delivered a superior primary cost per outcome.\",\n      \"decision_rule\": \"Select the variant with the lower cost per outcome while meeting the secondary substitution rate limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"rollout_base\",\n        \"rollout_variant\"\n      ],\n      \"varied\": [\n        \"Opening frame lighting or secondary flavor highlight\"\n      ],\n      \"held_fixed\": [\n        \"Audience, placement, offer, destination, and CTA\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test whether enhancing the opening frame contrast on the rollout-ready ad_208 creative further improves retention and cost per outcome without increasing the substitution rate.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_5252\",\n      \"detail\": \"Confirms cost_per_outcome of $7.84 and 101 qualifying outcomes for ad_208 under scope_1277.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2260\",\n      \"detail\": \"Confirms featured_bar_substitution_rate of 6.52% for ad_208, meeting the <= 10% secondary limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_873\",\n      \"detail\": \"Signed trafficking handoff requiring a legible Salted Caramel Creme wrapper in the opening second for ad_208.\"\n    },\n    {\n      \"source_id\": \"video-segment_609\",\n      \"detail\": \"Provides playback window 00:00–00:01 establishing the approved opening wrapper view.\"\n    },\n    {\n      \"source_id\": \"ab-test_397\",\n      \"detail\": \"Documents the completed A/B test comparing arm_01 (ad_208) and arm_02 (ad_209).\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $160.00 budget to ad_208 in scope_1277, matching the approved scope cap and campaign objective. ad_208 outperformed ad_209 with a lower cost per outcome ($7.84 vs $10.55) while comfortably meeting the secondary substitution rate limit of 6.52% (<= 10%). All budget is fully allocated with zero remainder, adhering strictly to campaign requirements, cutoff dates, and evidence.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_397"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1277"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1278"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_208",
+              "scope": {
+                "scope_id": "scope_1277"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-07",
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_397",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_208",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "opening Salted Caramel Creme wrapper shot",
+        "proposed_change": "Maintain the legible Salted Caramel Creme wrapper view in the opening second as required by the signed trafficking handoff.",
+        "reference": "00:00–00:01",
+        "reason": "Meets retailer guidelines by ensuring an unmistakable product label is shown immediately.",
+        "source_id": "video-segment_609"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_397",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm 01 (ad_208) achieved a cost per outcome of $7.84 with a confirmed secondary substitution rate of 6.52% (spend $791.44, 101 qualifying outcomes). Arm 02 (ad_209) achieved a cost per outcome of $10.55 with a confirmed secondary substitution rate of 7.41% (spend $791.44, 75 qualifying outcomes). Both arms met the secondary limit <= 10.0%, but ad_208 delivered a superior primary cost per outcome.",
+        "decision_rule": "Select the variant with the lower cost per outcome while meeting the secondary substitution rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "rollout_base",
+          "rollout_variant"
+        ],
+        "varied": [
+          "Opening frame lighting or secondary flavor highlight"
+        ],
+        "held_fixed": [
+          "Audience, placement, offer, destination, and CTA"
+        ],
+        "finding": null,
+        "decision_rule": "Test whether enhancing the opening frame contrast on the rollout-ready ad_208 creative further improves retention and cost per outcome without increasing the substitution rate."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_5252",
+        "detail": "Confirms cost_per_outcome of $7.84 and 101 qualifying outcomes for ad_208 under scope_1277."
+      },
+      {
+        "source_id": "secondary-report_2260",
+        "detail": "Confirms featured_bar_substitution_rate of 6.52% for ad_208, meeting the <= 10% secondary limit."
+      },
+      {
+        "source_id": "ad-limit_873",
+        "detail": "Signed trafficking handoff requiring a legible Salted Caramel Creme wrapper in the opening second for ad_208."
+      },
+      {
+        "source_id": "video-segment_609",
+        "detail": "Provides playback window 00:00–00:01 establishing the approved opening wrapper view."
+      },
+      {
+        "source_id": "ab-test_397",
+        "detail": "Documents the completed A/B test comparing arm_01 (ad_208) and arm_02 (ad_209)."
+      }
+    ],
+    "rationale": "The plan allocates the full $160.00 budget to ad_208 in scope_1277, matching the approved scope cap and campaign objective. ad_208 outperformed ad_209 with a lower cost per outcome ($7.84 vs $10.55) while comfortably meeting the secondary substitution rate limit of 6.52% (<= 10%). All budget is fully allocated with zero remainder, adhering strictly to campaign requirements, cutoff dates, and evidence."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10636,
+    "candidates_token_count": 1526,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.0,
+  "finished_at": "2026-12-13T08:04:31.252174+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

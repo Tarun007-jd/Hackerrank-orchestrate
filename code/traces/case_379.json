@@ -1,0 +1,326 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:01:36.627933+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2015,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 906,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1268"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1269"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_207",
+                  "scope": {
+                    "scope_id": "scope_1268"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_135",
+              "ad_136",
+              "ad_137",
+              "ad_138",
+              "ad_185",
+              "ad_186",
+              "ad_206",
+              "ad_207"
+            ],
+            "indexed": 8,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 10871,
+      "candidates_token_count": 1636,
+      "thoughts_token_count": 0,
+      "latency_ms": 4140,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"allocation_usd\": 125.0,\n      \"scope\": {\n        \"scope_id\": \"scope_1268\"\n      }\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"ad_206\",\n        \"ad_207\"\n      ],\n      \"comparison_id\": \"ab-test_379\",\n      \"decision_rule\": \"Select the ad variant that achieves a lower cost per outcome while meeting the secondary test failure rate limit.\",\n      \"finding\": \"Arm ad_206 (ad_206) achieved a cost_per_outcome of $15.26 with a first_exercise_test_failure_rate of 8.96% (36 failures / 402 denominator, meeting the <= 12% limit, yielding 31 qualifying outcomes). Arm ad_207 (ad_207) achieved a cost_per_outcome of $11.27 with a first_exercise_test_failure_rate of 8.70% (36 failures / 414 denominator, meeting the <= 12% limit, yielding 42 qualifying outcomes). Ad_207 outperformed ad_206 on both primary cost efficiency and secondary failure rate.\",\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"status\": \"analyzed\",\n      \"varied\": [\n        \"The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.\"\n      ]\n    },\n    {\n      \"arms\": [\n        \"ad_207 (Current rollout-ready creative)\",\n        \"ad_207_proposed_variant\"\n      ],\n      \"comparison_id\": null,\n      \"decision_rule\": \"Test a follow-up creative variation featuring an updated CTA label or revised headline while holding audience, placement, and destination fixed to further optimize cost per outcome.\",\n      \"finding\": \"Proposed A/B test to evaluate whether modifying the headline/CTA copy on ad_207 can further improve the first verified review conversion rate without exceeding the secondary test failure limit.\",\n      \"held_fixed\": [\n        \"Audience\",\n        \"placement\",\n        \"destination\",\n        \"offer\",\n        \"cue\"\n      ],\n      \"status\": \"proposed\",\n      \"varied\": [\n        \"Headline and CTA text\"\n      ]\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Maintain the winning 'Sign Up' CTA label and presenter-led open laptop visual framing as cleared in ad_207.\",\n      \"reason\": \"Ad_207 achieved superior cost per outcome ($11.27 vs $15.26) and lower test failure rate (8.70%) compared to ad_206 while strictly adhering to production clearance guidelines.\",\n      \"reference\": \"00:00–00:03\",\n      \"source_id\": \"video-segment_600\"\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_206\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 15.26\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1268\"\n      },\n      \"secondary\": {\n        \"limit\": 12.0,\n        \"meets_limit\": true,\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.96\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 11.27\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1268\"\n      },\n      \"secondary\": {\n        \"limit\": 12.0,\n        \"meets_limit\": true,\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.7\n      }\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Documents the completed A/B test comparing ad_206 and ad_207 under scope_1268.\",\n      \"source_id\": \"ab-test_379\"\n    },\n    {\n      \"detail\": \"Signed trafficking handoff and production clearance for ad_206.\",\n      \"source_id\": \"ad-limit_861\"\n    },\n    {\n      \"detail\": \"Signed trafficking handoff and production clearance for ad_207.\",\n      \"source_id\": \"ad-limit_862\"\n    },\n    {\n      \"detail\": \"Outcome report for ad_206 delivery under scope_1268.\",\n      \"source_id\": \"outcome-report_5248\"\n    },\n    {\n      \"detail\": \"Outcome report for ad_207 delivery under scope_1268.\",\n      \"source_id\": \"outcome-report_5249\"\n    },\n    {\n      \"detail\": \"Secondary failure rate report for ad_206.\",\n      \"source_id\": \"secondary-report_2248\"\n    },\n    {\n      \"detail\": \"Secondary failure rate report for ad_207.\",\n      \"source_id\": \"secondary-report_2249\"\n    },\n    {\n      \"detail\": \"Video segment playback and retention data for ad_207.\",\n      \"source_id\": \"video-segment_600\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $125.00 budget to ad_207 in scope_1268, which is the winning variant from the completed A/B test (ab-test_379). Ad_207 achieved a superior primary cost_per_outcome of $11.27 (compared to $15.26 for ad_206) while comfortably meeting the secondary first_exercise_test_failure_rate limit of 8.70% <= 12.0%. All budget caps and scope limits are fully respected, leaving $0.00 unallocated.\",\n  \"unallocated_budget_usd\": 0.0\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_379"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1268"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1269"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_207",
+              "scope": {
+                "scope_id": "scope_1268"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "as_of": "2026-10-08"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "indexed": 8,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_379",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "ad_206",
+          "ad_207"
+        ],
+        "comparison_id": "ab-test_379",
+        "decision_rule": "Select the ad variant that achieves a lower cost per outcome while meeting the secondary test failure rate limit.",
+        "finding": "Arm ad_206 (ad_206) achieved a cost_per_outcome of $15.26 with a first_exercise_test_failure_rate of 8.96% (36 failures / 402 denominator, meeting the <= 12% limit, yielding 31 qualifying outcomes). Arm ad_207 (ad_207) achieved a cost_per_outcome of $11.27 with a first_exercise_test_failure_rate of 8.70% (36 failures / 414 denominator, meeting the <= 12% limit, yielding 42 qualifying outcomes). Ad_207 outperformed ad_206 on both primary cost efficiency and secondary failure rate.",
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "status": "analyzed",
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ]
+      },
+      {
+        "arms": [
+          "ad_207 (Current rollout-ready creative)",
+          "ad_207_proposed_variant"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Test a follow-up creative variation featuring an updated CTA label or revised headline while holding audience, placement, and destination fixed to further optimize cost per outcome.",
+        "finding": "Proposed A/B test to evaluate whether modifying the headline/CTA copy on ad_207 can further improve the first verified review conversion rate without exceeding the secondary test failure limit.",
+        "held_fixed": [
+          "Audience",
+          "placement",
+          "destination",
+          "offer",
+          "cue"
+        ],
+        "status": "proposed",
+        "varied": [
+          "Headline and CTA text"
+        ]
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "CTA label",
+        "proposed_change": "Maintain the winning 'Sign Up' CTA label and presenter-led open laptop visual framing as cleared in ad_207.",
+        "reason": "Ad_207 achieved superior cost per outcome ($11.27 vs $15.26) and lower test failure rate (8.70%) compared to ad_206 while strictly adhering to production clearance guidelines.",
+        "reference": "00:00–00:03",
+        "source_id": "video-segment_600",
+        "ad_variant_id": null
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_206",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_207",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Documents the completed A/B test comparing ad_206 and ad_207 under scope_1268.",
+        "source_id": "ab-test_379"
+      },
+      {
+        "detail": "Signed trafficking handoff and production clearance for ad_206.",
+        "source_id": "ad-limit_861"
+      },
+      {
+        "detail": "Signed trafficking handoff and production clearance for ad_207.",
+        "source_id": "ad-limit_862"
+      },
+      {
+        "detail": "Outcome report for ad_206 delivery under scope_1268.",
+        "source_id": "outcome-report_5248"
+      },
+      {
+        "detail": "Outcome report for ad_207 delivery under scope_1268.",
+        "source_id": "outcome-report_5249"
+      },
+      {
+        "detail": "Secondary failure rate report for ad_206.",
+        "source_id": "secondary-report_2248"
+      },
+      {
+        "detail": "Secondary failure rate report for ad_207.",
+        "source_id": "secondary-report_2249"
+      },
+      {
+        "detail": "Video segment playback and retention data for ad_207.",
+        "source_id": "video-segment_600"
+      }
+    ],
+    "rationale": "The plan allocates the full $125.00 budget to ad_207 in scope_1268, which is the winning variant from the completed A/B test (ab-test_379). Ad_207 achieved a superior primary cost_per_outcome of $11.27 (compared to $15.26 for ad_206) while comfortably meeting the secondary first_exercise_test_failure_rate limit of 8.70% <= 12.0%. All budget caps and scope limits are fully respected, leaving $0.00 unallocated.",
+    "unallocated_budget_usd": 0.0
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12886,
+    "candidates_token_count": 1758,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.91,
+  "finished_at": "2026-12-13T08:02:01.525580+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

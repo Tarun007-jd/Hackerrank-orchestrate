@@ -1,0 +1,291 @@
+{
+  "case_id": "case_477",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:29:00.270241+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1994,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 1203,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_568"
+            ],
+            "ineligible_scope_ids": [
+              "scope_569"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_13",
+                  "scope": {
+                    "scope_id": "scope_568"
+                  },
+                  "allocation_usd": 57.0
+                }
+              ],
+              "unallocated_budget_usd": 73.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 14631,
+      "candidates_token_count": 1011,
+      "thoughts_token_count": 0,
+      "latency_ms": 5219,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"allocation_usd\": 57.0\n    }\n  ],\n  \"unallocated_budget_usd\": 73.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 187.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_568\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 253.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep 'Install Now' as it consistently drives high retention and engagement across multiple segments.\",\n      \"reference\": \"00:03–00:04\",\n      \"reason\": \"This segment shows the highest retention (84.06% in delivery_03) and strong CTA performance.\",\n      \"source_id\": \"video-segment_02\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_12\",\n        \"ad_13\"\n      ],\n      \"varied\": [\n        \"ad_id\"\n      ],\n      \"held_fixed\": [\n        \"scope_568\"\n      ],\n      \"finding\": \"ad_13 outperformed ad_12 in primary outcomes (253 vs 187) while remaining within the secondary uninstall limit.\",\n      \"decision_rule\": \"Select the ad with the highest projected outcomes per block budget.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_721\",\n      \"detail\": \"Confirms the $57 indivisible block price for ad_13 in scope_568.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2462\",\n      \"detail\": \"Provides the qualifying outcome count (253) for ad_13.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1247\",\n      \"detail\": \"Confirms ad_13 meets the seven_day_uninstall_rate limit (7.89% <= 10%).\"\n    }\n  ],\n  \"rationale\": \"The objective is to maximize fulfilled first app orders within the $130 budget and 10% uninstall ceiling. Comparing the two eligible blocks in scope_568, ad_13 (253 outcomes) outperforms ad_12 (187 outcomes). Ad_13 is well within the secondary limit (7.89%). Booking the ad_13 block ($57) is the most efficient use of the budget to maximize outcomes. The remaining $73 is unallocated as no other eligible, high-performing blocks are available within the remaining budget and scope constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_477"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_568"
+        ],
+        "ineligible_scope_ids": [
+          "scope_569"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_13",
+              "scope": {
+                "scope_id": "scope_568"
+              },
+              "allocation_usd": 57.0
+            }
+          ],
+          "unallocated_budget_usd": 73.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "as_of": "2026-06-04"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_477",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "allocation_usd": 57.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 187.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 253.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "CTA label",
+        "proposed_change": "Keep 'Install Now' as it consistently drives high retention and engagement across multiple segments.",
+        "reference": "00:03–00:04",
+        "reason": "This segment shows the highest retention (84.06% in delivery_03) and strong CTA performance.",
+        "source_id": "video-segment_02"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_12",
+          "ad_13"
+        ],
+        "varied": [
+          "ad_id"
+        ],
+        "held_fixed": [
+          "scope_568"
+        ],
+        "finding": "ad_13 outperformed ad_12 in primary outcomes (253 vs 187) while remaining within the secondary uninstall limit.",
+        "decision_rule": "Select the ad with the highest projected outcomes per block budget."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_721",
+        "detail": "Confirms the $57 indivisible block price for ad_13 in scope_568."
+      },
+      {
+        "source_id": "outcome-report_2462",
+        "detail": "Provides the qualifying outcome count (253) for ad_13."
+      },
+      {
+        "source_id": "secondary-report_1247",
+        "detail": "Confirms ad_13 meets the seven_day_uninstall_rate limit (7.89% <= 10%)."
+      }
+    ],
+    "rationale": "The objective is to maximize fulfilled first app orders within the $130 budget and 10% uninstall ceiling. Comparing the two eligible blocks in scope_568, ad_13 (253 outcomes) outperforms ad_12 (187 outcomes). Ad_13 is well within the secondary limit (7.89%). Booking the ad_13 block ($57) is the most efficient use of the budget to maximize outcomes. The remaining $73 is unallocated as no other eligible, high-performing blocks are available within the remaining budget and scope constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 57.0,
+    "unallocated_budget_usd": 73.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16625,
+    "candidates_token_count": 1135,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.42,
+  "finished_at": "2026-12-13T08:29:27.680408+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

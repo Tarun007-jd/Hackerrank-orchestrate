@@ -1,0 +1,289 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:25:18.233354+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1955,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 1297,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_206"
+            ],
+            "ineligible_scope_ids": [
+              "scope_207"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_173",
+                  "scope": {
+                    "scope_id": "scope_206"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_173",
+              "ad_218",
+              "ad_219",
+              "ad_92",
+              "ad_93",
+              "ad_94",
+              "ad_95",
+              "ad_96"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8145,
+      "candidates_token_count": 1086,
+      "thoughts_token_count": 0,
+      "latency_ms": 3047,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 9.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_206\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.83,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 9.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current messaging which includes the size availability prompt, as it outperformed the control in the AB test.\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\",\n      \"reason\": \"The AB test (ab-test_449) confirmed that adding the size availability prompt significantly improved the cost per outcome (5.32 USD vs 9.83 USD) while maintaining a return rate below the 10% limit.\",\n      \"source_id\": \"ad_173\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_449\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds “Check available Air Monarch IV sizes before ordering.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"The treatment (arm_02) achieved a cost per outcome of 5.32 USD compared to the control (arm_01) at 9.83 USD. Both arms met the secondary return rate limit.\",\n      \"decision_rule\": \"Adopt the treatment copy as it is more cost-effective.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_449\",\n      \"detail\": \"Completed AB test comparing original copy vs size-check prompt.\"\n    },\n    {\n      \"source_id\": \"secondary-report_738\",\n      \"detail\": \"Confirmed return rate for ad_173 (9.17%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1344\",\n      \"detail\": \"Confirmed primary outcome cost for ad_173 (5.32 USD).\"\n    }\n  ],\n  \"rationale\": \"The AB test (ab-test_449) clearly demonstrates that the creative variant (ad_173) which includes the size availability prompt is superior to the control (ad_92), reducing the cost per outcome from 9.83 USD to 5.32 USD. Both variants successfully met the secondary return rate limit of 10%. Therefore, the entire budget is allocated to ad_173 to maximize the number of retained Air Monarch IV orders. No unallocated budget remains.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_449"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_206"
+        ],
+        "ineligible_scope_ids": [
+          "scope_207"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_173",
+              "scope": {
+                "scope_id": "scope_206"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-09-26",
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_449",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_173",
+        "element": "headline",
+        "proposed_change": "Keep the current messaging which includes the size availability prompt, as it outperformed the control in the AB test.",
+        "reference": "Check available Air Monarch IV sizes before ordering.",
+        "reason": "The AB test (ab-test_449) confirmed that adding the size availability prompt significantly improved the cost per outcome (5.32 USD vs 9.83 USD) while maintaining a return rate below the 10% limit.",
+        "source_id": "ad_173"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_449",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Check available Air Monarch IV sizes before ordering.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "The treatment (arm_02) achieved a cost per outcome of 5.32 USD compared to the control (arm_01) at 9.83 USD. Both arms met the secondary return rate limit.",
+        "decision_rule": "Adopt the treatment copy as it is more cost-effective."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_449",
+        "detail": "Completed AB test comparing original copy vs size-check prompt."
+      },
+      {
+        "source_id": "secondary-report_738",
+        "detail": "Confirmed return rate for ad_173 (9.17%)."
+      },
+      {
+        "source_id": "outcome-report_1344",
+        "detail": "Confirmed primary outcome cost for ad_173 (5.32 USD)."
+      }
+    ],
+    "rationale": "The AB test (ab-test_449) clearly demonstrates that the creative variant (ad_173) which includes the size availability prompt is superior to the control (ad_92), reducing the cost per outcome from 9.83 USD to 5.32 USD. Both variants successfully met the secondary return rate limit of 10%. Therefore, the entire budget is allocated to ad_173 to maximize the number of retained Air Monarch IV orders. No unallocated budget remains."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10100,
+    "candidates_token_count": 1203,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.95,
+  "finished_at": "2026-12-13T08:25:42.181249+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

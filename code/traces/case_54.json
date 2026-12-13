@@ -1,0 +1,292 @@
+{
+  "case_id": "case_54",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:31:17.692649+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1987,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 3219,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_336"
+            ],
+            "ineligible_scope_ids": [
+              "scope_337"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_42",
+                  "scope": {
+                    "scope_id": "scope_336"
+                  },
+                  "allocation_usd": 71.0
+                }
+              ],
+              "unallocated_budget_usd": 89.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 14012,
+      "candidates_token_count": 1131,
+      "thoughts_token_count": 0,
+      "latency_ms": 3890,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_336\"\n      },\n      \"allocation_usd\": 71.0\n    }\n  ],\n  \"unallocated_budget_usd\": 89.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_336\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 108.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.63,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_336\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 156.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"Quick Share demonstration window\",\n      \"proposed_change\": \"Maintain the close-up focus on AirDrop-compatible file transfers as shown in the video segment.\",\n      \"reference\": \"00:07–00:11\",\n      \"reason\": \"Drives high engagement and maintains a low return rate (7.41%) well below the secondary limit.\",\n      \"source_id\": \"video-segment_121\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_41\",\n        \"ad_42\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_336\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_42 yields higher confirmed outcomes (156) than ad_41 (108) while staying under the 10% return rate ceiling.\",\n      \"decision_rule\": \"Select the signed indivisible booking that maximizes retained switcher orders within budget and return-rate constraints.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_826\",\n      \"detail\": \"Represents historical spend ($1453.08) and qualifying outcomes (156) for ad_42 in scope_336.\"\n    },\n    {\n      \"source_id\": \"secondary-report_895\",\n      \"detail\": \"Confirms ad_42 return rate of 7.41%, meeting the <=10% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_715\",\n      \"detail\": \"Quotes the signed indivisible block spend cap of $71.00 for ad_42.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1653\",\n      \"detail\": \"Confirms 156 qualifying outcomes for ad_42 in scope_336.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to maximize confirmed retained Fold8 switcher orders in California (scope_336) subject to a return rate <= 10.0%. Comparing the two signed indivisible bookings, ad_42 requires $71.00 and yields 156 confirmed outcomes with a settled return rate of 7.41%, whereas ad_41 requires $150.00 for 108 outcomes with a 7.63% return rate. Funding ad_42 fully utilizes its signed block ($71.00) and meets all constraints. The remaining $89.00 of the $160.00 total budget is left unallocated because no other single valid block fits within the remaining capacity.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_54"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_336"
+        ],
+        "ineligible_scope_ids": [
+          "scope_337"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_42",
+              "scope": {
+                "scope_id": "scope_336"
+              },
+              "allocation_usd": 71.0
+            }
+          ],
+          "unallocated_budget_usd": 89.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-03-26",
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_54",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "allocation_usd": 71.0
+      }
+    ],
+    "unallocated_budget_usd": 89.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 108.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 156.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_42",
+        "element": "Quick Share demonstration window",
+        "proposed_change": "Maintain the close-up focus on AirDrop-compatible file transfers as shown in the video segment.",
+        "reference": "00:07–00:11",
+        "reason": "Drives high engagement and maintains a low return rate (7.41%) well below the secondary limit.",
+        "source_id": "video-segment_121"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41",
+          "ad_42"
+        ],
+        "varied": [
+          "ad_copy",
+          "headline"
+        ],
+        "held_fixed": [
+          "scope_336",
+          "budget"
+        ],
+        "finding": "ad_42 yields higher confirmed outcomes (156) than ad_41 (108) while staying under the 10% return rate ceiling.",
+        "decision_rule": "Select the signed indivisible booking that maximizes retained switcher orders within budget and return-rate constraints."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_826",
+        "detail": "Represents historical spend ($1453.08) and qualifying outcomes (156) for ad_42 in scope_336."
+      },
+      {
+        "source_id": "secondary-report_895",
+        "detail": "Confirms ad_42 return rate of 7.41%, meeting the <=10% limit."
+      },
+      {
+        "source_id": "ad-limit_715",
+        "detail": "Quotes the signed indivisible block spend cap of $71.00 for ad_42."
+      },
+      {
+        "source_id": "outcome-report_1653",
+        "detail": "Confirms 156 qualifying outcomes for ad_42 in scope_336."
+      }
+    ],
+    "rationale": "The campaign objective is to maximize confirmed retained Fold8 switcher orders in California (scope_336) subject to a return rate <= 10.0%. Comparing the two signed indivisible bookings, ad_42 requires $71.00 and yields 156 confirmed outcomes with a settled return rate of 7.41%, whereas ad_41 requires $150.00 for 108 outcomes with a 7.63% return rate. Funding ad_42 fully utilizes its signed block ($71.00) and meets all constraints. The remaining $89.00 of the $160.00 total budget is left unallocated because no other single valid block fits within the remaining capacity."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 71.0,
+    "unallocated_budget_usd": 89.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 15999,
+    "candidates_token_count": 1247,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 29.75,
+  "finished_at": "2026-12-13T06:31:47.440998+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

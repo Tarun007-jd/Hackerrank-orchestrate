@@ -1,0 +1,275 @@
+{
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:16:20.345057+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1922,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 1578,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1227"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1228"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_123",
+                  "scope": {
+                    "scope_id": "scope_1227"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5555,
+      "candidates_token_count": 918,
+      "thoughts_token_count": 0,
+      "latency_ms": 5297,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1227\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_1227\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3132.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_1227\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3132.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the headline but prepend a clear stock availability indicator to address user inquiry.\",\n      \"reference\": \"COASTAL LIMITED-EDITION COLLECTION\",\n      \"reason\": \"The client requested testing sku availability before the collection message; this helps manage expectations for limited-edition items.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_124\",\n        \"ad_123\"\n      ],\n      \"varied\": [\n        \"creative_cta\"\n      ],\n      \"held_fixed\": [\n        \"scope_1227\"\n      ],\n      \"finding\": \"Ad 124 shows a slightly lower return rate (4.84%) compared to Ad 123 (5.0%).\",\n      \"decision_rule\": \"Fund the ad with the lowest return rate while meeting the primary net_value objective.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2204\",\n      \"detail\": \"Confirms return rate of 4.84% for ad_124, which is below the 8% limit.\"\n    },\n    {\n      \"source_id\": \"scope_1227\",\n      \"detail\": \"Eligible scope for New York mobile iOS users with a $155 cap.\"\n    }\n  ],\n  \"rationale\": \"Ad 124 is selected for the full $155 allocation because it demonstrates a superior secondary metric (4.84% return rate) compared to ad_123 (5.0%), while both meet the primary net_value objective. The creative recommendation addresses the client's request to prioritize sku availability messaging. No budget remains unallocated as the scope cap is fully utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_304"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1227"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1228"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_123",
+              "scope": {
+                "scope_id": "scope_1227"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "as_of": "2026-06-19"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_304",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 3132.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 3132.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "headline",
+        "proposed_change": "Keep the headline but prepend a clear stock availability indicator to address user inquiry.",
+        "reference": "COASTAL LIMITED-EDITION COLLECTION",
+        "reason": "The client requested testing sku availability before the collection message; this helps manage expectations for limited-edition items.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_124",
+          "ad_123"
+        ],
+        "varied": [
+          "creative_cta"
+        ],
+        "held_fixed": [
+          "scope_1227"
+        ],
+        "finding": "Ad 124 shows a slightly lower return rate (4.84%) compared to Ad 123 (5.0%).",
+        "decision_rule": "Fund the ad with the lowest return rate while meeting the primary net_value objective."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_2204",
+        "detail": "Confirms return rate of 4.84% for ad_124, which is below the 8% limit."
+      },
+      {
+        "source_id": "scope_1227",
+        "detail": "Eligible scope for New York mobile iOS users with a $155 cap."
+      }
+    ],
+    "rationale": "Ad 124 is selected for the full $155 allocation because it demonstrates a superior secondary metric (4.84% return rate) compared to ad_123 (5.0%), while both meet the primary net_value objective. The creative recommendation addresses the client's request to prioritize sku availability messaging. No budget remains unallocated as the scope cap is fully utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7477,
+    "candidates_token_count": 1016,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.33,
+  "finished_at": "2026-12-13T08:16:47.676428+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

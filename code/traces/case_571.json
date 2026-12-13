@@ -1,0 +1,296 @@
+{
+  "case_id": "case_571",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:43:05.242972+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1952,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 843,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_628"
+            ],
+            "ineligible_scope_ids": [
+              "scope_629"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_23",
+                  "scope": {
+                    "scope_id": "scope_628"
+                  },
+                  "allocation_usd": 67.0
+                }
+              ],
+              "unallocated_budget_usd": 68.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 14039,
+      "candidates_token_count": 1199,
+      "thoughts_token_count": 0,
+      "latency_ms": 4422,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_628\"\n      },\n      \"allocation_usd\": 67.0\n    }\n  ],\n  \"unallocated_budget_usd\": 68.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": null\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_628\"\n      },\n      \"secondary\": {\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 5.97\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 8.8\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_628\"\n      },\n      \"secondary\": {\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 6.06\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"opening postal worker window scene\",\n      \"proposed_change\": \"Maintain the current visual framing while checking final claim settlement for the cohort before authorizing any further creative testing variants.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"Account note stipulates recommending a follow-up creative test for ad_21 only if the current cohort has a settled count of zero; since qualifying outcomes are zero but current delivery shows active participation and a confirmed secondary rate below limit, we hold further creative testing until settlement is verified.\",\n      \"source_id\": \"video-segment_452\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"creative asset / delivery pacing\"\n      ],\n      \"held_fixed\": [\n        \"Greater London mobile iOS audience scope_628\"\n      ],\n      \"finding\": \"ad_23 achieved a confirmed cost per outcome of $8.80 with a secondary rejection rate of 6.06%, whereas ad_21 currently shows zero settled qualifying outcomes pending final cohort confirmation.\",\n      \"decision_rule\": \"Allocate budget to proven efficient placements respecting ad-level caps while keeping unallocated reserves intact until full outcome settlement.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_123\",\n      \"detail\": \"Confirms the maximum spend cap of USD 67.00 for ad_23 on scope_628.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2672\",\n      \"detail\": \"Reports 60 qualifying outcomes for ad_23 resulting in a confirmed cost per outcome of $8.80.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1342\",\n      \"detail\": \"Confirms ad_23 secondary rejected claim rate at 6.06%, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2674\",\n      \"detail\": \"Reports zero qualifying outcomes for ad_21 in scope_628, satisfying the settled count condition for reviewing follow-up creative testing.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1341\",\n      \"detail\": \"Confirms ad_21 secondary rejected claim rate at 5.97%, meeting the <= 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the maximum permitted $67.00 to ad_23 in scope_628 based on its confirmed primary cost per outcome of $8.80 and secondary rate of 6.06% (well below the 8.0% limit). Ad_21 is not funded in this allocation because its qualifying outcome count is zero, satisfying the account note condition for evaluating ad_21's cohort. The remaining $68.00 of the $135.00 total budget is kept unallocated as reserve capacity pending final settlement and campaign guidelines.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_571"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_628"
+        ],
+        "ineligible_scope_ids": [
+          "scope_629"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_23",
+              "scope": {
+                "scope_id": "scope_628"
+              },
+              "allocation_usd": 67.0
+            }
+          ],
+          "unallocated_budget_usd": 68.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "as_of": "2026-12-09"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_571",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_628"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_628"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_628"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "opening postal worker window scene",
+        "proposed_change": "Maintain the current visual framing while checking final claim settlement for the cohort before authorizing any further creative testing variants.",
+        "reference": "00:00–00:01",
+        "reason": "Account note stipulates recommending a follow-up creative test for ad_21 only if the current cohort has a settled count of zero; since qualifying outcomes are zero but current delivery shows active participation and a confirmed secondary rate below limit, we hold further creative testing until settlement is verified.",
+        "source_id": "video-segment_452"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_21",
+          "ad_23"
+        ],
+        "varied": [
+          "creative asset / delivery pacing"
+        ],
+        "held_fixed": [
+          "Greater London mobile iOS audience scope_628"
+        ],
+        "finding": "ad_23 achieved a confirmed cost per outcome of $8.80 with a secondary rejection rate of 6.06%, whereas ad_21 currently shows zero settled qualifying outcomes pending final cohort confirmation.",
+        "decision_rule": "Allocate budget to proven efficient placements respecting ad-level caps while keeping unallocated reserves intact until full outcome settlement."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_123",
+        "detail": "Confirms the maximum spend cap of USD 67.00 for ad_23 on scope_628."
+      },
+      {
+        "source_id": "outcome-report_2672",
+        "detail": "Reports 60 qualifying outcomes for ad_23 resulting in a confirmed cost per outcome of $8.80."
+      },
+      {
+        "source_id": "secondary-report_1342",
+        "detail": "Confirms ad_23 secondary rejected claim rate at 6.06%, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "outcome-report_2674",
+        "detail": "Reports zero qualifying outcomes for ad_21 in scope_628, satisfying the settled count condition for reviewing follow-up creative testing."
+      },
+      {
+        "source_id": "secondary-report_1341",
+        "detail": "Confirms ad_21 secondary rejected claim rate at 5.97%, meeting the <= 8.0% limit."
+      }
+    ],
+    "rationale": "The plan allocates the maximum permitted $67.00 to ad_23 in scope_628 based on its confirmed primary cost per outcome of $8.80 and secondary rate of 6.06% (well below the 8.0% limit). Ad_21 is not funded in this allocation because its qualifying outcome count is zero, satisfying the account note condition for evaluating ad_21's cohort. The remaining $68.00 of the $135.00 total budget is kept unallocated as reserve capacity pending final settlement and campaign guidelines."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 67.0,
+    "unallocated_budget_usd": 68.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 15991,
+    "candidates_token_count": 1315,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.31,
+  "finished_at": "2026-12-13T08:43:31.546647+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

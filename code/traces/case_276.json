@@ -1,0 +1,273 @@
+{
+  "case_id": "case_276",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:13:20.099849+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1928,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 2687,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1204"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1205"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_46",
+                  "scope": {
+                    "scope_id": "scope_1204"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_157",
+              "ad_158",
+              "ad_46",
+              "ad_47",
+              "ad_48",
+              "ad_49"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5293,
+      "candidates_token_count": 1019,
+      "thoughts_token_count": 0,
+      "latency_ms": 3515,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_1204\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline as it directly addresses the AI factory build requirement.\",\n      \"reference\": \"Build your AI factory on NVIDIA DGX SuperPOD™\",\n      \"reason\": \"The headline aligns with the campaign requirement to feature the AI factory build message.\",\n      \"source_id\": \"ad_46\"\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Update the copy to explicitly mention infrastructure teams to better align with the target audience.\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"reason\": \"The current copy is good but could be more explicit about the audience as requested.\",\n      \"source_id\": \"ad_47\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_46\",\n        \"ad_47\"\n      ],\n      \"varied\": [\n        \"creative_visuals\"\n      ],\n      \"held_fixed\": [\n        \"scope_1204\"\n      ],\n      \"finding\": \"Both ads achieved identical primary cost_per_outcome (4.45 USD), but ad_46 demonstrated a lower failed_guide_delivery_rate (5.0% vs 6.12%).\",\n      \"decision_rule\": \"Prioritize ad_46 due to superior secondary metric performance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad_46\",\n      \"detail\": \"Confirmed primary and secondary performance metrics.\"\n    },\n    {\n      \"source_id\": \"ad_47\",\n      \"detail\": \"Confirmed primary and secondary performance metrics.\"\n    },\n    {\n      \"source_id\": \"scope_1204\",\n      \"detail\": \"Eligible scope for the campaign.\"\n    }\n  ],\n  \"rationale\": \"Ad 46 is selected for full funding of the remaining 120 USD budget because it meets the primary objective and secondary limit requirements while outperforming ad 47 on the secondary delivery metric. The creative in ad 46 already satisfies the requirement to feature the AI factory build message. No budget remains unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_276"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1204"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1205"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_46",
+              "scope": {
+                "scope_id": "scope_1204"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ],
+        "as_of": "2026-08-21"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_157",
+          "ad_158",
+          "ad_46",
+          "ad_47",
+          "ad_48",
+          "ad_49"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_276",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1204"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1204"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1204"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "headline",
+        "proposed_change": "Keep the current headline as it directly addresses the AI factory build requirement.",
+        "reference": "Build your AI factory on NVIDIA DGX SuperPOD™",
+        "reason": "The headline aligns with the campaign requirement to feature the AI factory build message.",
+        "source_id": "ad_46"
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "element": "ad_copy",
+        "proposed_change": "Update the copy to explicitly mention infrastructure teams to better align with the target audience.",
+        "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+        "reason": "The current copy is good but could be more explicit about the audience as requested.",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad_46",
+        "detail": "Confirmed primary and secondary performance metrics."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Confirmed primary and secondary performance metrics."
+      },
+      {
+        "source_id": "scope_1204",
+        "detail": "Eligible scope for the campaign."
+      }
+    ],
+    "rationale": "Ad 46 is selected for full funding of the remaining 120 USD budget because it meets the primary objective and secondary limit requirements while outperforming ad 47 on the secondary delivery metric. The creative in ad 46 already satisfies the requirement to feature the AI factory build message. No budget remains unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7221,
+    "candidates_token_count": 1121,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.53,
+  "finished_at": "2026-12-13T08:13:45.619972+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

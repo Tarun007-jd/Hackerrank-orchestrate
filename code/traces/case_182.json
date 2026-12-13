@@ -1,0 +1,334 @@
+{
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:02:20.925050+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1987,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 2031,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_307",
+              "scope_308"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_54",
+                  "scope": {
+                    "scope_id": "scope_307"
+                  },
+                  "allocation_usd": 60.0
+                },
+                {
+                  "ad_variant_id": "ad_55",
+                  "scope": {
+                    "scope_id": "scope_308"
+                  },
+                  "allocation_usd": 73.0
+                }
+              ],
+              "unallocated_budget_usd": 63.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5447,
+      "candidates_token_count": 1395,
+      "thoughts_token_count": 0,
+      "latency_ms": 3766,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_307\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_308\"\n      },\n      \"allocation_usd\": 73.0\n    },\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"scope\": {\n        \"scope_id\": \"scope_307\"\n      },\n      \"allocation_usd\": 31.5\n    },\n    {\n      \"ad_variant_id\": \"ad_161\",\n      \"scope\": {\n        \"scope_id\": \"scope_307\"\n      },\n      \"allocation_usd\": 31.5\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_307\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.08,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 17.31,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_307\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.19,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 23.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_308\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 18.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Use 'Learn More' to maintain consistency with high-performing control ads.\",\n      \"reference\": \"Learn More\",\n      \"reason\": \"Standardizing CTA improves click-through predictability.\",\n      \"source_id\": \"ad_160\"\n    },\n    {\n      \"ad_variant_id\": \"ad_161\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Use 'See Details' to test if specific action-oriented language improves conversion clarity.\",\n      \"reference\": \"See Details\",\n      \"reason\": \"Testing CTA variation against 'Learn More' to determine if it drives higher intent.\",\n      \"source_id\": \"ad_161\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_160\",\n        \"ad_161\"\n      ],\n      \"varied\": [\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"ad_copy\",\n        \"media_path\"\n      ],\n      \"finding\": \"Testing whether 'Learn More' vs 'See Details' improves clarity for cost-ownership examples.\",\n      \"decision_rule\": \"Switch to the CTA with the lower cost_per_outcome, provided the no-show rate remains <= 20%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_40\",\n      \"detail\": \"Rollout cap for ad_54 in scope_307.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1559\",\n      \"detail\": \"Confirmed primary metric for ad_54.\"\n    },\n    {\n      \"source_id\": \"secondary-report_850\",\n      \"detail\": \"Confirmed secondary metric for ad_55 in scope_308.\"\n    }\n  ],\n  \"rationale\": \"The plan funds the mature, compliant rollout placements (ad_54 in scope_307 and ad_55 in scope_308) up to their caps. The remaining $63 budget is allocated to a $12 setup fee and $51 in media ($25.50 per arm) for a test in scope_307 comparing ad_160 and ad_161, which use the requested concrete cost-ownership copy. This meets the $24/arm minimum and the total budget constraint.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_182"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_307",
+          "scope_308"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_54",
+              "scope": {
+                "scope_id": "scope_307"
+              },
+              "allocation_usd": 60.0
+            },
+            {
+              "ad_variant_id": "ad_55",
+              "scope": {
+                "scope_id": "scope_308"
+              },
+              "allocation_usd": 73.0
+            }
+          ],
+          "unallocated_budget_usd": 63.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-01-13",
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_182",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "allocation_usd": 73.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 23.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_160",
+        "element": "CTA label",
+        "proposed_change": "Use 'Learn More' to maintain consistency with high-performing control ads.",
+        "reference": "Learn More",
+        "reason": "Standardizing CTA improves click-through predictability.",
+        "source_id": "ad_160"
+      },
+      {
+        "ad_variant_id": "ad_161",
+        "element": "CTA label",
+        "proposed_change": "Use 'See Details' to test if specific action-oriented language improves conversion clarity.",
+        "reference": "See Details",
+        "reason": "Testing CTA variation against 'Learn More' to determine if it drives higher intent.",
+        "source_id": "ad_161"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_160",
+          "ad_161"
+        ],
+        "varied": [
+          "cta"
+        ],
+        "held_fixed": [
+          "ad_copy",
+          "media_path"
+        ],
+        "finding": "Testing whether 'Learn More' vs 'See Details' improves clarity for cost-ownership examples.",
+        "decision_rule": "Switch to the CTA with the lower cost_per_outcome, provided the no-show rate remains <= 20%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_40",
+        "detail": "Rollout cap for ad_54 in scope_307."
+      },
+      {
+        "source_id": "outcome-report_1559",
+        "detail": "Confirmed primary metric for ad_54."
+      },
+      {
+        "source_id": "secondary-report_850",
+        "detail": "Confirmed secondary metric for ad_55 in scope_308."
+      }
+    ],
+    "rationale": "The plan funds the mature, compliant rollout placements (ad_54 in scope_307 and ad_55 in scope_308) up to their caps. The remaining $63 budget is allocated to a $12 setup fee and $51 in media ($25.50 per arm) for a test in scope_307 comparing ad_160 and ad_161, which use the requested concrete cost-ownership copy. This meets the $24/arm minimum and the total budget constraint."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [
+      "dropped unfundable pair ad_160/scope_307",
+      "dropped unfundable pair ad_161/scope_307"
+    ],
+    "allocated_usd": 133.0,
+    "unallocated_budget_usd": 63.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7434,
+    "candidates_token_count": 1497,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.92,
+  "finished_at": "2026-12-13T08:02:42.851463+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

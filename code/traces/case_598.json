@@ -1,0 +1,323 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:02:41.918808+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1992,
+      "candidates_token_count": 101,
+      "thoughts_token_count": 0,
+      "latency_ms": 4531,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_303",
+              "scope_304"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_33",
+                  "scope": {
+                    "scope_id": "scope_303"
+                  },
+                  "allocation_usd": 60.0
+                },
+                {
+                  "ad_variant_id": "ad_34",
+                  "scope": {
+                    "scope_id": "scope_304"
+                  },
+                  "allocation_usd": 82.0
+                }
+              ],
+              "unallocated_budget_usd": 65.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_153",
+              "ad_32",
+              "ad_33",
+              "ad_34",
+              "ad_35",
+              "ad_36"
+            ],
+            "indexed": 6,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 8483,
+      "candidates_token_count": 1270,
+      "thoughts_token_count": 0,
+      "latency_ms": 4125,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_303\"\n      },\n      \"allocation_usd\": 60.0\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_304\"\n      },\n      \"allocation_usd\": 82.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_303\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 6.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_303\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 12.73,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope\": {\n        \"scope_id\": \"scope_304\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 6.82,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Incorporate explicit prompt to verify phone model compatibility before selecting color variants.\",\n      \"reference\": \"Check your iPhone model before choosing a Stack Leatherette color.\",\n      \"reason\": \"Aligns creative messaging with customer preference for compatibility-first selection.\",\n      \"source_id\": \"ad_33\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Compatibility-first prompt arm\",\n        \"Standard color-first arm\"\n      ],\n      \"varied\": [\n        \"Opening prompt and call-to-action regarding phone model check\"\n      ],\n      \"held_fixed\": [\n        \"Geographic target (Mumbai)\",\n        \"Daily media spend per arm ($20 minimum plus $16 setup fee)\"\n      ],\n      \"finding\": \"Pending test execution to determine whether leading with phone model compatibility reduces return rates and improves cost per retained eligible case order.\",\n      \"decision_rule\": \"Switch rollout preference to the compatibility-first creative if the return rate remains under 10.0% and cost per outcome improves.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_303\",\n      \"detail\": \"Mumbai region scope cap of $106; ad_33 funded up to $60 cap while ad_34 is disqualified due to secondary limit failure (12.73%).\"\n    },\n    {\n      \"source_id\": \"scope_304\",\n      \"detail\": \"Delhi NCR region scope cap of $82; ad_34 funded up to its $82 cap meeting the secondary limit (6.82%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_34\",\n      \"detail\": \"Signed placement clearance for ad_33 in Mumbai scope_303.\"\n    }\n  ],\n  \"rationale\": \"The plan fully funds the approved rollout placements in Mumbai (ad_33 on scope_303 for $60) and Delhi NCR (ad_34 on scope_304 for $82) up to their applicable caps, ensuring secondary return rates remain strictly under the 10.0% limit. Ad_34 in Mumbai is excluded due to failing the secondary return rate limit (12.73%). The remaining $65 unallocated budget is held back to assess a separate test slot in Mumbai for compatibility-led creative testing, complying with the client request and budget boundaries.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_598"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_303",
+          "scope_304"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_33",
+              "scope": {
+                "scope_id": "scope_303"
+              },
+              "allocation_usd": 60.0
+            },
+            {
+              "ad_variant_id": "ad_34",
+              "scope": {
+                "scope_id": "scope_304"
+              },
+              "allocation_usd": 82.0
+            }
+          ],
+          "unallocated_budget_usd": 65.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "as_of": "2026-05-13"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "indexed": 6,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_598",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 12.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "ad copy",
+        "proposed_change": "Incorporate explicit prompt to verify phone model compatibility before selecting color variants.",
+        "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+        "reason": "Aligns creative messaging with customer preference for compatibility-first selection.",
+        "source_id": "ad_33"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Compatibility-first prompt arm",
+          "Standard color-first arm"
+        ],
+        "varied": [
+          "Opening prompt and call-to-action regarding phone model check"
+        ],
+        "held_fixed": [
+          "Geographic target (Mumbai)",
+          "Daily media spend per arm ($20 minimum plus $16 setup fee)"
+        ],
+        "finding": "Pending test execution to determine whether leading with phone model compatibility reduces return rates and improves cost per retained eligible case order.",
+        "decision_rule": "Switch rollout preference to the compatibility-first creative if the return rate remains under 10.0% and cost per outcome improves."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_303",
+        "detail": "Mumbai region scope cap of $106; ad_33 funded up to $60 cap while ad_34 is disqualified due to secondary limit failure (12.73%)."
+      },
+      {
+        "source_id": "scope_304",
+        "detail": "Delhi NCR region scope cap of $82; ad_34 funded up to its $82 cap meeting the secondary limit (6.82%)."
+      },
+      {
+        "source_id": "ad-limit_34",
+        "detail": "Signed placement clearance for ad_33 in Mumbai scope_303."
+      }
+    ],
+    "rationale": "The plan fully funds the approved rollout placements in Mumbai (ad_33 on scope_303 for $60) and Delhi NCR (ad_34 on scope_304 for $82) up to their applicable caps, ensuring secondary return rates remain strictly under the 10.0% limit. Ad_34 in Mumbai is excluded due to failing the secondary return rate limit (12.73%). The remaining $65 unallocated budget is held back to assess a separate test slot in Mumbai for compatibility-led creative testing, complying with the client request and budget boundaries."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 142.0,
+    "unallocated_budget_usd": 65.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10475,
+    "candidates_token_count": 1371,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 18.69,
+  "finished_at": "2026-12-13T09:03:00.597288+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

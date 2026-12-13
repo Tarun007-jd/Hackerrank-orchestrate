@@ -1,0 +1,348 @@
+{
+  "case_id": "case_414",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:06:10.859813+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2010,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 875,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_321",
+              "scope_322"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_92",
+                  "scope": {
+                    "scope_id": "scope_321"
+                  },
+                  "allocation_usd": 73.0
+                },
+                {
+                  "ad_variant_id": "ad_93",
+                  "scope": {
+                    "scope_id": "scope_322"
+                  },
+                  "allocation_usd": 70.0
+                }
+              ],
+              "unallocated_budget_usd": 41.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_173",
+              "ad_218",
+              "ad_219",
+              "ad_92",
+              "ad_93",
+              "ad_94",
+              "ad_95",
+              "ad_96"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8009,
+      "candidates_token_count": 1687,
+      "thoughts_token_count": 0,
+      "latency_ms": 4343,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"allocation_usd\": 73.0,\n      \"scope\": {\n        \"scope_id\": \"scope_321\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"allocation_usd\": 70.0,\n      \"scope\": {\n        \"scope_id\": \"scope_322\"\n      }\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"ad_92\",\n        \"ad_93\"\n      ],\n      \"comparison_id\": null,\n      \"decision_rule\": \"To justify switching from the rollout placements to a new test slot or alternative creative, a test arm requires at least $27 of media plus a one-time $6 setup fee (total $33 per arm) and must beat the incumbent on cost per retained Air Monarch IV order while staying strictly at or below the 10.0% return rate limit.\",\n      \"finding\": \"Rollout placements ad_92 (California) and ad_93 (New York) successfully met mature return rate limits and volume requirements, but an additional test slot in California using the remaining $41 unallocated budget balance is not feasible for a two-arm test because $41 is insufficient to fund two arms at the $27 minimum media requirement plus $6 setup fee ($33 * 2 = $66 required).\",\n      \"held_fixed\": [\n        \"Geographic target (California)\",\n        \"Campaign audience\",\n        \"Product (Nike Air Monarch IV)\"\n      ],\n      \"status\": \"proposed\",\n      \"varied\": [\n        \"Creative variant / size cue messaging\"\n      ]\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Change CTA from 'Shop Now' to 'See available sizes' to give buyers an earlier size cue before ordering.\",\n      \"reason\": \"Matching the successful pattern of early size availability cues helps reduce returns caused by sizing issues.\",\n      \"reference\": \"See available sizes\",\n      \"source_id\": \"ad_93\"\n    },\n    {\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Include explicit size check wording in the main ad copy.\",\n      \"reason\": \"Ensures shoppers verify fit before purchase, lowering the eligible return rate below the 10.0% limit.\",\n      \"reference\": \"See available sizes for the Nike Air Monarch IV.\",\n      \"source_id\": \"ad_92\"\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.54\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_321\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.55\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 2.79\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_321\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": false,\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"operator\": \">\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 13.11\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.84\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_322\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.16\n      }\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Approved rollout placement clearance for ad_92 in California (scope_321) up to $73 cap.\",\n      \"source_id\": \"ad-limit_61\"\n    },\n    {\n      \"detail\": \"Confirmed primary cost per outcome ($3.54) and secondary return rate (7.55%) for ad_92 in scope_321.\",\n      \"source_id\": \"outcome-report_1601\"\n    },\n    {\n      \"detail\": \"Confirmed secondary return rate report for ad_92 showing 7.55% against 10% limit.\",\n      \"source_id\": \"secondary-report_870\"\n    },\n    {\n      \"detail\": \"Confirmed primary and secondary metrics for ad_93 in New York (scope_322) showing 8.16% return rate and $4.84 cost per outcome.\",\n      \"source_id\": \"outcome-report_1603\"\n    },\n    {\n      \"detail\": \"Delivery record for ad_92 in California scope_321.\",\n      \"source_id\": \"delivery_801\"\n    },\n    {\n      \"detail\": \"Delivery record for ad_93 in New York scope_322.\",\n      \"source_id\": \"delivery_802\"\n    }\n  ],\n  \"rationale\": \"The plan fully funds the approved rollout placements using mature evidence: ad_92 in California (scope_321) is allocated its maximum cap of $73.00, and ad_93 in New York (scope_322) is allocated its maximum cap of $70.00. Both placements meet the secondary return rate limit (< 10.0%) and confirm strong primary cost per outcome performance. The total allocated budget is $143.00. Given the total budget of $184.00, the remaining unallocated balance is $41.00. Although the client requested assessing a separate test slot in California, a valid test requires at least $27 of media per arm plus a $6 setup fee ($66 total for two arms), which exceeds the $41.00 available balance. Therefore, the $41.00 remains unallocated.\",\n  \"unallocated_budget_usd\": 41.0\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_414"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_321",
+          "scope_322"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_92",
+              "scope": {
+                "scope_id": "scope_321"
+              },
+              "allocation_usd": 73.0
+            },
+            {
+              "ad_variant_id": "ad_93",
+              "scope": {
+                "scope_id": "scope_322"
+              },
+              "allocation_usd": 70.0
+            }
+          ],
+          "unallocated_budget_usd": 41.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "as_of": "2026-09-23"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219",
+          "ad_92",
+          "ad_93",
+          "ad_94",
+          "ad_95",
+          "ad_96"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_414",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "allocation_usd": 73.0
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_322"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "ad_92",
+          "ad_93"
+        ],
+        "comparison_id": null,
+        "decision_rule": "To justify switching from the rollout placements to a new test slot or alternative creative, a test arm requires at least $27 of media plus a one-time $6 setup fee (total $33 per arm) and must beat the incumbent on cost per retained Air Monarch IV order while staying strictly at or below the 10.0% return rate limit.",
+        "finding": "Rollout placements ad_92 (California) and ad_93 (New York) successfully met mature return rate limits and volume requirements, but an additional test slot in California using the remaining $41 unallocated budget balance is not feasible for a two-arm test because $41 is insufficient to fund two arms at the $27 minimum media requirement plus $6 setup fee ($33 * 2 = $66 required).",
+        "held_fixed": [
+          "Geographic target (California)",
+          "Campaign audience",
+          "Product (Nike Air Monarch IV)"
+        ],
+        "status": "proposed",
+        "varied": [
+          "Creative variant / size cue messaging"
+        ]
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "element": "CTA label",
+        "proposed_change": "Change CTA from 'Shop Now' to 'See available sizes' to give buyers an earlier size cue before ordering.",
+        "reason": "Matching the successful pattern of early size availability cues helps reduce returns caused by sizing issues.",
+        "reference": "See available sizes",
+        "source_id": "ad_93",
+        "ad_variant_id": null
+      },
+      {
+        "element": "ad copy",
+        "proposed_change": "Include explicit size check wording in the main ad copy.",
+        "reason": "Ensures shoppers verify fit before purchase, lowering the eligible return rate below the 10.0% limit.",
+        "reference": "See available sizes for the Nike Air Monarch IV.",
+        "source_id": "ad_92",
+        "ad_variant_id": null
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_322"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 8.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Approved rollout placement clearance for ad_92 in California (scope_321) up to $73 cap.",
+        "source_id": "ad-limit_61"
+      },
+      {
+        "detail": "Confirmed primary cost per outcome ($3.54) and secondary return rate (7.55%) for ad_92 in scope_321.",
+        "source_id": "outcome-report_1601"
+      },
+      {
+        "detail": "Confirmed secondary return rate report for ad_92 showing 7.55% against 10% limit.",
+        "source_id": "secondary-report_870"
+      },
+      {
+        "detail": "Confirmed primary and secondary metrics for ad_93 in New York (scope_322) showing 8.16% return rate and $4.84 cost per outcome.",
+        "source_id": "outcome-report_1603"
+      },
+      {
+        "detail": "Delivery record for ad_92 in California scope_321.",
+        "source_id": "delivery_801"
+      },
+      {
+        "detail": "Delivery record for ad_93 in New York scope_322.",
+        "source_id": "delivery_802"
+      }
+    ],
+    "rationale": "The plan fully funds the approved rollout placements using mature evidence: ad_92 in California (scope_321) is allocated its maximum cap of $73.00, and ad_93 in New York (scope_322) is allocated its maximum cap of $70.00. Both placements meet the secondary return rate limit (< 10.0%) and confirm strong primary cost per outcome performance. The total allocated budget is $143.00. Given the total budget of $184.00, the remaining unallocated balance is $41.00. Although the client requested assessing a separate test slot in California, a valid test requires at least $27 of media per arm plus a $6 setup fee ($66 total for two arms), which exceeds the $41.00 available balance. Therefore, the $41.00 remains unallocated.",
+    "unallocated_budget_usd": 41.0
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 143.0,
+    "unallocated_budget_usd": 41.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10019,
+    "candidates_token_count": 1804,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.66,
+  "finished_at": "2026-12-13T08:06:36.521469+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

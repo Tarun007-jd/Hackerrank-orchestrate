@@ -1,0 +1,337 @@
+{
+  "case_id": "case_328",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:19:28.599667+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1982,
+      "candidates_token_count": 130,
+      "thoughts_token_count": 0,
+      "latency_ms": 2968,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1409",
+              "scope_1410"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_117",
+                  "scope": {
+                    "scope_id": "scope_1409"
+                  },
+                  "allocation_usd": 90.0
+                },
+                {
+                  "ad_variant_id": "ad_118",
+                  "scope": {
+                    "scope_id": "scope_1410"
+                  },
+                  "allocation_usd": 60.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_117",
+              "ad_118",
+              "ad_119",
+              "ad_120",
+              "ad_121",
+              "ad_122",
+              "ad_181",
+              "ad_200",
+              "ad_201"
+            ],
+            "indexed": 9,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 10272,
+      "candidates_token_count": 1294,
+      "thoughts_token_count": 0,
+      "latency_ms": 4422,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1409\"\n      },\n      \"allocation_usd\": 90.0\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1410\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope\": {\n        \"scope_id\": \"scope_1409\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_121\",\n      \"scope\": {\n        \"scope_id\": \"scope_1409\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.78,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 14.94,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope\": {\n        \"scope_id\": \"scope_1410\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.57,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"element\": \"opening shot\",\n      \"proposed_change\": \"Edit the opening to feature a close-up of the ear fit while maintaining the training camp narrative.\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"The current opening focuses on dialogue; shifting to a visual of the ear fit directly addresses the client's hypothesis about improving conversion through better product visualization.\",\n      \"source_id\": \"ad_118\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current opening)\",\n        \"Test (Ear fit opening)\"\n      ],\n      \"varied\": [\n        \"opening shot\"\n      ],\n      \"held_fixed\": [\n        \"use case narrative\",\n        \"audio\",\n        \"CTA\"\n      ],\n      \"finding\": \"The test is currently awaiting approval and should not affect today's spend until results are available.\",\n      \"decision_rule\": \"If the ear fit opening reduces cost_per_outcome while maintaining return rates <= 10%, roll out to all eligible scopes.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_542\",\n      \"detail\": \"Max spend cap for ad_117 in scope_1409 is $90.\"\n    },\n    {\n      \"source_id\": \"ad-limit_543\",\n      \"detail\": \"Max spend cap for ad_118 in scope_1410 is $85.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5062\",\n      \"detail\": \"Confirmed primary performance for ad_117.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2426\",\n      \"detail\": \"ad_121 fails secondary limit (14.94% > 10%), so it is excluded from funding.\"\n    }\n  ],\n  \"rationale\": \"The allocation prioritizes ad_117 in scope_1409 up to its $90 cap due to its strong performance. The remaining $60 is allocated to ad_118 in scope_1410, which meets the secondary return rate limit. ad_121 is excluded because it fails the secondary return rate limit (14.94%). The proposed creative test is pending and does not impact current spend; it is recommended to test the ear fit visual to potentially improve performance.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_328"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1409",
+          "scope_1410"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_117",
+              "scope": {
+                "scope_id": "scope_1409"
+              },
+              "allocation_usd": 90.0
+            },
+            {
+              "ad_variant_id": "ad_118",
+              "scope": {
+                "scope_id": "scope_1410"
+              },
+              "allocation_usd": 60.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-07-14",
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_117",
+          "ad_118",
+          "ad_119",
+          "ad_120",
+          "ad_121",
+          "ad_122",
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ],
+        "indexed": 9,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_328",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1409"
+        },
+        "allocation_usd": 90.0
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1410"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1409"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_121",
+        "scope": {
+          "scope_id": "scope_1409"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 14.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1410"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_118",
+        "element": "opening shot",
+        "proposed_change": "Edit the opening to feature a close-up of the ear fit while maintaining the training camp narrative.",
+        "reference": "00:00–00:05",
+        "reason": "The current opening focuses on dialogue; shifting to a visual of the ear fit directly addresses the client's hypothesis about improving conversion through better product visualization.",
+        "source_id": "ad_118"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (Current opening)",
+          "Test (Ear fit opening)"
+        ],
+        "varied": [
+          "opening shot"
+        ],
+        "held_fixed": [
+          "use case narrative",
+          "audio",
+          "CTA"
+        ],
+        "finding": "The test is currently awaiting approval and should not affect today's spend until results are available.",
+        "decision_rule": "If the ear fit opening reduces cost_per_outcome while maintaining return rates <= 10%, roll out to all eligible scopes."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_542",
+        "detail": "Max spend cap for ad_117 in scope_1409 is $90."
+      },
+      {
+        "source_id": "ad-limit_543",
+        "detail": "Max spend cap for ad_118 in scope_1410 is $85."
+      },
+      {
+        "source_id": "outcome-report_5062",
+        "detail": "Confirmed primary performance for ad_117."
+      },
+      {
+        "source_id": "secondary-report_2426",
+        "detail": "ad_121 fails secondary limit (14.94% > 10%), so it is excluded from funding."
+      }
+    ],
+    "rationale": "The allocation prioritizes ad_117 in scope_1409 up to its $90 cap due to its strong performance. The remaining $60 is allocated to ad_118 in scope_1410, which meets the secondary return rate limit. ad_121 is excluded because it fails the secondary return rate limit (14.94%). The proposed creative test is pending and does not impact current spend; it is recommended to test the ear fit visual to potentially improve performance."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 12254,
+    "candidates_token_count": 1424,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.89,
+  "finished_at": "2026-12-13T08:19:51.484958+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

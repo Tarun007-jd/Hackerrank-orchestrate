@@ -1,0 +1,310 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:54:07.277344+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1960,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 3281,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_204"
+            ],
+            "ineligible_scope_ids": [
+              "scope_205"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_172",
+                  "scope": {
+                    "scope_id": "scope_204"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 11309,
+      "candidates_token_count": 1061,
+      "thoughts_token_count": 0,
+      "latency_ms": 3234,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_172\",\n      \"scope\": {\n        \"scope_id\": \"scope_204\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_172\",\n      \"scope\": {\n        \"scope_id\": \"scope_204\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.85,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 8.85,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_204\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.71,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_172\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep the 'Learn More' CTA, as it outperformed 'Shop Now' in the A/B test.\",\n      \"reference\": \"CTA: Learn More\",\n      \"reason\": \"The A/B test (ab-test_112) confirmed that changing the CTA from 'Shop Now' to 'Learn More' significantly improved the cost per outcome (3.85 vs 7.71).\",\n      \"source_id\": \"ad_172\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_112\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The CTA changed from “Shop Now” to “Learn More”.\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Changing the CTA to 'Learn More' reduced the cost per outcome from 7.71 to 3.85 while maintaining a delivery failure rate below the 10% limit.\",\n      \"decision_rule\": \"Use 'Learn More' for all future campaign creative to optimize cost per outcome.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_112\",\n      \"detail\": \"A/B test confirming the performance lift of the 'Learn More' CTA.\"\n    },\n    {\n      \"source_id\": \"ad_172\",\n      \"detail\": \"The winning ad variant utilizing the 'Learn More' CTA.\"\n    },\n    {\n      \"source_id\": \"secondary-report_735\",\n      \"detail\": \"Confirms ad_172 meets the secondary delivery failure rate limit.\"\n    }\n  ],\n  \"rationale\": \"The budget is allocated entirely to ad_172, which is the top-performing creative variant identified in the A/B test (ab-test_112). This variant successfully meets the primary objective of minimizing cost per outcome (3.85 USD) while remaining well within the secondary limit for first-order delivery failure (8.85% vs 10% limit). No other eligible campaign ads demonstrated superior performance, and the budget is fully utilized to maximize outcomes within the scope_204 cap.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_112"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_204"
+        ],
+        "ineligible_scope_ids": [
+          "scope_205"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_172",
+              "scope": {
+                "scope_id": "scope_204"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-20",
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_112",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_172",
+        "element": "CTA label",
+        "proposed_change": "Keep the 'Learn More' CTA, as it outperformed 'Shop Now' in the A/B test.",
+        "reference": "CTA: Learn More",
+        "reason": "The A/B test (ab-test_112) confirmed that changing the CTA from 'Shop Now' to 'Learn More' significantly improved the cost per outcome (3.85 vs 7.71).",
+        "source_id": "ad_172"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_112",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The CTA changed from “Shop Now” to “Learn More”."
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Changing the CTA to 'Learn More' reduced the cost per outcome from 7.71 to 3.85 while maintaining a delivery failure rate below the 10% limit.",
+        "decision_rule": "Use 'Learn More' for all future campaign creative to optimize cost per outcome."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_112",
+        "detail": "A/B test confirming the performance lift of the 'Learn More' CTA."
+      },
+      {
+        "source_id": "ad_172",
+        "detail": "The winning ad variant utilizing the 'Learn More' CTA."
+      },
+      {
+        "source_id": "secondary-report_735",
+        "detail": "Confirms ad_172 meets the secondary delivery failure rate limit."
+      }
+    ],
+    "rationale": "The budget is allocated entirely to ad_172, which is the top-performing creative variant identified in the A/B test (ab-test_112). This variant successfully meets the primary objective of minimizing cost per outcome (3.85 USD) while remaining well within the secondary limit for first-order delivery failure (8.85% vs 10% limit). No other eligible campaign ads demonstrated superior performance, and the budget is fully utilized to maximize outcomes within the scope_204 cap."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13269,
+    "candidates_token_count": 1216,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.55,
+  "finished_at": "2026-12-13T07:54:32.833048+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,289 @@
+{
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:14:03.141479+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1959,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 1735,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1210"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1211"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_41",
+                  "scope": {
+                    "scope_id": "scope_1210"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 13679,
+      "candidates_token_count": 986,
+      "thoughts_token_count": 0,
+      "latency_ms": 5344,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1210\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_1210\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.69,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_1210\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.44,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.94,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"opening therapist dialogue\",\n      \"proposed_change\": \"Incorporate a visual highlight indicator similar to the Google Pixel peer creative to draw attention to messaging features.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"The peer creative (ad_44) uses a 'glow' effect to emphasize feature utility; applying this to the Fold8 messaging conversation segment could improve engagement.\",\n      \"source_id\": \"ad_44\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_41\",\n        \"ad_42\"\n      ],\n      \"varied\": [\n        \"messaging_feature_focus\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\"\n      ],\n      \"finding\": \"ad_41 (RCS focus) outperformed ad_42 (Quick Share focus) in cost_per_outcome ($6.92 vs $9.44).\",\n      \"decision_rule\": \"Fund the lowest cost_per_outcome variant that meets the return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2143\",\n      \"detail\": \"Reference extract for peer creative performance analysis.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4494\",\n      \"detail\": \"Confirmed primary outcome data for ad_41.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2185\",\n      \"detail\": \"Confirmed return rate data for ad_41.\"\n    }\n  ],\n  \"rationale\": \"Ad_41 is the most efficient performer in scope_1210 with a cost_per_outcome of $6.92 and a return rate of 7.69%, well within the 10% limit. Ad_42 also meets the limit but at a higher cost. The full $160 budget is allocated to ad_41 to maximize retained Fold8 switcher orders. Google Pixel's 'glow' highlight in ad_44 provides a strong visual benchmark for future creative iterations to improve engagement.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_283"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1210"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1211"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_41",
+              "scope": {
+                "scope_id": "scope_1210"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "as_of": "2026-03-28"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_283",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "opening therapist dialogue",
+        "proposed_change": "Incorporate a visual highlight indicator similar to the Google Pixel peer creative to draw attention to messaging features.",
+        "reference": "00:00–00:03",
+        "reason": "The peer creative (ad_44) uses a 'glow' effect to emphasize feature utility; applying this to the Fold8 messaging conversation segment could improve engagement.",
+        "source_id": "ad_44"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41",
+          "ad_42"
+        ],
+        "varied": [
+          "messaging_feature_focus"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform"
+        ],
+        "finding": "ad_41 (RCS focus) outperformed ad_42 (Quick Share focus) in cost_per_outcome ($6.92 vs $9.44).",
+        "decision_rule": "Fund the lowest cost_per_outcome variant that meets the return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2143",
+        "detail": "Reference extract for peer creative performance analysis."
+      },
+      {
+        "source_id": "outcome-report_4494",
+        "detail": "Confirmed primary outcome data for ad_41."
+      },
+      {
+        "source_id": "secondary-report_2185",
+        "detail": "Confirmed return rate data for ad_41."
+      }
+    ],
+    "rationale": "Ad_41 is the most efficient performer in scope_1210 with a cost_per_outcome of $6.92 and a return rate of 7.69%, well within the 10% limit. Ad_42 also meets the limit but at a higher cost. The full $160 budget is allocated to ad_41 to maximize retained Fold8 switcher orders. Google Pixel's 'glow' highlight in ad_44 provides a strong visual benchmark for future creative iterations to improve engagement."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 15638,
+    "candidates_token_count": 1103,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.22,
+  "finished_at": "2026-12-13T08:14:30.362419+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

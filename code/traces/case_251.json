@@ -1,0 +1,293 @@
+{
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:10:36.409694+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1927,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 1922,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_235"
+            ],
+            "ineligible_scope_ids": [
+              "scope_236"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_183",
+                  "scope": {
+                    "scope_id": "scope_235"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7227,
+      "candidates_token_count": 1071,
+      "thoughts_token_count": 0,
+      "latency_ms": 3234,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"scope\": {\n        \"scope_id\": \"scope_235\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_235\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.09,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.79,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"scope\": {\n        \"scope_id\": \"scope_235\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.7,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.77,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Maintain the current caption which includes the proactive stock check instruction, as it outperformed the control in the Northeast A/B test.\",\n      \"reference\": \"Look for the Affogato Creme Bar in your retailer’s current stock.\",\n      \"reason\": \"The treatment (ad_183) significantly outperformed the control (ad_127) with a lower cost per outcome (3.70 vs 6.09) while maintaining a safe substitution rate.\",\n      \"source_id\": \"ad_183\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_251\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_183) achieved a lower cost per outcome (3.70) compared to Arm A (ad_127) at 6.09, both meeting the substitution rate limit.\",\n      \"decision_rule\": \"Select the creative with the lowest cost per outcome that meets the secondary substitution rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_251\",\n      \"detail\": \"A/B test comparing ad_127 and ad_183 in Northeast.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1432\",\n      \"detail\": \"Primary outcome report for ad_183.\"\n    },\n    {\n      \"source_id\": \"secondary-report_785\",\n      \"detail\": \"Secondary metric report for ad_183.\"\n    }\n  ],\n  \"rationale\": \"The Northeast scope (scope_235) has a budget of $160.0. Based on the A/B test (ab-test_251), ad_183 is the clear winner with a cost per outcome of $3.70, significantly better than ad_127 ($6.09). Both ads meet the secondary limit of <= 10% substitution rate. Therefore, the full budget is allocated to ad_183 to maximize retained orders containing the featured Creme Bar.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_251"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_235"
+        ],
+        "ineligible_scope_ids": [
+          "scope_236"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_183",
+              "scope": {
+                "scope_id": "scope_235"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "as_of": "2026-05-08"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_251",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_183",
+        "element": "caption",
+        "proposed_change": "Maintain the current caption which includes the proactive stock check instruction, as it outperformed the control in the Northeast A/B test.",
+        "reference": "Look for the Affogato Creme Bar in your retailer’s current stock.",
+        "reason": "The treatment (ad_183) significantly outperformed the control (ad_127) with a lower cost per outcome (3.70 vs 6.09) while maintaining a safe substitution rate.",
+        "source_id": "ad_183"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_183) achieved a lower cost per outcome (3.70) compared to Arm A (ad_127) at 6.09, both meeting the substitution rate limit.",
+        "decision_rule": "Select the creative with the lowest cost per outcome that meets the secondary substitution rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_251",
+        "detail": "A/B test comparing ad_127 and ad_183 in Northeast."
+      },
+      {
+        "source_id": "outcome-report_1432",
+        "detail": "Primary outcome report for ad_183."
+      },
+      {
+        "source_id": "secondary-report_785",
+        "detail": "Secondary metric report for ad_183."
+      }
+    ],
+    "rationale": "The Northeast scope (scope_235) has a budget of $160.0. Based on the A/B test (ab-test_251), ad_183 is the clear winner with a cost per outcome of $3.70, significantly better than ad_127 ($6.09). Both ads meet the secondary limit of <= 10% substitution rate. Therefore, the full budget is allocated to ad_183 to maximize retained orders containing the featured Creme Bar."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9154,
+    "candidates_token_count": 1185,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.84,
+  "finished_at": "2026-12-13T08:11:02.246103+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

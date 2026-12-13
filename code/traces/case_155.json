@@ -1,0 +1,283 @@
+{
+  "case_id": "case_155",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:59:06.978704+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1902,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 797,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_398"
+            ],
+            "ineligible_scope_ids": [
+              "scope_399"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_123",
+                  "scope": {
+                    "scope_id": "scope_398"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5492,
+      "candidates_token_count": 1040,
+      "thoughts_token_count": 0,
+      "latency_ms": 3843,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_398\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_398\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 5863.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_398\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3847.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.32,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the headline 'Flex a cool hue' as it effectively drives higher net value compared to the alternative creative.\",\n      \"reference\": \"Flex a cool hue\",\n      \"reason\": \"Ad 123 is the top performer in net value while maintaining a healthy return rate well under the 8% limit.\",\n      \"source_id\": \"ad_123\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_123\",\n        \"ad_124\"\n      ],\n      \"varied\": [\n        \"creative_approach\"\n      ],\n      \"held_fixed\": [\n        \"scope_398\"\n      ],\n      \"finding\": \"Ad 123 (Sport Open Earbuds) generated significantly higher net value ($5863.12) than Ad 124 (QuietComfort Headphones, $3847.12) within the same scope.\",\n      \"decision_rule\": \"Allocate budget to the creative with the highest net value that meets the secondary return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1872\",\n      \"detail\": \"Confirmed net value for ad_123 in scope_398.\"\n    },\n    {\n      \"source_id\": \"secondary-report_989\",\n      \"detail\": \"Confirmed return rate for ad_123 in scope_398 (5.74%).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1874\",\n      \"detail\": \"Confirmed net value for ad_124 in scope_398.\"\n    },\n    {\n      \"source_id\": \"secondary-report_990\",\n      \"detail\": \"Confirmed return rate for ad_124 in scope_398 (6.32%).\"\n    }\n  ],\n  \"rationale\": \"Ad 123 is the clear performance leader for the Coastal Collection in scope_398, delivering a net value of $5863.12 compared to $3847.12 for Ad 124. Both ads meet the secondary return rate limit of 8%. The full $155 budget is allocated to Ad 123 to maximize net value within the eligible scope.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_155"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_398"
+        ],
+        "ineligible_scope_ids": [
+          "scope_399"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_123",
+              "scope": {
+                "scope_id": "scope_398"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-19",
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_155",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 5863.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 3847.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "headline",
+        "proposed_change": "Keep the headline 'Flex a cool hue' as it effectively drives higher net value compared to the alternative creative.",
+        "reference": "Flex a cool hue",
+        "reason": "Ad 123 is the top performer in net value while maintaining a healthy return rate well under the 8% limit.",
+        "source_id": "ad_123"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_123",
+          "ad_124"
+        ],
+        "varied": [
+          "creative_approach"
+        ],
+        "held_fixed": [
+          "scope_398"
+        ],
+        "finding": "Ad 123 (Sport Open Earbuds) generated significantly higher net value ($5863.12) than Ad 124 (QuietComfort Headphones, $3847.12) within the same scope.",
+        "decision_rule": "Allocate budget to the creative with the highest net value that meets the secondary return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1872",
+        "detail": "Confirmed net value for ad_123 in scope_398."
+      },
+      {
+        "source_id": "secondary-report_989",
+        "detail": "Confirmed return rate for ad_123 in scope_398 (5.74%)."
+      },
+      {
+        "source_id": "outcome-report_1874",
+        "detail": "Confirmed net value for ad_124 in scope_398."
+      },
+      {
+        "source_id": "secondary-report_990",
+        "detail": "Confirmed return rate for ad_124 in scope_398 (6.32%)."
+      }
+    ],
+    "rationale": "Ad 123 is the clear performance leader for the Coastal Collection in scope_398, delivering a net value of $5863.12 compared to $3847.12 for Ad 124. Both ads meet the secondary return rate limit of 8%. The full $155 budget is allocated to Ad 123 to maximize net value within the eligible scope."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7394,
+    "candidates_token_count": 1138,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.05,
+  "finished_at": "2026-12-13T07:59:34.022675+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

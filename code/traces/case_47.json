@@ -1,0 +1,303 @@
+{
+  "case_id": "case_47",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:31:30.083234+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1919,
+      "candidates_token_count": 108,
+      "thoughts_token_count": 0,
+      "latency_ms": 3078,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_177"
+            ],
+            "ineligible_scope_ids": [
+              "scope_178"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_162",
+                  "scope": {
+                    "scope_id": "scope_177"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_162",
+              "ad_163",
+              "ad_58",
+              "ad_59",
+              "ad_60",
+              "ad_61",
+              "ad_62"
+            ],
+            "indexed": 0,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 4923,
+      "candidates_token_count": 1334,
+      "thoughts_token_count": 0,
+      "latency_ms": 4078,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope\": {\n        \"scope_id\": \"scope_177\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope\": {\n        \"scope_id\": \"scope_177\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.75,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_177\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.44,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 11.24,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"element\": \"opening line of copy\",\n      \"proposed_change\": \"Keep the winning opening line ‘Open the preview and check both publishing destinations.’ which successfully drove down the cost per first confirmed cross-post.\",\n      \"reference\": \"Open the preview and check both publishing destinations.\",\n      \"reason\": \"Arm B (ad_162) outperformed the control (ad_58) in cost_per_outcome ($4.36 vs $9.44) while satisfying the two-channel publication failure rate limit (10.75% <= 12.0%).\",\n      \"source_id\": \"ad_162\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_47\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"This is the Fanout control in US Eastern. The caption opens with “Schedule a test post”. The button reads “Schedule a test post”. Arm B contains the change. Added an opening line to the existing ad c...\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm A (ad_58) achieved a cost_per_outcome of $9.44 with a two_channel_publication_failure_rate of 11.24%. Arm B (ad_162) achieved a cost_per_outcome of $4.36 with a two_channel_publication_failure_rate of 10.75%. Both arms met the secondary limit of <= 12.0%.\",\n      \"decision_rule\": \"Select the arm with the lowest cost_per_outcome that meets the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_47\",\n      \"detail\": \"A/B test comparing control ad_58 and treatment ad_162 under scope_177.\"\n    },\n    {\n      \"source_id\": \"secondary-report_692\",\n      \"detail\": \"Confirms secondary failure rate of 10.75% for ad_162.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1256\",\n      \"detail\": \"Confirms primary cost per outcome of $4.36 for ad_162.\"\n    },\n    {\n      \"source_id\": \"secondary-report_691\",\n      \"detail\": \"Confirms secondary failure rate of 11.24% for ad_58.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1254\",\n      \"detail\": \"Confirms primary cost per outcome of $9.44 for ad_58.\"\n    },\n    {\n      \"source_id\": \"scope_177\",\n      \"detail\": \"Eligible scope for US Eastern region with a max spend of $135.0.\"\n    }\n  ],\n  \"rationale\": \"The entire $135.0 budget is allocated to ad_162 in scope_177 because it demonstrated a superior cost_per_outcome of $4.36 (compared to $9.44 for ad_58) while fully complying with the secondary two_channel_publication_failure_rate limit of 10.75% (<= 12.0%). No budget remains unallocated as the full eligible scope capacity is utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_47"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_177"
+        ],
+        "ineligible_scope_ids": [
+          "scope_178"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_162",
+              "scope": {
+                "scope_id": "scope_177"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-04-10",
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_162",
+          "ad_163",
+          "ad_58",
+          "ad_59",
+          "ad_60",
+          "ad_61",
+          "ad_62"
+        ],
+        "indexed": 0,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_47",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_162",
+        "element": "opening line of copy",
+        "proposed_change": "Keep the winning opening line ‘Open the preview and check both publishing destinations.’ which successfully drove down the cost per first confirmed cross-post.",
+        "reference": "Open the preview and check both publishing destinations.",
+        "reason": "Arm B (ad_162) outperformed the control (ad_58) in cost_per_outcome ($4.36 vs $9.44) while satisfying the two-channel publication failure rate limit (10.75% <= 12.0%).",
+        "source_id": "ad_162"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Fanout control in US Eastern. The caption opens with “Schedule a test post”. The button reads “Schedule a test post”. Arm B contains the change. Added an opening line to the existing ad c..."
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_58) achieved a cost_per_outcome of $9.44 with a two_channel_publication_failure_rate of 11.24%. Arm B (ad_162) achieved a cost_per_outcome of $4.36 with a two_channel_publication_failure_rate of 10.75%. Both arms met the secondary limit of <= 12.0%.",
+        "decision_rule": "Select the arm with the lowest cost_per_outcome that meets the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_47",
+        "detail": "A/B test comparing control ad_58 and treatment ad_162 under scope_177."
+      },
+      {
+        "source_id": "secondary-report_692",
+        "detail": "Confirms secondary failure rate of 10.75% for ad_162."
+      },
+      {
+        "source_id": "outcome-report_1256",
+        "detail": "Confirms primary cost per outcome of $4.36 for ad_162."
+      },
+      {
+        "source_id": "secondary-report_691",
+        "detail": "Confirms secondary failure rate of 11.24% for ad_58."
+      },
+      {
+        "source_id": "outcome-report_1254",
+        "detail": "Confirms primary cost per outcome of $9.44 for ad_58."
+      },
+      {
+        "source_id": "scope_177",
+        "detail": "Eligible scope for US Eastern region with a max spend of $135.0."
+      }
+    ],
+    "rationale": "The entire $135.0 budget is allocated to ad_162 in scope_177 because it demonstrated a superior cost_per_outcome of $4.36 (compared to $9.44 for ad_58) while fully complying with the secondary two_channel_publication_failure_rate limit of 10.75% (<= 12.0%). No budget remains unallocated as the full eligible scope capacity is utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6842,
+    "candidates_token_count": 1442,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.84,
+  "finished_at": "2026-12-13T06:31:51.923104+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,312 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:00:23.191730+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2051,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 2781,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1388",
+              "scope_1389"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_135",
+                  "scope": {
+                    "scope_id": "scope_1388"
+                  },
+                  "allocation_usd": 72.0
+                },
+                {
+                  "ad_variant_id": "ad_136",
+                  "scope": {
+                    "scope_id": "scope_1389"
+                  },
+                  "allocation_usd": 53.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_135",
+              "ad_136",
+              "ad_137",
+              "ad_138",
+              "ad_185",
+              "ad_186",
+              "ad_206",
+              "ad_207"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7982,
+      "candidates_token_count": 1105,
+      "thoughts_token_count": 0,
+      "latency_ms": 3172,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1388\"\n      },\n      \"allocation_usd\": 72.0\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1389\"\n      },\n      \"allocation_usd\": 53.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1388\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 9.09,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1389\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.47,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"demo preview\",\n      \"proposed_change\": \"Insert a 2-second overlay showing a green 'Test Passed' checkmark before the demo preview begins to clarify the requirement.\",\n      \"reference\": \"00:02–00:04\",\n      \"reason\": \"To address the draft creative question and ensure developers understand the test requirement before the demo.\",\n      \"source_id\": \"ad_135\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_135\",\n        \"ad_185\"\n      ],\n      \"varied\": [\n        \"on-screen test result overlay\"\n      ],\n      \"held_fixed\": [\n        \"video content\",\n        \"CTA\"\n      ],\n      \"finding\": \"Proposed test to determine if showing a 'Test Passed' indicator improves conversion rates for first submitted reviews.\",\n      \"decision_rule\": \"Compare cost_per_outcome and first_exercise_test_failure_rate between the control (ad_135) and the variant (ad_185) to validate the impact of the test result overlay.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_502\",\n      \"detail\": \"Confirmed max spend of $72 for ad_135.\"\n    },\n    {\n      \"source_id\": \"ad-limit_503\",\n      \"detail\": \"Confirmed max spend of $53 for ad_136.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2396\",\n      \"detail\": \"Confirmed secondary metric for ad_135 is 9.09%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2397\",\n      \"detail\": \"Confirmed secondary metric for ad_136 is 10.47%.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $125 is fully allocated to the two eligible ads (ad_135 and ad_136) based on their current spend caps ($72 and $53 respectively). Both ads meet the secondary limit of <= 12% failure rate. The proposed comparison between ad_135 and ad_185 will test the impact of showing a passing test result before the demo, directly addressing the client's creative question.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_165"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1388",
+          "scope_1389"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_135",
+              "scope": {
+                "scope_id": "scope_1388"
+              },
+              "allocation_usd": 72.0
+            },
+            {
+              "ad_variant_id": "ad_136",
+              "scope": {
+                "scope_id": "scope_1389"
+              },
+              "allocation_usd": 53.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "as_of": "2026-10-06"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_165",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1388"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1389"
+        },
+        "allocation_usd": 53.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1388"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1389"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "demo preview",
+        "proposed_change": "Insert a 2-second overlay showing a green 'Test Passed' checkmark before the demo preview begins to clarify the requirement.",
+        "reference": "00:02–00:04",
+        "reason": "To address the draft creative question and ensure developers understand the test requirement before the demo.",
+        "source_id": "ad_135"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_135",
+          "ad_185"
+        ],
+        "varied": [
+          "on-screen test result overlay"
+        ],
+        "held_fixed": [
+          "video content",
+          "CTA"
+        ],
+        "finding": "Proposed test to determine if showing a 'Test Passed' indicator improves conversion rates for first submitted reviews.",
+        "decision_rule": "Compare cost_per_outcome and first_exercise_test_failure_rate between the control (ad_135) and the variant (ad_185) to validate the impact of the test result overlay."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_502",
+        "detail": "Confirmed max spend of $72 for ad_135."
+      },
+      {
+        "source_id": "ad-limit_503",
+        "detail": "Confirmed max spend of $53 for ad_136."
+      },
+      {
+        "source_id": "secondary-report_2396",
+        "detail": "Confirmed secondary metric for ad_135 is 9.09%."
+      },
+      {
+        "source_id": "secondary-report_2397",
+        "detail": "Confirmed secondary metric for ad_136 is 10.47%."
+      }
+    ],
+    "rationale": "The total budget of $125 is fully allocated to the two eligible ads (ad_135 and ad_136) based on their current spend caps ($72 and $53 respectively). Both ads meet the secondary limit of <= 12% failure rate. The proposed comparison between ad_135 and ad_185 will test the impact of showing a passing test result before the demo, directly addressing the client's creative question."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10033,
+    "candidates_token_count": 1227,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.16,
+  "finished_at": "2026-12-13T08:00:46.347794+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

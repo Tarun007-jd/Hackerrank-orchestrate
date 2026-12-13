@@ -1,0 +1,343 @@
+{
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "model": "gemini-3.6-flash",
+  "started_at": "2026-12-13T09:02:08.085350+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 1939,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 182,
+      "latency_ms": 5891,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_162"
+            ],
+            "ineligible_scope_ids": [
+              "scope_163",
+              "scope_164"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_41",
+                  "scope": {
+                    "scope_id": "scope_162"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 14648,
+      "candidates_token_count": 1990,
+      "thoughts_token_count": 5836,
+      "latency_ms": 53438,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_162\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_156\",\n      \"scope\": {\n        \"scope_id\": \"scope_162\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.74,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_162\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 8.7,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Maintain the therapist couch opening sequence addressing green bubble switching concerns in the initial 3 seconds.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"This segment captures user attention and generates strong engagement for group chat transition messaging.\",\n      \"source_id\": \"video-segment_131\"\n    },\n    {\n      \"ad_variant_id\": \"ad_156\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Test the added hook line 'See what happens to your group chats when you switch to the Fold8.' in a clean rerun.\",\n      \"reference\": \"See what happens to your group chats when you switch to the Fold8.\",\n      \"reason\": \"The front-loaded messaging hook directly tackles group chat anxieties, but legacy CRM household mapping overlaps requires clean re-testing.\",\n      \"source_id\": \"delivery_578\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_596\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"Arm 01 (ad_41) achieved a cost_per_outcome of $7.28 with an eligible return rate of 8.70% (80 qualifying outcomes). Arm 02 (ad_156) achieved a cost_per_outcome of $3.47 across deliveries 578 and 579 combined with an 8.55% return rate, though legacy CRM household mapping refill overlaps affected household reconciliation.\",\n      \"decision_rule\": \"Select the variant with lower confirmed cost per retained switcher order in eligible scopes that satisfies return rate <= 10.0%.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_41 control\",\n        \"ad_156 clean rerun\"\n      ],\n      \"varied\": [\n        \"CRM household mapping reconciliation without refill block overlap\"\n      ],\n      \"held_fixed\": [\n        \"Targeting scope_162 parameters, ad creative video asset, and offer messaging\"\n      ],\n      \"finding\": \"Conduct a clean rerun of ad_156 versus ad_41 in scope_162 using rectified household mapping to determine if ad_156's outcome efficiency holds without CRM refill overlap.\",\n      \"decision_rule\": \"If ad_156 achieves a verified cost_per_outcome below $7.28 while keeping return rate <= 10.0% under clean household tracking, transition future allocations to ad_156.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_577\",\n      \"detail\": \"Delivery report for ad_41 in scope_162 recording $582.48 spend and 80 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"delivery_578\",\n      \"detail\": \"Delivery report for ad_156 in scope_162 recording $349.44 spend and 40 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"delivery_579\",\n      \"detail\": \"Delivery report for ad_156 in ineligible scope_164 recording $233.04 spend and 128 qualifying outcomes.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1210\",\n      \"detail\": \"Outcome report confirming 80 retained Fold8 switcher orders for ad_41 in scope_162.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1212\",\n      \"detail\": \"Outcome report confirming 40 retained Fold8 switcher orders for ad_156 in scope_162.\"\n    },\n    {\n      \"source_id\": \"secondary-report_668\",\n      \"detail\": \"Secondary metric report for ad_41 in scope_162 confirming an 8.7% eligible Fold8 return rate (48/552).\"\n    },\n    {\n      \"source_id\": \"secondary-report_669\",\n      \"detail\": \"Secondary metric report for ad_156 in scope_162 confirming an 8.0% eligible Fold8 return rate (48/600).\"\n    },\n    {\n      \"source_id\": \"ab-test_596\",\n      \"detail\": \"A/B test dossier comparison note identifying legacy CRM household mapping overlap during refill blocks.\"\n    },\n    {\n      \"source_id\": \"scope_162\",\n      \"detail\": \"Eligible targeting scope for California 25-34 iOS Facebook feed switchers with $160 max spend cap.\"\n    },\n    {\n      \"source_id\": \"video-segment_131\",\n      \"detail\": \"Performance segment for ad_41 showing 00:00–00:03 opening scene engagement.\"\n    }\n  ],\n  \"rationale\": \"The primary objective is to minimize cost_per_outcome on retained Fold8 switcher orders in eligible scopes while maintaining an eligible_fold8_return_rate <= 10.0%. In eligible scope_162 (California 25-34 iOS Facebook feed switchers), ad_41 achieves a confirmed cost_per_outcome of $7.28 and a confirmed return rate of 8.7% (meeting the 10.0% ceiling). In contrast, ad_156 achieves a higher confirmed cost_per_outcome of $8.74 in scope_162. Allocating the full $160.00 budget to ad_41 on scope_162 maximizes return on ad spend within the $160.00 scope and allocation caps, leaving $0.00 unallocated. Although ab-test_596 showed strong overall numbers for ad_156 across deliveries 578 and 579, legacy CRM household mapping overlaps in the refill block require a clean rerun before reallocating primary budget to ad_156.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_596"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_162"
+        ],
+        "ineligible_scope_ids": [
+          "scope_163",
+          "scope_164"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_41",
+              "scope": {
+                "scope_id": "scope_162"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "as_of": "2026-03-27"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_596",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "opening phone shot",
+        "proposed_change": "Maintain the therapist couch opening sequence addressing green bubble switching concerns in the initial 3 seconds.",
+        "reference": "00:00–00:03",
+        "reason": "This segment captures user attention and generates strong engagement for group chat transition messaging.",
+        "source_id": "video-segment_131"
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "element": "headline",
+        "proposed_change": "Test the added hook line 'See what happens to your group chats when you switch to the Fold8.' in a clean rerun.",
+        "reference": "See what happens to your group chats when you switch to the Fold8.",
+        "reason": "The front-loaded messaging hook directly tackles group chat anxieties, but legacy CRM household mapping overlaps requires clean re-testing.",
+        "source_id": "delivery_578"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_596",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "Arm 01 (ad_41) achieved a cost_per_outcome of $7.28 with an eligible return rate of 8.70% (80 qualifying outcomes). Arm 02 (ad_156) achieved a cost_per_outcome of $3.47 across deliveries 578 and 579 combined with an 8.55% return rate, though legacy CRM household mapping refill overlaps affected household reconciliation.",
+        "decision_rule": "Select the variant with lower confirmed cost per retained switcher order in eligible scopes that satisfies return rate <= 10.0%."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41 control",
+          "ad_156 clean rerun"
+        ],
+        "varied": [
+          "CRM household mapping reconciliation without refill block overlap"
+        ],
+        "held_fixed": [
+          "Targeting scope_162 parameters, ad creative video asset, and offer messaging"
+        ],
+        "finding": "Conduct a clean rerun of ad_156 versus ad_41 in scope_162 using rectified household mapping to determine if ad_156's outcome efficiency holds without CRM refill overlap.",
+        "decision_rule": "If ad_156 achieves a verified cost_per_outcome below $7.28 while keeping return rate <= 10.0% under clean household tracking, transition future allocations to ad_156."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_577",
+        "detail": "Delivery report for ad_41 in scope_162 recording $582.48 spend and 80 qualifying outcomes."
+      },
+      {
+        "source_id": "delivery_578",
+        "detail": "Delivery report for ad_156 in scope_162 recording $349.44 spend and 40 qualifying outcomes."
+      },
+      {
+        "source_id": "delivery_579",
+        "detail": "Delivery report for ad_156 in ineligible scope_164 recording $233.04 spend and 128 qualifying outcomes."
+      },
+      {
+        "source_id": "outcome-report_1210",
+        "detail": "Outcome report confirming 80 retained Fold8 switcher orders for ad_41 in scope_162."
+      },
+      {
+        "source_id": "outcome-report_1212",
+        "detail": "Outcome report confirming 40 retained Fold8 switcher orders for ad_156 in scope_162."
+      },
+      {
+        "source_id": "secondary-report_668",
+        "detail": "Secondary metric report for ad_41 in scope_162 confirming an 8.7% eligible Fold8 return rate (48/552)."
+      },
+      {
+        "source_id": "secondary-report_669",
+        "detail": "Secondary metric report for ad_156 in scope_162 confirming an 8.0% eligible Fold8 return rate (48/600)."
+      },
+      {
+        "source_id": "ab-test_596",
+        "detail": "A/B test dossier comparison note identifying legacy CRM household mapping overlap during refill blocks."
+      },
+      {
+        "source_id": "scope_162",
+        "detail": "Eligible targeting scope for California 25-34 iOS Facebook feed switchers with $160 max spend cap."
+      },
+      {
+        "source_id": "video-segment_131",
+        "detail": "Performance segment for ad_41 showing 00:00–00:03 opening scene engagement."
+      }
+    ],
+    "rationale": "The primary objective is to minimize cost_per_outcome on retained Fold8 switcher orders in eligible scopes while maintaining an eligible_fold8_return_rate <= 10.0%. In eligible scope_162 (California 25-34 iOS Facebook feed switchers), ad_41 achieves a confirmed cost_per_outcome of $7.28 and a confirmed return rate of 8.7% (meeting the 10.0% ceiling). In contrast, ad_156 achieves a higher confirmed cost_per_outcome of $8.74 in scope_162. Allocating the full $160.00 budget to ad_41 on scope_162 maximizes return on ad spend within the $160.00 scope and allocation caps, leaving $0.00 unallocated. Although ab-test_596 showed strong overall numbers for ad_156 across deliveries 578 and 579, legacy CRM household mapping overlaps in the refill block require a clean rerun before reallocating primary budget to ad_156."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16587,
+    "candidates_token_count": 2107,
+    "thoughts_token_count": 6018
+  },
+  "elapsed_seconds": 65.33,
+  "finished_at": "2026-12-13T09:03:13.406358+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

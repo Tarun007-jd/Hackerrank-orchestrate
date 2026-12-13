@@ -1,0 +1,306 @@
+{
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.6-flash",
+  "started_at": "2026-12-13T08:35:57.422774+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1983,
+      "candidates_token_count": 108,
+      "thoughts_token_count": 0,
+      "latency_ms": 6422,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1441"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_09",
+                  "scope": {
+                    "scope_id": "scope_1441"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_06",
+              "ad_07",
+              "ad_08",
+              "ad_09",
+              "ad_10",
+              "ad_11",
+              "ad_145"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 7651,
+      "candidates_token_count": 1765,
+      "thoughts_token_count": 3995,
+      "latency_ms": 31469,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1441\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1441\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -1261.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1441\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -1261.56,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.85,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the strong 'AirPods Max 2' product focus and emphasize local holiday delivery speed.\",\n      \"reference\": \"AirPods Max 2\",\n      \"reason\": \"AirPods Max 2 generated $4,800 in total contribution across 192 units ($25/unit), outperforming Apple Watch Series 12 ($4,320 total contribution across 240 units at $18/unit) while preserving late gift fulfillment below the 6.0% limit (3.85%).\",\n      \"source_id\": \"ad_11\"\n    },\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Test adding clear delivery cutoff messaging to raise conversion efficiency on watch SKUs.\",\n      \"reference\": \"The most accurate heart rate sensing in a wearable.\",\n      \"reason\": \"Although ad_09 achieved higher overall unit volume (240 units), its lower $18 per unit contribution resulted in $4,320 total contribution compared to $4,800 for ad_11.\",\n      \"source_id\": \"ad_09\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": null,\n      \"varied\": null,\n      \"held_fixed\": null,\n      \"finding\": \"Historical delivery under scope_1441 shows ad_11 (AirPods Max 2) generated $4,800 in total contribution (192 qualifying units at $25/unit) compared to ad_09 (Apple Watch Series 12) which generated $4,320 (240 qualifying units at $18/unit).\",\n      \"decision_rule\": \"If future campaign blocks demonstrate that AirPods Max 2 maintains higher net contribution per allocated dollar while keeping late fulfillment rate <= 6.0%, continue prioritizing ad_11 over ad_09.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2449\",\n      \"detail\": \"Delivery record for ad_09 in scope_1441 showing 100,093 impressions, 2,542 clicks, and $1,261.56 spend.\"\n    },\n    {\n      \"source_id\": \"delivery_2450\",\n      \"detail\": \"Delivery record for ad_11 in scope_1441 showing 65,364 impressions, 1,934 clicks, and $1,261.56 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5134\",\n      \"detail\": \"Outcome report for ad_09 confirming 240 qualifying fulfilled Apple Watch units.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5136\",\n      \"detail\": \"Outcome report for ad_11 confirming 192 qualifying fulfilled AirPods Max 2 units.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2460\",\n      \"detail\": \"Secondary metric report for ad_09 showing late gift fulfillment rate of 3.61% (33 late out of 913), meeting the <= 6.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2461\",\n      \"detail\": \"Secondary metric report for ad_11 showing late gift fulfillment rate of 3.85% (24 late out of 624), meeting the <= 6.0% limit.\"\n    },\n    {\n      \"source_id\": \"scope_1441\",\n      \"detail\": \"Eligible campaign scope for Target Apple gifting targeting Instagram feed users in Twin Cities with max spend capacity of $125.\"\n    },\n    {\n      \"source_id\": \"ad_09\",\n      \"detail\": \"Campaign creative for Apple Watch Series 12 with effective signed contribution of $18 per qualifying unit.\"\n    },\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"Campaign creative for AirPods Max 2 with effective signed contribution of $25 per qualifying unit.\"\n    }\n  ],\n  \"rationale\": \"Using the effective signed contribution terms published on 2026-12-15 ($18 per qualifying unit for ad_09 and $25 per qualifying unit for ad_11), ad_11 (AirPods Max 2) generated $4,800.00 in total contribution (192 units * $25) compared to ad_09's $4,320.00 (240 units * $18) on equal historical spend of $1,261.56. Net of historical spend, ad_11 delivered $3,538.44 in net contribution versus ad_09's $3,058.44. Scaling to the available $125 budget block, ad_11 yields an expected gross contribution of $475.60 ($350.60 net over budget) versus ad_09's $428.06 ($303.06 net over budget). Both variants satisfy the service limit (ad_11 late fulfillment rate is 3.85%, ad_09 is 3.61%, both <= 6.0%). Therefore, allocating the full $125 budget block to ad_11 under scope_1441 maximizes contribution from retained eligible units.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_532"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1441"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_09",
+              "scope": {
+                "scope_id": "scope_1441"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-16",
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_06",
+          "ad_07",
+          "ad_08",
+          "ad_09",
+          "ad_10",
+          "ad_11",
+          "ad_145"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_532",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -1261.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -1261.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "headline",
+        "proposed_change": "Maintain the strong 'AirPods Max 2' product focus and emphasize local holiday delivery speed.",
+        "reference": "AirPods Max 2",
+        "reason": "AirPods Max 2 generated $4,800 in total contribution across 192 units ($25/unit), outperforming Apple Watch Series 12 ($4,320 total contribution across 240 units at $18/unit) while preserving late gift fulfillment below the 6.0% limit (3.85%).",
+        "source_id": "ad_11"
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "element": "headline",
+        "proposed_change": "Test adding clear delivery cutoff messaging to raise conversion efficiency on watch SKUs.",
+        "reference": "The most accurate heart rate sensing in a wearable.",
+        "reason": "Although ad_09 achieved higher overall unit volume (240 units), its lower $18 per unit contribution resulted in $4,320 total contribution compared to $4,800 for ad_11.",
+        "source_id": "ad_09"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [],
+        "varied": [],
+        "held_fixed": [],
+        "finding": "Historical delivery under scope_1441 shows ad_11 (AirPods Max 2) generated $4,800 in total contribution (192 qualifying units at $25/unit) compared to ad_09 (Apple Watch Series 12) which generated $4,320 (240 qualifying units at $18/unit).",
+        "decision_rule": "If future campaign blocks demonstrate that AirPods Max 2 maintains higher net contribution per allocated dollar while keeping late fulfillment rate <= 6.0%, continue prioritizing ad_11 over ad_09."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2449",
+        "detail": "Delivery record for ad_09 in scope_1441 showing 100,093 impressions, 2,542 clicks, and $1,261.56 spend."
+      },
+      {
+        "source_id": "delivery_2450",
+        "detail": "Delivery record for ad_11 in scope_1441 showing 65,364 impressions, 1,934 clicks, and $1,261.56 spend."
+      },
+      {
+        "source_id": "outcome-report_5134",
+        "detail": "Outcome report for ad_09 confirming 240 qualifying fulfilled Apple Watch units."
+      },
+      {
+        "source_id": "outcome-report_5136",
+        "detail": "Outcome report for ad_11 confirming 192 qualifying fulfilled AirPods Max 2 units."
+      },
+      {
+        "source_id": "secondary-report_2460",
+        "detail": "Secondary metric report for ad_09 showing late gift fulfillment rate of 3.61% (33 late out of 913), meeting the <= 6.0% limit."
+      },
+      {
+        "source_id": "secondary-report_2461",
+        "detail": "Secondary metric report for ad_11 showing late gift fulfillment rate of 3.85% (24 late out of 624), meeting the <= 6.0% limit."
+      },
+      {
+        "source_id": "scope_1441",
+        "detail": "Eligible campaign scope for Target Apple gifting targeting Instagram feed users in Twin Cities with max spend capacity of $125."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Campaign creative for Apple Watch Series 12 with effective signed contribution of $18 per qualifying unit."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "Campaign creative for AirPods Max 2 with effective signed contribution of $25 per qualifying unit."
+      }
+    ],
+    "rationale": "Using the effective signed contribution terms published on 2026-12-15 ($18 per qualifying unit for ad_09 and $25 per qualifying unit for ad_11), ad_11 (AirPods Max 2) generated $4,800.00 in total contribution (192 units * $25) compared to ad_09's $4,320.00 (240 units * $18) on equal historical spend of $1,261.56. Net of historical spend, ad_11 delivered $3,538.44 in net contribution versus ad_09's $3,058.44. Scaling to the available $125 budget block, ad_11 yields an expected gross contribution of $475.60 ($350.60 net over budget) versus ad_09's $428.06 ($303.06 net over budget). Both variants satisfy the service limit (ad_11 late fulfillment rate is 3.85%, ad_09 is 3.61%, both <= 6.0%). Therefore, allocating the full $125 budget block to ad_11 under scope_1441 maximizes contribution from retained eligible units."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9634,
+    "candidates_token_count": 1873,
+    "thoughts_token_count": 3995
+  },
+  "elapsed_seconds": 70.75,
+  "finished_at": "2026-12-13T08:37:08.169147+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

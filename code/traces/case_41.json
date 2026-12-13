@@ -1,0 +1,307 @@
+{
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:29:46.944456+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1918,
+      "candidates_token_count": 115,
+      "thoughts_token_count": 0,
+      "latency_ms": 1375,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_140"
+            ],
+            "ineligible_scope_ids": [
+              "scope_141"
+            ],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_147",
+                  "scope": {
+                    "scope_id": "scope_140"
+                  },
+                  "allocation_usd": 135.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 14350,
+      "candidates_token_count": 1451,
+      "thoughts_token_count": 0,
+      "latency_ms": 4360,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.86,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.64,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 7.27,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"element\": \"caption opening line\",\n      \"proposed_change\": \"Keep the explicit action-oriented opening line 'Find a participating Secret Santa poster to start your gift claim.' which clearly guides participants on how to initiate claims.\",\n      \"reference\": \"Find a participating Secret Santa poster to start your gift claim.\",\n      \"reason\": \"The randomized A/B test (ab-test_41) confirmed that adding this opening line to the treatment creative significantly improved cost per confirmed free-gift claim from $8.64 down to $3.80 while safely maintaining the secondary rejected claim rate below the 8.0% limit (6.86% vs 7.27%).\",\n      \"source_id\": \"ad_147\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_41\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"This is the Cadbury control in Greater London. The caption opens with “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…” The button reads “Learn More…\",\n        \"This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “Learn More”. Added an opening line to th…\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_147 with the opening line 'Find a participating Secret Santa poster to start your gift claim.') achieved 175 qualifying outcomes at a cost per outcome of $3.80 and a rejected claim rate of 6.86%, outperforming Arm A (ad_21 control) which achieved 77 outcomes at $8.64 cost per outcome and a 7.27% rejected claim rate.\",\n      \"decision_rule\": \"Select the creative variant with the lower cost per confirmed free-gift claim while meeting the secondary limit of <= 8.0% rejected eligible area claim rate.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_41\",\n      \"detail\": \"A/B test comparing control ad_21 against treatment ad_147 in Greater London scope_140.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1144\",\n      \"detail\": \"Confirmed outcome report for ad_147 showing 175 qualifying outcomes at $3.80 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_634\",\n      \"detail\": \"Secondary metric report for ad_147 confirming rejected eligible area claim rate of 6.86%.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1142\",\n      \"detail\": \"Outcome report for control ad_21 showing 77 qualifying outcomes at $8.64 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_633\",\n      \"detail\": \"Secondary metric report for control ad_21 confirming rejected claim rate of 7.27%.\"\n    },\n    {\n      \"source_id\": \"scope_140\",\n      \"detail\": \"Eligible scope in Greater London with a $135.00 maximum spend cap.\"\n    }\n  ],\n  \"rationale\": \"The entire $135.00 budget is allocated to ad_147 in scope_140, which is the winning treatment identified in comparison ab-test_41. Ad_147 achieved a superior cost per confirmed free-gift claim ($3.80 vs $8.64 for control ad_21) while fully satisfying the secondary limit (rejected eligible area claim rate of 6.86% <= 8.0%). No budget remains unallocated as the single eligible scope's max spend cap is fully utilized by the top-performing creative.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_41"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_140"
+        ],
+        "ineligible_scope_ids": [
+          "scope_141"
+        ],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_147",
+              "scope": {
+                "scope_id": "scope_140"
+              },
+              "allocation_usd": 135.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-12",
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_41",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_147",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_147",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.86,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_147",
+        "element": "caption opening line",
+        "proposed_change": "Keep the explicit action-oriented opening line 'Find a participating Secret Santa poster to start your gift claim.' which clearly guides participants on how to initiate claims.",
+        "reference": "Find a participating Secret Santa poster to start your gift claim.",
+        "reason": "The randomized A/B test (ab-test_41) confirmed that adding this opening line to the treatment creative significantly improved cost per confirmed free-gift claim from $8.64 down to $3.80 while safely maintaining the secondary rejected claim rate below the 8.0% limit (6.86% vs 7.27%).",
+        "source_id": "ad_147"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_41",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Cadbury control in Greater London. The caption opens with “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…” The button reads “Learn More…",
+          "This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “Learn More”. Added an opening line to th…"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_147 with the opening line 'Find a participating Secret Santa poster to start your gift claim.') achieved 175 qualifying outcomes at a cost per outcome of $3.80 and a rejected claim rate of 6.86%, outperforming Arm A (ad_21 control) which achieved 77 outcomes at $8.64 cost per outcome and a 7.27% rejected claim rate.",
+        "decision_rule": "Select the creative variant with the lower cost per confirmed free-gift claim while meeting the secondary limit of <= 8.0% rejected eligible area claim rate."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_41",
+        "detail": "A/B test comparing control ad_21 against treatment ad_147 in Greater London scope_140."
+      },
+      {
+        "source_id": "outcome-report_1144",
+        "detail": "Confirmed outcome report for ad_147 showing 175 qualifying outcomes at $3.80 cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_634",
+        "detail": "Secondary metric report for ad_147 confirming rejected eligible area claim rate of 6.86%."
+      },
+      {
+        "source_id": "outcome-report_1142",
+        "detail": "Outcome report for control ad_21 showing 77 qualifying outcomes at $8.64 cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_633",
+        "detail": "Secondary metric report for control ad_21 confirming rejected claim rate of 7.27%."
+      },
+      {
+        "source_id": "scope_140",
+        "detail": "Eligible scope in Greater London with a $135.00 maximum spend cap."
+      }
+    ],
+    "rationale": "The entire $135.00 budget is allocated to ad_147 in scope_140, which is the winning treatment identified in comparison ab-test_41. Ad_147 achieved a superior cost per confirmed free-gift claim ($3.80 vs $8.64 for control ad_21) while fully satisfying the secondary limit (rejected eligible area claim rate of 6.86% <= 8.0%). No budget remains unallocated as the single eligible scope's max spend cap is fully utilized by the top-performing creative."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 135.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16268,
+    "candidates_token_count": 1566,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 22.16,
+  "finished_at": "2026-12-13T06:30:09.100778+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

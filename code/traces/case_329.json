@@ -1,0 +1,288 @@
+{
+  "case_id": "case_329",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:19:41.079835+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1904,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 922,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_493",
+              "scope_494"
+            ],
+            "ineligible_scope_ids": [
+              "scope_495"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_72",
+                  "scope": {
+                    "scope_id": "scope_493"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5874,
+      "candidates_token_count": 1011,
+      "thoughts_token_count": 0,
+      "latency_ms": 3422,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_493\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_493\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_494\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep current headline as it is driving the lowest cost per outcome.\",\n      \"reference\": \"ALL OF AMUL. ALL IN ONE PLACE.\",\n      \"reason\": \"This ad is currently the most efficient performer in the eligible scope.\",\n      \"source_id\": \"ad_72\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_72\",\n        \"ad_71\"\n      ],\n      \"varied\": [\n        \"scope_id\"\n      ],\n      \"held_fixed\": [\n        \"creative_template\"\n      ],\n      \"finding\": \"Ad 72 in scope 493 (Parbhani) shows a lower cost per outcome (2.8 USD) compared to Ad 71 in scope 494 (Nashik) at 4.0 USD.\",\n      \"decision_rule\": \"Allocate budget to the lowest cost per outcome while maintaining secondary metric compliance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2209\",\n      \"detail\": \"Confirmed primary outcome data for ad_72 in scope_493.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1135\",\n      \"detail\": \"Confirmed secondary metric data for ad_72 in scope_493.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2211\",\n      \"detail\": \"Confirmed primary outcome data for ad_71 in scope_494.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1136\",\n      \"detail\": \"Confirmed secondary metric data for ad_71 in scope_494.\"\n    }\n  ],\n  \"rationale\": \"The budget of $150 is allocated entirely to ad_72 in scope_493 because it demonstrates a superior cost_per_outcome of $2.80 compared to $4.00 for ad_71 in scope_494, while remaining well within the secondary limit of 10% for invalid campaign codes. The discrepancy noted by the client likely stems from local variations in parlour traffic and campaign code redemption rates between the Parbhani and Nashik regions.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_329"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_493",
+          "scope_494"
+        ],
+        "ineligible_scope_ids": [
+          "scope_495"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_72",
+              "scope": {
+                "scope_id": "scope_493"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-21",
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_329",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_493"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_493"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_494"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "headline",
+        "proposed_change": "Keep current headline as it is driving the lowest cost per outcome.",
+        "reference": "ALL OF AMUL. ALL IN ONE PLACE.",
+        "reason": "This ad is currently the most efficient performer in the eligible scope.",
+        "source_id": "ad_72"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_72",
+          "ad_71"
+        ],
+        "varied": [
+          "scope_id"
+        ],
+        "held_fixed": [
+          "creative_template"
+        ],
+        "finding": "Ad 72 in scope 493 (Parbhani) shows a lower cost per outcome (2.8 USD) compared to Ad 71 in scope 494 (Nashik) at 4.0 USD.",
+        "decision_rule": "Allocate budget to the lowest cost per outcome while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2209",
+        "detail": "Confirmed primary outcome data for ad_72 in scope_493."
+      },
+      {
+        "source_id": "secondary-report_1135",
+        "detail": "Confirmed secondary metric data for ad_72 in scope_493."
+      },
+      {
+        "source_id": "outcome-report_2211",
+        "detail": "Confirmed primary outcome data for ad_71 in scope_494."
+      },
+      {
+        "source_id": "secondary-report_1136",
+        "detail": "Confirmed secondary metric data for ad_71 in scope_494."
+      }
+    ],
+    "rationale": "The budget of $150 is allocated entirely to ad_72 in scope_493 because it demonstrates a superior cost_per_outcome of $2.80 compared to $4.00 for ad_71 in scope_494, while remaining well within the secondary limit of 10% for invalid campaign codes. The discrepancy noted by the client likely stems from local variations in parlour traffic and campaign code redemption rates between the Parbhani and Nashik regions."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7778,
+    "candidates_token_count": 1113,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 17.98,
+  "finished_at": "2026-12-13T08:19:59.067824+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

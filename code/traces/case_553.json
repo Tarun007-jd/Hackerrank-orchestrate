@@ -1,0 +1,311 @@
+{
+  "case_id": "case_553",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:41:04.921762+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1929,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 1109,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_615"
+            ],
+            "ineligible_scope_ids": [
+              "scope_616"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_139",
+                  "scope": {
+                    "scope_id": "scope_615"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_139",
+              "ad_140",
+              "ad_141",
+              "ad_142",
+              "ad_187",
+              "ad_202",
+              "ad_203"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 6605,
+      "candidates_token_count": 1338,
+      "thoughts_token_count": 0,
+      "latency_ms": 4172,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_615\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_615\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.6,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 12.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_615\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.03,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Maintain the release-notes workflow angle that delivers superior cost-per-outcome efficiency.\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"ad_139 achieved a strong confirmed cost_per_outcome of $4.60 within scope_615 while meeting the secondary failure rate limit.\",\n      \"source_id\": \"ad_139\"\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Retain headline and multi-repo focus for future expansion once budget allows.\",\n      \"reference\": \"A single change, scaled across the stack.\",\n      \"reason\": \"ad_140 met the secondary limit (10%) but had a higher cost_per_outcome ($6.03) than ad_139.\",\n      \"source_id\": \"ad_140\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139\",\n        \"ad_140\"\n      ],\n      \"varied\": [\n        \"creative messaging and workflow focus\"\n      ],\n      \"held_fixed\": [\n        \"scope_615\",\n        \"audience\",\n        \"platform\"\n      ],\n      \"finding\": \"ad_139 achieved a lower cost_per_outcome ($4.60 vs $6.03) while satisfying the workflow verification failure rate limit of 12%.\",\n      \"decision_rule\": \"Allocate available budget to the ad variant with the lowest confirmed cost_per_outcome meeting the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_615\",\n      \"detail\": \"Eligible scope for US Northeast iOS mobile users with max spend cap of $130.00.\"\n    },\n    {\n      \"source_id\": \"delivery_1251\",\n      \"detail\": \"Delivery record for ad_139 in scope_615.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2624\",\n      \"detail\": \"Outcome report confirming 84 qualifying outcomes for ad_139 in scope_615.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1320\",\n      \"detail\": \"Secondary report confirming a 12.0% workflow verification failure rate for ad_139.\"\n    },\n    {\n      \"source_id\": \"delivery_1252\",\n      \"detail\": \"Delivery record for ad_140 in scope_615.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2626\",\n      \"detail\": \"Outcome report for ad_140 showing 64 qualifying outcomes at $6.03 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1321\",\n      \"detail\": \"Secondary report confirming a 10.0% workflow verification failure rate for ad_140.\"\n    }\n  ],\n  \"rationale\": \"The entire $130.00 budget is allocated to ad_139 in scope_615 because it delivered the lowest confirmed cost_per_outcome ($4.60) while successfully meeting the workflow verification failure rate limit of 12.0% (actual 12.0%). ad_140 is more expensive at $6.03 per outcome. All caps and decision rules are fully respected.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_553"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_615"
+        ],
+        "ineligible_scope_ids": [
+          "scope_616"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_139",
+              "scope": {
+                "scope_id": "scope_615"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-15",
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_553",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_615"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_615"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 12.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_615"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "ad copy",
+        "proposed_change": "Maintain the release-notes workflow angle that delivers superior cost-per-outcome efficiency.",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+        "reason": "ad_139 achieved a strong confirmed cost_per_outcome of $4.60 within scope_615 while meeting the secondary failure rate limit.",
+        "source_id": "ad_139"
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "element": "headline",
+        "proposed_change": "Retain headline and multi-repo focus for future expansion once budget allows.",
+        "reference": "A single change, scaled across the stack.",
+        "reason": "ad_140 met the secondary limit (10%) but had a higher cost_per_outcome ($6.03) than ad_139.",
+        "source_id": "ad_140"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139",
+          "ad_140"
+        ],
+        "varied": [
+          "creative messaging and workflow focus"
+        ],
+        "held_fixed": [
+          "scope_615",
+          "audience",
+          "platform"
+        ],
+        "finding": "ad_139 achieved a lower cost_per_outcome ($4.60 vs $6.03) while satisfying the workflow verification failure rate limit of 12%.",
+        "decision_rule": "Allocate available budget to the ad variant with the lowest confirmed cost_per_outcome meeting the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_615",
+        "detail": "Eligible scope for US Northeast iOS mobile users with max spend cap of $130.00."
+      },
+      {
+        "source_id": "delivery_1251",
+        "detail": "Delivery record for ad_139 in scope_615."
+      },
+      {
+        "source_id": "outcome-report_2624",
+        "detail": "Outcome report confirming 84 qualifying outcomes for ad_139 in scope_615."
+      },
+      {
+        "source_id": "secondary-report_1320",
+        "detail": "Secondary report confirming a 12.0% workflow verification failure rate for ad_139."
+      },
+      {
+        "source_id": "delivery_1252",
+        "detail": "Delivery record for ad_140 in scope_615."
+      },
+      {
+        "source_id": "outcome-report_2626",
+        "detail": "Outcome report for ad_140 showing 64 qualifying outcomes at $6.03 cost per outcome."
+      },
+      {
+        "source_id": "secondary-report_1321",
+        "detail": "Secondary report confirming a 10.0% workflow verification failure rate for ad_140."
+      }
+    ],
+    "rationale": "The entire $130.00 budget is allocated to ad_139 in scope_615 because it delivered the lowest confirmed cost_per_outcome ($4.60) while successfully meeting the workflow verification failure rate limit of 12.0% (actual 12.0%). ad_140 is more expensive at $6.03 per outcome. All caps and decision rules are fully respected."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8534,
+    "candidates_token_count": 1452,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.17,
+  "finished_at": "2026-12-13T08:41:31.100711+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

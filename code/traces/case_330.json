@@ -1,0 +1,340 @@
+{
+  "case_id": "case_330",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:19:43.087414+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1937,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 2796,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_848",
+              "scope_849"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_21",
+                  "scope": {
+                    "scope_id": "scope_848"
+                  },
+                  "allocation_usd": 67.0
+                },
+                {
+                  "ad_variant_id": "ad_23",
+                  "scope": {
+                    "scope_id": "scope_849"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 33.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_147",
+              "ad_148",
+              "ad_18",
+              "ad_19",
+              "ad_20",
+              "ad_21",
+              "ad_22",
+              "ad_23"
+            ],
+            "indexed": 8,
+            "with_video_segments": 5
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 14407,
+      "candidates_token_count": 1361,
+      "thoughts_token_count": 0,
+      "latency_ms": 4031,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_848\"\n      },\n      \"allocation_usd\": 67.0\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_849\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 33.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_848\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 4.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_848\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 5.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_849\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 19.24,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.12,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep as Learn More\",\n      \"reference\": \"00:03–00:04\",\n      \"reason\": \"High retention and click-through performance in the final segment of the video.\",\n      \"source_id\": \"video-segment_454\"\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Edit to shorten\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"Retention drops significantly after the first second; tightening the opening may improve engagement.\",\n      \"source_id\": \"video-segment_466\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_21\",\n        \"ad_23\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_848\"\n      ],\n      \"finding\": \"ad_21 shows a lower cost_per_outcome (6.47 USD) compared to ad_23 (11.32 USD) in scope_848.\",\n      \"decision_rule\": \"Prioritize ad_21 for future budget allocation in scope_848 due to superior efficiency.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_278\",\n      \"detail\": \"Confirms max spend for ad_21 in scope_848.\"\n    },\n    {\n      \"source_id\": \"ad-limit_279\",\n      \"detail\": \"Confirms max spend for ad_23 in scope_848.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3392\",\n      \"detail\": \"Confirmed primary outcome for ad_21 in scope_848.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1682\",\n      \"detail\": \"Confirmed secondary metric for ad_21 in scope_848.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full available capacity (67 USD for ad_21 in scope_848 and 35 USD for ad_23 in scope_849) based on confirmed performance metrics. ad_21 is the most efficient performer in scope_848 (6.47 USD cost_per_outcome). ad_23 is funded in scope_849 where it is the only eligible option with confirmed results meeting the secondary limit. The remaining 33 USD is unallocated because no other eligible placements have confirmed primary results that meet the secondary limit within the remaining budget constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_330"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_848",
+          "scope_849"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_21",
+              "scope": {
+                "scope_id": "scope_848"
+              },
+              "allocation_usd": 67.0
+            },
+            {
+              "ad_variant_id": "ad_23",
+              "scope": {
+                "scope_id": "scope_849"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 33.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "as_of": "2026-12-10"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_147",
+          "ad_148",
+          "ad_18",
+          "ad_19",
+          "ad_20",
+          "ad_21",
+          "ad_22",
+          "ad_23"
+        ],
+        "indexed": 8,
+        "with_video_segments": 5
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_330",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "allocation_usd": 67.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_849"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 33.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_849"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "CTA label",
+        "proposed_change": "Keep as Learn More",
+        "reference": "00:03–00:04",
+        "reason": "High retention and click-through performance in the final segment of the video.",
+        "source_id": "video-segment_454"
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "element": "opening phone shot",
+        "proposed_change": "Edit to shorten",
+        "reference": "00:00–00:01",
+        "reason": "Retention drops significantly after the first second; tightening the opening may improve engagement.",
+        "source_id": "video-segment_466"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_21",
+          "ad_23"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_848"
+        ],
+        "finding": "ad_21 shows a lower cost_per_outcome (6.47 USD) compared to ad_23 (11.32 USD) in scope_848.",
+        "decision_rule": "Prioritize ad_21 for future budget allocation in scope_848 due to superior efficiency."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_278",
+        "detail": "Confirms max spend for ad_21 in scope_848."
+      },
+      {
+        "source_id": "ad-limit_279",
+        "detail": "Confirms max spend for ad_23 in scope_848."
+      },
+      {
+        "source_id": "outcome-report_3392",
+        "detail": "Confirmed primary outcome for ad_21 in scope_848."
+      },
+      {
+        "source_id": "secondary-report_1682",
+        "detail": "Confirmed secondary metric for ad_21 in scope_848."
+      }
+    ],
+    "rationale": "The plan allocates the full available capacity (67 USD for ad_21 in scope_848 and 35 USD for ad_23 in scope_849) based on confirmed performance metrics. ad_21 is the most efficient performer in scope_848 (6.47 USD cost_per_outcome). ad_23 is funded in scope_849 where it is the only eligible option with confirmed results meeting the secondary limit. The remaining 33 USD is unallocated because no other eligible placements have confirmed primary results that meet the secondary limit within the remaining budget constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 102.0,
+    "unallocated_budget_usd": 33.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16344,
+    "candidates_token_count": 1477,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.2,
+  "finished_at": "2026-12-13T08:20:08.278039+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

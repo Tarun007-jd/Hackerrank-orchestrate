@@ -1,0 +1,309 @@
+{
+  "case_id": "case_500",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:32:47.058289+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2036,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 10594,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1435",
+              "scope_1436"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_139",
+                  "scope": {
+                    "scope_id": "scope_1435"
+                  },
+                  "allocation_usd": 75.0
+                },
+                {
+                  "ad_variant_id": "ad_140",
+                  "scope": {
+                    "scope_id": "scope_1436"
+                  },
+                  "allocation_usd": 55.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_139",
+              "ad_140",
+              "ad_141",
+              "ad_142",
+              "ad_187",
+              "ad_202",
+              "ad_203"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5509,
+      "candidates_token_count": 1100,
+      "thoughts_token_count": 0,
+      "latency_ms": 18734,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1435\"\n      },\n      \"allocation_usd\": 75.0\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1436\"\n      },\n      \"allocation_usd\": 55.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1435\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 9.15,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1436\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.95,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 8.93,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate the explicit 'result verification cue' into the primary CTA area to test if it increases completed practice runs.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\",\n      \"reason\": \"The current ad_187 already includes a verification cue in the copy, making it an ideal candidate for testing against the baseline ad_139.\",\n      \"source_id\": \"ad_187\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139\",\n        \"ad_187\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"media_path\",\n        \"scope\"\n      ],\n      \"finding\": \"Testing whether adding an explicit result verification cue to the ad copy improves the rate of first verified assigned workflows.\",\n      \"decision_rule\": \"If ad_187 shows a lower cost_per_outcome while maintaining a workflow_verification_failure_rate <= 12.0, it should replace ad_139.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_594\",\n      \"detail\": \"Confirmed max spend limit of $75 for ad_139.\"\n    },\n    {\n      \"source_id\": \"ad-limit_595\",\n      \"detail\": \"Confirmed max spend limit of $55 for ad_140.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2454\",\n      \"detail\": \"Confirmed secondary metric for ad_139.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2455\",\n      \"detail\": \"Confirmed secondary metric for ad_140.\"\n    }\n  ],\n  \"rationale\": \"The allocation fully utilizes the $130 budget by maximizing the spend on the two highest-performing eligible ads (ad_139 and ad_140) within their respective scope caps and the shared campaign budget. Both ads meet the secondary limit of <= 12.0% workflow verification failure rate. No budget remains unallocated. The proposed comparison between ad_139 and ad_187 directly addresses the client's question regarding the impact of a result verification cue on workflow completion.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_500"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1435",
+          "scope_1436"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_139",
+              "scope": {
+                "scope_id": "scope_1435"
+              },
+              "allocation_usd": 75.0
+            },
+            {
+              "ad_variant_id": "ad_140",
+              "scope": {
+                "scope_id": "scope_1436"
+              },
+              "allocation_usd": 55.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "as_of": "2026-11-11"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_500",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1435"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1436"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1435"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.15,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1436"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate the explicit 'result verification cue' into the primary CTA area to test if it increases completed practice runs.",
+        "reference": "Verify the assigned workflow result before finishing the exercise.",
+        "reason": "The current ad_187 already includes a verification cue in the copy, making it an ideal candidate for testing against the baseline ad_139.",
+        "source_id": "ad_187"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media_path",
+          "scope"
+        ],
+        "finding": "Testing whether adding an explicit result verification cue to the ad copy improves the rate of first verified assigned workflows.",
+        "decision_rule": "If ad_187 shows a lower cost_per_outcome while maintaining a workflow_verification_failure_rate <= 12.0, it should replace ad_139."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_594",
+        "detail": "Confirmed max spend limit of $75 for ad_139."
+      },
+      {
+        "source_id": "ad-limit_595",
+        "detail": "Confirmed max spend limit of $55 for ad_140."
+      },
+      {
+        "source_id": "secondary-report_2454",
+        "detail": "Confirmed secondary metric for ad_139."
+      },
+      {
+        "source_id": "secondary-report_2455",
+        "detail": "Confirmed secondary metric for ad_140."
+      }
+    ],
+    "rationale": "The allocation fully utilizes the $130 budget by maximizing the spend on the two highest-performing eligible ads (ad_139 and ad_140) within their respective scope caps and the shared campaign budget. Both ads meet the secondary limit of <= 12.0% workflow verification failure rate. No budget remains unallocated. The proposed comparison between ad_139 and ad_187 directly addresses the client's question regarding the impact of a result verification cue on workflow completion."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7545,
+    "candidates_token_count": 1214,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 31.64,
+  "finished_at": "2026-12-13T08:33:18.692161+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

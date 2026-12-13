@@ -1,0 +1,287 @@
+{
+  "case_id": "case_102",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:53:16.667500+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1945,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 1265,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_361"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_13",
+                  "scope": {
+                    "scope_id": "scope_361"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 12558,
+      "candidates_token_count": 1022,
+      "thoughts_token_count": 0,
+      "latency_ms": 3140,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.69,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"video segment 00:03–00:04\",\n      \"proposed_change\": \"Keep this high-retention segment (84.06% retention) as it drives significant CTA clicks.\",\n      \"reference\": \"00:03–00:04\",\n      \"reason\": \"This segment shows strong engagement and conversion potential compared to other parts of the video.\",\n      \"source_id\": \"video-segment_02\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_13\",\n        \"ad_12\"\n      ],\n      \"varied\": [\n        \"creative_performance\"\n      ],\n      \"held_fixed\": [\n        \"scope_361\"\n      ],\n      \"finding\": \"ad_13 has a lower cost_per_outcome ($3.36) compared to ad_12 ($5.69) with both meeting the secondary limit.\",\n      \"decision_rule\": \"Prioritize ad_13 due to superior cost efficiency.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1744\",\n      \"detail\": \"Confirms 22 qualifying outcomes for ad_13, exceeding the 11-outcome requirement.\"\n    },\n    {\n      \"source_id\": \"secondary-report_932\",\n      \"detail\": \"Confirms ad_13 meets the seven_day_uninstall_rate limit of 7.38% <= 10%.\"\n    },\n    {\n      \"source_id\": \"video-segment_02\",\n      \"detail\": \"High retention segment (84.06%) in ad_13.\"\n    }\n  ],\n  \"rationale\": \"The campaign goal is to maximize first fulfilled attributed app orders. ad_13 has demonstrated superior performance with a cost_per_outcome of $3.36 and 22 confirmed outcomes, well above the 11-outcome threshold required for funding. It also maintains a healthy seven_day_uninstall_rate of 7.38%, which is within the 10% limit. Given the $130 budget and the strong performance of ad_13, allocating the full remaining budget to this ad is the most efficient path to meeting the client's objectives before the deadline.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_102"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_361"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_13",
+              "scope": {
+                "scope_id": "scope_361"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-06-02",
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_102",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video segment 00:03–00:04",
+        "proposed_change": "Keep this high-retention segment (84.06% retention) as it drives significant CTA clicks.",
+        "reference": "00:03–00:04",
+        "reason": "This segment shows strong engagement and conversion potential compared to other parts of the video.",
+        "source_id": "video-segment_02"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_13",
+          "ad_12"
+        ],
+        "varied": [
+          "creative_performance"
+        ],
+        "held_fixed": [
+          "scope_361"
+        ],
+        "finding": "ad_13 has a lower cost_per_outcome ($3.36) compared to ad_12 ($5.69) with both meeting the secondary limit.",
+        "decision_rule": "Prioritize ad_13 due to superior cost efficiency."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1744",
+        "detail": "Confirms 22 qualifying outcomes for ad_13, exceeding the 11-outcome requirement."
+      },
+      {
+        "source_id": "secondary-report_932",
+        "detail": "Confirms ad_13 meets the seven_day_uninstall_rate limit of 7.38% <= 10%."
+      },
+      {
+        "source_id": "video-segment_02",
+        "detail": "High retention segment (84.06%) in ad_13."
+      }
+    ],
+    "rationale": "The campaign goal is to maximize first fulfilled attributed app orders. ad_13 has demonstrated superior performance with a cost_per_outcome of $3.36 and 22 confirmed outcomes, well above the 11-outcome threshold required for funding. It also maintains a healthy seven_day_uninstall_rate of 7.38%, which is within the 10% limit. Given the $130 budget and the strong performance of ad_13, allocating the full remaining budget to this ad is the most efficient path to meeting the client's objectives before the deadline."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 14503,
+    "candidates_token_count": 1146,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.55,
+  "finished_at": "2026-12-13T07:53:41.196827+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

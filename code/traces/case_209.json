@@ -1,0 +1,275 @@
+{
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:05:14.134721+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1961,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 906,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_425"
+            ],
+            "ineligible_scope_ids": [
+              "scope_426"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_55",
+                  "scope": {
+                    "scope_id": "scope_425"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_160",
+              "ad_161",
+              "ad_54",
+              "ad_55",
+              "ad_56",
+              "ad_57"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5067,
+      "candidates_token_count": 909,
+      "thoughts_token_count": 0,
+      "latency_ms": 2390,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 2.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"target_company_share_of_booked_demos\",\n        \"value\": 77.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_425\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"target_company_share_of_booked_demos\",\n        \"value\": 82.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 80.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the current headline 'AI spend changed. Know why.' as it effectively communicates the value proposition for finance teams.\",\n      \"reference\": \"AI spend changed. Know why.\",\n      \"reason\": \"This ad is the only eligible creative that meets the secondary audit requirement of 80% target company share.\",\n      \"source_id\": \"ad_55\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [],\n      \"varied\": [],\n      \"held_fixed\": [],\n      \"finding\": \"Ad 55 is the only candidate that meets the secondary audit requirement (82.5% vs 77.5% for ad 54).\",\n      \"decision_rule\": \"Prioritize ads meeting the secondary audit threshold of 80% target company share.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_2508\",\n      \"detail\": \"Confirms ad_55 meets the secondary limit of 80%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2506\",\n      \"detail\": \"Confirms ad_54 fails the secondary limit of 80%.\"\n    },\n    {\n      \"source_id\": \"scope_425\",\n      \"detail\": \"Defines the eligible scope for the Northeast region.\"\n    }\n  ],\n  \"rationale\": \"Ad 55 is the only eligible ad that meets the secondary audit requirement (82.5% >= 80%). Although ad 54 has a lower cost per outcome, it fails the secondary audit (77.5%), making it ineligible for funding under the client's strict quality criteria. Therefore, the entire $130 budget is allocated to ad 55.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_209"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_425"
+        ],
+        "ineligible_scope_ids": [
+          "scope_426"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_55",
+              "scope": {
+                "scope_id": "scope_425"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-01-15",
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_160",
+          "ad_161",
+          "ad_54",
+          "ad_55",
+          "ad_56",
+          "ad_57"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_209",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 77.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 82.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_55",
+        "element": "headline",
+        "proposed_change": "Keep the current headline 'AI spend changed. Know why.' as it effectively communicates the value proposition for finance teams.",
+        "reference": "AI spend changed. Know why.",
+        "reason": "This ad is the only eligible creative that meets the secondary audit requirement of 80% target company share.",
+        "source_id": "ad_55"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [],
+        "varied": [],
+        "held_fixed": [],
+        "finding": "Ad 55 is the only candidate that meets the secondary audit requirement (82.5% vs 77.5% for ad 54).",
+        "decision_rule": "Prioritize ads meeting the secondary audit threshold of 80% target company share."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_2508",
+        "detail": "Confirms ad_55 meets the secondary limit of 80%."
+      },
+      {
+        "source_id": "secondary-report_2506",
+        "detail": "Confirms ad_54 fails the secondary limit of 80%."
+      },
+      {
+        "source_id": "scope_425",
+        "detail": "Defines the eligible scope for the Northeast region."
+      }
+    ],
+    "rationale": "Ad 55 is the only eligible ad that meets the secondary audit requirement (82.5% >= 80%). Although ad 54 has a lower cost per outcome, it fails the secondary audit (77.5%), making it ineligible for funding under the client's strict quality criteria. Therefore, the entire $130 budget is allocated to ad 55."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7028,
+    "candidates_token_count": 1011,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.38,
+  "finished_at": "2026-12-13T08:05:37.492310+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

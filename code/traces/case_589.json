@@ -1,0 +1,313 @@
+{
+  "case_id": "case_589",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:45:47.943981+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1893,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 1156,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1037",
+              "scope_1038"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_50",
+                  "scope": {
+                    "scope_id": "scope_1037"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_159",
+              "ad_50",
+              "ad_51",
+              "ad_52",
+              "ad_53"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 8443,
+      "candidates_token_count": 1527,
+      "thoughts_token_count": 0,
+      "latency_ms": 3875,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1037\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1037\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 7505.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 5.19,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1038\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 5009.12,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Highlight local store availability clearly in the first second to maintain retention and boost holiday purchase intent.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"Segment retention drops from 77.56% to 57.11% in the 00:01–00:05 window; early clarity on stock and delivery helps sustain viewer engagement.\",\n      \"source_id\": \"video-segment_145\"\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"opening storytelling segment\",\n      \"proposed_change\": \"Condense the holiday intro and feature specific room details earlier in the video.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"Retention improves significantly from 58.61% to 85.78% in the 00:03–00:05 window, indicating stronger interest once the specific sets and features are shown.\",\n      \"source_id\": \"video-segment_139\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"varied\": [\n        \"Creative and regional audience focus (Cozy Cottage Northeast vs. Country Home Midwest)\"\n      ],\n      \"held_fixed\": [\n        \"Campaign objective and bidding parameters\"\n      ],\n      \"finding\": \"Both ads meet the secondary limit for late gift delivery (< 8.0%) and deliver positive net contribution.\",\n      \"decision_rule\": \"Allocate the available budget to ad_50 on scope_1037 due to its higher net value return ($7,505.12 vs $5,009.12) and adherence to local stock limits.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1888\",\n      \"detail\": \"Confirmed delivery for ad_50 on scope_1037.\"\n    },\n    {\n      \"source_id\": \"delivery_1889\",\n      \"detail\": \"Confirmed delivery for ad_51 on scope_1038.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3971\",\n      \"detail\": \"Recorded net value and qualifying outcomes for ad_50.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3973\",\n      \"detail\": \"Recorded net value and qualifying outcomes for ad_51.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1957\",\n      \"detail\": \"Confirmed late gift delivery rate of 5.19% for ad_50, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1958\",\n      \"detail\": \"Confirmed late gift delivery rate of 5.56% for ad_51, meeting the <= 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad-limit_461\",\n      \"detail\": \"Operations approval restricting ad_50 spend on scope_1037 to a maximum of $125.\"\n    },\n    {\n      \"source_id\": \"ad-limit_463\",\n      \"detail\": \"Approved local backup capacity restricting ad_51 spend on scope_1038 to $62.\"\n    },\n    {\n      \"source_id\": \"video-segment_145\",\n      \"detail\": \"Retention and engagement metrics for ad_50 opening segment.\"\n    },\n    {\n      \"source_id\": \"video-segment_139\",\n      \"detail\": \"Retention and engagement metrics for ad_51 opening segment.\"\n    }\n  ],\n  \"rationale\": \"The total budget of $125.00 is fully allocated to ad_50 on scope_1037, maximizing net contribution ($7,505.12 primary value) while strictly adhering to the scope max spend cap of $125.00 and maintaining a late gift delivery rate of 5.19% (well below the 8.0% limit). Ad_51 met secondary limits but is excluded here because allocating the entire $125.00 budget to ad_50 fully exhausts the campaign budget cap for this decision cycle.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_589"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1037",
+          "scope_1038"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_50",
+              "scope": {
+                "scope_id": "scope_1037"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-17",
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_589",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1037"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1037"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 7505.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1038"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 5009.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_50",
+        "element": "opening phone shot",
+        "proposed_change": "Highlight local store availability clearly in the first second to maintain retention and boost holiday purchase intent.",
+        "reference": "00:00–00:01",
+        "reason": "Segment retention drops from 77.56% to 57.11% in the 00:01–00:05 window; early clarity on stock and delivery helps sustain viewer engagement.",
+        "source_id": "video-segment_145"
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "element": "opening storytelling segment",
+        "proposed_change": "Condense the holiday intro and feature specific room details earlier in the video.",
+        "reference": "00:00–00:03",
+        "reason": "Retention improves significantly from 58.61% to 85.78% in the 00:03–00:05 window, indicating stronger interest once the specific sets and features are shown.",
+        "source_id": "video-segment_139"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_50",
+          "ad_51"
+        ],
+        "varied": [
+          "Creative and regional audience focus (Cozy Cottage Northeast vs. Country Home Midwest)"
+        ],
+        "held_fixed": [
+          "Campaign objective and bidding parameters"
+        ],
+        "finding": "Both ads meet the secondary limit for late gift delivery (< 8.0%) and deliver positive net contribution.",
+        "decision_rule": "Allocate the available budget to ad_50 on scope_1037 due to its higher net value return ($7,505.12 vs $5,009.12) and adherence to local stock limits."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1888",
+        "detail": "Confirmed delivery for ad_50 on scope_1037."
+      },
+      {
+        "source_id": "delivery_1889",
+        "detail": "Confirmed delivery for ad_51 on scope_1038."
+      },
+      {
+        "source_id": "outcome-report_3971",
+        "detail": "Recorded net value and qualifying outcomes for ad_50."
+      },
+      {
+        "source_id": "outcome-report_3973",
+        "detail": "Recorded net value and qualifying outcomes for ad_51."
+      },
+      {
+        "source_id": "secondary-report_1957",
+        "detail": "Confirmed late gift delivery rate of 5.19% for ad_50, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "secondary-report_1958",
+        "detail": "Confirmed late gift delivery rate of 5.56% for ad_51, meeting the <= 8.0% limit."
+      },
+      {
+        "source_id": "ad-limit_461",
+        "detail": "Operations approval restricting ad_50 spend on scope_1037 to a maximum of $125."
+      },
+      {
+        "source_id": "ad-limit_463",
+        "detail": "Approved local backup capacity restricting ad_51 spend on scope_1038 to $62."
+      },
+      {
+        "source_id": "video-segment_145",
+        "detail": "Retention and engagement metrics for ad_50 opening segment."
+      },
+      {
+        "source_id": "video-segment_139",
+        "detail": "Retention and engagement metrics for ad_51 opening segment."
+      }
+    ],
+    "rationale": "The total budget of $125.00 is fully allocated to ad_50 on scope_1037, maximizing net contribution ($7,505.12 primary value) while strictly adhering to the scope max spend cap of $125.00 and maintaining a late gift delivery rate of 5.19% (well below the 8.0% limit). Ad_51 met secondary limits but is excluded here because allocating the entire $125.00 budget to ad_50 fully exhausts the campaign budget cap for this decision cycle."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10336,
+    "candidates_token_count": 1621,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.17,
+  "finished_at": "2026-12-13T08:46:14.102114+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

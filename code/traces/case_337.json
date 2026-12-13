@@ -1,0 +1,297 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:20:43.204807+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1921,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1125,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_144"
+            ],
+            "ineligible_scope_ids": [
+              "scope_145"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_149",
+                  "scope": {
+                    "scope_id": "scope_144"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6654,
+      "candidates_token_count": 1075,
+      "thoughts_token_count": 0,
+      "latency_ms": 6703,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_149\",\n      \"scope\": {\n        \"scope_id\": \"scope_144\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_149\",\n      \"scope\": {\n        \"scope_id\": \"scope_144\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.37,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.26,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_144\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_149\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Keep the opening line: 'Find out who owns each API before your next platform review.'\",\n      \"reference\": \"ad_149\",\n      \"reason\": \"This specific edit, identified in ab-test_337, significantly improved performance by providing immediate context for the target audience (platform engineering leads).\",\n      \"source_id\": \"ad_149\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_337\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption opening line\",\n        \"CTA button text\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"The treatment (Arm B) achieved a cost_per_outcome of 3.37 USD compared to 7.30 USD for the control (Arm A), while maintaining a lower failed_guide_delivery_rate (7.26% vs 7.45%).\",\n      \"decision_rule\": \"The addition of the specific opening line 'Find out who owns each API before your next platform review.' and the 'Download' CTA button is the primary driver of the improved performance.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_337\",\n      \"detail\": \"Comparison between ad_24 (control) and ad_149 (treatment) confirming the performance lift.\"\n    },\n    {\n      \"source_id\": \"ad_149\",\n      \"detail\": \"Ad creative containing the successful caption and CTA.\"\n    },\n    {\n      \"source_id\": \"secondary-report_640\",\n      \"detail\": \"Confirms secondary metric compliance for ad_149.\"\n    }\n  ],\n  \"rationale\": \"The allocation is focused entirely on ad_149 within scope_144, as it is the highest-performing variant identified in the ab-test_337 analysis. It meets the secondary limit of 8.0% with a confirmed rate of 7.26%. The budget of 140.00 USD is fully utilized on this high-performing asset to maximize unique confirmed intended guide downloads. No other eligible ads were funded due to inferior cost_per_outcome metrics.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_337"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_144"
+        ],
+        "ineligible_scope_ids": [
+          "scope_145"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_149",
+              "scope": {
+                "scope_id": "scope_144"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-02-21",
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_337",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_149",
+        "element": "caption",
+        "proposed_change": "Keep the opening line: 'Find out who owns each API before your next platform review.'",
+        "reference": "ad_149",
+        "reason": "This specific edit, identified in ab-test_337, significantly improved performance by providing immediate context for the target audience (platform engineering leads).",
+        "source_id": "ad_149"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_337",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line",
+          "CTA button text"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "The treatment (Arm B) achieved a cost_per_outcome of 3.37 USD compared to 7.30 USD for the control (Arm A), while maintaining a lower failed_guide_delivery_rate (7.26% vs 7.45%).",
+        "decision_rule": "The addition of the specific opening line 'Find out who owns each API before your next platform review.' and the 'Download' CTA button is the primary driver of the improved performance."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_337",
+        "detail": "Comparison between ad_24 (control) and ad_149 (treatment) confirming the performance lift."
+      },
+      {
+        "source_id": "ad_149",
+        "detail": "Ad creative containing the successful caption and CTA."
+      },
+      {
+        "source_id": "secondary-report_640",
+        "detail": "Confirms secondary metric compliance for ad_149."
+      }
+    ],
+    "rationale": "The allocation is focused entirely on ad_149 within scope_144, as it is the highest-performing variant identified in the ab-test_337 analysis. It meets the secondary limit of 8.0% with a confirmed rate of 7.26%. The budget of 140.00 USD is fully utilized on this high-performing asset to maximize unique confirmed intended guide downloads. No other eligible ads were funded due to inferior cost_per_outcome metrics."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8575,
+    "candidates_token_count": 1193,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.84,
+  "finished_at": "2026-12-13T08:21:11.039997+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

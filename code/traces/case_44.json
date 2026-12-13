@@ -1,0 +1,278 @@
+{
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:29:50.627921+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1970,
+      "candidates_token_count": 93,
+      "thoughts_token_count": 0,
+      "latency_ms": 1016,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1380"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_50",
+                  "scope": {
+                    "scope_id": "scope_1380"
+                  },
+                  "allocation_usd": 125.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_159",
+              "ad_50",
+              "ad_51",
+              "ad_52",
+              "ad_53"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8242,
+      "candidates_token_count": 967,
+      "thoughts_token_count": 0,
+      "latency_ms": 2843,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -775.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.29,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": -775.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"spoken audio\",\n      \"proposed_change\": \"Maintain the holiday-themed storytelling and festive opening structure.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"Strong viewer retention and engagement in the opening segment.\",\n      \"source_id\": \"video-segment_140\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"varied\": [\n        \"product variant (Cozy Cottage vs Country Home)\"\n      ],\n      \"held_fixed\": [\n        \"scope_1380\",\n        \"budget_usd\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Select the product offering higher signed contribution per qualifying retained unit under the service limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_1380\",\n      \"detail\": \"Target scope for Barnes & Noble gift shoppers in the US Northeast.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2385\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_50 (4.29%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2386\",\n      \"detail\": \"Confirmed late gift delivery rate for ad_51 (4.84%).\"\n    },\n    {\n      \"source_id\": \"video-segment_140\",\n      \"detail\": \"Viewer retention analysis for ad_51.\"\n    }\n  ],\n  \"rationale\": \"The $125 budget is allocated entirely to ad_51 within scope_1380. Based on the published signed contribution terms effective December 15, 2026 ($22 per qualifying unit for ad_50 and $25 for ad_51), ad_51 yields a higher contribution per qualifying retained unit while successfully meeting the late gift delivery rate secondary limit of 8.0% (actual 4.84%).\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_44"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1380"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_50",
+              "scope": {
+                "scope_id": "scope_1380"
+              },
+              "allocation_usd": 125.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "as_of": "2026-12-16"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_44",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -775.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": -775.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_51",
+        "element": "spoken audio",
+        "proposed_change": "Maintain the holiday-themed storytelling and festive opening structure.",
+        "reference": "00:00–00:03",
+        "reason": "Strong viewer retention and engagement in the opening segment.",
+        "source_id": "video-segment_140"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_50",
+          "ad_51"
+        ],
+        "varied": [
+          "product variant (Cozy Cottage vs Country Home)"
+        ],
+        "held_fixed": [
+          "scope_1380",
+          "budget_usd"
+        ],
+        "finding": null,
+        "decision_rule": "Select the product offering higher signed contribution per qualifying retained unit under the service limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1380",
+        "detail": "Target scope for Barnes & Noble gift shoppers in the US Northeast."
+      },
+      {
+        "source_id": "secondary-report_2385",
+        "detail": "Confirmed late gift delivery rate for ad_50 (4.29%)."
+      },
+      {
+        "source_id": "secondary-report_2386",
+        "detail": "Confirmed late gift delivery rate for ad_51 (4.84%)."
+      },
+      {
+        "source_id": "video-segment_140",
+        "detail": "Viewer retention analysis for ad_51."
+      }
+    ],
+    "rationale": "The $125 budget is allocated entirely to ad_51 within scope_1380. Based on the published signed contribution terms effective December 15, 2026 ($22 per qualifying unit for ad_50 and $25 for ad_51), ad_51 yields a higher contribution per qualifying retained unit while successfully meeting the late gift delivery rate secondary limit of 8.0% (actual 4.84%)."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10212,
+    "candidates_token_count": 1060,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 32.89,
+  "finished_at": "2026-12-13T06:30:23.511380+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

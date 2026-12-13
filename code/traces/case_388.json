@@ -1,0 +1,333 @@
+{
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:02:47.215479+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2043,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 765,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1273"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1274"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_216",
+                  "scope": {
+                    "scope_id": "scope_1273"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 11851,
+      "candidates_token_count": 1506,
+      "thoughts_token_count": 0,
+      "latency_ms": 4171,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"scope\": {\n        \"scope_id\": \"scope_1273\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.46,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_217\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 7.81,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Maintain the approved English body copy 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.'\",\n      \"reference\": \"ad_216\",\n      \"reason\": \"The signed trafficking handoff and placement approval specifically authorize only the English body copy for this booking in scope_1273.\",\n      \"source_id\": \"ad_216\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_388\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm 02 (ad_216, English copy) achieved a confirmed lower cost per outcome ($5.47 with 93 qualifying outcomes and 7.46% delivery failure rate) compared to Arm 01 (ad_217, Telugu copy, $7.38 cost per outcome with 69 qualifying outcomes and 7.81% delivery failure rate). Both met the secondary limit of <= 10.0%.\",\n      \"decision_rule\": \"Select the winning language variant that minimizes cost per outcome while meeting the secondary delivery failure limit and adhering to the signed placement handoff.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_216\",\n        \"ad_172\"\n      ],\n      \"varied\": [\n        \"CTA label ('Shop Now' vs 'Learn More')\"\n      ],\n      \"held_fixed\": [\n        \"Audience, placement, offer, destination, image asset, and English ad copy.\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test whether changing the CTA label from 'Shop Now' to 'Learn More' improves the first paid delivered eligible app order rate within the approved English creative scope.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_388\",\n      \"detail\": \"Provides the completed A/B test results comparing English variant ad_216 and Telugu variant ad_217 in scope_1273.\"\n    },\n    {\n      \"source_id\": \"ad-limit_915\",\n      \"detail\": \"Confirms the signed trafficking handoff and partner approval for ad_216 in scope_1273 with a max spend of $120.\"\n    },\n    {\n      \"source_id\": \"ad-limit_916\",\n      \"detail\": \"Confirms the signed trafficking handoff and partner approval for ad_217 in scope_1273 with a max spend of $120.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2254\",\n      \"detail\": \"Confirms the delivery failure rate for ad_216 at 7.46%, meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2255\",\n      \"detail\": \"Confirms the delivery failure rate for ad_217 at 7.81%, meeting the <= 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5266\",\n      \"detail\": \"Records 93 qualifying outcomes for ad_216.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5267\",\n      \"detail\": \"Records 69 qualifying outcomes for ad_217.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full $120.00 budget to ad_216 in scope_1273, which achieved the lower cost per outcome ($5.47 vs $7.38) and successfully met the secondary delivery failure rate limit (7.46% <= 10.0%). The completed A/B test (ab-test_388) supports the English body copy variant over the Telugu variant (ad_217) per the placement partner's signed handoff. No budget remains unallocated as ad_216 fully utilizes the eligible scope and ad cap of $120.00.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_388"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1273"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1274"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_216",
+              "scope": {
+                "scope_id": "scope_1273"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-19",
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_388",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_217",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_216",
+        "element": "ad copy",
+        "proposed_change": "Maintain the approved English body copy 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.'",
+        "reference": "ad_216",
+        "reason": "The signed trafficking handoff and placement approval specifically authorize only the English body copy for this booking in scope_1273.",
+        "source_id": "ad_216"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_388",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm 02 (ad_216, English copy) achieved a confirmed lower cost per outcome ($5.47 with 93 qualifying outcomes and 7.46% delivery failure rate) compared to Arm 01 (ad_217, Telugu copy, $7.38 cost per outcome with 69 qualifying outcomes and 7.81% delivery failure rate). Both met the secondary limit of <= 10.0%.",
+        "decision_rule": "Select the winning language variant that minimizes cost per outcome while meeting the secondary delivery failure limit and adhering to the signed placement handoff."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_216",
+          "ad_172"
+        ],
+        "varied": [
+          "CTA label ('Shop Now' vs 'Learn More')"
+        ],
+        "held_fixed": [
+          "Audience, placement, offer, destination, image asset, and English ad copy."
+        ],
+        "finding": null,
+        "decision_rule": "Test whether changing the CTA label from 'Shop Now' to 'Learn More' improves the first paid delivered eligible app order rate within the approved English creative scope."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_388",
+        "detail": "Provides the completed A/B test results comparing English variant ad_216 and Telugu variant ad_217 in scope_1273."
+      },
+      {
+        "source_id": "ad-limit_915",
+        "detail": "Confirms the signed trafficking handoff and partner approval for ad_216 in scope_1273 with a max spend of $120."
+      },
+      {
+        "source_id": "ad-limit_916",
+        "detail": "Confirms the signed trafficking handoff and partner approval for ad_217 in scope_1273 with a max spend of $120."
+      },
+      {
+        "source_id": "secondary-report_2254",
+        "detail": "Confirms the delivery failure rate for ad_216 at 7.46%, meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "secondary-report_2255",
+        "detail": "Confirms the delivery failure rate for ad_217 at 7.81%, meeting the <= 10.0% limit."
+      },
+      {
+        "source_id": "outcome-report_5266",
+        "detail": "Records 93 qualifying outcomes for ad_216."
+      },
+      {
+        "source_id": "outcome-report_5267",
+        "detail": "Records 69 qualifying outcomes for ad_217."
+      }
+    ],
+    "rationale": "The plan allocates the full $120.00 budget to ad_216 in scope_1273, which achieved the lower cost per outcome ($5.47 vs $7.38) and successfully met the secondary delivery failure rate limit (7.46% <= 10.0%). The completed A/B test (ab-test_388) supports the English body copy variant over the Telugu variant (ad_217) per the placement partner's signed handoff. No budget remains unallocated as ad_216 fully utilizes the eligible scope and ad cap of $120.00."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13894,
+    "candidates_token_count": 1661,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.31,
+  "finished_at": "2026-12-13T08:03:14.532145+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

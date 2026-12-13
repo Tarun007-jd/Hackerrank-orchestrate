@@ -1,0 +1,290 @@
+{
+  "case_id": "case_582",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:44:52.243178+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1929,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1422,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1347",
+              "scope_1348"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1346",
+              "scope_1349"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_72",
+                  "scope": {
+                    "scope_id": "scope_1347"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 6354,
+      "candidates_token_count": 1110,
+      "thoughts_token_count": 0,
+      "latency_ms": 3391,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_1347\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 5.63\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1347\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"invalid_campaign_code_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.5\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.68\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1348\"\n      },\n      \"secondary\": {\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"name\": \"invalid_campaign_code_level\",\n        \"meets_limit\": true,\n        \"name\": \"invalid_campaign_code_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 7.69\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep headline 'ALL OF AMUL. ALL IN ONE PLACE.' as it successfully drives high-intent traffic for verified in-store purchases in Parbhani.\",\n      \"reference\": \"ALL OF AMUL. ALL IN ONE PLACE.\",\n      \"reason\": \"Demonstrates strong primary efficiency (USD 5.63 cost per outcome) while meeting the secondary invalid campaign code rate limit.\",\n      \"source_id\": \"ad_72\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"scope_1347\",\n        \"scope_1348\"\n      ],\n      \"varied\": [\n        \"region and audience platform scope\"\n      ],\n      \"held_fixed\": [\n        \"creative asset and budget cap\"\n      ],\n      \"finding\": \"Scope_1347 (Parbhani, iOS) achieved a lower cost_per_outcome of USD 5.63 compared to scope_1348 (Nashik, Android) at USD 7.68.\",\n      \"decision_rule\": \"Allocate the full budget to the more efficient eligible scope (scope_1347) as long as it meets secondary limits and capacity caps.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2331\",\n      \"detail\": \"Reference extract used for reviewing past campaign performance and baseline benchmarking.\"\n    },\n    {\n      \"source_id\": \"delivery_2328\",\n      \"detail\": \"Confirmed delivery record for ad_72 under scope_1347 showing successful conversion.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4889\",\n      \"detail\": \"Outcome report confirming 60 qualifying outcomes at a cost per outcome of USD 5.63.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2344\",\n      \"detail\": \"Secondary metric report confirming an invalid campaign code rate of 7.5%, meeting the <= 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the full USD 150.00 budget to ad_72 under scope_1347, which achieved the lowest confirmed cost per verified in-store purchase (USD 5.63) while comfortably satisfying the invalid campaign code rate limit of 7.5% (below the 10.0% ceiling). Scope_1348 remains unfunded because its cost per outcome is higher (USD 7.68). All caps and constraints are fully respected with zero unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_582"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1347",
+          "scope_1348"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1346",
+          "scope_1349"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_72",
+              "scope": {
+                "scope_id": "scope_1347"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "as_of": "2026-05-23"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_582",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1347"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1347"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1348"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "headline",
+        "proposed_change": "Keep headline 'ALL OF AMUL. ALL IN ONE PLACE.' as it successfully drives high-intent traffic for verified in-store purchases in Parbhani.",
+        "reference": "ALL OF AMUL. ALL IN ONE PLACE.",
+        "reason": "Demonstrates strong primary efficiency (USD 5.63 cost per outcome) while meeting the secondary invalid campaign code rate limit.",
+        "source_id": "ad_72"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "scope_1347",
+          "scope_1348"
+        ],
+        "varied": [
+          "region and audience platform scope"
+        ],
+        "held_fixed": [
+          "creative asset and budget cap"
+        ],
+        "finding": "Scope_1347 (Parbhani, iOS) achieved a lower cost_per_outcome of USD 5.63 compared to scope_1348 (Nashik, Android) at USD 7.68.",
+        "decision_rule": "Allocate the full budget to the more efficient eligible scope (scope_1347) as long as it meets secondary limits and capacity caps."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2331",
+        "detail": "Reference extract used for reviewing past campaign performance and baseline benchmarking."
+      },
+      {
+        "source_id": "delivery_2328",
+        "detail": "Confirmed delivery record for ad_72 under scope_1347 showing successful conversion."
+      },
+      {
+        "source_id": "outcome-report_4889",
+        "detail": "Outcome report confirming 60 qualifying outcomes at a cost per outcome of USD 5.63."
+      },
+      {
+        "source_id": "secondary-report_2344",
+        "detail": "Secondary metric report confirming an invalid campaign code rate of 7.5%, meeting the <= 10.0% limit."
+      }
+    ],
+    "rationale": "The plan allocates the full USD 150.00 budget to ad_72 under scope_1347, which achieved the lowest confirmed cost per verified in-store purchase (USD 5.63) while comfortably satisfying the invalid campaign code rate limit of 7.5% (below the 10.0% ceiling). Scope_1348 remains unfunded because its cost per outcome is higher (USD 7.68). All caps and constraints are fully respected with zero unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8283,
+    "candidates_token_count": 1212,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.61,
+  "finished_at": "2026-12-13T08:45:17.846095+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

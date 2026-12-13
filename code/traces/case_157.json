@@ -1,0 +1,280 @@
+{
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:59:29.571348+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1933,
+      "candidates_token_count": 95,
+      "thoughts_token_count": 0,
+      "latency_ms": 1329,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1141"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1142"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_97",
+                  "scope": {
+                    "scope_id": "scope_1141"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_100",
+              "ad_174",
+              "ad_97",
+              "ad_98",
+              "ad_99"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 4845,
+      "candidates_token_count": 959,
+      "thoughts_token_count": 0,
+      "latency_ms": 3016,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1141\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_1141\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope\": {\n        \"scope_id\": \"scope_1141\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.5,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.02,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep the headline 'It's Better On The App' as it aligns with the directive to emphasize app-exclusive browsing.\",\n      \"reference\": \"It's Better On The App\",\n      \"reason\": \"The ad already includes the required first app order browsing wording and visual, and it performs slightly better on the secondary metric than ad_97.\",\n      \"source_id\": \"ad_98\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_97\",\n        \"ad_98\"\n      ],\n      \"varied\": [\n        \"first-order cue placement\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"platform\"\n      ],\n      \"finding\": \"Both ads meet secondary limits, but ad_98 (7.02% uninstall rate) shows higher intent than ad_97 (7.41% uninstall rate).\",\n      \"decision_rule\": \"Prioritize ads with lower uninstall rates to ensure high-intent installs.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_4297\",\n      \"detail\": \"Confirms primary cost_per_outcome for ad_98.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2102\",\n      \"detail\": \"Confirms secondary seven_day_uninstall_rate for ad_98.\"\n    },\n    {\n      \"source_id\": \"scope_1141\",\n      \"detail\": \"Eligible scope for campaign_21.\"\n    }\n  ],\n  \"rationale\": \"Ad_98 is selected for the full $130 allocation because it meets the secondary limit (7.02% <= 10%) and demonstrates a lower uninstall rate than ad_97 (7.41%). The creative in ad_98 already satisfies the requirement for first app order browsing wording and visual, making it the most effective choice for driving high-intent, fulfilled first orders.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_157"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1141"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1142"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_97",
+              "scope": {
+                "scope_id": "scope_1141"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-10-16",
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_100",
+          "ad_174",
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_157",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_98",
+        "element": "headline",
+        "proposed_change": "Keep the headline 'It's Better On The App' as it aligns with the directive to emphasize app-exclusive browsing.",
+        "reference": "It's Better On The App",
+        "reason": "The ad already includes the required first app order browsing wording and visual, and it performs slightly better on the secondary metric than ad_97.",
+        "source_id": "ad_98"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_97",
+          "ad_98"
+        ],
+        "varied": [
+          "first-order cue placement"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform"
+        ],
+        "finding": "Both ads meet secondary limits, but ad_98 (7.02% uninstall rate) shows higher intent than ad_97 (7.41% uninstall rate).",
+        "decision_rule": "Prioritize ads with lower uninstall rates to ensure high-intent installs."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_4297",
+        "detail": "Confirms primary cost_per_outcome for ad_98."
+      },
+      {
+        "source_id": "secondary-report_2102",
+        "detail": "Confirms secondary seven_day_uninstall_rate for ad_98."
+      },
+      {
+        "source_id": "scope_1141",
+        "detail": "Eligible scope for campaign_21."
+      }
+    ],
+    "rationale": "Ad_98 is selected for the full $130 allocation because it meets the secondary limit (7.02% <= 10%) and demonstrates a lower uninstall rate than ad_97 (7.41%). The creative in ad_98 already satisfies the requirement for first app order browsing wording and visual, making it the most effective choice for driving high-intent, fulfilled first orders."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6778,
+    "candidates_token_count": 1054,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.09,
+  "finished_at": "2026-12-13T07:59:54.657804+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

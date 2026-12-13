@@ -1,0 +1,286 @@
+{
+  "case_id": "case_355",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:22:42.595472+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1937,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 1328,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_248"
+            ],
+            "ineligible_scope_ids": [
+              "scope_249"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_187",
+                  "scope": {
+                    "scope_id": "scope_248"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_139",
+              "ad_140",
+              "ad_141",
+              "ad_142",
+              "ad_187",
+              "ad_202",
+              "ad_203"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7156,
+      "candidates_token_count": 1073,
+      "thoughts_token_count": 0,
+      "latency_ms": 2844,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.87,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_248\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.48,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"opening line\",\n      \"proposed_change\": \"Keep the current explicit verification instruction as it has demonstrated superior performance in the A/B test.\",\n      \"reference\": \"ad_copy\",\n      \"reason\": \"The A/B test (ab-test_355) confirmed that adding the verification instruction significantly improved cost_per_outcome (3.55 vs 6.55) while maintaining a safe verification failure rate.\",\n      \"source_id\": \"ad_187\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_355\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"The treatment (arm_02) using the new opening line achieved a cost_per_outcome of 3.55 USD compared to 6.55 USD for the control (arm_01), with both arms meeting the secondary verification failure rate limit.\",\n      \"decision_rule\": \"The new opening line is effective and should be retained for all future spend in this scope.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_355\",\n      \"detail\": \"Confirmed the efficacy of the new opening line in improving verified completion rates.\"\n    },\n    {\n      \"source_id\": \"ad_187\",\n      \"detail\": \"The winning ad variant incorporating the successful opening line.\"\n    },\n    {\n      \"source_id\": \"secondary-report_806\",\n      \"detail\": \"Confirms secondary metric compliance for the winning ad.\"\n    }\n  ],\n  \"rationale\": \"The A/B test (ab-test_355) provided clear evidence that the new opening line (ad_187) significantly improves the primary objective (cost_per_outcome) compared to the control (ad_139) while remaining well within the secondary limit of 12%. Given the budget of 130.0 USD and the confirmed performance of ad_187, the entire budget is allocated to this ad to maximize verified workflow completions in the Northeast scope (scope_248).\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_355"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_248"
+        ],
+        "ineligible_scope_ids": [
+          "scope_249"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_187",
+              "scope": {
+                "scope_id": "scope_248"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "as_of": "2026-11-14"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_355",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "opening line",
+        "proposed_change": "Keep the current explicit verification instruction as it has demonstrated superior performance in the A/B test.",
+        "reference": "ad_copy",
+        "reason": "The A/B test (ab-test_355) confirmed that adding the verification instruction significantly improved cost_per_outcome (3.55 vs 6.55) while maintaining a safe verification failure rate.",
+        "source_id": "ad_187"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_355",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "The treatment (arm_02) using the new opening line achieved a cost_per_outcome of 3.55 USD compared to 6.55 USD for the control (arm_01), with both arms meeting the secondary verification failure rate limit.",
+        "decision_rule": "The new opening line is effective and should be retained for all future spend in this scope."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_355",
+        "detail": "Confirmed the efficacy of the new opening line in improving verified completion rates."
+      },
+      {
+        "source_id": "ad_187",
+        "detail": "The winning ad variant incorporating the successful opening line."
+      },
+      {
+        "source_id": "secondary-report_806",
+        "detail": "Confirms secondary metric compliance for the winning ad."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_355) provided clear evidence that the new opening line (ad_187) significantly improves the primary objective (cost_per_outcome) compared to the control (ad_139) while remaining well within the secondary limit of 12%. Given the budget of 130.0 USD and the confirmed performance of ad_187, the entire budget is allocated to this ad to maximize verified workflow completions in the Northeast scope (scope_248)."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9093,
+    "candidates_token_count": 1187,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.84,
+  "finished_at": "2026-12-13T08:23:07.431526+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

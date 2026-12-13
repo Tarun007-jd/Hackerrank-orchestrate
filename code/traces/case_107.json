@@ -1,0 +1,293 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:53:41.208909+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1939,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 938,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_160"
+            ],
+            "ineligible_scope_ids": [
+              "scope_161"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_156",
+                  "scope": {
+                    "scope_id": "scope_160"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 14146,
+      "candidates_token_count": 1062,
+      "thoughts_token_count": 0,
+      "latency_ms": 3453,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_156\",\n      \"scope\": {\n        \"scope_id\": \"scope_160\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_156\",\n      \"scope\": {\n        \"scope_id\": \"scope_160\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.47,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 8.55,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_160\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.28,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 8.7,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_156\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Keep the caption addition: 'See what happens to your group chats when you switch to the Fold8.'\",\n      \"reference\": \"00:00–00:05\",\n      \"reason\": \"The A/B test (ab-test_107) confirms that adding this context to the incumbent creative significantly improves performance (CPO 3.47 vs 7.28).\",\n      \"source_id\": \"ad_156\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_107\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption addition\",\n        \"Incumbent first sentence\"\n      ],\n      \"held_fixed\": [\n        \"Offer\",\n        \"CTA\",\n        \"Media\",\n        \"Market\",\n        \"Channel\"\n      ],\n      \"finding\": \"The treatment arm (arm_02, ad_156) achieved a significantly lower CPO of 3.47 compared to the control (arm_01, ad_41) at 7.28, while maintaining a safe return rate.\",\n      \"decision_rule\": \"Fund the winning variant (ad_156) in the eligible scope.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_107\",\n      \"detail\": \"Confirms ad_156 (treatment) outperforms ad_41 (control) on cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_665\",\n      \"detail\": \"Confirms ad_156 meets the return rate secondary limit.\"\n    },\n    {\n      \"source_id\": \"scope_160\",\n      \"detail\": \"Identifies the only eligible scope for campaign_09.\"\n    }\n  ],\n  \"rationale\": \"Ad_156 is the clear winner based on the ab-test_107 results, providing a cost_per_outcome of 3.47 USD, which is significantly more efficient than the control ad_41 (7.28 USD). Both ads meet the secondary return rate limit of <= 10%. The full budget of 160.00 USD is allocated to ad_156 in the eligible scope_160 to maximize the number of retained switcher orders. No budget remains unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_107"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_160"
+        ],
+        "ineligible_scope_ids": [
+          "scope_161"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_156",
+              "scope": {
+                "scope_id": "scope_160"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-03-27",
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_107",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_156",
+        "element": "caption",
+        "proposed_change": "Keep the caption addition: 'See what happens to your group chats when you switch to the Fold8.'",
+        "reference": "00:00–00:05",
+        "reason": "The A/B test (ab-test_107) confirms that adding this context to the incumbent creative significantly improves performance (CPO 3.47 vs 7.28).",
+        "source_id": "ad_156"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Caption addition",
+          "Incumbent first sentence"
+        ],
+        "held_fixed": [
+          "Offer",
+          "CTA",
+          "Media",
+          "Market",
+          "Channel"
+        ],
+        "finding": "The treatment arm (arm_02, ad_156) achieved a significantly lower CPO of 3.47 compared to the control (arm_01, ad_41) at 7.28, while maintaining a safe return rate.",
+        "decision_rule": "Fund the winning variant (ad_156) in the eligible scope."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_107",
+        "detail": "Confirms ad_156 (treatment) outperforms ad_41 (control) on cost_per_outcome."
+      },
+      {
+        "source_id": "secondary-report_665",
+        "detail": "Confirms ad_156 meets the return rate secondary limit."
+      },
+      {
+        "source_id": "scope_160",
+        "detail": "Identifies the only eligible scope for campaign_09."
+      }
+    ],
+    "rationale": "Ad_156 is the clear winner based on the ab-test_107 results, providing a cost_per_outcome of 3.47 USD, which is significantly more efficient than the control ad_41 (7.28 USD). Both ads meet the secondary return rate limit of <= 10%. The full budget of 160.00 USD is allocated to ad_156 in the eligible scope_160 to maximize the number of retained switcher orders. No budget remains unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16085,
+    "candidates_token_count": 1179,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.06,
+  "finished_at": "2026-12-13T07:54:07.268970+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

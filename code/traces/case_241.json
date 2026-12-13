@@ -1,0 +1,308 @@
+{
+  "case_id": "case_241",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:09:15.307231+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2009,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 984,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1186"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1187"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_210",
+                  "scope": {
+                    "scope_id": "scope_1186"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7152,
+      "candidates_token_count": 1204,
+      "thoughts_token_count": 0,
+      "latency_ms": 6531,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_211\",\n      \"scope\": {\n        \"scope_id\": \"scope_1186\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"scope\": {\n        \"scope_id\": \"scope_1186\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.07,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_211\",\n      \"scope\": {\n        \"scope_id\": \"scope_1186\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_211\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Change headline to 'Tame API Sprawl: Platform Engineering Guide' to test if a more direct benefit-driven headline improves conversion rates compared to the current 'A faster way to tame API sprawl'.\",\n      \"reference\": \"A faster way to tame API sprawl.\",\n      \"reason\": \"The current headline is generic; testing a more concise, action-oriented headline may improve engagement for the engineering audience.\",\n      \"source_id\": \"ad_211\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_241\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Advertised PDF edition and destination\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort.\"\n      ],\n      \"finding\": \"Arm 02 (ad_210, FinServ edition) achieved a lower cost_per_outcome of 6.07 USD compared to Arm 01 (ad_211, general edition) at 8.21 USD. Both met the secondary limit.\",\n      \"decision_rule\": \"Select the general edition (ad_211) for the current flight as per the trafficking handoff requirement to use the general engineering PDF.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_211_control\",\n        \"ad_211_variant\"\n      ],\n      \"varied\": [\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"offer\",\n        \"destination\",\n        \"CTA\"\n      ],\n      \"finding\": \"Testing a more direct headline against the control to optimize cost_per_outcome.\",\n      \"decision_rule\": \"If the variant achieves a lower cost_per_outcome while maintaining the secondary limit, adopt the new headline.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_241\",\n      \"detail\": \"Completed comparison showing FinServ edition (ad_210) outperformed general edition (ad_211) on cost.\"\n    },\n    {\n      \"source_id\": \"ad-limit_879\",\n      \"detail\": \"Trafficking handoff mandate to use the general engineering PDF for the current flight.\"\n    },\n    {\n      \"source_id\": \"ad_211\",\n      \"detail\": \"Selected ad variant for the general engineering audience.\"\n    }\n  ],\n  \"rationale\": \"Per the trafficking handoff (ad-limit_879), we are required to use the general engineering PDF for this flight. Although the FinServ edition (ad_210) performed better in the completed ab-test_241, we must adhere to the specific guide requirement for the US engineering audience. Therefore, ad_211 is funded for the full 140 USD. The budget is fully allocated to this single eligible placement.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_241"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1186"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1187"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_210",
+              "scope": {
+                "scope_id": "scope_1186"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-02-20",
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_241",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_211",
+        "scope": {
+          "scope_id": "scope_1186"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_210",
+        "scope": {
+          "scope_id": "scope_1186"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_211",
+        "scope": {
+          "scope_id": "scope_1186"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_211",
+        "element": "headline",
+        "proposed_change": "Change headline to 'Tame API Sprawl: Platform Engineering Guide' to test if a more direct benefit-driven headline improves conversion rates compared to the current 'A faster way to tame API sprawl'.",
+        "reference": "A faster way to tame API sprawl.",
+        "reason": "The current headline is generic; testing a more concise, action-oriented headline may improve engagement for the engineering audience.",
+        "source_id": "ad_211"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_241",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Advertised PDF edition and destination"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort."
+        ],
+        "finding": "Arm 02 (ad_210, FinServ edition) achieved a lower cost_per_outcome of 6.07 USD compared to Arm 01 (ad_211, general edition) at 8.21 USD. Both met the secondary limit.",
+        "decision_rule": "Select the general edition (ad_211) for the current flight as per the trafficking handoff requirement to use the general engineering PDF."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_211_control",
+          "ad_211_variant"
+        ],
+        "varied": [
+          "headline"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "finding": "Testing a more direct headline against the control to optimize cost_per_outcome.",
+        "decision_rule": "If the variant achieves a lower cost_per_outcome while maintaining the secondary limit, adopt the new headline."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_241",
+        "detail": "Completed comparison showing FinServ edition (ad_210) outperformed general edition (ad_211) on cost."
+      },
+      {
+        "source_id": "ad-limit_879",
+        "detail": "Trafficking handoff mandate to use the general engineering PDF for the current flight."
+      },
+      {
+        "source_id": "ad_211",
+        "detail": "Selected ad variant for the general engineering audience."
+      }
+    ],
+    "rationale": "Per the trafficking handoff (ad-limit_879), we are required to use the general engineering PDF for this flight. Although the FinServ edition (ad_210) performed better in the completed ab-test_241, we must adhere to the specific guide requirement for the US engineering audience. Therefore, ad_211 is funded for the full 140 USD. The budget is fully allocated to this single eligible placement."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9161,
+    "candidates_token_count": 1322,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 28.67,
+  "finished_at": "2026-12-13T08:09:43.962130+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

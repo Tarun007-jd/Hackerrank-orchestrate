@@ -1,0 +1,291 @@
+{
+  "case_id": "case_225",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:07:16.997659+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1926,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1265,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_431",
+              "scope_432"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_71",
+                  "scope": {
+                    "scope_id": "scope_432"
+                  },
+                  "allocation_usd": 75.0
+                }
+              ],
+              "unallocated_budget_usd": 75.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_167",
+              "ad_188",
+              "ad_71",
+              "ad_72",
+              "ad_73",
+              "ad_74"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5581,
+      "candidates_token_count": 1122,
+      "thoughts_token_count": 0,
+      "latency_ms": 6688,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_432\"\n      },\n      \"allocation_usd\": 82.06\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_431\"\n      },\n      \"allocation_usd\": 67.94\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_432\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.79,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.96,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_431\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep current headline as it is driving confirmed outcomes in Nashik.\",\n      \"reference\": \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\",\n      \"reason\": \"Proven performance with 10 qualifying outcomes.\",\n      \"source_id\": \"ad_71\"\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain current copy to test performance in Parbhani.\",\n      \"reference\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\n      \"reason\": \"Secondary metric is within limits; awaiting primary outcome confirmation.\",\n      \"source_id\": \"ad_72\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_71\",\n        \"ad_72\"\n      ],\n      \"varied\": [\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"creative_style\"\n      ],\n      \"finding\": \"ad_71 has confirmed outcomes in Nashik; ad_72 is pending in Parbhani.\",\n      \"decision_rule\": \"Fund ad_71 to maximize confirmed outcomes; fund ad_72 to reach the 8-outcome threshold for testing.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1988\",\n      \"detail\": \"Confirmed 10 outcomes for ad_71.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1040\",\n      \"detail\": \"Confirmed invalid_campaign_code_rate 7.96% for ad_71.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1039\",\n      \"detail\": \"Confirmed invalid_campaign_code_rate 7.56% for ad_72.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates the remaining $150 budget to maximize verified outcomes. ad_71 (Nashik) has 10 confirmed outcomes, exceeding the 8-outcome requirement, and is funded with $82.06 to continue driving performance. ad_72 (Parbhani) is funded with $67.94 to reach the 8-outcome threshold, as its secondary metric (7.56%) is well within the 10% limit, despite the primary outcome status being pending.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_225"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_431",
+          "scope_432"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_71",
+              "scope": {
+                "scope_id": "scope_432"
+              },
+              "allocation_usd": 75.0
+            }
+          ],
+          "unallocated_budget_usd": 75.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-19",
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_167",
+          "ad_188",
+          "ad_71",
+          "ad_72",
+          "ad_73",
+          "ad_74"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_225",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_432"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_431"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_432"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "headline",
+        "proposed_change": "Keep current headline as it is driving confirmed outcomes in Nashik.",
+        "reference": "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+        "reason": "Proven performance with 10 qualifying outcomes.",
+        "source_id": "ad_71"
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "element": "ad_copy",
+        "proposed_change": "Maintain current copy to test performance in Parbhani.",
+        "reference": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+        "reason": "Secondary metric is within limits; awaiting primary outcome confirmation.",
+        "source_id": "ad_72"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_71",
+          "ad_72"
+        ],
+        "varied": [
+          "region"
+        ],
+        "held_fixed": [
+          "creative_style"
+        ],
+        "finding": "ad_71 has confirmed outcomes in Nashik; ad_72 is pending in Parbhani.",
+        "decision_rule": "Fund ad_71 to maximize confirmed outcomes; fund ad_72 to reach the 8-outcome threshold for testing."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1988",
+        "detail": "Confirmed 10 outcomes for ad_71."
+      },
+      {
+        "source_id": "secondary-report_1040",
+        "detail": "Confirmed invalid_campaign_code_rate 7.96% for ad_71."
+      },
+      {
+        "source_id": "secondary-report_1039",
+        "detail": "Confirmed invalid_campaign_code_rate 7.56% for ad_72."
+      }
+    ],
+    "rationale": "The plan allocates the remaining $150 budget to maximize verified outcomes. ad_71 (Nashik) has 10 confirmed outcomes, exceeding the 8-outcome requirement, and is funded with $82.06 to continue driving performance. ad_72 (Parbhani) is funded with $67.94 to reach the 8-outcome threshold, as its secondary metric (7.56%) is well within the 10% limit, despite the primary outcome status being pending."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [
+      "clipped ad_71/scope_432 from $82.06 to cap $75.00",
+      "dropped ad_72/scope_431: primary result is not confirmed"
+    ],
+    "allocated_usd": 75.0,
+    "unallocated_budget_usd": 75.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7507,
+    "candidates_token_count": 1224,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 29.39,
+  "finished_at": "2026-12-13T08:07:46.383072+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

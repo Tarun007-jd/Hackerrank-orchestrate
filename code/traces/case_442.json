@@ -1,0 +1,334 @@
+{
+  "case_id": "case_442",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:24:28.192187+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2138,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 9250,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_293",
+              "scope_294"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 7,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 2,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_13",
+                  "scope": {
+                    "scope_id": "scope_293"
+                  },
+                  "allocation_usd": 62.0
+                },
+                {
+                  "ad_variant_id": "ad_12",
+                  "scope": {
+                    "scope_id": "scope_294"
+                  },
+                  "allocation_usd": 58.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 13874,
+      "candidates_token_count": 1209,
+      "thoughts_token_count": 0,
+      "latency_ms": 3407,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_293\"\n      },\n      \"allocation_usd\": 42.0\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_294\"\n      },\n      \"allocation_usd\": 58.0\n    }\n  ],\n  \"unallocated_budget_usd\": 20.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_293\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 30.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 12.07,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_293\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 23.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_294\"\n      },\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 18.0,\n        \"unit\": \"count\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.33,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"opening phone shot\",\n      \"proposed_change\": \"Keep the current segment as it shows strong retention.\",\n      \"reference\": \"00:00–00:03\",\n      \"reason\": \"The segment shows high engagement and contributes to the successful secondary metric performance.\",\n      \"source_id\": \"video-segment_01\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Seattle video (ad_13)\",\n        \"Boston text (ad_12)\",\n        \"Two-market bundle\"\n      ],\n      \"varied\": [\n        \"market\",\n        \"creative format\"\n      ],\n      \"held_fixed\": [\n        \"budget\",\n        \"campaign_03\"\n      ],\n      \"finding\": \"The two-market bundle provides 17 total qualifying orders (10 in Seattle, 7 in Boston) with a combined uninstall rate of 6.67% (2 uninstalls from 30 total installs), which meets the 10% secondary limit and the 12% market-level cap.\",\n      \"decision_rule\": \"Select the bundle to maximize total orders while staying within secondary limits.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_19\",\n      \"detail\": \"Confirms ad_13 spend capacity in scope_293.\"\n    },\n    {\n      \"source_id\": \"secondary-report_828\",\n      \"detail\": \"Confirms ad_13 secondary metric performance in Seattle.\"\n    },\n    {\n      \"source_id\": \"secondary-report_829\",\n      \"detail\": \"Confirms ad_12 secondary metric performance in Boston.\"\n    }\n  ],\n  \"rationale\": \"The two-market bundle is the optimal choice as it yields 17 total qualifying orders while maintaining a 6.67% uninstall rate, well below the 10% limit. The bundle cost is $100 ($42 Seattle + $58 Boston), fitting within the $120 budget. The remaining $20 is unallocated to ensure strict adherence to the fixed booking option costs.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_442"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_293",
+          "scope_294"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 7,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 2,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_13",
+              "scope": {
+                "scope_id": "scope_293"
+              },
+              "allocation_usd": 62.0
+            },
+            {
+              "ad_variant_id": "ad_12",
+              "scope": {
+                "scope_id": "scope_294"
+              },
+              "allocation_usd": 58.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "as_of": "2026-06-02"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_442",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "allocation_usd": 42.0
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "allocation_usd": 58.0
+      }
+    ],
+    "unallocated_budget_usd": 20.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 30.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 12.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 23.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 18.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "opening phone shot",
+        "proposed_change": "Keep the current segment as it shows strong retention.",
+        "reference": "00:00–00:03",
+        "reason": "The segment shows high engagement and contributes to the successful secondary metric performance.",
+        "source_id": "video-segment_01"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Seattle video (ad_13)",
+          "Boston text (ad_12)",
+          "Two-market bundle"
+        ],
+        "varied": [
+          "market",
+          "creative format"
+        ],
+        "held_fixed": [
+          "budget",
+          "campaign_03"
+        ],
+        "finding": "The two-market bundle provides 17 total qualifying orders (10 in Seattle, 7 in Boston) with a combined uninstall rate of 6.67% (2 uninstalls from 30 total installs), which meets the 10% secondary limit and the 12% market-level cap.",
+        "decision_rule": "Select the bundle to maximize total orders while staying within secondary limits."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_19",
+        "detail": "Confirms ad_13 spend capacity in scope_293."
+      },
+      {
+        "source_id": "secondary-report_828",
+        "detail": "Confirms ad_13 secondary metric performance in Seattle."
+      },
+      {
+        "source_id": "secondary-report_829",
+        "detail": "Confirms ad_12 secondary metric performance in Boston."
+      }
+    ],
+    "rationale": "The two-market bundle is the optimal choice as it yields 17 total qualifying orders while maintaining a 6.67% uninstall rate, well below the 10% limit. The bundle cost is $100 ($42 Seattle + $58 Boston), fitting within the $120 budget. The remaining $20 is unallocated to ensure strict adherence to the fixed booking option costs."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 100.0,
+    "unallocated_budget_usd": 20.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16012,
+    "candidates_token_count": 1333,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.16,
+  "finished_at": "2026-12-13T08:24:55.342823+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,285 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:32:20.781624+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1925,
+      "candidates_token_count": 121,
+      "thoughts_token_count": 0,
+      "latency_ms": 1328,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_674",
+              "scope_675"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_136",
+                  "scope": {
+                    "scope_id": "scope_675"
+                  },
+                  "allocation_usd": 62.0
+                }
+              ],
+              "unallocated_budget_usd": 63.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_135",
+              "ad_136",
+              "ad_137",
+              "ad_138",
+              "ad_185",
+              "ad_186",
+              "ad_206",
+              "ad_207"
+            ],
+            "indexed": 8,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8913,
+      "candidates_token_count": 1008,
+      "thoughts_token_count": 0,
+      "latency_ms": 3438,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_674\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.07,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 9.72,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.59,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.34,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain clear instruction on starter repository tests before first review.\",\n      \"reference\": \"Cursor\",\n      \"reason\": \"Ad 136 successfully meets secondary limits and has approved local backup capacity.\",\n      \"source_id\": \"ad_136\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"scope_674\",\n        \"scope_675\"\n      ],\n      \"varied\": [\n        \"region\"\n      ],\n      \"held_fixed\": [\n        \"creative\",\n        \"objective\"\n      ],\n      \"finding\": \"Scope_674 has zero remaining capacity due to local operations approval limits, leaving scope_675 as the only viable allocation recipient.\",\n      \"decision_rule\": \"Fund scope_675 up to its cap and keep remaining budget unallocated due to capacity restrictions.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_138\",\n      \"detail\": \"Ad 135 on scope_674 has zero remaining capacity and zero max spend.\"\n    },\n    {\n      \"source_id\": \"ad-limit_140\",\n      \"detail\": \"Ad 136 on scope_675 has an approved local backup capacity of USD 62.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1414qx\",\n      \"detail\": \"Confirms secondary metric performance for eligible scopes.\"\n    }\n  ],\n  \"rationale\": \"The total budget is USD 125.00. Scope_674 has an ad max spend / remaining capacity cap of USD 0.00 due to local operations approval limits (ad-limit_138). Scope_675 has an approved max spend of USD 62.00 (ad-limit_140) and confirms a successful cost_per_outcome of USD 5.59 with a passing secondary test failure rate of 10.34%. Therefore, we allocate USD 62.00 to ad_136 on scope_675, leaving USD 63.00 unallocated due to strict capacity constraints.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_62"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_674",
+          "scope_675"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_136",
+              "scope": {
+                "scope_id": "scope_675"
+              },
+              "allocation_usd": 62.0
+            }
+          ],
+          "unallocated_budget_usd": 63.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-10-07",
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136",
+          "ad_137",
+          "ad_138",
+          "ad_185",
+          "ad_186",
+          "ad_206",
+          "ad_207"
+        ],
+        "indexed": 8,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_62",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_674"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.72,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_136",
+        "element": "headline",
+        "proposed_change": "Maintain clear instruction on starter repository tests before first review.",
+        "reference": "Cursor",
+        "reason": "Ad 136 successfully meets secondary limits and has approved local backup capacity.",
+        "source_id": "ad_136"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "scope_674",
+          "scope_675"
+        ],
+        "varied": [
+          "region"
+        ],
+        "held_fixed": [
+          "creative",
+          "objective"
+        ],
+        "finding": "Scope_674 has zero remaining capacity due to local operations approval limits, leaving scope_675 as the only viable allocation recipient.",
+        "decision_rule": "Fund scope_675 up to its cap and keep remaining budget unallocated due to capacity restrictions."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_138",
+        "detail": "Ad 135 on scope_674 has zero remaining capacity and zero max spend."
+      },
+      {
+        "source_id": "ad-limit_140",
+        "detail": "Ad 136 on scope_675 has an approved local backup capacity of USD 62."
+      },
+      {
+        "source_id": "secondary-report_1414qx",
+        "detail": "Confirms secondary metric performance for eligible scopes."
+      }
+    ],
+    "rationale": "The total budget is USD 125.00. Scope_674 has an ad max spend / remaining capacity cap of USD 0.00 due to local operations approval limits (ad-limit_138). Scope_675 has an approved max spend of USD 62.00 (ad-limit_140) and confirms a successful cost_per_outcome of USD 5.59 with a passing secondary test failure rate of 10.34%. Therefore, we allocate USD 62.00 to ad_136 on scope_675, leaving USD 63.00 unallocated due to strict capacity constraints."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 62.0,
+    "unallocated_budget_usd": 63.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10838,
+    "candidates_token_count": 1129,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.31,
+  "finished_at": "2026-12-13T06:32:47.091961+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

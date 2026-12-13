@@ -1,0 +1,286 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:28:55.272102+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1908,
+      "candidates_token_count": 98,
+      "thoughts_token_count": 0,
+      "latency_ms": 688,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_231"
+            ],
+            "ineligible_scope_ids": [
+              "scope_232"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_182",
+                  "scope": {
+                    "scope_id": "scope_231"
+                  },
+                  "allocation_usd": 155.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_123",
+              "ad_124",
+              "ad_125",
+              "ad_126",
+              "ad_182"
+            ],
+            "indexed": 5,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5931,
+      "candidates_token_count": 1079,
+      "thoughts_token_count": 0,
+      "latency_ms": 3063,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3725.68,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"scope\": {\n        \"scope_id\": \"scope_231\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 6749.68,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 7.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the opening line 'Check availability for the Coastal Collection open earbuds first.' as it was the winning treatment in the A/B test.\",\n      \"reference\": \"Check availability for the Coastal Collection open earbuds first.\",\n      \"reason\": \"The A/B test (ab-test_474) demonstrated that adding this specific opening line to the ad copy significantly improved net contribution compared to the control (ad_123).\",\n      \"source_id\": \"ad_182\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_474\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"ad_copy opening line\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_182) outperformed Arm A (ad_123) in net value (6749.68 vs 3725.68) while maintaining a return rate of 7.53%, which is within the 8.0% limit.\",\n      \"decision_rule\": \"Select the ad variant with the highest net value that meets the secondary return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_474\",\n      \"detail\": \"A/B test comparing ad_123 (control) and ad_182 (treatment) in New York.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1420\",\n      \"detail\": \"Confirmed net value for ad_182.\"\n    },\n    {\n      \"source_id\": \"secondary-report_778\",\n      \"detail\": \"Confirmed return rate for ad_182.\"\n    }\n  ],\n  \"rationale\": \"The analysis of ab-test_474 confirms that the creative edit applied to ad_182 (the opening line) successfully drives higher net value compared to the control ad_123. Both ads meet the secondary return rate limit of 8.0%. Given the budget cap of $155.0 for scope_231, I have allocated the entire budget to ad_182 to maximize the primary objective of net contribution from retained Coastal Collection orders.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_474"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_231"
+        ],
+        "ineligible_scope_ids": [
+          "scope_232"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_182",
+              "scope": {
+                "scope_id": "scope_231"
+              },
+              "allocation_usd": 155.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "as_of": "2026-06-20"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_123",
+          "ad_124",
+          "ad_125",
+          "ad_126",
+          "ad_182"
+        ],
+        "indexed": 5,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_474",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 3725.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 6749.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad_copy",
+        "proposed_change": "Keep the opening line 'Check availability for the Coastal Collection open earbuds first.' as it was the winning treatment in the A/B test.",
+        "reference": "Check availability for the Coastal Collection open earbuds first.",
+        "reason": "The A/B test (ab-test_474) demonstrated that adding this specific opening line to the ad copy significantly improved net contribution compared to the control (ad_123).",
+        "source_id": "ad_182"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_182) outperformed Arm A (ad_123) in net value (6749.68 vs 3725.68) while maintaining a return rate of 7.53%, which is within the 8.0% limit.",
+        "decision_rule": "Select the ad variant with the highest net value that meets the secondary return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_474",
+        "detail": "A/B test comparing ad_123 (control) and ad_182 (treatment) in New York."
+      },
+      {
+        "source_id": "outcome-report_1420",
+        "detail": "Confirmed net value for ad_182."
+      },
+      {
+        "source_id": "secondary-report_778",
+        "detail": "Confirmed return rate for ad_182."
+      }
+    ],
+    "rationale": "The analysis of ab-test_474 confirms that the creative edit applied to ad_182 (the opening line) successfully drives higher net value compared to the control ad_123. Both ads meet the secondary return rate limit of 8.0%. Given the budget cap of $155.0 for scope_231, I have allocated the entire budget to ad_182 to maximize the primary objective of net contribution from retained Coastal Collection orders."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 155.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7839,
+    "candidates_token_count": 1177,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.97,
+  "finished_at": "2026-12-13T08:29:21.229789+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

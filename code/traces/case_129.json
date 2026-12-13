@@ -1,0 +1,284 @@
+{
+  "case_id": "case_129",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:56:16.165899+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1934,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 8843,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_383"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_25",
+                  "scope": {
+                    "scope_id": "scope_383"
+                  },
+                  "allocation_usd": 70.0
+                }
+              ],
+              "unallocated_budget_usd": 70.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5884,
+      "candidates_token_count": 950,
+      "thoughts_token_count": 0,
+      "latency_ms": 2906,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_383\"\n      },\n      \"allocation_usd\": 70.0\n    }\n  ],\n  \"unallocated_budget_usd\": 70.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_383\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.83,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"scope\": {\n        \"scope_id\": \"scope_383\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.83,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_25\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep as is; the current headline 'A faster way to tame API sprawl' is performing well in the confirmed FinServ edition.\",\n      \"reference\": \"A faster way to tame API sprawl.\",\n      \"reason\": \"This creative is driving confirmed outcomes at a cost of $9.84, meeting the secondary delivery rate limit.\",\n      \"source_id\": \"ad_25\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_25\",\n        \"ad_24\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_383\"\n      ],\n      \"finding\": \"ad_25 has 11 confirmed outcomes, while ad_24 has 0 confirmed outcomes pending settlement.\",\n      \"decision_rule\": \"Fund only ads with confirmed outcomes (>=9) to ensure performance stability.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_84\",\n      \"detail\": \"Confirmed cap of $70 for ad_25 in scope_383.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1819\",\n      \"detail\": \"Confirmed 11 outcomes for ad_25.\"\n    },\n    {\n      \"source_id\": \"secondary-report_966\",\n      \"detail\": \"Confirmed secondary rate of 5.83% for ad_25.\"\n    }\n  ],\n  \"rationale\": \"The client requires at least 9 confirmed outcomes before funding an unproven option. ad_25 has 11 confirmed outcomes and meets the secondary delivery rate limit of 8%. ad_24 has 0 confirmed outcomes and is pending settlement, so it is not funded. The budget for ad_25 is capped at $70 by ad-limit_84. The remaining $70 is left unallocated as no other ads currently meet the confirmed outcome threshold.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_129"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_383"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_25",
+              "scope": {
+                "scope_id": "scope_383"
+              },
+              "allocation_usd": 70.0
+            }
+          ],
+          "unallocated_budget_usd": 70.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "as_of": "2026-02-18"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_129",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_383"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 70.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_383"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.83,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_383"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.83,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_25",
+        "element": "headline",
+        "proposed_change": "Keep as is; the current headline 'A faster way to tame API sprawl' is performing well in the confirmed FinServ edition.",
+        "reference": "A faster way to tame API sprawl.",
+        "reason": "This creative is driving confirmed outcomes at a cost of $9.84, meeting the secondary delivery rate limit.",
+        "source_id": "ad_25"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_25",
+          "ad_24"
+        ],
+        "varied": [
+          "ad_variant"
+        ],
+        "held_fixed": [
+          "scope_383"
+        ],
+        "finding": "ad_25 has 11 confirmed outcomes, while ad_24 has 0 confirmed outcomes pending settlement.",
+        "decision_rule": "Fund only ads with confirmed outcomes (>=9) to ensure performance stability."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_84",
+        "detail": "Confirmed cap of $70 for ad_25 in scope_383."
+      },
+      {
+        "source_id": "outcome-report_1819",
+        "detail": "Confirmed 11 outcomes for ad_25."
+      },
+      {
+        "source_id": "secondary-report_966",
+        "detail": "Confirmed secondary rate of 5.83% for ad_25."
+      }
+    ],
+    "rationale": "The client requires at least 9 confirmed outcomes before funding an unproven option. ad_25 has 11 confirmed outcomes and meets the secondary delivery rate limit of 8%. ad_24 has 0 confirmed outcomes and is pending settlement, so it is not funded. The budget for ad_25 is capped at $70 by ad-limit_84. The remaining $70 is left unallocated as no other ads currently meet the confirmed outcome threshold."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 70.0,
+    "unallocated_budget_usd": 70.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7818,
+    "candidates_token_count": 1068,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 29.48,
+  "finished_at": "2026-12-13T07:56:45.643708+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

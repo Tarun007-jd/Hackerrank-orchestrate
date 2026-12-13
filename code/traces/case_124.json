@@ -1,0 +1,289 @@
+{
+  "case_id": "case_124",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:55:46.485875+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1961,
+      "candidates_token_count": 122,
+      "thoughts_token_count": 0,
+      "latency_ms": 2735,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_381"
+            ],
+            "ineligible_scope_ids": [
+              "scope_382"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_114",
+                  "scope": {
+                    "scope_id": "scope_381"
+                  },
+                  "allocation_usd": 72.0
+                }
+              ],
+              "unallocated_budget_usd": 73.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_113",
+              "ad_114",
+              "ad_115",
+              "ad_116",
+              "ad_179",
+              "ad_180",
+              "ad_198",
+              "ad_199"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 5604,
+      "candidates_token_count": 989,
+      "thoughts_token_count": 0,
+      "latency_ms": 3282,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_381\"\n      },\n      \"allocation_usd\": 72.0\n    }\n  ],\n  \"unallocated_budget_usd\": 73.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"scope\": {\n        \"scope_id\": \"scope_381\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"scope\": {\n        \"scope_id\": \"scope_381\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"post_publish_verification_failure_rate\",\n        \"value\": 7.48,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_113\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Revise copy to emphasize the specific starter workflow steps to improve conversion, as current outcomes are zero.\",\n      \"reference\": \"ad_113\",\n      \"reason\": \"The current cohort for ad_113 has zero qualifying outcomes, necessitating a creative revision to better guide users through the verification process.\",\n      \"source_id\": \"ad_113\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_113\",\n        \"ad_114\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"media_path\",\n        \"scope\"\n      ],\n      \"finding\": \"Ad 114 is currently outperforming Ad 113 in qualifying outcomes (50 vs 0).\",\n      \"decision_rule\": \"If ad_113 continues to show zero qualifying outcomes after creative revision, terminate the test and reallocate budget to the higher-performing ad_114.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_83\",\n      \"detail\": \"Confirmed max spend cap for ad_114 in scope_381.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1813\",\n      \"detail\": \"Shows zero qualifying outcomes for ad_113.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1811\",\n      \"detail\": \"Shows 50 qualifying outcomes for ad_114.\"\n    }\n  ],\n  \"rationale\": \"Ad 114 is the only ad currently generating qualifying outcomes within the eligible scope (scope_381). I have allocated the full cap of $72.0 to ad_114. Ad 113 has zero qualifying outcomes; per the client's request, I am recommending a creative revision for ad_113 to improve its performance. The remaining $73.0 is left unallocated to maintain a buffer for the proposed follow-up test pending the results of the creative revision.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_124"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_381"
+        ],
+        "ineligible_scope_ids": [
+          "scope_382"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_114",
+              "scope": {
+                "scope_id": "scope_381"
+              },
+              "allocation_usd": 72.0
+            }
+          ],
+          "unallocated_budget_usd": 73.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-02-04",
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_115",
+          "ad_116",
+          "ad_179",
+          "ad_180",
+          "ad_198",
+          "ad_199"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_124",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_113",
+        "element": "ad_copy",
+        "proposed_change": "Revise copy to emphasize the specific starter workflow steps to improve conversion, as current outcomes are zero.",
+        "reference": "ad_113",
+        "reason": "The current cohort for ad_113 has zero qualifying outcomes, necessitating a creative revision to better guide users through the verification process.",
+        "source_id": "ad_113"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_113",
+          "ad_114"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media_path",
+          "scope"
+        ],
+        "finding": "Ad 114 is currently outperforming Ad 113 in qualifying outcomes (50 vs 0).",
+        "decision_rule": "If ad_113 continues to show zero qualifying outcomes after creative revision, terminate the test and reallocate budget to the higher-performing ad_114."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_83",
+        "detail": "Confirmed max spend cap for ad_114 in scope_381."
+      },
+      {
+        "source_id": "outcome-report_1813",
+        "detail": "Shows zero qualifying outcomes for ad_113."
+      },
+      {
+        "source_id": "outcome-report_1811",
+        "detail": "Shows 50 qualifying outcomes for ad_114."
+      }
+    ],
+    "rationale": "Ad 114 is the only ad currently generating qualifying outcomes within the eligible scope (scope_381). I have allocated the full cap of $72.0 to ad_114. Ad 113 has zero qualifying outcomes; per the client's request, I am recommending a creative revision for ad_113 to improve its performance. The remaining $73.0 is left unallocated to maintain a buffer for the proposed follow-up test pending the results of the creative revision."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 72.0,
+    "unallocated_budget_usd": 73.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 7565,
+    "candidates_token_count": 1111,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.2,
+  "finished_at": "2026-12-13T07:56:11.680083+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

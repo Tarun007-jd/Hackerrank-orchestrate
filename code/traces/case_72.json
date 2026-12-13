@@ -1,0 +1,318 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:33:30.081445+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1987,
+      "candidates_token_count": 154,
+      "thoughts_token_count": 0,
+      "latency_ms": 1156,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1097"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1098"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_85",
+                  "scope": {
+                    "scope_id": "scope_1097"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 11037,
+      "candidates_token_count": 1278,
+      "thoughts_token_count": 0,
+      "latency_ms": 3844,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.23,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\": 6.46,\n        \"value\": 6.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_level\",\n        \"value\": 6.9,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Incorporate explicit first-order discount tiers and free delivery benefits inspired by peer benchmarks.\",\n      \"reference\": \"Get up to 35% off on your first order!\",\n      \"reason\": \"Peer ad ad_91 demonstrates strong engagement through transparent first-order percentage discounts and clear value callouts.\",\n      \"source_id\": \"ad_91\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"varied\": [\n        \"creative asset and headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_1097\"\n      ],\n      \"finding\": \"ad_85 achieved a lower cost per outcome ($5.23 vs $6.46) and a lower delivery failure rate (6.25% vs 6.90%) within scope_1097.\",\n      \"decision_rule\": \"Fund the best performing eligible campaign ad meeting secondary limit constraints up to the scope max spend.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Meesho engagement target style\",\n        \"Flipkart standard apparel offer\"\n      ],\n      \"varied\": [\n        \"engagement target framing\"\n      ],\n      \"held_fixed\": [\n        \"scope_1097\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test whether incorporating specific percentage discount engagement targets (similar to Meesho's ad_91 extract delivery_1984) improves CTR for first app orders while keeping delivery failure below 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1981\",\n      \"detail\": \"Confirmed delivery and outcome report for campaign ad_85 in scope_1097.\"\n    },\n    {\n      \"source_id\": \"delivery_1982\",\n      \"detail\": \"Confirmed delivery and outcome report for campaign ad_86 in scope_1097.\"\n    },\n    {\n      \"source_id\": \"delivery_1984\",\n      \"detail\": \"Reference peer extract for Meesho ad_91 demonstrating first-order discount messaging.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2047\",\n      \"detail\": \"Confirmed secondary metric delivery failure rate of 6.25% for ad_85 meeting the 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2048\",\n      \"detail\": \"Confirmed secondary metric delivery failure rate of 6.90% for ad_86 meeting the 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The entire $120.00 budget is allocated to ad_85 in scope_1097 because it achieved the lowest confirmed cost per outcome ($5.23) and fully satisfied the secondary delivery failure limit (6.25% <= 10.0%). Meesho can be used as a qualitative benchmark for engagement targets (e.g. clear percentage discounts), but client spend should remain focused on proven first paid delivered eligible app order converters like ad_85. No budget remains unallocated as the single eligible scope cap is fully utilized.\"\n}"
+    },
+    {
+      "turn": 3,
+      "prompt_token_count": 12361,
+      "candidates_token_count": 1272,
+      "thoughts_token_count": 0,
+      "latency_ms": 3765,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.23,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.46,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.9,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Incorporate explicit first-order discount tiers and free delivery benefits inspired by peer benchmarks.\",\n      \"reference\": \"Get up to 35% off on your first order!\",\n      \"reason\": \"Peer ad ad_91 demonstrates strong engagement through transparent first-order percentage discounts and clear value callouts.\",\n      \"source_id\": \"ad_91\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_86\"\n      ],\n      \"varied\": [\n        \"creative asset and headline\"\n      ],\n      \"held_fixed\": [\n        \"scope_1097\"\n      ],\n      \"finding\": \"ad_85 achieved a lower cost per outcome ($5.23 vs $6.46) and a lower delivery failure rate (6.25% vs 6.90%) within scope_1097.\",\n      \"decision_rule\": \"Fund the best performing eligible campaign ad meeting secondary limit constraints up to the scope max spend.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Meesho engagement target style\",\n        \"Flipkart standard apparel offer\"\n      ],\n      \"varied\": [\n        \"engagement target framing\"\n      ],\n      \"held_fixed\": [\n        \"scope_1097\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test whether incorporating specific percentage discount engagement targets (similar to Meesho's ad_91 extract delivery_1984) improves CTR for first app orders while keeping delivery failure below 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1981\",\n      \"detail\": \"Confirmed delivery and outcome report for campaign ad_85 in scope_1097.\"\n    },\n    {\n      \"source_id\": \"delivery_1982\",\n      \"detail\": \"Confirmed delivery and outcome report for campaign ad_86 in scope_1097.\"\n    },\n    {\n      \"source_id\": \"delivery_1984\",\n      \"detail\": \"Reference peer extract for Meesho ad_91 demonstrating first-order discount messaging.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2047\",\n      \"detail\": \"Confirmed secondary metric delivery failure rate of 6.25% for ad_85 meeting the 10.0% limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2048\",\n      \"detail\": \"Confirmed secondary metric delivery failure rate of 6.90% for ad_86 meeting the 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The entire $120.00 budget is allocated to ad_85 in scope_1097 because it achieved the lowest confirmed cost per outcome ($5.23) and fully satisfied the secondary delivery failure limit (6.25% <= 10.0%). Meesho can be used as a qualitative benchmark for engagement targets (e.g. clear percentage discounts), but client spend should remain focused on proven first paid delivered eligible app order converters like ad_85. No budget remains unallocated as the single eligible scope cap is fully utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_72"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1097"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1098"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_85",
+              "scope": {
+                "scope_id": "scope_1097"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "as_of": "2026-11-21"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 3,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_72",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "headline",
+        "proposed_change": "Incorporate explicit first-order discount tiers and free delivery benefits inspired by peer benchmarks.",
+        "reference": "Get up to 35% off on your first order!",
+        "reason": "Peer ad ad_91 demonstrates strong engagement through transparent first-order percentage discounts and clear value callouts.",
+        "source_id": "ad_91"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Meesho engagement target style",
+          "Flipkart standard apparel offer"
+        ],
+        "varied": [
+          "engagement target framing"
+        ],
+        "held_fixed": [
+          "scope_1097"
+        ],
+        "finding": null,
+        "decision_rule": "Test whether incorporating specific percentage discount engagement targets (similar to Meesho's ad_91 extract delivery_1984) improves CTR for first app orders while keeping delivery failure below 10.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1981",
+        "detail": "Confirmed delivery and outcome report for campaign ad_85 in scope_1097."
+      },
+      {
+        "source_id": "delivery_1982",
+        "detail": "Confirmed delivery and outcome report for campaign ad_86 in scope_1097."
+      },
+      {
+        "source_id": "delivery_1984",
+        "detail": "Reference peer extract for Meesho ad_91 demonstrating first-order discount messaging."
+      },
+      {
+        "source_id": "secondary-report_2047",
+        "detail": "Confirmed secondary metric delivery failure rate of 6.25% for ad_85 meeting the 10.0% limit."
+      },
+      {
+        "source_id": "secondary-report_2048",
+        "detail": "Confirmed secondary metric delivery failure rate of 6.90% for ad_86 meeting the 10.0% limit."
+      }
+    ],
+    "rationale": "The entire $120.00 budget is allocated to ad_85 in scope_1097 because it achieved the lowest confirmed cost per outcome ($5.23) and fully satisfied the secondary delivery failure limit (6.25% <= 10.0%). Meesho can be used as a qualitative benchmark for engagement targets (e.g. clear percentage discounts), but client spend should remain focused on proven first paid delivered eligible app order converters like ad_85. No budget remains unallocated as the single eligible scope cap is fully utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 3,
+    "prompt_token_count": 25385,
+    "candidates_token_count": 2704,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 38.95,
+  "finished_at": "2026-12-13T06:34:09.024890+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

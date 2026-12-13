@@ -1,0 +1,352 @@
+{
+  "case_id": "case_552",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:40:59.905496+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1927,
+      "candidates_token_count": 102,
+      "thoughts_token_count": 0,
+      "latency_ms": 1297,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1013",
+              "scope_1014"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_63",
+                  "scope": {
+                    "scope_id": "scope_1013"
+                  },
+                  "allocation_usd": 70.0
+                },
+                {
+                  "ad_variant_id": "ad_64",
+                  "scope": {
+                    "scope_id": "scope_1014"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 35.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_164",
+              "ad_165",
+              "ad_63",
+              "ad_64",
+              "ad_65",
+              "ad_66"
+            ],
+            "indexed": 6,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 7194,
+      "candidates_token_count": 1643,
+      "thoughts_token_count": 0,
+      "latency_ms": 4313,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1013\"\n      },\n      \"allocation_usd\": 70.00\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1014\"\n      },\n      \"allocation_USD\": 35.00\n    }\n  ],\n  \"unallocated_budget_usd\": 35.00,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope\": {\n        \"scope_id\": \"scope_1013\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.33,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1013\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.88,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 2.61,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"scope\": {\n        \"scope_id\": \"scope_1014\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 14.15,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"install_eligibility_rejection_rate\",\n        \"value\": 1.89,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 5.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep headline INTRODUCING BATTLE ROYALE and creative structure as it successfully drives low-cost qualifying outcomes.\",\n      \"reference\": \"INTRODUCING BATTLE ROYALE\",\n      \"reason\": \"Demonstrated strong efficiency with a $5.33 cost per eligible first app open on scope_1013.\",\n      \"source_id\": \"ad_63\"\n    },\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Keep winning lineup format for Android deployment in designated area B.\",\n      \"reference\": \"THIS PLAYER WON $50,000 WITH ONE $3 LINEUP\",\n      \"reason\": \"Delivered qualifying outcomes within secondary limits on scope_1014.\",\n      \"source_id\": \"ad_64\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_63\",\n        \"ad_64\"\n      ],\n      \"varied\": [\n        \"creative_copy\",\n        \"headline\"\n      ],\n      \"held_fixed\": [\n        \"channel\",\n        \"objective\",\n        \"budget\"\n      ],\n      \"finding\": \"ad_63 achieved superior primary cost efficiency ($5.33 vs $8.88 on scope_1013).\",\n      \"decision_rule\": \"Fund the ad variant with the lowest cost per eligible first app open while meeting the secondary rejection rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1858\",\n      \"detail\": \"Confirms delivery and performance for ad_63 on scope_1013.\"\n    },\n    {\n      \"source_id\": \"delivery_1859\",\n      \"detail\": \"Confirms delivery and performance for ad_64 on scope_1013.\"\n    },\n    {\n      \"source_id\": \"delivery_1860\",\n      \"detail\": \"Confirms delivery and performance for ad_64 on scope_1014.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3905\",\n      \"detail\": \"Reports qualifying outcomes and primary cost for ad_63 on scope_1013.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3909\",\n      \"detail\": \"Reports qualifying outcomes and primary cost for ad_64 on scope_1014.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1927\",\n      \"detail\": \"Confirms install eligibility rejection rate for ad_63 on scope_1013.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1929\",\n      \"detail\": \"Confirms install eligibility rejection rate for ad_64 on scope_1014.\"\n    },\n    {\n      \"source_id\": \"ad-limit_424\",\n      \"detail\": \"Specifies max spend cap of $70 for ad_63 on scope_1013.\"\n    },\n    {\n      \"source_id\": \"ad-limit_425\",\n      \"detail\": \"Specifies max spend cap of $70 for ad_64 on scope_1013.\"\n    }\n  ],\n  \"rationale\": \"The allocation fully utilizes approved market capacity where delivery-level results support the objective and secondary limits are met. Specifically, ad_63 is funded up to its $70 cap on scope_1013 (achieving a highly efficient $5.33 cost per outcome), and ad_64 is funded for $35 on scope_1014. The remaining $35 of the $140 budget is left unallocated because ad_64's capacity on scope_1013 is fully exhausted by existing caps and no further eligible placements meet the efficiency criteria.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_552"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1013",
+          "scope_1014"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_63",
+              "scope": {
+                "scope_id": "scope_1013"
+              },
+              "allocation_usd": 70.0
+            },
+            {
+              "ad_variant_id": "ad_64",
+              "scope": {
+                "scope_id": "scope_1014"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 35.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-09-16",
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_164",
+          "ad_165",
+          "ad_63",
+          "ad_64",
+          "ad_65",
+          "ad_66"
+        ],
+        "indexed": 6,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_552",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1013"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 70.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1013"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1013"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1014"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_63",
+        "element": "headline",
+        "proposed_change": "Keep headline INTRODUCING BATTLE ROYALE and creative structure as it successfully drives low-cost qualifying outcomes.",
+        "reference": "INTRODUCING BATTLE ROYALE",
+        "reason": "Demonstrated strong efficiency with a $5.33 cost per eligible first app open on scope_1013.",
+        "source_id": "ad_63"
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "element": "headline",
+        "proposed_change": "Keep winning lineup format for Android deployment in designated area B.",
+        "reference": "THIS PLAYER WON $50,000 WITH ONE $3 LINEUP",
+        "reason": "Delivered qualifying outcomes within secondary limits on scope_1014.",
+        "source_id": "ad_64"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63",
+          "ad_64"
+        ],
+        "varied": [
+          "creative_copy",
+          "headline"
+        ],
+        "held_fixed": [
+          "channel",
+          "objective",
+          "budget"
+        ],
+        "finding": "ad_63 achieved superior primary cost efficiency ($5.33 vs $8.88 on scope_1013).",
+        "decision_rule": "Fund the ad variant with the lowest cost per eligible first app open while meeting the secondary rejection rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1858",
+        "detail": "Confirms delivery and performance for ad_63 on scope_1013."
+      },
+      {
+        "source_id": "delivery_1859",
+        "detail": "Confirms delivery and performance for ad_64 on scope_1013."
+      },
+      {
+        "source_id": "delivery_1860",
+        "detail": "Confirms delivery and performance for ad_64 on scope_1014."
+      },
+      {
+        "source_id": "outcome-report_3905",
+        "detail": "Reports qualifying outcomes and primary cost for ad_63 on scope_1013."
+      },
+      {
+        "source_id": "outcome-report_3909",
+        "detail": "Reports qualifying outcomes and primary cost for ad_64 on scope_1014."
+      },
+      {
+        "source_id": "secondary-report_1927",
+        "detail": "Confirms install eligibility rejection rate for ad_63 on scope_1013."
+      },
+      {
+        "source_id": "secondary-report_1929",
+        "detail": "Confirms install eligibility rejection rate for ad_64 on scope_1014."
+      },
+      {
+        "source_id": "ad-limit_424",
+        "detail": "Specifies max spend cap of $70 for ad_63 on scope_1013."
+      },
+      {
+        "source_id": "ad-limit_425",
+        "detail": "Specifies max spend cap of $70 for ad_64 on scope_1013."
+      }
+    ],
+    "rationale": "The allocation fully utilizes approved market capacity where delivery-level results support the objective and secondary limits are met. Specifically, ad_63 is funded up to its $70 cap on scope_1013 (achieving a highly efficient $5.33 cost per outcome), and ad_64 is funded for $35 on scope_1014. The remaining $35 of the $140 budget is left unallocated because ad_64's capacity on scope_1013 is fully exhausted by existing caps and no further eligible placements meet the efficiency criteria."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [
+      "dropped malformed allocation ad_64/scope_1014"
+    ],
+    "allocated_usd": 70.0,
+    "unallocated_budget_usd": 70.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9121,
+    "candidates_token_count": 1745,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.05,
+  "finished_at": "2026-12-13T08:41:26.960028+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

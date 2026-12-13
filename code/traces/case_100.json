@@ -1,0 +1,334 @@
+{
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:53:08.237167+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1970,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 4110,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1383",
+              "scope_1384"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_127",
+                  "scope": {
+                    "scope_id": "scope_1383"
+                  },
+                  "allocation_usd": 95.0
+                },
+                {
+                  "ad_variant_id": "ad_128",
+                  "scope": {
+                    "scope_id": "scope_1384"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6082,
+      "candidates_token_count": 1309,
+      "thoughts_token_count": 0,
+      "latency_ms": 4046,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"allocation_usd\": 95.0\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_1384\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.98,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_129\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.38,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 15.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_1384\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.27,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.62,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"first-flavor shot\",\n      \"proposed_change\": \"Isolate the Salted Caramel Creme Bar shot to test if it improves qualified orders.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"The current creative switches between two flavors quickly; isolating the first flavor may reduce confusion and improve conversion.\",\n      \"source_id\": \"ad_128\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current 6s video)\",\n        \"Test (Isolated first-flavor shot)\"\n      ],\n      \"varied\": [\n        \"visual_scenes\"\n      ],\n      \"held_fixed\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"finding\": \"The test is awaiting approval and does not yet have results.\",\n      \"decision_rule\": \"If approved, the test should run on a small portion of the budget to determine if the isolated shot improves qualified orders without increasing substitution rates.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_494\",\n      \"detail\": \"Max spend cap for ad_127 in scope_1383 is $95.\"\n    },\n    {\n      \"source_id\": \"ad-limit_495\",\n      \"detail\": \"Max spend cap for ad_128 in scope_1384 is $90.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2389\",\n      \"detail\": \"ad_127 substitution rate 7.98% meets limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2390\",\n      \"detail\": \"ad_128 substitution rate 7.62% meets limit.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2391\",\n      \"detail\": \"ad_129 substitution rate 15.38% fails limit.\"\n    }\n  ],\n  \"rationale\": \"The allocation prioritizes ads that meet the secondary substitution rate limit of 10%. ad_127 is funded to its cap of $95 in scope_1383, and ad_128 is funded with the remaining $65 in scope_1384. ad_129 is excluded because it fails the secondary limit (15.38% > 10%). The proposed creative test is currently pending and should not affect the current rollout until results are available.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_100"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1383",
+          "scope_1384"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_127",
+              "scope": {
+                "scope_id": "scope_1383"
+              },
+              "allocation_usd": 95.0
+            },
+            {
+              "ad_variant_id": "ad_128",
+              "scope": {
+                "scope_id": "scope_1384"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "as_of": "2026-05-05"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_100",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "allocation_usd": 95.0
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 15.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_128",
+        "element": "first-flavor shot",
+        "proposed_change": "Isolate the Salted Caramel Creme Bar shot to test if it improves qualified orders.",
+        "reference": "00:00–00:01",
+        "reason": "The current creative switches between two flavors quickly; isolating the first flavor may reduce confusion and improve conversion.",
+        "source_id": "ad_128"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (Current 6s video)",
+          "Test (Isolated first-flavor shot)"
+        ],
+        "varied": [
+          "visual_scenes"
+        ],
+        "held_fixed": [
+          "ad_copy",
+          "cta"
+        ],
+        "finding": "The test is awaiting approval and does not yet have results.",
+        "decision_rule": "If approved, the test should run on a small portion of the budget to determine if the isolated shot improves qualified orders without increasing substitution rates."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_494",
+        "detail": "Max spend cap for ad_127 in scope_1383 is $95."
+      },
+      {
+        "source_id": "ad-limit_495",
+        "detail": "Max spend cap for ad_128 in scope_1384 is $90."
+      },
+      {
+        "source_id": "secondary-report_2389",
+        "detail": "ad_127 substitution rate 7.98% meets limit."
+      },
+      {
+        "source_id": "secondary-report_2390",
+        "detail": "ad_128 substitution rate 7.62% meets limit."
+      },
+      {
+        "source_id": "secondary-report_2391",
+        "detail": "ad_129 substitution rate 15.38% fails limit."
+      }
+    ],
+    "rationale": "The allocation prioritizes ads that meet the secondary substitution rate limit of 10%. ad_127 is funded to its cap of $95 in scope_1383, and ad_128 is funded with the remaining $65 in scope_1384. ad_129 is excluded because it fails the secondary limit (15.38% > 10%). The proposed creative test is currently pending and should not affect the current rollout until results are available."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8052,
+    "candidates_token_count": 1423,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 25.28,
+  "finished_at": "2026-12-13T07:53:33.513295+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

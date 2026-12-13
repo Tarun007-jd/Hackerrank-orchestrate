@@ -1,0 +1,310 @@
+{
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:05:47.946289+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1945,
+      "candidates_token_count": 124,
+      "thoughts_token_count": 0,
+      "latency_ms": 953,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_135"
+            ],
+            "ineligible_scope_ids": [
+              "scope_136"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 7,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_146",
+                  "scope": {
+                    "scope_id": "scope_135"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_12",
+              "ad_13",
+              "ad_14",
+              "ad_146",
+              "ad_15",
+              "ad_16",
+              "ad_17",
+              "ad_192",
+              "ad_193"
+            ],
+            "indexed": 8,
+            "with_video_segments": 6
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 14807,
+      "candidates_token_count": 1412,
+      "thoughts_token_count": 0,
+      "latency_ms": 3797,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"scope\": {\n        \"scope_id\": \"scope_135\"\n      },\n      \"allocation_usd\": 130.00\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 8.46\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_135\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.73\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.58\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_135\"\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 8.89\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"element\": \"caption opening line\",\n      \"proposed_change\": \"Keep the winning caption prefix 'Choose a pickup time in the Starbucks app before you leave.' as it successfully lowered cost per outcome from $8.46 to $4.58.\",\n      \"reference\": \"Choose a pickup time in the Starbucks app before you leave.\",\n      \"reason\": \"AB test ab-test_412 confirms that adding this explicit timing cue before the headline significantly improves conversion efficiency while maintaining a safe uninstall rate (8.89%).\",\n      \"source_id\": \"ad_146\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_412\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"\n      ],\n      \"finding\": \"Arm 1 (incumbent ad_13) achieved cost_per_outcome of $8.46 with a seven_day_uninstall_rate of 8.73% (104 qualifying outcomes). Arm 2 (treatment ad_146) achieved cost_per_outcome of $4.58 with a seven_day_uninstall_rate of 8.89% (192 qualifying outcomes).\",\n      \"decision_rule\": \"Promote the winning variation that successfully improves primary efficiency while satisfying the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_412\",\n      \"detail\": \"AB test comparing ad_13 (incumbent) and ad_146 (treatment with caption lift).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1126\",\n      \"detail\": \"Records qualifying outcomes and cost per outcome for ad_13.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1128\",\n      \"detail\": \"Records qualifying outcomes and cost per outcome for delivery batch in ad_146.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1130\",\n      \"detail\": \"Records qualifying outcomes and cost per outcome for second delivery batch in ad_146.\"\n    },\n    {\n      \"source_id\": \"secondary-report_625\",\n      \"detail\": \"Records seven-day uninstall rate for ad_13.\"\n    },\n    {\n      \"source_id\": \"secondary-report_626\",\n      \"detail\": \"Records seven-day uninstall rate for first delivery batch of ad_146.\"\n    },\n    {\n      \"source_id\": \"secondary-report_627\",\n      \"detail\": \"Records seven-day uninstall rate for second delivery batch of ad_146.\"\n    },\n    {\n      \"source_id\": \"scope_135\",\n      \"detail\": \"Eligible scope for Seattle iPhone users browsing pickup at nearby Starbucks stores with a $130 cap.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost per first fulfilled in-app order from an attributed new install under the secondary limit of seven_day_uninstall_rate <= 10.0%. AB test ab-test_412 clearly proves that the winning variant ad_146 (which includes the caption prefix 'Choose a pickup time in the Starbucks app before you leave.') achieves a superior cost per outcome of $4.58 compared to the incumbent ad_13's $8.46, while maintaining a safe uninstall rate of 8.89%. Therefore, the full $130 budget is allocated to ad_146 in scope_135, respecting the scope max spend cap and leaving zero unallocated budget.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_412"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_135"
+        ],
+        "ineligible_scope_ids": [
+          "scope_136"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 7,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_146",
+              "scope": {
+                "scope_id": "scope_135"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "as_of": "2026-06-05"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_12",
+          "ad_13",
+          "ad_14",
+          "ad_146",
+          "ad_15",
+          "ad_16",
+          "ad_17",
+          "ad_192",
+          "ad_193"
+        ],
+        "indexed": 8,
+        "with_video_segments": 6
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_412",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_146",
+        "element": "caption opening line",
+        "proposed_change": "Keep the winning caption prefix 'Choose a pickup time in the Starbucks app before you leave.' as it successfully lowered cost per outcome from $8.46 to $4.58.",
+        "reference": "Choose a pickup time in the Starbucks app before you leave.",
+        "reason": "AB test ab-test_412 confirms that adding this explicit timing cue before the headline significantly improves conversion efficiency while maintaining a safe uninstall rate (8.89%).",
+        "source_id": "ad_146"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_412",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Arm 1 (incumbent ad_13) achieved cost_per_outcome of $8.46 with a seven_day_uninstall_rate of 8.73% (104 qualifying outcomes). Arm 2 (treatment ad_146) achieved cost_per_outcome of $4.58 with a seven_day_uninstall_rate of 8.89% (192 qualifying outcomes).",
+        "decision_rule": "Promote the winning variation that successfully improves primary efficiency while satisfying the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_412",
+        "detail": "AB test comparing ad_13 (incumbent) and ad_146 (treatment with caption lift)."
+      },
+      {
+        "source_id": "outcome-report_1126",
+        "detail": "Records qualifying outcomes and cost per outcome for ad_13."
+      },
+      {
+        "source_id": "outcome-report_1128",
+        "detail": "Records qualifying outcomes and cost per outcome for delivery batch in ad_146."
+      },
+      {
+        "source_id": "outcome-report_1130",
+        "detail": "Records qualifying outcomes and cost per outcome for second delivery batch in ad_146."
+      },
+      {
+        "source_id": "secondary-report_625",
+        "detail": "Records seven-day uninstall rate for ad_13."
+      },
+      {
+        "source_id": "secondary-report_626",
+        "detail": "Records seven-day uninstall rate for first delivery batch of ad_146."
+      },
+      {
+        "source_id": "secondary-report_627",
+        "detail": "Records seven-day uninstall rate for second delivery batch of ad_146."
+      },
+      {
+        "source_id": "scope_135",
+        "detail": "Eligible scope for Seattle iPhone users browsing pickup at nearby Starbucks stores with a $130 cap."
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost per first fulfilled in-app order from an attributed new install under the secondary limit of seven_day_uninstall_rate <= 10.0%. AB test ab-test_412 clearly proves that the winning variant ad_146 (which includes the caption prefix 'Choose a pickup time in the Starbucks app before you leave.') achieves a superior cost per outcome of $4.58 compared to the incumbent ad_13's $8.46, while maintaining a safe uninstall rate of 8.89%. Therefore, the full $130 budget is allocated to ad_146 in scope_135, respecting the scope max spend cap and leaving zero unallocated budget."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 16752,
+    "candidates_token_count": 1536,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.56,
+  "finished_at": "2026-12-13T08:06:14.498947+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

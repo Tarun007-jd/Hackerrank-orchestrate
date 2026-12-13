@@ -1,0 +1,298 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:35:05.570405+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1961,
+      "candidates_token_count": 115,
+      "thoughts_token_count": 0,
+      "latency_ms": 2203,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_356"
+            ],
+            "ineligible_scope_ids": [
+              "scope_357"
+            ],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 5,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_76",
+                  "scope": {
+                    "scope_id": "scope_356"
+                  },
+                  "allocation_usd": 77.0
+                }
+              ],
+              "unallocated_budget_usd": 78.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_168",
+              "ad_169",
+              "ad_75",
+              "ad_76",
+              "ad_77",
+              "ad_78",
+              "ad_79",
+              "ad_80"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8855,
+      "candidates_token_count": 1232,
+      "thoughts_token_count": 0,
+      "latency_ms": 6578,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.57,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.59,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.93,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"ad copy\",\n      \"proposed_change\": \"Incorporate explicit small fleet framing and a direct call to action (Book Now) matching the winning variant ad_76.\",\n      \"reference\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\n      \"reason\": \"ad_75 produced a settled count of zero qualifying outcomes on scope_356 during the current cohort, meeting the account note trigger to recommend a follow-up creative test.\",\n      \"source_id\": \"ad_75\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_75\",\n        \"ad_76\"\n      ],\n      \"varied\": [\n        \"headline\",\n        \"ad copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"channel\",\n        \"region\"\n      ],\n      \"finding\": \"ad_76 achieved a confirmed cost per outcome of $11.59 with 66 qualifying outcomes under the $18 dealer no-show rate limit, whereas ad_75 generated zero qualifying outcomes on scope_356.\",\n      \"decision_rule\": \"Fund the proven creative variant ad_76 up to its approved ad cap of $77.00 and keep ad_75 unallocated while recommending a follow-up creative revision.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_76\",\n      \"detail\": \"Confirms the approved spending ceiling of $77.00 for ad_76 on scope_356.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1723\",\n      \"detail\": \"Confirms 66 qualifying outcomes and a cost per outcome of $11.59 for ad_76 on scope_356.\"\n    },\n    {\n      \"source_id\": \"secondary-report_925\",\n      \"detail\": \"Confirms a dealer no-show rate of 15.93% for ad_76, meeting the <= 18.0% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1724\",\n      \"detail\": \"Reports 0 qualifying outcomes for ad_75 on scope_356, triggering the creative test recommendation.\"\n    },\n    {\n      \"source_id\": \"secondary-report_924\",\n      \"detail\": \"Confirms a dealer no-show rate of 15.57% for ad_75 on scope_356.\"\n    }\n  ],\n  \"rationale\": \"The plan allocates $77.00 to the proven campaign ad_76 on scope_356, which meets both the primary cost-per-outcome efficiency and the secondary dealer no-show rate limit. The remaining $78.00 of the $155.00 budget is kept unallocated because ad_75 yielded zero qualifying outcomes and reached its spending limit, and no further eligible campaign ads have available approved capacity. In accordance with account instructions, a follow-up creative test is recommended for ad_75 since its current cohort settled with a count of zero.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_83"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_356"
+        ],
+        "ineligible_scope_ids": [
+          "scope_357"
+        ],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 5,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_76",
+              "scope": {
+                "scope_id": "scope_356"
+              },
+              "allocation_usd": 77.0
+            }
+          ],
+          "unallocated_budget_usd": 78.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-04-22",
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_83",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "ad copy",
+        "proposed_change": "Incorporate explicit small fleet framing and a direct call to action (Book Now) matching the winning variant ad_76.",
+        "reference": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+        "reason": "ad_75 produced a settled count of zero qualifying outcomes on scope_356 during the current cohort, meeting the account note trigger to recommend a follow-up creative test.",
+        "source_id": "ad_75"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_75",
+          "ad_76"
+        ],
+        "varied": [
+          "headline",
+          "ad copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "channel",
+          "region"
+        ],
+        "finding": "ad_76 achieved a confirmed cost per outcome of $11.59 with 66 qualifying outcomes under the $18 dealer no-show rate limit, whereas ad_75 generated zero qualifying outcomes on scope_356.",
+        "decision_rule": "Fund the proven creative variant ad_76 up to its approved ad cap of $77.00 and keep ad_75 unallocated while recommending a follow-up creative revision."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_76",
+        "detail": "Confirms the approved spending ceiling of $77.00 for ad_76 on scope_356."
+      },
+      {
+        "source_id": "outcome-report_1723",
+        "detail": "Confirms 66 qualifying outcomes and a cost per outcome of $11.59 for ad_76 on scope_356."
+      },
+      {
+        "source_id": "secondary-report_925",
+        "detail": "Confirms a dealer no-show rate of 15.93% for ad_76, meeting the <= 18.0% limit."
+      },
+      {
+        "source_id": "outcome-report_1724",
+        "detail": "Reports 0 qualifying outcomes for ad_75 on scope_356, triggering the creative test recommendation."
+      },
+      {
+        "source_id": "secondary-report_924",
+        "detail": "Confirms a dealer no-show rate of 15.57% for ad_75 on scope_356."
+      }
+    ],
+    "rationale": "The plan allocates $77.00 to the proven campaign ad_76 on scope_356, which meets both the primary cost-per-outcome efficiency and the secondary dealer no-show rate limit. The remaining $78.00 of the $155.00 budget is kept unallocated because ad_75 yielded zero qualifying outcomes and reached its spending limit, and no further eligible campaign ads have available approved capacity. In accordance with account instructions, a follow-up creative test is recommended for ad_75 since its current cohort settled with a count of zero."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 77.0,
+    "unallocated_budget_usd": 78.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10816,
+    "candidates_token_count": 1347,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 29.16,
+  "finished_at": "2026-12-13T06:35:34.711389+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

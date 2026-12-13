@@ -1,0 +1,327 @@
+{
+  "case_id": "case_472",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:28:33.616180+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1920,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 891,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_949",
+              "scope_950"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_51",
+                  "scope": {
+                    "scope_id": "scope_949"
+                  },
+                  "allocation_usd": 62.0
+                },
+                {
+                  "ad_variant_id": "ad_51",
+                  "scope": {
+                    "scope_id": "scope_950"
+                  },
+                  "allocation_usd": 35.0
+                }
+              ],
+              "unallocated_budget_usd": 28.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_159",
+              "ad_50",
+              "ad_51",
+              "ad_52",
+              "ad_53"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 9044,
+      "candidates_token_count": 1312,
+      "thoughts_token_count": 0,
+      "latency_ms": 3563,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_949\"\n      },\n      \"allocation_usd\": 62.0\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_950\"\n      },\n      \"allocation_usd\": 35.0\n    }\n  ],\n  \"unallocated_budget_usd\": 28.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_949\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 2982.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_949\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 4230.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 5.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_950\"\n      },\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 2323.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 5.43,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"video segment 00:03–00:05\",\n      \"proposed_change\": \"Keep this segment as it shows high retention (85-86%) and drives consistent CTA engagement.\",\n      \"reference\": \"00:03–00:05\",\n      \"reason\": \"This segment consistently demonstrates high audience retention and effective conversion compared to the opening segment.\",\n      \"source_id\": \"video-segment_140\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_50\",\n        \"ad_51\"\n      ],\n      \"varied\": [\n        \"creative_content\"\n      ],\n      \"held_fixed\": [\n        \"scope_949\"\n      ],\n      \"finding\": \"ad_51 outperformed ad_50 in net_value (4230.4 vs 2982.4) while maintaining a lower late_gift_delivery_rate.\",\n      \"decision_rule\": \"Fund the creative with the highest net_value that meets the secondary late_gift_delivery_rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_3713\",\n      \"detail\": \"Confirmed net_value for ad_51 in scope_949.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1836\",\n      \"detail\": \"Confirmed late_gift_delivery_rate for ad_51 in scope_949.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3715\",\n      \"detail\": \"Confirmed net_value for ad_51 in scope_950.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1837\",\n      \"detail\": \"Confirmed late_gift_delivery_rate for ad_51 in scope_950.\"\n    },\n    {\n      \"source_id\": \"video-segment_140\",\n      \"detail\": \"High retention segment for ad_51.\"\n    }\n  ],\n  \"rationale\": \"Ad_51 is the clear top performer across both eligible scopes, delivering significantly higher net_value than ad_50 while remaining well within the 8% late_gift_delivery_rate limit. The allocation fully utilizes the available capacity for ad_51 in both scope_949 ($62) and scope_950 ($35). The remaining $28 is unallocated because no other eligible ads demonstrated comparable performance or had sufficient remaining capacity to justify further spend before the deadline.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_472"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_949",
+          "scope_950"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_51",
+              "scope": {
+                "scope_id": "scope_949"
+              },
+              "allocation_usd": 62.0
+            },
+            {
+              "ad_variant_id": "ad_51",
+              "scope": {
+                "scope_id": "scope_950"
+              },
+              "allocation_usd": 35.0
+            }
+          ],
+          "unallocated_budget_usd": 28.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-17",
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51",
+          "ad_52",
+          "ad_53"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_472",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_949"
+        },
+        "allocation_usd": 62.0
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_950"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 28.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_949"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 2982.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_949"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 4230.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_950"
+        },
+        "primary": {
+          "name": "net_value",
+          "value": 2323.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_51",
+        "element": "video segment 00:03–00:05",
+        "proposed_change": "Keep this segment as it shows high retention (85-86%) and drives consistent CTA engagement.",
+        "reference": "00:03–00:05",
+        "reason": "This segment consistently demonstrates high audience retention and effective conversion compared to the opening segment.",
+        "source_id": "video-segment_140"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_50",
+          "ad_51"
+        ],
+        "varied": [
+          "creative_content"
+        ],
+        "held_fixed": [
+          "scope_949"
+        ],
+        "finding": "ad_51 outperformed ad_50 in net_value (4230.4 vs 2982.4) while maintaining a lower late_gift_delivery_rate.",
+        "decision_rule": "Fund the creative with the highest net_value that meets the secondary late_gift_delivery_rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_3713",
+        "detail": "Confirmed net_value for ad_51 in scope_949."
+      },
+      {
+        "source_id": "secondary-report_1836",
+        "detail": "Confirmed late_gift_delivery_rate for ad_51 in scope_949."
+      },
+      {
+        "source_id": "outcome-report_3715",
+        "detail": "Confirmed net_value for ad_51 in scope_950."
+      },
+      {
+        "source_id": "secondary-report_1837",
+        "detail": "Confirmed late_gift_delivery_rate for ad_51 in scope_950."
+      },
+      {
+        "source_id": "video-segment_140",
+        "detail": "High retention segment for ad_51."
+      }
+    ],
+    "rationale": "Ad_51 is the clear top performer across both eligible scopes, delivering significantly higher net_value than ad_50 while remaining well within the 8% late_gift_delivery_rate limit. The allocation fully utilizes the available capacity for ad_51 in both scope_949 ($62) and scope_950 ($35). The remaining $28 is unallocated because no other eligible ads demonstrated comparable performance or had sufficient remaining capacity to justify further spend before the deadline."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 97.0,
+    "unallocated_budget_usd": 28.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10964,
+    "candidates_token_count": 1406,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.66,
+  "finished_at": "2026-12-13T08:29:00.260350+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

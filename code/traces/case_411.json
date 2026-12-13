@@ -1,0 +1,332 @@
+{
+  "case_id": "case_411",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:05:43.928268+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1960,
+      "candidates_token_count": 155,
+      "thoughts_token_count": 0,
+      "latency_ms": 765,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_202"
+            ],
+            "ineligible_scope_ids": [
+              "scope_203"
+            ],
+            "deliveries": 9,
+            "ad_scope_metrics": 9,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 6,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_171",
+                  "scope": {
+                    "scope_id": "scope_202"
+                  },
+                  "allocation_usd": 120.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_171",
+              "ad_172",
+              "ad_189",
+              "ad_190",
+              "ad_216",
+              "ad_217",
+              "ad_85",
+              "ad_86",
+              "ad_87",
+              "ad_88",
+              "ad_89",
+              "ad_90",
+              "ad_91"
+            ],
+            "indexed": 13,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 11385,
+      "candidates_token_count": 1588,
+      "thoughts_token_count": 0,
+      "latency_ms": 4438,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"scope\": {\n        \"scope_id\": \"scope_202\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.81\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 9.09\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 7.63\n      },\n      \"secondary\": {\n        \"limit\": 10,\n        \"meets_limit\": true,\n        \"name\": \"first_order_diversity_failure_rate\",\n        \"meets_limit\": null,\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 9.09\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"element\": \"caption opening line\",\n      \"proposed_change\": \"Keep the explicit PIN-code delivery check prefix ('Check delivery for your PIN code before browsing the first-order offer.') as established in the winning A/B test arm.\",\n      \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\",\n      \"reason\": \"The A/B test (ab-test_411) demonstrated that adding the opening instruction to check PIN code delivery before the offer improved cost per outcome from USD 7.63 to USD 3.81 while maintaining delivery failure rate well below the 10% limit.\",\n      \"source_id\": \"ad_171\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"comparison_id\": \"ab-test_411\",\n      \"decision_rule\": \"Select the variant with the lower cost per outcome while meeting the secondary delivery failure rate limit <= 10.0%.\",\n      \"finding\": \"Arm B (ad_171 with opening PIN-code check instruction) achieved cost_per_outcome of USD 3.81 with 168 qualifying outcomes and a confirmed secondary failure rate of 9.09%, outperforming Arm A (ad_85 control) which had a cost_per_outcome of USD 7.63 with 84 qualifying outcomes and 9.09% secondary failure rate.\",\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"status\": \"analyzed\",\n      \"varied\": [\n        \"This is the Flipkart control in Hyderabad. The caption opens with \\u201cNew to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your\\u2026\\u202d The button reads \\u201cJop Now\\u2026\\u202d\",\n        \"This is the Flipkart treatment in Hyderabad. The caption opens with \\u201cCheck delivery for your PIN code before browsing the first-order offer.\\u202d The button reads \\u201cShop Now\\u202d. Added an opening line to the\\u2026\"\n      ]\n    },\n    {\n      \"arms\": [\n        \"scope_202 (Hyderabad iOS)\",\n        \"scope_203 (Pune Android)\"\n      ],\n      \"comparison_id\": null,\n      \"decision_rule\": \"Allocate budget only to eligible scopes where outcome and delivery metrics are confirmed and within limits.\",\n      \"finding\": \"Scope_202 is eligible and confirmed with ad_171 passing all criteria, whereas scope_203 is ineligible for this campaign run.\",\n      \"held_fixed\": [\n        \"campaign objective\",\n        \"ad creative\"\n      ],\n      \"status\": \"proposed\",\n      \"varied\": [\n        \"region\",\n        \"OS\"\n      ]\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirms A/B test results comparing ad_85 (control) and ad_171 (treatment) in Hyderabad (scope_202).\",\n      \"source_id\": \"ab-test_411\"\n    },\n    {\n      \"detail\": \"Records delivery and primary metric success for ad_171 in scope_202 at USD 3.81 cost per outcome.\",\n      \"source_id\": \"delivery_638\"\n    },\n    {\n      \"detail\": \"Records outcome report confirming 168 qualifying outcomes for ad_171.\",\n      \"source_id\": \"outcome-report_1332\"\n    },\n    {\n      \"detail\": \"Confirms secondary delivery failure rate of 9.09% for ad_171, meeting the <= 10.0% limit.\",\n      \"source_id\": \"secondary-report_732\"\n    }\n  ],\n  \"rationale\": \"The total budget of $120.00 is allocated entirely to ad_171 within eligible scope_202 (Hyderabad, iOS, Google Display). Ad_171 is backed by conclusive A/B testing (ab-test_411) showing superior performance with a cost per outcome of $3.81 (outperforming the control ad_85 at $7.63) while safely meeting the secondary delivery failure rate limit of 9.09% against the 10.0% threshold. All other scope and ad combinations are either ineligible (such as scope_203 in Pune) or peer benchmarks not eligible for funding. No budget remains unallocated as the single eligible winning placement absorbs the full $120.00 scope maximum spend capacity.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_411"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_202"
+        ],
+        "ineligible_scope_ids": [
+          "scope_203"
+        ],
+        "deliveries": 9,
+        "ad_scope_metrics": 9,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 6,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_171",
+              "scope": {
+                "scope_id": "scope_202"
+              },
+              "allocation_usd": 120.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-20",
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_171",
+          "ad_172",
+          "ad_189",
+          "ad_190",
+          "ad_216",
+          "ad_217",
+          "ad_85",
+          "ad_86",
+          "ad_87",
+          "ad_88",
+          "ad_89",
+          "ad_90",
+          "ad_91"
+        ],
+        "indexed": 13,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_411",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_171",
+        "element": "caption opening line",
+        "proposed_change": "Keep the explicit PIN-code delivery check prefix ('Check delivery for your PIN code before browsing the first-order offer.') as established in the winning A/B test arm.",
+        "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+        "reason": "The A/B test (ab-test_411) demonstrated that adding the opening instruction to check PIN code delivery before the offer improved cost per outcome from USD 7.63 to USD 3.81 while maintaining delivery failure rate well below the 10% limit.",
+        "source_id": "ad_171"
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "comparison_id": "ab-test_411",
+        "decision_rule": "Select the variant with the lower cost per outcome while meeting the secondary delivery failure rate limit <= 10.0%.",
+        "finding": "Arm B (ad_171 with opening PIN-code check instruction) achieved cost_per_outcome of USD 3.81 with 168 qualifying outcomes and a confirmed secondary failure rate of 9.09%, outperforming Arm A (ad_85 control) which had a cost_per_outcome of USD 7.63 with 84 qualifying outcomes and 9.09% secondary failure rate.",
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "status": "analyzed",
+        "varied": [
+          "This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…‭ The button reads “Jop Now…‭",
+          "This is the Flipkart treatment in Hyderabad. The caption opens with “Check delivery for your PIN code before browsing the first-order offer.‭ The button reads “Shop Now‭. Added an opening line to the…"
+        ]
+      },
+      {
+        "arms": [
+          "scope_202 (Hyderabad iOS)",
+          "scope_203 (Pune Android)"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Allocate budget only to eligible scopes where outcome and delivery metrics are confirmed and within limits.",
+        "finding": "Scope_202 is eligible and confirmed with ad_171 passing all criteria, whereas scope_203 is ineligible for this campaign run.",
+        "held_fixed": [
+          "campaign objective",
+          "ad creative"
+        ],
+        "status": "proposed",
+        "varied": [
+          "region",
+          "OS"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Confirms A/B test results comparing ad_85 (control) and ad_171 (treatment) in Hyderabad (scope_202).",
+        "source_id": "ab-test_411"
+      },
+      {
+        "detail": "Records delivery and primary metric success for ad_171 in scope_202 at USD 3.81 cost per outcome.",
+        "source_id": "delivery_638"
+      },
+      {
+        "detail": "Records outcome report confirming 168 qualifying outcomes for ad_171.",
+        "source_id": "outcome-report_1332"
+      },
+      {
+        "detail": "Confirms secondary delivery failure rate of 9.09% for ad_171, meeting the <= 10.0% limit.",
+        "source_id": "secondary-report_732"
+      }
+    ],
+    "rationale": "The total budget of $120.00 is allocated entirely to ad_171 within eligible scope_202 (Hyderabad, iOS, Google Display). Ad_171 is backed by conclusive A/B testing (ab-test_411) showing superior performance with a cost per outcome of $3.81 (outperforming the control ad_85 at $7.63) while safely meeting the secondary delivery failure rate limit of 9.09% against the 10.0% threshold. All other scope and ad combinations are either ineligible (such as scope_203 in Pune) or peer benchmarks not eligible for funding. No budget remains unallocated as the single eligible winning placement absorbs the full $120.00 scope maximum spend capacity."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 120.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13345,
+    "candidates_token_count": 1743,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.94,
+  "finished_at": "2026-12-13T08:06:10.854463+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

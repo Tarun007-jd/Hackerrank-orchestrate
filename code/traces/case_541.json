@@ -1,0 +1,371 @@
+{
+  "case_id": "case_541",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "gemini-4-hydrogen",
+  "started_at": "2026-12-13T08:38:28.281116+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 1960,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 26,
+      "latency_ms": 59797,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_250"
+            ],
+            "ineligible_scope_ids": [
+              "scope_251",
+              "scope_252"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_139",
+                  "scope": {
+                    "scope_id": "scope_250"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_139",
+              "ad_140",
+              "ad_141",
+              "ad_142",
+              "ad_187",
+              "ad_202",
+              "ad_203"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-4-hydrogen",
+      "prompt_token_count": 7599,
+      "candidates_token_count": 3223,
+      "thoughts_token_count": 4629,
+      "latency_ms": 24375,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_250\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_250\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.87,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"scope\": {\n        \"scope_id\": \"scope_250\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.52,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 11.11,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_187\",\n      \"element\": \"opening line\",\n      \"proposed_change\": \"Remove the prepended opening sentence and revert to the incumbent opening line, or re-test a cleaner single-sentence opening strictly inside eligible scope_250 with persistent subject-key tracking.\",\n      \"reference\": \"Verify the assigned workflow result before finishing the exercise.\",\n      \"reason\": \"Within eligible cohort scope_250, the prepended opening line performed worse than incumbent ad_139 on both cost_per_outcome ($8.52 vs $6.55) and workflow_verification_failure_rate (11.11% vs 10.87%); the lower pooled CPO in ab-test_541 ($3.55) was an artifact of combining delivery_712 with ineligible open-prospecting delivery_713 in scope_252.\",\n      \"source_id\": \"ad_187\"\n    },\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"opening line and body copy\",\n      \"proposed_change\": \"Retain the incumbent copy as the funded control creative for scope_250 while any future opening-line test is redesigned with strict eligibility enforcement.\",\n      \"reference\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\n      \"reason\": \"Incumbent ad_139 achieved the lowest confirmed cost_per_outcome ($6.55) and a lower confirmed workflow_verification_failure_rate (10.87% <= 12.0%) in eligible scope_250.\",\n      \"source_id\": \"ad_139\"\n    },\n    {\n      \"ad_variant_id\": \"ad_202\",\n      \"element\": \"early video hook segment\",\n      \"proposed_change\": \"Tighten the opening visual demonstration between 00:02 and 00:05 to curb early viewer drop-off before the higher-retention 00:05–00:06 CTA window.\",\n      \"reference\": \"00:02–00:03\",\n      \"reason\": \"Retention on the shared release-notes video asset drops to 78.99% in 00:02–00:03 and 78.48% in 00:03–00:05 before stabilizing at 88.71% in 00:05–00:06.\",\n      \"source_id\": \"video-segment_570\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_541\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The incumbent retains the original first sentence.\",\n        \"The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"Pooled test results report arm_02 at $3.55 cost_per_outcome (120 qualifying outcomes on $425.85 spend) and 10.48% workflow_verification_failure_rate versus arm_01 at $6.55 cost_per_outcome (65 outcomes on $425.85 spend) and 10.87% failure rate. However, the experiment is confounded and does not prove improvement for the Northeast eligible cohort: arm_02 pools eligible Northeast delivery_712 (scope_250: $8.52 CPO, 30 outcomes, 11.11% failure rate) with ineligible open-prospecting delivery_713 (scope_252: $1.89 CPO, 90 outcomes, 9.80% failure rate), and a retry invitation used an unlinked roster of returning practice workspaces lacking the first-install eligibility check and joinable subject keys. Within eligible scope_250 alone, incumbent ad_139 outperforms ad_187.\",\n      \"decision_rule\": \"Reject the pooled arm_02 conclusion and allocate current scope_250 spend to incumbent ad_139 ($6.55 CPO, 10.87% failure rate) until a clean eligible-cohort test is executed.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139 (incumbent opening line in scope_250)\",\n        \"ad_187 (prepended verification opening line in scope_250)\"\n      ],\n      \"varied\": [\n        \"Opening line only: incumbent first sentence vs prepended \\\"Verify the assigned workflow result before finishing the exercise.\\\"\"\n      ],\n      \"held_fixed\": [\n        \"Eligible cohort scope_250 only (US Northeast, YouTube youtube_in_feed, iOS mobile, age 35-54)\",\n        \"Strict first-install eligibility check with persistent subject keys linking ad delivery to workflow completion IDs\",\n        \"Exclusion of retry invitations to returning practice workspaces and exclusion of ineligible open-prospecting scope_252\",\n        \"Same release-notes video creative, Download CTA, offer, and concurrent delivery dates\"\n      ],\n      \"finding\": \"Proposed clean re-test to fix the assignment, cohort-pooling, and identity-linkage flaws observed in ab-test_541.\",\n      \"decision_rule\": \"Reallocate future scope_250 spend from ad_139 to ad_187 only if the unconfounded scope_250 test yields confirmed cost_per_outcome < $6.55 on first_verified_assigned_workflow_after_install with confirmed workflow_verification_failure_rate <= 12.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_541\",\n      \"detail\": \"Opening-line test showing pooled arm_02 ($3.55 CPO, 10.48% failure) vs arm_01 ($6.55 CPO, 10.87% failure), confounded by unlinked returning-workspace retry invitations and pooling delivery_712 with delivery_713.\"\n    },\n    {\n      \"source_id\": \"delivery_711\",\n      \"detail\": \"Confirmed control delivery for ad_139 in eligible scope_250 ($425.85 spend, 65 outcomes, $6.55 CPO, 10.87% failure rate).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1478\",\n      \"detail\": \"Confirmed primary outcome report for ad_139|scope_250 (65 qualifying first verified workflows, $6.55 cost_per_outcome).\"\n    },\n    {\n      \"source_id\": \"secondary-report_809\",\n      \"detail\": \"Confirmed secondary report for ad_139|scope_250 (30/276 = 10.87% workflow_verification_failure_rate, meeting <= 12.0%).\"\n    },\n    {\n      \"source_id\": \"delivery_712\",\n      \"detail\": \"Confirmed treatment delivery for ad_187 in eligible scope_250 ($255.50 spend, 30 outcomes, $8.52 CPO, 11.11% failure rate).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1480\",\n      \"detail\": \"Confirmed primary outcome report for ad_187|scope_250 (30 qualifying outcomes, $8.52 cost_per_outcome).\"\n    },\n    {\n      \"source_id\": \"secondary-report_810\",\n      \"detail\": \"Confirmed secondary report for ad_187|scope_250 (30/270 = 11.11% workflow_verification_failure_rate, meeting <= 12.0%).\"\n    },\n    {\n      \"source_id\": \"delivery_713\",\n      \"detail\": \"Ineligible scope_252 open-prospecting delivery for ad_187 ($170.35 spend, 90 outcomes, $1.89 CPO, 9.8% failure rate) pooled into arm_02 of ab-test_541.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1482\",\n      \"detail\": \"Confirmed primary outcome report for ineligible ad_187|scope_252 (90 outcomes, $1.89 cost_per_outcome).\"\n    },\n    {\n      \"source_id\": \"secondary-report_811\",\n      \"detail\": \"Confirmed secondary report for ineligible ad_187|scope_252 (25/255 = 9.8% workflow_verification_failure_rate).\"\n    },\n    {\n      \"source_id\": \"scope_250\",\n      \"detail\": \"Sole eligible scope (US Northeast, YouTube youtube_in_feed, iOS mobile, age 35-54) with $130.00 max_spend_usd.\"\n    },\n    {\n      \"source_id\": \"scope_252\",\n      \"detail\": \"Ineligible Northeast open-prospecting scope outside the assigned eligibility cohort (eligible: 0).\"\n    },\n    {\n      \"source_id\": \"ad_139\",\n      \"detail\": \"Campaign incumbent ad creative funded at $130.00 in scope_250.\"\n    },\n    {\n      \"source_id\": \"ad_187\",\n      \"detail\": \"Campaign treatment ad creative with prepended verification opening line; rejected for spend due to worse scope_250 CPO ($8.52 vs $6.55).\"\n    },\n    {\n      \"source_id\": \"video-segment_570\",\n      \"detail\": \"Video retention segment 00:02–00:03 (78.99% retention, 26 CTA clicks) on the shared release-notes video asset.\"\n    }\n  ],\n  \"rationale\": \"Reconstructing ab-test_541 shows the new opening line (ad_187) does not improve first verified workflow completion for the eligible Northeast cohort (scope_250). Although pooled arm_02 appears cheaper ($3.55 vs $6.55 CPO), arm_02 improperly merges eligible scope_250 delivery_712 ($8.52 CPO, 30 outcomes, 11.11% failure rate) with ineligible open-prospecting delivery_713 in scope_252 ($1.89 CPO, 90 outcomes, 9.80% failure rate), and a retry invitation used an unlinked roster of returning practice workspaces lacking the first-install eligibility check and joinable subject keys. To fix this design, future testing must isolate eligible cohort scope_250, exclude returning-workspace retry rosters, enforce the first-install attribution gate, and preserve subject-level join keys from impression to verified completion. For the $130.00 budget ahead of the 2026-11-17 decision deadline, all $130.00 is allocated to ad_139 in eligible scope_250 (matching both the $130.00 scope/ad cap and budget, leaving $0.00 unallocated), because ad_139 has confirmed superior cost_per_outcome ($6.55 vs $8.52) and a confirmed workflow_verification_failure_rate of 10.87% that safely passes the <= 12.0% limit.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_541"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_250"
+        ],
+        "ineligible_scope_ids": [
+          "scope_251",
+          "scope_252"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_139",
+              "scope": {
+                "scope_id": "scope_250"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-11-14",
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_541",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 11.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "opening line",
+        "proposed_change": "Remove the prepended opening sentence and revert to the incumbent opening line, or re-test a cleaner single-sentence opening strictly inside eligible scope_250 with persistent subject-key tracking.",
+        "reference": "Verify the assigned workflow result before finishing the exercise.",
+        "reason": "Within eligible cohort scope_250, the prepended opening line performed worse than incumbent ad_139 on both cost_per_outcome ($8.52 vs $6.55) and workflow_verification_failure_rate (11.11% vs 10.87%); the lower pooled CPO in ab-test_541 ($3.55) was an artifact of combining delivery_712 with ineligible open-prospecting delivery_713 in scope_252.",
+        "source_id": "ad_187"
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "element": "opening line and body copy",
+        "proposed_change": "Retain the incumbent copy as the funded control creative for scope_250 while any future opening-line test is redesigned with strict eligibility enforcement.",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+        "reason": "Incumbent ad_139 achieved the lowest confirmed cost_per_outcome ($6.55) and a lower confirmed workflow_verification_failure_rate (10.87% <= 12.0%) in eligible scope_250.",
+        "source_id": "ad_139"
+      },
+      {
+        "ad_variant_id": "ad_202",
+        "element": "early video hook segment",
+        "proposed_change": "Tighten the opening visual demonstration between 00:02 and 00:05 to curb early viewer drop-off before the higher-retention 00:05–00:06 CTA window.",
+        "reference": "00:02–00:03",
+        "reason": "Retention on the shared release-notes video asset drops to 78.99% in 00:02–00:03 and 78.48% in 00:03–00:05 before stabilizing at 88.71% in 00:05–00:06.",
+        "source_id": "video-segment_570"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_541",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence.",
+          "The caption adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "Pooled test results report arm_02 at $3.55 cost_per_outcome (120 qualifying outcomes on $425.85 spend) and 10.48% workflow_verification_failure_rate versus arm_01 at $6.55 cost_per_outcome (65 outcomes on $425.85 spend) and 10.87% failure rate. However, the experiment is confounded and does not prove improvement for the Northeast eligible cohort: arm_02 pools eligible Northeast delivery_712 (scope_250: $8.52 CPO, 30 outcomes, 11.11% failure rate) with ineligible open-prospecting delivery_713 (scope_252: $1.89 CPO, 90 outcomes, 9.80% failure rate), and a retry invitation used an unlinked roster of returning practice workspaces lacking the first-install eligibility check and joinable subject keys. Within eligible scope_250 alone, incumbent ad_139 outperforms ad_187.",
+        "decision_rule": "Reject the pooled arm_02 conclusion and allocate current scope_250 spend to incumbent ad_139 ($6.55 CPO, 10.87% failure rate) until a clean eligible-cohort test is executed."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139 (incumbent opening line in scope_250)",
+          "ad_187 (prepended verification opening line in scope_250)"
+        ],
+        "varied": [
+          "Opening line only: incumbent first sentence vs prepended \"Verify the assigned workflow result before finishing the exercise.\""
+        ],
+        "held_fixed": [
+          "Eligible cohort scope_250 only (US Northeast, YouTube youtube_in_feed, iOS mobile, age 35-54)",
+          "Strict first-install eligibility check with persistent subject keys linking ad delivery to workflow completion IDs",
+          "Exclusion of retry invitations to returning practice workspaces and exclusion of ineligible open-prospecting scope_252",
+          "Same release-notes video creative, Download CTA, offer, and concurrent delivery dates"
+        ],
+        "finding": "Proposed clean re-test to fix the assignment, cohort-pooling, and identity-linkage flaws observed in ab-test_541.",
+        "decision_rule": "Reallocate future scope_250 spend from ad_139 to ad_187 only if the unconfounded scope_250 test yields confirmed cost_per_outcome < $6.55 on first_verified_assigned_workflow_after_install with confirmed workflow_verification_failure_rate <= 12.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_541",
+        "detail": "Opening-line test showing pooled arm_02 ($3.55 CPO, 10.48% failure) vs arm_01 ($6.55 CPO, 10.87% failure), confounded by unlinked returning-workspace retry invitations and pooling delivery_712 with delivery_713."
+      },
+      {
+        "source_id": "delivery_711",
+        "detail": "Confirmed control delivery for ad_139 in eligible scope_250 ($425.85 spend, 65 outcomes, $6.55 CPO, 10.87% failure rate)."
+      },
+      {
+        "source_id": "outcome-report_1478",
+        "detail": "Confirmed primary outcome report for ad_139|scope_250 (65 qualifying first verified workflows, $6.55 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_809",
+        "detail": "Confirmed secondary report for ad_139|scope_250 (30/276 = 10.87% workflow_verification_failure_rate, meeting <= 12.0%)."
+      },
+      {
+        "source_id": "delivery_712",
+        "detail": "Confirmed treatment delivery for ad_187 in eligible scope_250 ($255.50 spend, 30 outcomes, $8.52 CPO, 11.11% failure rate)."
+      },
+      {
+        "source_id": "outcome-report_1480",
+        "detail": "Confirmed primary outcome report for ad_187|scope_250 (30 qualifying outcomes, $8.52 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_810",
+        "detail": "Confirmed secondary report for ad_187|scope_250 (30/270 = 11.11% workflow_verification_failure_rate, meeting <= 12.0%)."
+      },
+      {
+        "source_id": "delivery_713",
+        "detail": "Ineligible scope_252 open-prospecting delivery for ad_187 ($170.35 spend, 90 outcomes, $1.89 CPO, 9.8% failure rate) pooled into arm_02 of ab-test_541."
+      },
+      {
+        "source_id": "outcome-report_1482",
+        "detail": "Confirmed primary outcome report for ineligible ad_187|scope_252 (90 outcomes, $1.89 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_811",
+        "detail": "Confirmed secondary report for ineligible ad_187|scope_252 (25/255 = 9.8% workflow_verification_failure_rate)."
+      },
+      {
+        "source_id": "scope_250",
+        "detail": "Sole eligible scope (US Northeast, YouTube youtube_in_feed, iOS mobile, age 35-54) with $130.00 max_spend_usd."
+      },
+      {
+        "source_id": "scope_252",
+        "detail": "Ineligible Northeast open-prospecting scope outside the assigned eligibility cohort (eligible: 0)."
+      },
+      {
+        "source_id": "ad_139",
+        "detail": "Campaign incumbent ad creative funded at $130.00 in scope_250."
+      },
+      {
+        "source_id": "ad_187",
+        "detail": "Campaign treatment ad creative with prepended verification opening line; rejected for spend due to worse scope_250 CPO ($8.52 vs $6.55)."
+      },
+      {
+        "source_id": "video-segment_570",
+        "detail": "Video retention segment 00:02–00:03 (78.99% retention, 26 CTA clicks) on the shared release-notes video asset."
+      }
+    ],
+    "rationale": "Reconstructing ab-test_541 shows the new opening line (ad_187) does not improve first verified workflow completion for the eligible Northeast cohort (scope_250). Although pooled arm_02 appears cheaper ($3.55 vs $6.55 CPO), arm_02 improperly merges eligible scope_250 delivery_712 ($8.52 CPO, 30 outcomes, 11.11% failure rate) with ineligible open-prospecting delivery_713 in scope_252 ($1.89 CPO, 90 outcomes, 9.80% failure rate), and a retry invitation used an unlinked roster of returning practice workspaces lacking the first-install eligibility check and joinable subject keys. To fix this design, future testing must isolate eligible cohort scope_250, exclude returning-workspace retry rosters, enforce the first-install attribution gate, and preserve subject-level join keys from impression to verified completion. For the $130.00 budget ahead of the 2026-11-17 decision deadline, all $130.00 is allocated to ad_139 in eligible scope_250 (matching both the $130.00 scope/ad cap and budget, leaving $0.00 unallocated), because ad_139 has confirmed superior cost_per_outcome ($6.55 vs $8.52) and a confirmed workflow_verification_failure_rate of 10.87% that safely passes the <= 12.0% limit."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9559,
+    "candidates_token_count": 3340,
+    "thoughts_token_count": 4655
+  },
+  "elapsed_seconds": 86.91,
+  "finished_at": "2026-12-13T08:39:55.186865+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

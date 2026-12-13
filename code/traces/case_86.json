@@ -1,0 +1,311 @@
+{
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:35:24.070788+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 2011,
+      "candidates_token_count": 113,
+      "thoughts_token_count": 0,
+      "latency_ms": 1234,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1106"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1107"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 6,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_208",
+                  "scope": {
+                    "scope_id": "scope_1106"
+                  },
+                  "allocation_usd": 160.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_127",
+              "ad_128",
+              "ad_129",
+              "ad_130",
+              "ad_183",
+              "ad_208",
+              "ad_209"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 8610,
+      "candidates_token_count": 1541,
+      "thoughts_token_count": 0,
+      "latency_ms": 4953,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 6.52,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.55,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"element\": \"opening train rider handoff shot\",\n      \"proposed_change\": \"Maintain the commuter-story opening where the train rider visibly holds the featured Creme Bar, adhering to the approved context and trafficking handoff requirement.\",\n      \"reference\": \"00:00–00:01\",\n      \"reason\": \"The completed A/B test confirms ad_208 achieved a superior cost per retained order ($7.84 vs $10.55) while keeping substitution well below the 10% limit.\",\n      \"source_id\": \"video-segment_606\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_86\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"\n      ],\n      \"finding\": \"Arm_02 (ad_208) delivered 101 qualifying outcomes at a cost_per_outcome of $7.84 with a secondary substitution rate of 6.52%. Arm_01 (ad_209) delivered 75 qualifying outcomes at a cost_per_outcome of $10.55 with a secondary substitution rate of 7.41%. Both met the secondary limit of <= 10.0%.\",\n      \"decision_rule\": \"Select the variant with the lower cost per retained order containing a featured Creme Bar while meeting the secondary substitution limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Rollout-Ready Variant (ad_208)\",\n        \"Iterative Variant\"\n      ],\n      \"varied\": [\n        \"CTA label phrasing or closing pack-shot timing on the winning ad_208 creative.\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_1106), YouTube in-feed mobile placement, approved opening train rider handoff shot (00:00–00:01), offer, destination, and CTA.\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Test whether a refined closing call-to-action or subtle end-card adjustment on the winning ad_208 baseline can further optimize CTR and cost per retained order without increasing substitution.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_86\",\n      \"detail\": \"Provides completed A/B test arms and comparative findings for ad_208 and ad_209.\"\n    },\n    {\n      \"source_id\": \"ad-limit_867\",\n      \"detail\": \"Confirms the max spend cap of $160 for ad_208 and the mandatory commuter-story presentation.\"\n    },\n    {\n      \"source_id\": \"ad-limit_868\",\n      \"detail\": \"Confirms the max spend cap of $160 for ad_209.\"\n    },\n    {\n      \"source_id\": \"video-segment_606\",\n      \"detail\": \"Supports the 00:00–00:01 opening train rider handoff timestamp window for ad_208.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2059\",\n      \"detail\": \"Confirms the 6.52% featured bar substitution rate for ad_208.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5250\",\n      \"detail\": \"Confirms the 101 qualifying outcomes and $7.84 cost per outcome for ad_208.\"\n    }\n  ],\n  \"rationale\": \"The Northeast retail partner's $160 budget is allocated entirely to eligible ad_208 within scope_1106, reaching the $160 scope and ad cap exactly. The completed A/B test (ab-test_86) demonstrates that ad_208 outperforms ad_209 with a lower cost per retained order ($7.84 vs $10.55) while comfortably satisfying the secondary substitution limit of 6.52% versus the 10.0% ceiling. The opening sequence correctly matches the approved commuter-story context at timestamp 00:00–00:01. No budget remains unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_86"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1106"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1107"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 6,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_208",
+              "scope": {
+                "scope_id": "scope_1106"
+              },
+              "allocation_usd": 160.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-05-07",
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129",
+          "ad_130",
+          "ad_183",
+          "ad_208",
+          "ad_209"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_86",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "opening train rider handoff shot",
+        "proposed_change": "Maintain the commuter-story opening where the train rider visibly holds the featured Creme Bar, adhering to the approved context and trafficking handoff requirement.",
+        "reference": "00:00–00:01",
+        "reason": "The completed A/B test confirms ad_208 achieved a superior cost per retained order ($7.84 vs $10.55) while keeping substitution well below the 10% limit.",
+        "source_id": "video-segment_606"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm_02 (ad_208) delivered 101 qualifying outcomes at a cost_per_outcome of $7.84 with a secondary substitution rate of 6.52%. Arm_01 (ad_209) delivered 75 qualifying outcomes at a cost_per_outcome of $10.55 with a secondary substitution rate of 7.41%. Both met the secondary limit of <= 10.0%.",
+        "decision_rule": "Select the variant with the lower cost per retained order containing a featured Creme Bar while meeting the secondary substitution limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Rollout-Ready Variant (ad_208)",
+          "Iterative Variant"
+        ],
+        "varied": [
+          "CTA label phrasing or closing pack-shot timing on the winning ad_208 creative."
+        ],
+        "held_fixed": [
+          "Audience (scope_1106), YouTube in-feed mobile placement, approved opening train rider handoff shot (00:00–00:01), offer, destination, and CTA."
+        ],
+        "finding": null,
+        "decision_rule": "Test whether a refined closing call-to-action or subtle end-card adjustment on the winning ad_208 baseline can further optimize CTR and cost per retained order without increasing substitution."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_86",
+        "detail": "Provides completed A/B test arms and comparative findings for ad_208 and ad_209."
+      },
+      {
+        "source_id": "ad-limit_867",
+        "detail": "Confirms the max spend cap of $160 for ad_208 and the mandatory commuter-story presentation."
+      },
+      {
+        "source_id": "ad-limit_868",
+        "detail": "Confirms the max spend cap of $160 for ad_209."
+      },
+      {
+        "source_id": "video-segment_606",
+        "detail": "Supports the 00:00–00:01 opening train rider handoff timestamp window for ad_208."
+      },
+      {
+        "source_id": "secondary-report_2059",
+        "detail": "Confirms the 6.52% featured bar substitution rate for ad_208."
+      },
+      {
+        "source_id": "outcome-report_5250",
+        "detail": "Confirms the 101 qualifying outcomes and $7.84 cost per outcome for ad_208."
+      }
+    ],
+    "rationale": "The Northeast retail partner's $160 budget is allocated entirely to eligible ad_208 within scope_1106, reaching the $160 scope and ad cap exactly. The completed A/B test (ab-test_86) demonstrates that ad_208 outperforms ad_209 with a lower cost per retained order ($7.84 vs $10.55) while comfortably satisfying the secondary substitution limit of 6.52% versus the 10.0% ceiling. The opening sequence correctly matches the approved commuter-story context at timestamp 00:00–00:01. No budget remains unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 160.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10621,
+    "candidates_token_count": 1654,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 17.61,
+  "finished_at": "2026-12-13T06:35:41.674062+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

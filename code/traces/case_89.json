@@ -1,0 +1,290 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:52:16.731271+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1909,
+      "candidates_token_count": 100,
+      "thoughts_token_count": 0,
+      "latency_ms": 640,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_154"
+            ],
+            "ineligible_scope_ids": [
+              "scope_155"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_153",
+                  "scope": {
+                    "scope_id": "scope_154"
+                  },
+                  "allocation_usd": 150.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_153",
+              "ad_32",
+              "ad_33",
+              "ad_34",
+              "ad_35",
+              "ad_36"
+            ],
+            "indexed": 6,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 8427,
+      "candidates_token_count": 1045,
+      "thoughts_token_count": 0,
+      "latency_ms": 2687,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"scope\": {\n        \"scope_id\": \"scope_154\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"scope\": {\n        \"scope_id\": \"scope_154\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.97,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": null\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_154\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_case_return_rate\",\n        \"value\": 8.74,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"caption\",\n      \"proposed_change\": \"Retain the opening line 'Check your iPhone model before choosing a Stack Leatherette color.' as it is part of the winning treatment in the A/B test.\",\n      \"reference\": \"ad_153\",\n      \"reason\": \"The treatment in the A/B test (ad_153) significantly outperformed the control (ad_33) in cost_per_outcome (4.97 vs 8.17).\",\n      \"source_id\": \"ab-test_89\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_89\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"caption\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"CTA label\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_153) achieved a lower cost_per_outcome of 4.97 compared to Arm A (ad_33) at 8.17.\",\n      \"decision_rule\": \"Select the creative with the lowest cost_per_outcome that meets the secondary return rate limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_89\",\n      \"detail\": \"A/B test comparing caption variations in Mumbai.\"\n    },\n    {\n      \"source_id\": \"ad_153\",\n      \"detail\": \"Winning ad variant with lower cost_per_outcome.\"\n    },\n    {\n      \"source_id\": \"secondary-report_655\",\n      \"detail\": \"Pending return rate report for ad_153.\"\n    }\n  ],\n  \"rationale\": \"The A/B test (ab-test_89) demonstrates that ad_153 (the treatment) is significantly more efficient than ad_33 (the control) for the primary objective (4.97 vs 8.17). While the secondary metric for ad_153 is pending, the treatment's performance advantage is clear and the budget is allocated to maximize outcomes within the scope cap. The unallocated budget is 0.0 as the full capacity of the eligible scope is utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_89"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_154"
+        ],
+        "ineligible_scope_ids": [
+          "scope_155"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_153",
+              "scope": {
+                "scope_id": "scope_154"
+              },
+              "allocation_usd": 150.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "as_of": "2026-05-16"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_153",
+          "ad_32",
+          "ad_33",
+          "ad_34",
+          "ad_35",
+          "ad_36"
+        ],
+        "indexed": 6,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_89",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "caption",
+        "proposed_change": "Retain the opening line 'Check your iPhone model before choosing a Stack Leatherette color.' as it is part of the winning treatment in the A/B test.",
+        "reference": "ad_153",
+        "reason": "The treatment in the A/B test (ad_153) significantly outperformed the control (ad_33) in cost_per_outcome (4.97 vs 8.17).",
+        "source_id": "ab-test_89"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_153) achieved a lower cost_per_outcome of 4.97 compared to Arm A (ad_33) at 8.17.",
+        "decision_rule": "Select the creative with the lowest cost_per_outcome that meets the secondary return rate limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_89",
+        "detail": "A/B test comparing caption variations in Mumbai."
+      },
+      {
+        "source_id": "ad_153",
+        "detail": "Winning ad variant with lower cost_per_outcome."
+      },
+      {
+        "source_id": "secondary-report_655",
+        "detail": "Pending return rate report for ad_153."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_89) demonstrates that ad_153 (the treatment) is significantly more efficient than ad_33 (the control) for the primary objective (4.97 vs 8.17). While the secondary metric for ad_153 is pending, the treatment's performance advantage is clear and the budget is allocated to maximize outcomes within the scope cap. The unallocated budget is 0.0 as the full capacity of the eligible scope is utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 150.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 10336,
+    "candidates_token_count": 1145,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 23.92,
+  "finished_at": "2026-12-13T07:52:40.661481+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

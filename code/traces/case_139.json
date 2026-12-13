@@ -1,0 +1,288 @@
+{
+  "case_id": "case_139",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T07:57:21.680216+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1942,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 1312,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_386"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 6,
+            "ad_scope_metrics": 6,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 4,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_42",
+                  "scope": {
+                    "scope_id": "scope_386"
+                  },
+                  "allocation_usd": 80.0
+                }
+              ],
+              "unallocated_budget_usd": 80.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_156",
+              "ad_194",
+              "ad_195",
+              "ad_41",
+              "ad_42",
+              "ad_43",
+              "ad_44",
+              "ad_45"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 11981,
+      "candidates_token_count": 1035,
+      "thoughts_token_count": 0,
+      "latency_ms": 3515,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_386\"\n      },\n      \"allocation_usd\": 7.18\n    }\n  ],\n  \"unallocated_budget_usd\": 152.82,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_386\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_386\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.41,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"00:01–00:07 segment\",\n      \"proposed_change\": \"Edit the segment to improve retention, which currently drops to 44.69% in some deliveries.\",\n      \"reference\": \"00:01–00:07\",\n      \"reason\": \"Retention drops significantly after the first second, suggesting the pacing or content in this window needs refinement to maintain viewer interest.\",\n      \"source_id\": \"video-segment_138\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_41\",\n        \"ad_42\"\n      ],\n      \"varied\": [\n        \"creative_theme\"\n      ],\n      \"held_fixed\": [\n        \"scope_386\"\n      ],\n      \"finding\": \"ad_42 has confirmed primary performance (6.62 USD) and meets secondary limits. ad_41 is pending primary results.\",\n      \"decision_rule\": \"Fund the proven performer (ad_42) until primary results for ad_41 confirm it meets the 9-outcome threshold.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_85\",\n      \"detail\": \"Confirms the max spend cap for ad_42 in scope_386.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1831\",\n      \"detail\": \"Confirms 11 qualifying outcomes for ad_42.\"\n    },\n    {\n      \"source_id\": \"secondary-report_971\",\n      \"detail\": \"Confirms return rate for ad_42 is 7.41%, meeting the limit.\"\n    },\n    {\n      \"source_id\": \"video-segment_138\",\n      \"detail\": \"Identifies retention drop in ad_42.\"\n    }\n  ],\n  \"rationale\": \"The client requires 9 confirmed outcomes before funding unproven options. ad_42 has 11 confirmed outcomes and meets the secondary return rate limit. ad_41 is currently pending primary results. I have allocated the remaining $7.18 to ad_42 (bringing its total spend to $80.00, the cap) to maximize confirmed outcomes. The remaining budget is unallocated because no other campaign ad has met the 9-outcome threshold required by the client.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_139"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_386"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 6,
+        "ad_scope_metrics": 6,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 4,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_42",
+              "scope": {
+                "scope_id": "scope_386"
+              },
+              "allocation_usd": 80.0
+            }
+          ],
+          "unallocated_budget_usd": 80.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "as_of": "2026-03-24"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_156",
+          "ad_194",
+          "ad_195",
+          "ad_41",
+          "ad_42",
+          "ad_43",
+          "ad_44",
+          "ad_45"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_139",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "allocation_usd": 7.18
+      }
+    ],
+    "unallocated_budget_usd": 152.82,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_42",
+        "element": "00:01–00:07 segment",
+        "proposed_change": "Edit the segment to improve retention, which currently drops to 44.69% in some deliveries.",
+        "reference": "00:01–00:07",
+        "reason": "Retention drops significantly after the first second, suggesting the pacing or content in this window needs refinement to maintain viewer interest.",
+        "source_id": "video-segment_138"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41",
+          "ad_42"
+        ],
+        "varied": [
+          "creative_theme"
+        ],
+        "held_fixed": [
+          "scope_386"
+        ],
+        "finding": "ad_42 has confirmed primary performance (6.62 USD) and meets secondary limits. ad_41 is pending primary results.",
+        "decision_rule": "Fund the proven performer (ad_42) until primary results for ad_41 confirm it meets the 9-outcome threshold."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_85",
+        "detail": "Confirms the max spend cap for ad_42 in scope_386."
+      },
+      {
+        "source_id": "outcome-report_1831",
+        "detail": "Confirms 11 qualifying outcomes for ad_42."
+      },
+      {
+        "source_id": "secondary-report_971",
+        "detail": "Confirms return rate for ad_42 is 7.41%, meeting the limit."
+      },
+      {
+        "source_id": "video-segment_138",
+        "detail": "Identifies retention drop in ad_42."
+      }
+    ],
+    "rationale": "The client requires 9 confirmed outcomes before funding unproven options. ad_42 has 11 confirmed outcomes and meets the secondary return rate limit. ad_41 is currently pending primary results. I have allocated the remaining $7.18 to ad_42 (bringing its total spend to $80.00, the cap) to maximize confirmed outcomes. The remaining budget is unallocated because no other campaign ad has met the 9-outcome threshold required by the client."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 7.18,
+    "unallocated_budget_usd": 152.82,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 13923,
+    "candidates_token_count": 1152,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 24.7,
+  "finished_at": "2026-12-13T07:57:46.369458+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

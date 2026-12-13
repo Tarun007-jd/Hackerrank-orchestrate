@@ -1,0 +1,312 @@
+{
+  "case_id": "case_579",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:44:22.012134+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 2009,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 1078,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1342"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1343"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_210",
+                  "scope": {
+                    "scope_id": "scope_1342"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 7150,
+      "candidates_token_count": 1467,
+      "thoughts_token_count": 0,
+      "latency_ms": 4484,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"scope\": {\n        \"scope_id\": \"scope_1342\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.07,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.88,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1342\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_211\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.21,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.56,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1342\"\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_210\",\n      \"element\": \"guide title text on thumbnail\",\n      \"proposed_change\": \"Test a variation of the financial services guide cover focusing explicitly on 'API Governance' to measure impact on conversion rate among engineering managers.\",\n      \"reference\": \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\n      \"reason\": \"ad_210 won the previous A/B test with a superior cost_per_outcome ($6.07 vs $8.21) while comfortably meeting the secondary limit (5.88% <= 8.0%). We propose a follow-up test on the winning creative's messaging/subtitle.\",\n      \"source_id\": \"ad_210\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_579\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The planned comparison changed the presentation. The handoff confirms a different advertised PDF edition and destination. Use the served ad catalog and export to verify the treatment.\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. The destination was chosen for the edition in the delivered asset.\"\n      ],\n      \"finding\": \"Arm 01 (ad_211, general platform engineering guide) yielded 68 qualifying outcomes at a cost_per_outcome of $8.21 and a failed_guide_delivery_rate of 5.56%. Arm 02 (ad_210, financial services guide edition) yielded 92 qualifying outcomes at a superior cost_per_outcome of $6.07 and a failed_guide_delivery_rate of 5.88%. Both met the secondary limit of <= 8.0%.\",\n      \"decision_rule\": \"Select the arm with the lower cost_per_outcome that meets the secondary limit.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: ad_210 (Financial Services Guide)\",\n        \"Variant: ad_210 with Governance Focus\"\n      ],\n      \"varied\": [\n        \"Guide subtitle / emphasis on API governance\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_1342), placement (LinkedIn feed US mobile), CTA ('Read the guide'), headline ('A faster way to tame API sprawl.')\"\n      ],\n      \"finding\": null,\n      \"decision_rule\": \"Deploy the rollout-ready winning creative ad_210 for the full budget and run a follow-up audience-message test comparing financial services framing against specific governance framing.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_579\",\n      \"detail\": \"Completed A/B test comparing ad_211 (arm_01) and ad_210 (arm_02).\"\n    },\n    {\n      \"source_id\": \"delivery_2323\",\n      \"detail\": \"Delivery payload and qualifying outcomes for ad_210.\"\n    },\n    {\n      \"source_id\": \"delivery_2322\",\n      \"detail\": \"Delivery payload and qualifying outcomes for ad_211.\"\n    },\n    {\n      \"source_id\": \"scope_1342\",\n      \"detail\": \"Eligible target scope for US engineering managers with a max spend of $140.0.\"\n    },\n    {\n      \"source_id\": \"ad-limit_886\",\n      \"detail\": \"Trafficking handoff and budget cap for ad_210.\"\n    }\n  ],\n  \"rationale\": \"Ad_210 outperformed ad_211 in the completed A/B test (ab-test_579) with a lower cost per outcome ($6.07 vs $8.21) while satisfying the secondary failed guide delivery rate limit (5.88% <= 8.0%). Allocating the full $140.0 budget to ad_210 in scope_1342 strictly respects all budget caps, deadlines, and campaign goals. Unallocated budget is $0.0 as the eligible scope capacity is fully utilized by the winning variant.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_579"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1342"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1343"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_210",
+              "scope": {
+                "scope_id": "scope_1342"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "as_of": "2026-02-20"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_579",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_210",
+        "scope": {
+          "scope_id": "scope_1342"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_210",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        },
+        "scope": {
+          "scope_id": "scope_1342"
+        }
+      },
+      {
+        "ad_variant_id": "ad_211",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        },
+        "scope": {
+          "scope_id": "scope_1342"
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_210",
+        "element": "guide title text on thumbnail",
+        "proposed_change": "Test a variation of the financial services guide cover focusing explicitly on 'API Governance' to measure impact on conversion rate among engineering managers.",
+        "reference": "Platform Engineering for Financial Services: From API Sprawl to Governed by Default",
+        "reason": "ad_210 won the previous A/B test with a superior cost_per_outcome ($6.07 vs $8.21) while comfortably meeting the secondary limit (5.88% <= 8.0%). We propose a follow-up test on the winning creative's messaging/subtitle.",
+        "source_id": "ad_210"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_579",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The handoff confirms a different advertised PDF edition and destination. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. The destination was chosen for the edition in the delivered asset."
+        ],
+        "finding": "Arm 01 (ad_211, general platform engineering guide) yielded 68 qualifying outcomes at a cost_per_outcome of $8.21 and a failed_guide_delivery_rate of 5.56%. Arm 02 (ad_210, financial services guide edition) yielded 92 qualifying outcomes at a superior cost_per_outcome of $6.07 and a failed_guide_delivery_rate of 5.88%. Both met the secondary limit of <= 8.0%.",
+        "decision_rule": "Select the arm with the lower cost_per_outcome that meets the secondary limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: ad_210 (Financial Services Guide)",
+          "Variant: ad_210 with Governance Focus"
+        ],
+        "varied": [
+          "Guide subtitle / emphasis on API governance"
+        ],
+        "held_fixed": [
+          "Audience (scope_1342), placement (LinkedIn feed US mobile), CTA ('Read the guide'), headline ('A faster way to tame API sprawl.')"
+        ],
+        "finding": null,
+        "decision_rule": "Deploy the rollout-ready winning creative ad_210 for the full budget and run a follow-up audience-message test comparing financial services framing against specific governance framing."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_579",
+        "detail": "Completed A/B test comparing ad_211 (arm_01) and ad_210 (arm_02)."
+      },
+      {
+        "source_id": "delivery_2323",
+        "detail": "Delivery payload and qualifying outcomes for ad_210."
+      },
+      {
+        "source_id": "delivery_2322",
+        "detail": "Delivery payload and qualifying outcomes for ad_211."
+      },
+      {
+        "source_id": "scope_1342",
+        "detail": "Eligible target scope for US engineering managers with a max spend of $140.0."
+      },
+      {
+        "source_id": "ad-limit_886",
+        "detail": "Trafficking handoff and budget cap for ad_210."
+      }
+    ],
+    "rationale": "Ad_210 outperformed ad_211 in the completed A/B test (ab-test_579) with a lower cost per outcome ($6.07 vs $8.21) while satisfying the secondary failed guide delivery rate limit (5.88% <= 8.0%). Allocating the full $140.0 budget to ad_210 in scope_1342 strictly respects all budget caps, deadlines, and campaign goals. Unallocated budget is $0.0 as the eligible scope capacity is fully utilized by the winning variant."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 9159,
+    "candidates_token_count": 1585,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.84,
+  "finished_at": "2026-12-13T08:44:48.862757+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

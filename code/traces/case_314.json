@@ -1,0 +1,295 @@
+{
+  "case_id": "case_314",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:17:36.963232+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1941,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 2594,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1235"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1234",
+              "scope_1236"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_139",
+                  "scope": {
+                    "scope_id": "scope_1235"
+                  },
+                  "allocation_usd": 130.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_139",
+              "ad_140",
+              "ad_141",
+              "ad_142",
+              "ad_187",
+              "ad_202",
+              "ad_203"
+            ],
+            "indexed": 7,
+            "with_video_segments": 2
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 7037,
+      "candidates_token_count": 1098,
+      "thoughts_token_count": 0,
+      "latency_ms": 3687,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1235\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_1235\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.53,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_1235\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 9.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Maintain current copy as it is driving the most efficient cost per outcome.\",\n      \"reference\": \"ad_139\",\n      \"reason\": \"ad_139 is currently the most cost-effective ad in the eligible scope (scope_1235) with a confirmed primary value of 4.53 USD.\",\n      \"source_id\": \"ad_139\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_139\",\n        \"ad_140\"\n      ],\n      \"varied\": [\n        \"ad_id\"\n      ],\n      \"held_fixed\": [\n        \"scope_1235\"\n      ],\n      \"finding\": \"ad_139 (4.53 USD) outperforms ad_140 (6.04 USD) in cost_per_outcome while both meet the secondary failure rate limit.\",\n      \"decision_rule\": \"Allocate full budget to the lowest cost_per_outcome ad that meets the secondary limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2176\",\n      \"detail\": \"Reference delivery used for initial review.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4564\",\n      \"detail\": \"Outcome report for ad_139 in scope_1235.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2212\",\n      \"detail\": \"Secondary metric report for ad_139 in scope_1235.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4566\",\n      \"detail\": \"Outcome report for ad_140 in scope_1235.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2213\",\n      \"detail\": \"Secondary metric report for ad_140 in scope_1235.\"\n    }\n  ],\n  \"rationale\": \"The budget is allocated entirely to ad_139 in scope_1235 because it demonstrates the lowest cost_per_outcome (4.53 USD) among eligible ads while successfully meeting the secondary workflow_verification_failure_rate limit of 12%. ad_140 is also eligible and meets the limit but has a higher cost per outcome (6.04 USD). No other scopes are eligible. The total allocation of 130.00 USD matches the scope max_spend_usd and the total budget, leaving no unallocated funds.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_314"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1235"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1234",
+          "scope_1236"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_139",
+              "scope": {
+                "scope_id": "scope_1235"
+              },
+              "allocation_usd": 130.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "as_of": "2026-11-15"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "indexed": 7,
+        "with_video_segments": 2
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_314",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1235"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1235"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1235"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "ad_copy",
+        "proposed_change": "Maintain current copy as it is driving the most efficient cost per outcome.",
+        "reference": "ad_139",
+        "reason": "ad_139 is currently the most cost-effective ad in the eligible scope (scope_1235) with a confirmed primary value of 4.53 USD.",
+        "source_id": "ad_139"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139",
+          "ad_140"
+        ],
+        "varied": [
+          "ad_id"
+        ],
+        "held_fixed": [
+          "scope_1235"
+        ],
+        "finding": "ad_139 (4.53 USD) outperforms ad_140 (6.04 USD) in cost_per_outcome while both meet the secondary failure rate limit.",
+        "decision_rule": "Allocate full budget to the lowest cost_per_outcome ad that meets the secondary limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2176",
+        "detail": "Reference delivery used for initial review."
+      },
+      {
+        "source_id": "outcome-report_4564",
+        "detail": "Outcome report for ad_139 in scope_1235."
+      },
+      {
+        "source_id": "secondary-report_2212",
+        "detail": "Secondary metric report for ad_139 in scope_1235."
+      },
+      {
+        "source_id": "outcome-report_4566",
+        "detail": "Outcome report for ad_140 in scope_1235."
+      },
+      {
+        "source_id": "secondary-report_2213",
+        "detail": "Secondary metric report for ad_140 in scope_1235."
+      }
+    ],
+    "rationale": "The budget is allocated entirely to ad_139 in scope_1235 because it demonstrates the lowest cost_per_outcome (4.53 USD) among eligible ads while successfully meeting the secondary workflow_verification_failure_rate limit of 12%. ad_140 is also eligible and meets the limit but has a higher cost per outcome (6.04 USD). No other scopes are eligible. The total allocation of 130.00 USD matches the scope max_spend_usd and the total budget, leaving no unallocated funds."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 130.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8978,
+    "candidates_token_count": 1212,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.45,
+  "finished_at": "2026-12-13T08:18:03.414375+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

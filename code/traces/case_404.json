@@ -1,0 +1,343 @@
+{
+  "case_id": "case_404",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T08:04:56.315904+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1941,
+      "candidates_token_count": 94,
+      "thoughts_token_count": 0,
+      "latency_ms": 1297,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1427",
+              "scope_1428"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_67",
+                  "scope": {
+                    "scope_id": "scope_1427"
+                  },
+                  "allocation_usd": 87.0
+                },
+                {
+                  "ad_variant_id": "ad_68",
+                  "scope": {
+                    "scope_id": "scope_1428"
+                  },
+                  "allocation_usd": 58.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_166",
+              "ad_67",
+              "ad_68",
+              "ad_69",
+              "ad_70"
+            ],
+            "indexed": 5,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 9158,
+      "candidates_token_count": 1586,
+      "thoughts_token_count": 0,
+      "latency_ms": 4328,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"allocation_usd\": 87.00,\n      \"scope\": {\n        \"scope_id\": \"scope_1427\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"allocation_usd\": 58.00,\n      \"scope\": {\n        \"scope_id\": \"scope_1428\"\n      }\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"Retailer availability first\",\n        \"Festive montage first\"\n      ],\n      \"comparison_id\": null,\n      \"decision_rule\": \"Test whether putting retailer availability before the festive montage reduces stock-related cancellation rates without harming primary conversion cost before allocating further funds to new creative variations.\",\n      \"finding\": \"The test comparing retailer availability placement is currently awaiting approval and has not been executed; therefore, it does not affect today's spend.\",\n      \"held_fixed\": [\n        \"Targeting\",\n        \"Offer details\",\n        \"Overall duration\"\n      ],\n      \"status\": \"proposed\",\n      \"varied\": [\n        \"Opening sequence of the video creative\"\n      ]\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"opening phone shot / availability callout\",\n      \"proposed_change\": \"Incorporate retailer availability framing early in the video to address stock cancellation concerns.\",\n      \"reason\": \"Ad 67 performs well on cost and meets the secondary cancellation limit, but testing the availability sequence could further improve fulfillment reliability.\",\n      \"reference\": \"00:00–00:02\",\n      \"source_id\": \"video-segment_175\"\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"opening scene\",\n      \"proposed_change\": \"Refine the opening sequence to highlight local stock status before the party scenes.\",\n      \"reason\": \"Ad 68 meets the secondary cancellation limit in scope_1428, and a clearer availability prompt can help sustain low cancellation rates.\",\n      \"reference\": \"00:00–00:02\",\n      \"source_id\": \"video-segment_171\"\n    }\n  ],\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 6.77\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1427\"\n      },\n      \"secondary\": {\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"name\": \"stock_related_cancellation_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 5.33\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_70\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.90\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1427\"\n      },\n      \"secondary\": {\n        \"limit\": 8.0,\n        \"meets_limit\": false,\n        \"name\": \"stock_related_cancellation_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 13.04\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 10.16\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_1428\"\n      },\n      \"secondary\": {\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"name\": \"stock_related_cancellation_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 4.88\n      }\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Confirmed ad limit and allocation cap of $87 for ad_67 in scope_1427.\",\n      \"source_id\": \"ad-limit_578\"\n    },\n    {\n      \"detail\": \"Confirmed ad limit and allocation cap of $83 for ad_68 in scope_1428.\",\n      \"source_id\": \"ad-limit_579\"\n    },\n    {\n      \"detail\": \"Primary and secondary performance data for ad_67 in Greater London.\",\n      \"source_id\": \"outcome-report_5102\"\n    },\n    {\n      \"detail\": \"Secondary stock cancellation report for ad_67 showing 5.33% (meets limit).\",\n      \"source_id\": \"secondary-report_2444\"\n    },\n    {\n      \"detail\": \"Primary and secondary performance data for ad_68 in West Midlands.\",\n      \"source_id\": \"outcome-report_5104\"\n    },\n    {\n      \"detail\": \"Secondary stock cancellation report for ad_68 showing 4.88% (meets limit).\",\n      \"source_id\": \"secondary-report_2445\"\n    },\n    {\n      \"detail\": \"Primary performance for ad_70 showing failure on secondary stock cancellation rate (13.04%).\",\n      \"source_id\": \"secondary-report_2446\"\n    }\n  ],\n  \"rationale\": \"The $145 budget is split across the two approved markets (scope_1427 and scope_1428) respecting individual ad caps and spend limits. Ad 70 is excluded because its stock-related cancellation rate (13.04%) exceeds the 8.0% secondary limit. Ad 67 receives $87 in scope_1427 and ad_68 receives $58 in scope_1428, fully allocating the $145 budget while meeting all constraints and delivery caps. The proposed creative comparison is currently awaiting approval and does not affect today's spend.\",\n  \"unallocated_budget_usd\": 0.00\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_404"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1427",
+          "scope_1428"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_67",
+              "scope": {
+                "scope_id": "scope_1427"
+              },
+              "allocation_usd": 87.0
+            },
+            {
+              "ad_variant_id": "ad_68",
+              "scope": {
+                "scope_id": "scope_1428"
+              },
+              "allocation_usd": 58.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-12-16",
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68",
+          "ad_69",
+          "ad_70"
+        ],
+        "indexed": 5,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_404",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1427"
+        },
+        "allocation_usd": 87.0
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1428"
+        },
+        "allocation_usd": 58.0
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "Retailer availability first",
+          "Festive montage first"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Test whether putting retailer availability before the festive montage reduces stock-related cancellation rates without harming primary conversion cost before allocating further funds to new creative variations.",
+        "finding": "The test comparing retailer availability placement is currently awaiting approval and has not been executed; therefore, it does not affect today's spend.",
+        "held_fixed": [
+          "Targeting",
+          "Offer details",
+          "Overall duration"
+        ],
+        "status": "proposed",
+        "varied": [
+          "Opening sequence of the video creative"
+        ]
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "opening phone shot / availability callout",
+        "proposed_change": "Incorporate retailer availability framing early in the video to address stock cancellation concerns.",
+        "reason": "Ad 67 performs well on cost and meets the secondary cancellation limit, but testing the availability sequence could further improve fulfillment reliability.",
+        "reference": "00:00–00:02",
+        "source_id": "video-segment_175"
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "element": "opening scene",
+        "proposed_change": "Refine the opening sequence to highlight local stock status before the party scenes.",
+        "reason": "Ad 68 meets the secondary cancellation limit in scope_1428, and a clearer availability prompt can help sustain low cancellation rates.",
+        "reference": "00:00–00:02",
+        "source_id": "video-segment_171"
+      }
+    ],
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1427"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1427"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 13.04,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_1428"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Confirmed ad limit and allocation cap of $87 for ad_67 in scope_1427.",
+        "source_id": "ad-limit_578"
+      },
+      {
+        "detail": "Confirmed ad limit and allocation cap of $83 for ad_68 in scope_1428.",
+        "source_id": "ad-limit_579"
+      },
+      {
+        "detail": "Primary and secondary performance data for ad_67 in Greater London.",
+        "source_id": "outcome-report_5102"
+      },
+      {
+        "detail": "Secondary stock cancellation report for ad_67 showing 5.33% (meets limit).",
+        "source_id": "secondary-report_2444"
+      },
+      {
+        "detail": "Primary and secondary performance data for ad_68 in West Midlands.",
+        "source_id": "outcome-report_5104"
+      },
+      {
+        "detail": "Secondary stock cancellation report for ad_68 showing 4.88% (meets limit).",
+        "source_id": "secondary-report_2445"
+      },
+      {
+        "detail": "Primary performance for ad_70 showing failure on secondary stock cancellation rate (13.04%).",
+        "source_id": "secondary-report_2446"
+      }
+    ],
+    "rationale": "The $145 budget is split across the two approved markets (scope_1427 and scope_1428) respecting individual ad caps and spend limits. Ad 70 is excluded because its stock-related cancellation rate (13.04%) exceeds the 8.0% secondary limit. Ad 67 receives $87 in scope_1427 and ad_68 receives $58 in scope_1428, fully allocating the $145 budget while meeting all constraints and delivery caps. The proposed creative comparison is currently awaiting approval and does not affect today's spend.",
+    "unallocated_budget_usd": 0.0
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11099,
+    "candidates_token_count": 1680,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 27.19,
+  "finished_at": "2026-12-13T08:05:23.502259+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

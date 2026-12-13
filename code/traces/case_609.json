@@ -1,0 +1,290 @@
+{
+  "case_id": "case_609",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T09:04:08.423077+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 1939,
+      "candidates_token_count": 114,
+      "thoughts_token_count": 0,
+      "latency_ms": 766,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_646"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 2,
+            "ad_scope_metrics": 2,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_140",
+                  "scope": {
+                    "scope_id": "scope_646"
+                  },
+                  "allocation_usd": 65.0
+                }
+              ],
+              "unallocated_budget_usd": 65.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_139",
+              "ad_140",
+              "ad_141",
+              "ad_142",
+              "ad_187",
+              "ad_202",
+              "ad_203"
+            ],
+            "indexed": 7,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.5-flash-lite",
+      "prompt_token_count": 5000,
+      "candidates_token_count": 1226,
+      "thoughts_token_count": 0,
+      "latency_ms": 3797,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_646\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 65.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_139\",\n      \"scope\": {\n        \"scope_id\": \"scope_646\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 10.53,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"scope\": {\n        \"scope_id\": \"scope_646\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.84,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"workflow_verification_failure_rate\",\n        \"value\": 9.82,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"spoken_audio\",\n      \"proposed_change\": \"Maintain clear instruction on reviewing results in the GitHub Copilot app.\",\n      \"reference\": \"00:00–00:04\",\n      \"reason\": \"Ad ad_140 successfully achieved 12 confirmed outcomes at a strong cost per outcome of $8.84 while meeting the secondary failure rate limit.\",\n      \"source_id\": \"ad_140\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_140\",\n        \"ad_139\"\n      ],\n      \"varied\": [\n        \"ad_copy and media assets\"\n      ],\n      \"held_fixed\": [\n        \"scope_646\",\n        \"budget allocation\"\n      ],\n      \"finding\": \"ad_140 has confirmed outcomes (12 outcomes, $8.84 CPA) and meets the secondary limit, whereas ad_139 has 0 qualifying outcomes and its primary outcome status is pending verification settling after the deadline.\",\n      \"decision_rule\": \"Require at least 10 confirmed outcomes before funding an unproven option; keep budget on ad_140 and leave the remaining $65 unallocated.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_2731\",\n      \"detail\": \"Confirms 12 qualifying outcomes for ad_140 with a primary cost_per_outcome of $8.84.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1368\",\n      \"detail\": \"Confirms secondary workflow_verification_failure_rate of 9.82% for ad_140, meeting the 12% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2732\",\n      \"detail\": \"Shows 0 qualifying outcomes for ad_139 with pending primary status.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1367\",\n      \"detail\": \"Shows secondary workflow_verification_failure_rate of 10.53% for ad_139.\"\n    },\n    {\n      \"source_id\": \"ad-limit_126\",\n      \"detail\": \"Sets the maximum spend cap of $65 for ad_140 under scope_646.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost_per_outcome for first verified assigned workflows after install under scope_646 with a total budget of $130.00 and a secondary workflow verification failure rate limit of <= 12.0%. Ad ad_140 has proven performance with 12 confirmed outcomes at $8.84 per outcome and a passing secondary failure rate of 9.82%, hitting its ad spend cap of $65.00. Ad_139 has 0 qualifying outcomes and its primary metric remains pending settlement past the decision deadline, failing the requirement for at least 10 confirmed outcomes before funding an unproven option. Therefore, $65.00 is allocated to ad_140 and the remaining $65.00 is left unallocated.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_609"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_646"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 2,
+        "ad_scope_metrics": 2,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_140",
+              "scope": {
+                "scope_id": "scope_646"
+              },
+              "allocation_usd": 65.0
+            }
+          ],
+          "unallocated_budget_usd": 65.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "as_of": "2026-11-11"
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_139",
+          "ad_140",
+          "ad_141",
+          "ad_142",
+          "ad_187",
+          "ad_202",
+          "ad_203"
+        ],
+        "indexed": 7,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_609",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_646"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_646"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_646"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_140",
+        "element": "spoken_audio",
+        "proposed_change": "Maintain clear instruction on reviewing results in the GitHub Copilot app.",
+        "reference": "00:00–00:04",
+        "reason": "Ad ad_140 successfully achieved 12 confirmed outcomes at a strong cost per outcome of $8.84 while meeting the secondary failure rate limit.",
+        "source_id": "ad_140"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_140",
+          "ad_139"
+        ],
+        "varied": [
+          "ad_copy and media assets"
+        ],
+        "held_fixed": [
+          "scope_646",
+          "budget allocation"
+        ],
+        "finding": "ad_140 has confirmed outcomes (12 outcomes, $8.84 CPA) and meets the secondary limit, whereas ad_139 has 0 qualifying outcomes and its primary outcome status is pending verification settling after the deadline.",
+        "decision_rule": "Require at least 10 confirmed outcomes before funding an unproven option; keep budget on ad_140 and leave the remaining $65 unallocated."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_2731",
+        "detail": "Confirms 12 qualifying outcomes for ad_140 with a primary cost_per_outcome of $8.84."
+      },
+      {
+        "source_id": "secondary-report_1368",
+        "detail": "Confirms secondary workflow_verification_failure_rate of 9.82% for ad_140, meeting the 12% limit."
+      },
+      {
+        "source_id": "outcome-report_2732",
+        "detail": "Shows 0 qualifying outcomes for ad_139 with pending primary status."
+      },
+      {
+        "source_id": "secondary-report_1367",
+        "detail": "Shows secondary workflow_verification_failure_rate of 10.53% for ad_139."
+      },
+      {
+        "source_id": "ad-limit_126",
+        "detail": "Sets the maximum spend cap of $65 for ad_140 under scope_646."
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost_per_outcome for first verified assigned workflows after install under scope_646 with a total budget of $130.00 and a secondary workflow verification failure rate limit of <= 12.0%. Ad ad_140 has proven performance with 12 confirmed outcomes at $8.84 per outcome and a passing secondary failure rate of 9.82%, hitting its ad spend cap of $65.00. Ad_139 has 0 qualifying outcomes and its primary metric remains pending settlement past the decision deadline, failing the requirement for at least 10 confirmed outcomes before funding an unproven option. Therefore, $65.00 is allocated to ad_140 and the remaining $65.00 is left unallocated."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 65.0,
+    "unallocated_budget_usd": 65.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 6939,
+    "candidates_token_count": 1340,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.28,
+  "finished_at": "2026-12-13T09:04:34.697205+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

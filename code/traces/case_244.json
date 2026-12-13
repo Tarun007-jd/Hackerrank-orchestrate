@@ -1,0 +1,295 @@
+{
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.1-flash-lite",
+  "started_at": "2026-12-13T08:09:43.969802+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 1921,
+      "candidates_token_count": 118,
+      "thoughts_token_count": 0,
+      "latency_ms": 2672,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_146"
+            ],
+            "ineligible_scope_ids": [
+              "scope_147"
+            ],
+            "deliveries": 3,
+            "ad_scope_metrics": 3,
+            "reference_decision_metrics": 2,
+            "ab_tests": 1,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_150",
+                  "scope": {
+                    "scope_id": "scope_146"
+                  },
+                  "allocation_usd": 140.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_149",
+              "ad_150",
+              "ad_210",
+              "ad_211",
+              "ad_24",
+              "ad_25",
+              "ad_26",
+              "ad_27"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 6574,
+      "candidates_token_count": 1050,
+      "thoughts_token_count": 0,
+      "latency_ms": 2796,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"allocation_usd\": 140.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 6.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_146\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.73,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.45,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_150\",\n      \"element\": \"CTA label\",\n      \"proposed_change\": \"Keep the CTA as 'Learn More' instead of 'Download'.\",\n      \"reference\": \"CTA: Learn More\",\n      \"reason\": \"The A/B test (ab-test_244) confirmed that changing the CTA from 'Download' to 'Learn More' significantly improved performance, reducing cost per outcome from $6.73 to $3.10.\",\n      \"source_id\": \"ab-test_244\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_244\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"The CTA changed from “Download” to “Learn More”.\"\n      ],\n      \"held_fixed\": [\n        \"audience eligibility\",\n        \"platform\",\n        \"placement\",\n        \"delivery dates\",\n        \"media asset\",\n        \"offer\",\n        \"original body copy\",\n        \"total arm spend\"\n      ],\n      \"finding\": \"Arm B (Learn More) achieved a cost_per_outcome of $3.10 compared to Arm A (Download) at $6.73, while both met the secondary limit.\",\n      \"decision_rule\": \"Prioritize the CTA variant that minimizes cost per outcome while maintaining delivery quality.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_244\",\n      \"detail\": \"A/B test confirming 'Learn More' CTA outperforms 'Download' CTA.\"\n    },\n    {\n      \"source_id\": \"ad_150\",\n      \"detail\": \"Ad variant utilizing the successful 'Learn More' CTA.\"\n    },\n    {\n      \"source_id\": \"scope_146\",\n      \"detail\": \"Eligible scope for US platform engineering leads.\"\n    }\n  ],\n  \"rationale\": \"The campaign objective is to minimize cost per unique confirmed guide download. Evidence from ab-test_244 demonstrates that the 'Learn More' CTA (ad_150) is significantly more efficient than the 'Download' CTA (ad_24), with a cost per outcome of $3.10 vs $6.73. Both variants meet the secondary limit of <= 8.0% failed delivery rate. Therefore, the entire $140 budget is allocated to ad_150 to maximize outcomes within the eligible scope (scope_146).\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_244"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_146"
+        ],
+        "ineligible_scope_ids": [
+          "scope_147"
+        ],
+        "deliveries": 3,
+        "ad_scope_metrics": 3,
+        "reference_decision_metrics": 2,
+        "ab_tests": 1,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_150",
+              "scope": {
+                "scope_id": "scope_146"
+              },
+              "allocation_usd": 140.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-02-21",
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_149",
+          "ad_150",
+          "ad_210",
+          "ad_211",
+          "ad_24",
+          "ad_25",
+          "ad_26",
+          "ad_27"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_244",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_150",
+        "element": "CTA label",
+        "proposed_change": "Keep the CTA as 'Learn More' instead of 'Download'.",
+        "reference": "CTA: Learn More",
+        "reason": "The A/B test (ab-test_244) confirmed that changing the CTA from 'Download' to 'Learn More' significantly improved performance, reducing cost per outcome from $6.73 to $3.10.",
+        "source_id": "ab-test_244"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_244",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The CTA changed from “Download” to “Learn More”."
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm B (Learn More) achieved a cost_per_outcome of $3.10 compared to Arm A (Download) at $6.73, while both met the secondary limit.",
+        "decision_rule": "Prioritize the CTA variant that minimizes cost per outcome while maintaining delivery quality."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_244",
+        "detail": "A/B test confirming 'Learn More' CTA outperforms 'Download' CTA."
+      },
+      {
+        "source_id": "ad_150",
+        "detail": "Ad variant utilizing the successful 'Learn More' CTA."
+      },
+      {
+        "source_id": "scope_146",
+        "detail": "Eligible scope for US platform engineering leads."
+      }
+    ],
+    "rationale": "The campaign objective is to minimize cost per unique confirmed guide download. Evidence from ab-test_244 demonstrates that the 'Learn More' CTA (ad_150) is significantly more efficient than the 'Download' CTA (ad_24), with a cost per outcome of $3.10 vs $6.73. Both variants meet the secondary limit of <= 8.0% failed delivery rate. Therefore, the entire $140 budget is allocated to ad_150 to maximize outcomes within the eligible scope (scope_146)."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 140.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 8495,
+    "candidates_token_count": 1168,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 26.3,
+  "finished_at": "2026-12-13T08:10:10.272308+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

@@ -1,0 +1,356 @@
+{
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "model": "gemini-3.6-flash",
+  "started_at": "2026-12-13T09:01:19.862672+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "model": "gemini-3.1-flash-lite",
+      "prompt_token_count": 2001,
+      "candidates_token_count": 116,
+      "thoughts_token_count": 0,
+      "latency_ms": 2343,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_315",
+              "scope_316"
+            ],
+            "ineligible_scope_ids": [],
+            "deliveries": 8,
+            "ad_scope_metrics": 8,
+            "reference_decision_metrics": 3,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 5,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_75",
+                  "scope": {
+                    "scope_id": "scope_315"
+                  },
+                  "allocation_usd": 69.0
+                },
+                {
+                  "ad_variant_id": "ad_76",
+                  "scope": {
+                    "scope_id": "scope_316"
+                  },
+                  "allocation_usd": 78.0
+                }
+              ],
+              "unallocated_budget_usd": 57.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_168",
+              "ad_169",
+              "ad_75",
+              "ad_76",
+              "ad_77",
+              "ad_78",
+              "ad_79",
+              "ad_80"
+            ],
+            "indexed": 8,
+            "with_video_segments": 0
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "model": "gemini-3.6-flash",
+      "prompt_token_count": 9114,
+      "candidates_token_count": 1987,
+      "thoughts_token_count": 0,
+      "latency_ms": 9547,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"allocation_usd\": 69.0,\n      \"scope\": {\n        \"scope_id\": \"scope_315\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"allocation_usd\": 78.0,\n      \"scope\": {\n        \"scope_id\": \"scope_316\"\n      }\n    }\n  ],\n  \"unallocated_budget_usd\": 57.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 4.52\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_315\"\n      },\n      \"secondary\": {\n        \"limit\": 18.0,\n        \"meets_limit\": true,\n        \"name\": \"dealer_no_show_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 16.0\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 3.47\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_315\"\n      },\n      \"secondary\": {\n        \"limit\": 18.0,\n        \"meets_limit\": false,\n        \"name\": \"dealer_no_show_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 20.69\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\",\n        \"value\": 6.5\n      },\n      \"scope\": {\n        \"scope_id\": \"scope_316\"\n      },\n      \"secondary\": {\n        \"limit\": 18.0,\n        \"meets_limit\": true,\n        \"name\": \"dealer_no_show_rate\",\n        \"operator\": \"<=\",\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\",\n        \"value\": 15.22\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"ad copy text\",\n      \"proposed_change\": \"Add explicit instructions specifying that small fleet buyers must ask a participating dealer to book the Kangoo E-Tech electric test drive.\",\n      \"reason\": \"Clarifying the dealer-booking requirement reduces no-shows and ensures qualified test-drive attendance while maintaining low CPO.\",\n      \"reference\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\n      \"source_id\": \"ad_75\"\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"element\": \"CTA button label\",\n      \"proposed_change\": \"Test alternative booking CTA options such as 'See Details' versus 'Learn More' alongside explicit participating dealer prompts.\",\n      \"reason\": \"In Greater London (scope_315), ad_76 failed the secondary limit with a 20.69% no-show rate despite a low CPO ($3.47). Refining the CTA and pre-qualifying copy will improve dealer attendance.\",\n      \"reference\": \"Book Now\",\n      \"source_id\": \"ad_76\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"arms\": [\n        \"ad_168 (Learn More CTA + explicit dealer copy)\",\n        \"ad_169 (See Details CTA + explicit dealer copy)\"\n      ],\n      \"comparison_id\": null,\n      \"decision_rule\": \"Switch rollout funding to ad_169 in Greater London (scope_315) if ad_169 achieves a lower cost_per_outcome than ad_75 ($4.52) while meeting the secondary dealer_no_show_rate limit (<= 18.0%). Otherwise, retain ad_75 or ad_168 if compliant.\",\n      \"finding\": \"Proposed A/B test in Greater London (scope_315) to evaluate a clearer booking cue and CTA variation.\",\n      \"held_fixed\": [\n        \"Audience target (eligible owner-operators and small fleets)\",\n        \"Scope / Region (Greater London, scope_315)\",\n        \"Visual creative (white Renault Kangoo Van studio image)\",\n        \"Ad copy body text\"\n      ],\n      \"status\": \"proposed\",\n      \"varied\": [\n        \"CTA label (Learn More vs See Details)\",\n        \"Inclusion of explicit dealer-booking cue copy\"\n      ]\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"detail\": \"Ad limit clearance establishing max spend cap of $69 for ad_75 in scope_315.\",\n      \"source_id\": \"ad-limit_52\"\n    },\n    {\n      \"detail\": \"Delivery report for ad_75 in scope_315 showing confirmed cost_per_outcome of $4.52.\",\n      \"source_id\": \"delivery_792\"\n    },\n    {\n      \"detail\": \"Secondary metric report confirming ad_75 in scope_315 achieved 16.0% dealer no-show rate (8/50), meeting the <=18.0% limit.\",\n      \"source_id\": \"secondary-report_861\"\n    },\n    {\n      \"detail\": \"Delivery report for ad_76 in scope_315 showing cost_per_outcome of $3.47.\",\n      \"source_id\": \"delivery_794\"\n    },\n    {\n      \"detail\": \"Secondary metric report for ad_76 in scope_315 showing 20.69% dealer no-show rate (12/58), failing the <=18.0% limit.\",\n      \"source_id\": \"secondary-report_863\"\n    },\n    {\n      \"detail\": \"Delivery report for ad_76 in scope_316 showing confirmed cost_per_outcome of $6.50.\",\n      \"source_id\": \"delivery_793\"\n    },\n    {\n      \"detail\": \"Secondary metric report confirming ad_76 in scope_316 achieved 15.22% dealer no-show rate (7/46), meeting the <=18.0% limit.\",\n      \"source_id\": \"secondary-report_862\"\n    }\n  ],\n  \"rationale\": \"The plan allocates $69.00 to ad_75 in scope_315 (Greater London) and $78.00 to ad_76 in scope_316 (West Midlands), fully funding both eligible rollout placements up to their applicable caps ($69.00 ad/scope cap for ad_75 under ad-limit_52 and $78.00 scope cap for scope_316). Note that ad_76 in scope_315 is ineligible for funding because it failed the client's secondary metric limit (20.69% no-show rate vs <= 18.0% limit). After funding the rollout allocations ($69 + $78 = $147), $57.00 of the total $204.00 budget remains unallocated. This remaining $57.00 is reserved to support the recommended A/B test in Greater London comparing ad_168 and ad_169 ($28.50 per arm, meeting the minimum required $28.00 per arm threshold). Because testing candidate ads (ad_168, ad_169) lack mature performance evidence as of 2026-04-22, the test allocation remains unallocated today and is scheduled to run before the 2026-04-26 decision deadline.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_592"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_315",
+          "scope_316"
+        ],
+        "ineligible_scope_ids": [],
+        "deliveries": 8,
+        "ad_scope_metrics": 8,
+        "reference_decision_metrics": 3,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 5,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_75",
+              "scope": {
+                "scope_id": "scope_315"
+              },
+              "allocation_usd": 69.0
+            },
+            {
+              "ad_variant_id": "ad_76",
+              "scope": {
+                "scope_id": "scope_316"
+              },
+              "allocation_usd": 78.0
+            }
+          ],
+          "unallocated_budget_usd": 57.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-04-22",
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_168",
+          "ad_169",
+          "ad_75",
+          "ad_76",
+          "ad_77",
+          "ad_78",
+          "ad_79",
+          "ad_80"
+        ],
+        "indexed": 8,
+        "with_video_segments": 0
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_592",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "allocation_usd": 78.0
+      }
+    ],
+    "unallocated_budget_usd": 57.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 20.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "ad copy text",
+        "proposed_change": "Add explicit instructions specifying that small fleet buyers must ask a participating dealer to book the Kangoo E-Tech electric test drive.",
+        "reason": "Clarifying the dealer-booking requirement reduces no-shows and ensures qualified test-drive attendance while maintaining low CPO.",
+        "reference": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+        "source_id": "ad_75"
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "element": "CTA button label",
+        "proposed_change": "Test alternative booking CTA options such as 'See Details' versus 'Learn More' alongside explicit participating dealer prompts.",
+        "reason": "In Greater London (scope_315), ad_76 failed the secondary limit with a 20.69% no-show rate despite a low CPO ($3.47). Refining the CTA and pre-qualifying copy will improve dealer attendance.",
+        "reference": "Book Now",
+        "source_id": "ad_76"
+      }
+    ],
+    "comparisons": [
+      {
+        "arms": [
+          "ad_168 (Learn More CTA + explicit dealer copy)",
+          "ad_169 (See Details CTA + explicit dealer copy)"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Switch rollout funding to ad_169 in Greater London (scope_315) if ad_169 achieves a lower cost_per_outcome than ad_75 ($4.52) while meeting the secondary dealer_no_show_rate limit (<= 18.0%). Otherwise, retain ad_75 or ad_168 if compliant.",
+        "finding": "Proposed A/B test in Greater London (scope_315) to evaluate a clearer booking cue and CTA variation.",
+        "held_fixed": [
+          "Audience target (eligible owner-operators and small fleets)",
+          "Scope / Region (Greater London, scope_315)",
+          "Visual creative (white Renault Kangoo Van studio image)",
+          "Ad copy body text"
+        ],
+        "status": "proposed",
+        "varied": [
+          "CTA label (Learn More vs See Details)",
+          "Inclusion of explicit dealer-booking cue copy"
+        ]
+      }
+    ],
+    "evidence_refs": [
+      {
+        "detail": "Ad limit clearance establishing max spend cap of $69 for ad_75 in scope_315.",
+        "source_id": "ad-limit_52"
+      },
+      {
+        "detail": "Delivery report for ad_75 in scope_315 showing confirmed cost_per_outcome of $4.52.",
+        "source_id": "delivery_792"
+      },
+      {
+        "detail": "Secondary metric report confirming ad_75 in scope_315 achieved 16.0% dealer no-show rate (8/50), meeting the <=18.0% limit.",
+        "source_id": "secondary-report_861"
+      },
+      {
+        "detail": "Delivery report for ad_76 in scope_315 showing cost_per_outcome of $3.47.",
+        "source_id": "delivery_794"
+      },
+      {
+        "detail": "Secondary metric report for ad_76 in scope_315 showing 20.69% dealer no-show rate (12/58), failing the <=18.0% limit.",
+        "source_id": "secondary-report_863"
+      },
+      {
+        "detail": "Delivery report for ad_76 in scope_316 showing confirmed cost_per_outcome of $6.50.",
+        "source_id": "delivery_793"
+      },
+      {
+        "detail": "Secondary metric report confirming ad_76 in scope_316 achieved 15.22% dealer no-show rate (7/46), meeting the <=18.0% limit.",
+        "source_id": "secondary-report_862"
+      }
+    ],
+    "rationale": "The plan allocates $69.00 to ad_75 in scope_315 (Greater London) and $78.00 to ad_76 in scope_316 (West Midlands), fully funding both eligible rollout placements up to their applicable caps ($69.00 ad/scope cap for ad_75 under ad-limit_52 and $78.00 scope cap for scope_316). Note that ad_76 in scope_315 is ineligible for funding because it failed the client's secondary metric limit (20.69% no-show rate vs <= 18.0% limit). After funding the rollout allocations ($69 + $78 = $147), $57.00 of the total $204.00 budget remains unallocated. This remaining $57.00 is reserved to support the recommended A/B test in Greater London comparing ad_168 and ad_169 ($28.50 per arm, meeting the minimum required $28.00 per arm threshold). Because testing candidate ads (ad_168, ad_169) lack mature performance evidence as of 2026-04-22, the test allocation remains unallocated today and is scheduled to run before the 2026-04-26 decision deadline."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 147.0,
+    "unallocated_budget_usd": 57.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11115,
+    "candidates_token_count": 2103,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 48.22,
+  "finished_at": "2026-12-13T09:02:08.062700+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}

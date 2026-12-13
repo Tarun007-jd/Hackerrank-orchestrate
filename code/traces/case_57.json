@@ -1,0 +1,293 @@
+{
+  "case_id": "case_57",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "model": "gemini-3.5-flash-lite",
+  "started_at": "2026-12-13T06:31:47.446504+00:00",
+  "status": "completed",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_token_count": 1951,
+      "candidates_token_count": 117,
+      "thoughts_token_count": 0,
+      "latency_ms": 781,
+      "tool_calls": [
+        {
+          "name": "get_case_dossier",
+          "args_summary": {
+            "eligible_scope_ids": [
+              "scope_1085"
+            ],
+            "ineligible_scope_ids": [
+              "scope_1084",
+              "scope_1086"
+            ],
+            "deliveries": 4,
+            "ad_scope_metrics": 4,
+            "reference_decision_metrics": 2,
+            "ab_tests": 0,
+            "video_segments": 0,
+            "peer_benchmarks": 0,
+            "reference_envelope": {
+              "allocations": [
+                {
+                  "ad_variant_id": "ad_28",
+                  "scope": {
+                    "scope_id": "scope_1085"
+                  },
+                  "allocation_usd": 145.0
+                }
+              ],
+              "unallocated_budget_usd": 0.0
+            }
+          }
+        },
+        {
+          "name": "inspect_creatives",
+          "args_summary": {
+            "ad_ids": [
+              "ad_151",
+              "ad_152",
+              "ad_196",
+              "ad_197",
+              "ad_28",
+              "ad_29",
+              "ad_30",
+              "ad_31"
+            ],
+            "indexed": 8,
+            "with_video_segments": 4
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_token_count": 9055,
+      "candidates_token_count": 1092,
+      "thoughts_token_count": 0,
+      "latency_ms": 3594,
+      "tool_calls": [],
+      "text": "{\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.3,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"headline\",\n      \"proposed_change\": \"Maintain the explicit pricing and clear four-line callout.\",\n      \"reference\": \"AT&T unlimited starting at $25/mo per line for 4 lines\",\n      \"reason\": \"Delivers strong cost-per-outcome performance and converts family plan shoppers efficiently.\",\n      \"source_id\": \"ad_28\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"creative_format\"\n      ],\n      \"held_fixed\": [\n        \"scope_1085\",\n        \"audience\"\n      ],\n      \"finding\": \"Ad_28 (still image) achieved a lower cost_per_outcome ($5.10) than ad_29 (video) at $6.30 in scope_1085 while both met the secondary failure rate limit.\",\n      \"decision_rule\": \"Allocate the remaining campaign budget to ad_28 in scope_1085 to maximize qualifying household activations within the $145 limit.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1967\",\n      \"detail\": \"Reference extract for reviewing past campaign performance in Dallas-Fort Worth.\"\n    },\n    {\n      \"source_id\": \"delivery_1964\",\n      \"detail\": \"Delivered ad_28 in scope_1085 resulting in confirmed cost_per_outcome of $5.10.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4128\",\n      \"detail\": \"Confirmed qualifying household outcome count for ad_28 in scope_1085.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2032\",\n      \"detail\": \"Confirmed number transfer failure rate of 6.67% for ad_28 in scope_1085, meeting the <= 10.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The allocation fully commits the $145 budget to ad_28 within eligible scope_1085 (Dallas–Fort Worth mobile iOS family plan shoppers). Ad_28 demonstrated superior performance with a confirmed cost_per_outcome of $5.10 and a transfer failure rate of 6.67% (well below the 10% secondary limit). Ad_29 underperformed with a $6.30 cost per outcome in the same scope. No budget remains unallocated as the single eligible scope cap and total budget are fully utilized.\"\n}"
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "get_case_dossier",
+      "args": {
+        "case_id": "case_57"
+      },
+      "result_summary": {
+        "eligible_scope_ids": [
+          "scope_1085"
+        ],
+        "ineligible_scope_ids": [
+          "scope_1084",
+          "scope_1086"
+        ],
+        "deliveries": 4,
+        "ad_scope_metrics": 4,
+        "reference_decision_metrics": 2,
+        "ab_tests": 0,
+        "video_segments": 0,
+        "peer_benchmarks": 0,
+        "reference_envelope": {
+          "allocations": [
+            {
+              "ad_variant_id": "ad_28",
+              "scope": {
+                "scope_id": "scope_1085"
+              },
+              "allocation_usd": 145.0
+            }
+          ],
+          "unallocated_budget_usd": 0.0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "name": "inspect_creatives",
+      "args": {
+        "as_of": "2026-03-15",
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ]
+      },
+      "result_summary": {
+        "ad_ids": [
+          "ad_151",
+          "ad_152",
+          "ad_196",
+          "ad_197",
+          "ad_28",
+          "ad_29",
+          "ad_30",
+          "ad_31"
+        ],
+        "indexed": 8,
+        "with_video_segments": 4
+      }
+    },
+    {
+      "turn": 2,
+      "name": "verify_plan",
+      "args": {
+        "case_id": "case_57",
+        "plan_json": "<auto-verified assembled plan>"
+      },
+      "result_summary": {
+        "pass": true,
+        "error_count": 0,
+        "errors": []
+      },
+      "verification": {
+        "pass": true,
+        "errors": [],
+        "warnings": []
+      },
+      "auto": true
+    }
+  ],
+  "final_plan": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_28",
+        "element": "headline",
+        "proposed_change": "Maintain the explicit pricing and clear four-line callout.",
+        "reference": "AT&T unlimited starting at $25/mo per line for 4 lines",
+        "reason": "Delivers strong cost-per-outcome performance and converts family plan shoppers efficiently.",
+        "source_id": "ad_28"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_29"
+        ],
+        "varied": [
+          "creative_format"
+        ],
+        "held_fixed": [
+          "scope_1085",
+          "audience"
+        ],
+        "finding": "Ad_28 (still image) achieved a lower cost_per_outcome ($5.10) than ad_29 (video) at $6.30 in scope_1085 while both met the secondary failure rate limit.",
+        "decision_rule": "Allocate the remaining campaign budget to ad_28 in scope_1085 to maximize qualifying household activations within the $145 limit."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1967",
+        "detail": "Reference extract for reviewing past campaign performance in Dallas-Fort Worth."
+      },
+      {
+        "source_id": "delivery_1964",
+        "detail": "Delivered ad_28 in scope_1085 resulting in confirmed cost_per_outcome of $5.10."
+      },
+      {
+        "source_id": "outcome-report_4128",
+        "detail": "Confirmed qualifying household outcome count for ad_28 in scope_1085."
+      },
+      {
+        "source_id": "secondary-report_2032",
+        "detail": "Confirmed number transfer failure rate of 6.67% for ad_28 in scope_1085, meeting the <= 10.0% limit."
+      }
+    ],
+    "rationale": "The allocation fully commits the $145 budget to ad_28 within eligible scope_1085 (Dallas–Fort Worth mobile iOS family plan shoppers). Ad_28 demonstrated superior performance with a confirmed cost_per_outcome of $5.10 and a transfer failure rate of 6.67% (well below the 10% secondary limit). Ad_29 underperformed with a $6.30 cost per outcome in the same scope. No budget remains unallocated as the single eligible scope cap and total budget are fully utilized."
+  },
+  "verification": {
+    "pass": true,
+    "errors": [],
+    "warnings": []
+  },
+  "assembly": {
+    "source": "model",
+    "fallback_used": false,
+    "notes": [],
+    "allocated_usd": 145.0,
+    "unallocated_budget_usd": 0.0,
+    "dropped_decision_metrics": [],
+    "decision_metrics_source": "reference_decision_metrics"
+  },
+  "token_usage": {
+    "calls": 2,
+    "prompt_token_count": 11006,
+    "candidates_token_count": 1209,
+    "thoughts_token_count": 0
+  },
+  "elapsed_seconds": 21.17,
+  "finished_at": "2026-12-13T06:32:08.617155+00:00",
+  "tool_names": [
+    "get_case_dossier",
+    "inspect_creatives",
+    "verify_plan"
+  ],
+  "auto_verifications": 1
+}
